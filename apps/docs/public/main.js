@@ -353,6 +353,7 @@ function render() {
   if (current === 'compatibility') {
     const table = article.querySelector('table');
     if (table) {
+      table.classList.add('compatibility-table');
       const label = document.createElement('label'); label.className = 'compatibility-filter'; label.textContent = '筛选组件或平台要求';
       const filter = document.createElement('input'); filter.type = 'search'; filter.id = 'compatibility-filter'; filter.placeholder = '例如：Upload、未接入、input';
       label.append(filter); table.closest('.table-scroll').before(label);
