@@ -8,7 +8,7 @@
     "apps/*"
   ],
   "engines": {
-    "node": "^20.19.0 || >=22.12.0"
+    "node": ">=22.12.0"
   },
   "scripts": {
     "ui:build": "npm run build --workspace @daisu-ui/ui",

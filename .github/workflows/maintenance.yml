@@ -8,6 +8,7 @@ on:
       - '**/package-lock.json'
       - 'packages/daisu-ui/**'
       - 'scripts/benchmark-signature.mjs'
+      - 'scripts/check-ui-package.mjs'
       - '.github/workflows/maintenance.yml'
   pull_request:
     branches: [main, developer]
@@ -39,7 +40,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ['20.19.0', '22.12.0']
+        node: ['22.12.0']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

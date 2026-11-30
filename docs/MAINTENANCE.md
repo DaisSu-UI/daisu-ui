@@ -48,6 +48,6 @@ npm 仅发布 `packages/daisu-ui` 的编译产物、包配置、README、更新�
 
 ## 质量门禁
 
-UI validation 在 Node 24 验证主流程；maintenance 工作流核对最低支持的 Node 20.19.0 / 22.12.0 独立包安装，并按周审计组件库和 starter 的依赖。签名序列化基准保留大小及耗时记录，以参考场景单次增量 SVG 小于64 KiB作为确定性门禁，不对共享Runner墙钟耗时设置脆弱阈值。
+UI validation 在 Node 24 验证主流程；maintenance 工作流核对最低支持的 Node 22.12.0 独立包安装，并按周审计组件库和 starter 的依赖。Web 编译器的 WebAssembly 模块在 Node 20.19.0 无法实例化，因此组件库、工作区和 starter 的构建环境统一要求 Node >=22.12.0。签名序列化基准保留大小及耗时记录，以参考场景单次增量 SVG 小于64 KiB作为确定性门禁，不对共享Runner墙钟耗时设置脆弱阈值。
 
 Android/iOS 验收按 [原生组件验收](quality/native-acceptance.md) 记录设备、实际引擎、Bundle摘要及截图/trace。原生检查待完成时，网页、类型及Node模型通过不能自动更新平台验收状态。
