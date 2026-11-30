@@ -142,6 +142,12 @@ try {
   const buttonBundle = readFileSync(join(temporary, 'dist-web/button.web.bundle'), 'utf8');
   assert(buttonBundle.includes('--ui-button-foreground'), 'Named Button import lost its automatic CSS during production tree shaking');
   console.log(`Daisu UI package verified: ${pack.filename}, ${paths.size} files, isolated npm install, types, ReactLynx build and automatic CSS`);
+} catch (error) {
+  if (process.env.GITHUB_ACTIONS === 'true') {
+    const message = error instanceof Error ? error.stack ?? error.message : String(error);
+    console.error(`::error title=Standalone package validation failed::${message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')}`);
+  }
+  throw error;
 } finally {
   rmSync(temporary, { recursive: true, force: true });
 }
