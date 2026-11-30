@@ -1,0 +1,56 @@
+name: Dependency and minimum Node checks
+
+on:
+  push:
+    branches: [main, developer]
+    paths:
+      - '**/package.json'
+      - '**/package-lock.json'
+      - 'packages/daisu-ui/**'
+      - 'scripts/benchmark-signature.mjs'
+      - '.github/workflows/maintenance.yml'
+  pull_request:
+    branches: [main, developer]
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DAISU_UI_AUTO_SYNC: '0'
+
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm audit --audit-level=moderate
+      - run: npm audit --audit-level=moderate --prefix examples/quickstart
+
+  minimum-node:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['20.19.0', '22.12.0']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run ui:check
+      - run: npm run benchmark:signature
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signature-model-node-${{ matrix.node }}
+          path: artifacts/signature-benchmark.json
+          retention-days: 14

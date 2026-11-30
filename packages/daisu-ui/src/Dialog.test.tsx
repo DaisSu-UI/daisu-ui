@@ -70,3 +70,58 @@ test('useDialog binds an explicit instance, resolves confirm and rejects cancell
     try { await result; throw new Error('expected cancellation'); } catch (error) { expect((error as DialogResult).action).toBe('cancel'); }
   } finally { cleanup(); }
 });
+
+const typePrompt = (value: string) => {
+  const target = lynx.createSelectorQuery().select('.ui-dialog-input') as unknown as Element;
+  fireEvent(target, Object.assign(new Event('bindEvent:input'), { eventName: 'input', eventType: 'bindEvent', detail: { value } }));
+};
+
+test('Dialog preserves the editor and its draft when inline validation callbacks are recreated', async () => {
+  const results: DialogResult[] = [];
+  const draw = () => <Dialog show type="prompt" inputValue="initial" beforeConfirm={() => true} inputValidate={() => true} onResult={result => results.push(result)} />;
+  try {
+    const screen = render(draw());
+    await waitFor(() => expect(screen.container.querySelector('.ui-dialog-input')).toBeTruthy());
+    const editor = screen.container.querySelector('.ui-dialog-input');
+    typePrompt('edited');
+    screen.rerender(draw());
+    expect(screen.container.querySelector('.ui-dialog-input')).toBe(editor);
+    fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
+    await waitFor(() => expect(results[0]?.value).toBe('edited'));
+  } finally { cleanup(); }
+});
+
+test('Dialog edits cancel pending approval and only a new confirmation can submit the new draft', async () => {
+  const approvals: ((value: boolean) => void)[] = [], submitted: string[] = [], results: DialogResult[] = [];
+  const beforeConfirm = (value: string) => { submitted.push(value); return new Promise<boolean>(resolve => approvals.push(resolve)); };
+  try {
+    const screen = render(<Dialog show type="prompt" inputValue="old" beforeConfirm={beforeConfirm} onResult={result => results.push(result)} />);
+    await waitFor(() => expect(screen.container.querySelector('.ui-dialog-input')).toBeTruthy());
+    fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
+    typePrompt('new');
+    approvals[0]!(true);
+    await Promise.resolve(); await Promise.resolve();
+    expect(results).toEqual([]);
+    fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
+    approvals[1]!(true);
+    await waitFor(() => expect(results[0]?.value).toBe('new'));
+    expect(submitted).toEqual(['old', 'new']);
+  } finally { cleanup(); }
+});
+
+test('Dialog invalidates pending approval when validators change without losing the draft', async () => {
+  let approve!: (value: boolean) => void;
+  const results: DialogResult[] = [];
+  const draw = (beforeConfirm: () => boolean | Promise<boolean>) => <Dialog show type="prompt" inputValue="initial" beforeConfirm={beforeConfirm} onResult={result => results.push(result)} />;
+  try {
+    const screen = render(draw(() => new Promise(resolve => { approve = resolve; })));
+    await waitFor(() => expect(screen.container.querySelector('.ui-dialog-input')).toBeTruthy());
+    typePrompt('draft');
+    fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
+    screen.rerender(draw(() => true));
+    approve(true); await Promise.resolve(); await Promise.resolve();
+    expect(results).toEqual([]);
+    fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
+    await waitFor(() => expect(results[0]?.value).toBe('draft'));
+  } finally { cleanup(); }
+});

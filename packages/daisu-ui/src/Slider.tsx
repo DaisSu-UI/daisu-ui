@@ -138,14 +138,27 @@ export function Slider({ value, defaultValue = 0, min: minProp = 0, max: maxProp
     drag.current.pendingEnd = false;
     setActive(null);
   };
+  const adjust = (index: number, name: string) => {
+    'background only';
+    if (disabled || drag.current.pressed) return;
+    const direction = name === 'increment' || name === localeText('inputNumber.increase') ? 1 : name === 'decrement' || name === localeText('inputNumber.decrease') ? -1 : 0;
+    if (!direction) return;
+    const previous = value === undefined ? latest.current : current;
+    const item = typeof previous === 'number' ? previous : previous[index]!;
+    const next = moveSliderValue(previous, item + direction * step, index, min, max, step);
+    if (sameSliderValue(previous, next)) return;
+    latest.current = next;
+    if (value === undefined) setInner(next);
+    onChange?.(next); onChangeEnd?.(next);
+  };
   const gestures = useDragEvents({ disabled, onStart: event => { 'background only'; start(event); return drag.current.pressed; }, onMove: move, onEnd: end, onCancel: cancel });
   return <view className={`ui-slider ui-slider-${vertical ? 'vertical' : 'horizontal'} ui-slider-${theme} ${disabled ? 'ui-slider-disabled' : ''} ${ticks.length ? 'ui-slider-marked' : ''} ${showExtremes ? 'ui-slider-extremes' : ''} ${className}`} style={vertical ? { height: `${height}px` } : undefined}>
     {showExtremes ? <text className="ui-slider-extreme">{min}</text> : null}
-    <view className="ui-slider-rail" consume-slide-event={[[-180, 180]]} {...gestures}>
+    <view className="ui-slider-rail" consume-slide-event={disabled ? undefined : vertical ? [[60, 120], [-120, -60]] : [[-30, 30], [150, 180], [-180, -150]]} {...gestures}>
       <view className="ui-slider-track" ref={trackRef} flatten={false}>
         <view className="ui-slider-fill" style={vertical ? { top: `${lower}%`, height: `${upper - lower}%` } : { left: `${lower}%`, width: `${upper - lower}%` }} />
         {ticks.map(([item, label], index) => <view key={item} className={`ui-slider-mark ${ratio(item) >= lower && ratio(item) <= upper ? 'ui-slider-mark-selected' : ''} ${index === 0 || index === ticks.length - 1 ? 'ui-slider-mark-edge' : ''}`} style={vertical ? { top: `${ratio(item)}%` } : { left: `${ratio(item)}%` }}><text className="ui-slider-mark-label">{label}</text></view>)}
-        {values.map((item, index) => <view key={index} data-thumbindex={index} flatten={false} className={`ui-slider-thumb ${active === index ? 'ui-slider-thumb-active' : ''}`} style={vertical ? { top: `${ratio(item)}%` } : { left: `${ratio(item)}%` }} accessibility-element accessibility-traits="adjustable" accessibility-label={`${accessibilityLabel}${values.length === 2 ? index === 0 ? localeText('slider.lower') : localeText('slider.upper') : ''}：${item}`}>
+        {values.map((item, index) => <view key={index} data-thumbindex={index} flatten={false} className={`ui-slider-thumb ${active === index ? 'ui-slider-thumb-active' : ''}`} style={vertical ? { top: `${ratio(item)}%` } : { left: `${ratio(item)}%` }} accessibility-element accessibility-traits="adjustable" accessibility-value={String(item)} accessibility-actions={disabled ? undefined : [localeText('inputNumber.increase'), localeText('inputNumber.decrease')]} bindaccessibilityaction={event => adjust(index, event.detail.name)} accessibility-label={`${accessibilityLabel}${values.length === 2 ? index === 0 ? localeText('slider.lower') : localeText('slider.upper') : ''}：${item}`}>
           {showValue && active === index ? <view className="ui-slider-tooltip" flatten={false} user-interaction-enabled={false}><text>{item}</text><view className="ui-slider-tooltip-arrow" /></view> : null}
           <view className="ui-slider-handle" data-thumbindex={index}><view className="ui-slider-grip ui-slider-grip-left" data-thumbindex={index} /><view className="ui-slider-grip ui-slider-grip-right" data-thumbindex={index} /></view>
         </view>)}

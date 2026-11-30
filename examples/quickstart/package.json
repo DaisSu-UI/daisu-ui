@@ -24,6 +24,7 @@
     "@lynx-js/config-rsbuild-plugin": "0.2.4"
   },
   "overrides": {
+    "fflate": "0.8.3",
     "@lynx-js/tasm": "0.0.53"
   },
   "engines": {

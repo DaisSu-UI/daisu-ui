@@ -62,8 +62,8 @@
 .number-stepper{width:100%;height:40px;display:flex;flex-direction:row;align-items:center;justify-content:flex-end;}
 .number-stepper-disabled{opacity:.45;}
 .number-stepper-button{width:32px;height:28px;border:1px solid rgba(126,134,142,.24);display:flex;align-items:center;justify-content:center;background-color:#f7f8fa;}
-.number-stepper-button:first-child{border-radius:4px 0 0 4px;}
-.number-stepper-button:last-child{border-radius:0 4px 4px 0;}
+.number-stepper-minus{border-radius:4px 0 0 4px;}
+.number-stepper-plus{border-radius:0 4px 4px 0;}
 .number-stepper-button text{font-size:19px;line-height:22px;color:var(--cso-ui-text-regular);}
 .number-stepper-button-disabled{background-color:#f2f3f5;}
 .number-stepper-button-disabled text{color:var(--cso-ui-disabled-text);}

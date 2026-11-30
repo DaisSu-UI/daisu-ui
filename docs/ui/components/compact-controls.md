@@ -26,7 +26,7 @@ import { EmptyState, NumberStepper } from '@daisu-ui/ui';
 
 ### 字符串数字步进
 
-value / onChange 均为字符串；初始空值会回填 min，按钮和失焦时做范围归一化。默认 min=0、max=Number.MAX_SAFE_INTEGER、step=1。当前输入过滤不适合作为负数或小数录入方案，需要这些能力时使用 InputNumber。disabled 会阻止按钮和输入回调，但不会原生禁用或阻止失焦归一化。
+value / onChange 均为字符串；启用时初始空值会回填 min，按钮和失焦时使用与 InputNumber 相同的数值规则做范围归一化。默认 min=0、max=Number.MAX_SAFE_INTEGER、step=1；支持负数草稿及小数、科学计数法步长。disabled 会禁用原生编辑器，拦截按钮、输入与失焦归一化。NumberStepper 保留旧外观和字符串回调；新页面迁移到 InputNumber 时将 onChange(next) 改为 onChange(({value}) => ...)，并保留业务要求的 min/max/step。
 
 ```tsx
 import { useState } from '@lynx-js/react';
@@ -63,7 +63,7 @@ const [value, setValue] = useState('1');
 | min | 最小值 | `number` | `0` |
 | max | 最大值或数量上限 | `number` | — |
 | step | 每次增加或减少的步长 | `number` | `1` |
-| disabled | 拦截步进按钮和输入回调，不原生禁用输入及失焦归一化 | `boolean` | `false` |
+| disabled | 禁用原生编辑器，拦截按钮、输入及失焦归一化 | `boolean` | `false` |
 
 ## Events 事件
 

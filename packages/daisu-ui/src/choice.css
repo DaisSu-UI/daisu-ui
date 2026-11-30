@@ -1,9 +1,9 @@
 .ui-choice-group{display:flex;flex-direction:column;}
-.ui-choice-group-horizontal{flex-direction:row;flex-wrap:wrap;}
+.ui-choice-group-horizontal{flex-direction:row;flex-wrap:wrap;column-gap:16px;}
 .ui-choice{--ui-choice-color:var(--cso-ui-primary);position:relative;display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;overflow:hidden;min-width:0;}
 .ui-choice-right{flex-direction:row;justify-content:space-between;}
 .ui-choice-horizontal{flex:none;margin-right:16px;}
-.ui-choice-horizontal:last-child{margin-right:0;}
+.ui-choice-group-horizontal>.ui-choice-horizontal{margin-right:0;}
 .ui-choice-label{margin-left:8px;min-width:0;display:flex;flex-direction:row;flex-wrap:wrap;}
 .ui-choice-label text{font-size:14px;line-height:20px;color:var(--cso-ui-text);}
 .ui-choice-right .ui-choice-label{margin-left:0;margin-right:8px;}

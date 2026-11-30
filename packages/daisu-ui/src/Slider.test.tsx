@@ -11,6 +11,25 @@ beforeEach(() => {
   });
 });
 afterEach(() => { cleanup(); rstest.restoreAllMocks(); rstest.useRealTimers(); });
+test('disabled sliders release native gestures and enabled sliders only consume their own axis', () => {
+  const screen = render(<Slider disabled />);
+  expect(screen.container.querySelector('.ui-slider-rail')!.hasAttribute('consume-slide-event')).toBe(false);
+  screen.rerender(<Slider />);
+  const horizontal = screen.container.querySelector('.ui-slider-rail')!.getAttribute('consume-slide-event');
+  expect(horizontal).toContain('-30'); expect(horizontal).not.toBe('[[-180,180]]');
+  screen.rerender(<Slider vertical />);
+  expect(screen.container.querySelector('.ui-slider-rail')!.getAttribute('consume-slide-event')).toContain('60');
+});
+test('accessible range adjustments respect bounds, thumb ordering, controlled state and disabled state', () => {
+  const change = rstest.fn(), end = rstest.fn();
+  const screen = render(<Slider defaultValue={[20, 30]} step={10} onChange={change} onChangeEnd={end} />);
+  const adjust = (index: number, name: string) => fireEvent(screen.container.querySelectorAll('.ui-slider-thumb')[index]!, Object.assign(new Event('bindEvent:accessibilityaction'), { eventName: 'accessibilityaction', eventType: 'bindEvent', detail: { name } }));
+  adjust(0, 'increment'); expect(change).toHaveBeenLastCalledWith([30, 30]); expect(end).toHaveBeenCalledTimes(1);
+  adjust(0, 'increment'); expect(change).toHaveBeenCalledTimes(1);
+  adjust(1, 'increment'); expect(change).toHaveBeenLastCalledWith([30, 40]);
+  screen.rerender(<Slider disabled value={[20, 30]} onChange={change} />);
+  adjust(0, 'increment'); expect(change).toHaveBeenCalledTimes(2);
+});
 const point = (x: number) => ({ eventType: 'catchEvent' as const, touches: [{ clientX: x, clientY: 0 }], changedTouches: [{ clientX: x, clientY: 0 }] });
 test('Slider creates no hidden tooltip while idle and removes the active value bubble after release', () => {
   const screen = render(<Slider defaultValue={[20, 60]} />), rail = screen.container.querySelector('.ui-slider-rail')!;

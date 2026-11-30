@@ -6,6 +6,37 @@ import ts from 'typescript';
 import { parse } from '@lynx-js/css-serializer';
 import { nativeCompatibleCSS } from '../packages/daisu-ui/scripts/native-css.mjs';
 import { configThemeTokens } from '../packages/daisu-ui/dist/configTheme.js';
+import { JSDOM } from 'jsdom';
+
+test('all component styles use selectors implemented by the native matcher', () => {
+  const directory = new URL('../packages/daisu-ui/src/', import.meta.url);
+  const allowed = new Set(['root', 'not', 'active', 'focus', 'hover']);
+  for (const name of readdirSync(directory).filter(name => name.endsWith('.css'))) {
+    const ast = css.parse(readFileSync(new URL(name, directory), 'utf8'));
+    css.walk(ast, node => {
+      if (node.type === 'PseudoClassSelector') assert(allowed.has(node.name), `${name}: unsupported native pseudo-class ${node.name}`);
+      if (node.type === 'PseudoElementSelector') assert(['placeholder', 'selection'].includes(node.name), `${name}: unsupported native pseudo-element ${node.name}`);
+      if (node.type === 'AttributeSelector') assert.fail(`${name}: native styles cannot match attributes`);
+    });
+  }
+});
+
+test('form separators preserve first-row and group boundaries without structural pseudo-classes', () => {
+  const source = readFileSync(new URL('../packages/daisu-ui/src/form.css', import.meta.url), 'utf8');
+  const row = '<view class="ui-form-item"><view class="ui-cell-border"></view></view>';
+  const group = `<view class="ui-cell-group"><view class="ui-cell-group-body">${row}${row}</view></view>`;
+  for (const [content, expected] of [
+    [row + row, ['none', 'flex']],
+    [group + group, ['none', 'flex', 'flex', 'flex']],
+    ['<text>Heading</text>' + row, ['flex']],
+    [row + group, ['none', 'flex', 'flex']],
+  ]) {
+    const dom = new JSDOM(`<style>.ui-cell-border{display:flex}${source}</style><view class="ui-form">${content}</view>`);
+    const borders = [...dom.window.document.querySelectorAll('.ui-cell-border')];
+    assert.deepEqual(borders.map(node => dom.window.getComputedStyle(node).display), expected);
+    dom.window.close();
+  }
+});
 
 test('native stylesheet conversion preserves variable precedence, scope, literals and important', () => {
   const source = '.a { color:var(--custom,var(--muted,#999)) !important; background:linear-gradient(red,var(--surface,#fff)); } .b {color:var(--custom,var(--muted,#999))}';

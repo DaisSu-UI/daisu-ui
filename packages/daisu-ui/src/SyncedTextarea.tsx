@@ -10,11 +10,12 @@ type SyncedTextareaProps = {
   placeholder?: string;
   maxlength?: number;
   maxlines?: number;
+  disabled?: boolean;
   onInput: (value: string) => void;
   onBlur?: () => void;
 };
 
-export function SyncedTextarea({ className, value, placeholder, maxlength, maxlines, onInput, onBlur }: SyncedTextareaProps) {
+export function SyncedTextarea({ className, value, placeholder, maxlength, maxlines, disabled = false, onInput, onBlur }: SyncedTextareaProps) {
   const textareaRef = useRef<NodesRef | null>(null);
   const initial = useRef(value);
   const nativeValue = useRef(value);
@@ -35,12 +36,15 @@ export function SyncedTextarea({ className, value, placeholder, maxlength, maxli
     placeholder={placeholder}
     maxlength={nativeTextMaxLength(maxlength)}
     maxlines={maxlines}
+    disabled={disabled}
     set-soft-input-mode="nothing"
     avoid-keyboard={false}
     bindinput={(event: InputEvent) => {
+      'background only';
+      if (disabled) return;
       nativeValue.current = event.detail.value;
       onInput(event.detail.value);
     }}
-    bindblur={() => onBlur?.()}
+    bindblur={() => { 'background only'; if (!disabled) onBlur?.(); }}
   />;
 }

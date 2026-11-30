@@ -1,5 +1,6 @@
 import { useEffect } from '@lynx-js/react';
 import { SyncedInput } from './SyncedInput.js';
+import { addNumber, normalizeNumber, numberDisplay, numberDraft, numberRules } from './inputNumberModel.js';
 
 type NumberStepperProps = {
   value: string;
@@ -16,37 +17,42 @@ function numericValue(value: string, fallback: number) {
   return value !== '' && Number.isFinite(parsed) ? parsed : fallback;
 }
 
+/** @deprecated New forms should use InputNumber; this string API remains compatible. */
 export function NumberStepper({ value, onChange, onBlur, min = 0, max = Number.MAX_SAFE_INTEGER, step = 1, disabled = false }: NumberStepperProps) {
-  const precision = (String(step).split('.')[1] ?? '').length;
+  const [coefficient, exponent = '0'] = String(step).toLowerCase().split('e');
+  const precision = Math.min(20, Math.max(0, (coefficient!.split('.')[1] ?? '').length - Number(exponent)));
+  const rules = numberRules({ min, max, step, precision });
   useEffect(() => {
-    if (value === '') onChange(min.toFixed(precision));
-  }, []);
-  const current = numericValue(value, min);
-  const decreaseDisabled = disabled || current <= min;
-  const increaseDisabled = disabled || current >= max;
+    if (!disabled && value === '') onChange(numberDisplay('', rules));
+  }, [disabled]);
+  const current = numericValue(value, rules.min);
+  const decreaseDisabled = disabled || current <= rules.min;
+  const increaseDisabled = disabled || current >= rules.max;
   const update = (next: number) => {
-    const factor = 10 ** precision;
-    const bounded = Math.min(max, Math.max(min, next));
-    onChange((Math.round(bounded * factor) / factor).toFixed(precision));
+    'background only';
+    if (!disabled) onChange(numberDisplay(normalizeNumber(next, rules), rules));
   };
   const normalize = () => {
-    update(numericValue(value, min));
+    'background only';
+    if (disabled) return;
+    update(numericValue(value, rules.min));
     onBlur?.();
   };
 
   return <view className={`number-stepper ${disabled ? 'number-stepper-disabled' : ''}`}>
-    <view className={`number-stepper-button ${decreaseDisabled ? 'number-stepper-button-disabled' : ''}`} bindtap={() => { if (!decreaseDisabled) update(current - step); }}><text>−</text></view>
+    <view className={`number-stepper-button number-stepper-minus ${decreaseDisabled ? 'number-stepper-button-disabled' : ''}`} bindtap={() => { 'background only'; if (!decreaseDisabled) update(addNumber(current, -rules.step)); }}><text>−</text></view>
     <SyncedInput
       className="number-stepper-input"
       value={value}
-      maxlength={precision ? undefined : String(Math.max(Math.abs(min), Math.abs(max))).length}
+      disabled={disabled}
+      maxlength={precision ? undefined : String(Math.max(Math.abs(rules.min), Math.abs(rules.max))).length + (rules.min < 0 ? 1 : 0)}
       onInput={next => {
+        'background only';
         if (disabled) return;
-        if (!precision) { onChange(next.replace(/[^0-9]/g, '')); return; }
-        if (/^-?\d*(\.\d*)?$/.test(next)) onChange(next);
+        onChange(numberDraft(next, precision));
       }}
       onBlur={normalize}
     />
-    <view className={`number-stepper-button ${increaseDisabled ? 'number-stepper-button-disabled' : ''}`} bindtap={() => { if (!increaseDisabled) update(current + step); }}><text>＋</text></view>
+    <view className={`number-stepper-button number-stepper-plus ${increaseDisabled ? 'number-stepper-button-disabled' : ''}`} bindtap={() => { 'background only'; if (!increaseDisabled) update(addNumber(current, rules.step)); }}><text>＋</text></view>
   </view>;
 }

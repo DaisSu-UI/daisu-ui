@@ -9,13 +9,14 @@ type SyncedInputProps = {
   value: string;
   placeholder?: string;
   maxlength?: number;
+  disabled?: boolean;
   softInputMode?: 'unspecified' | 'nothing' | 'pan' | 'resize';
   avoidKeyboard?: boolean;
   onInput: (value: string) => void;
   onBlur?: () => void;
 };
 
-export function SyncedInput({ className, value, placeholder, maxlength, softInputMode = 'nothing', avoidKeyboard = false, onInput, onBlur }: SyncedInputProps) {
+export function SyncedInput({ className, value, placeholder, maxlength, disabled = false, softInputMode = 'nothing', avoidKeyboard = false, onInput, onBlur }: SyncedInputProps) {
   const inputRef = useRef<NodesRef | null>(null);
   const initial = useRef(value);
   const nativeValue = useRef(value);
@@ -35,12 +36,15 @@ export function SyncedInput({ className, value, placeholder, maxlength, softInpu
     default-value={initial.current}
     placeholder={placeholder}
     maxlength={nativeTextMaxLength(maxlength)}
+    disabled={disabled}
     set-soft-input-mode={softInputMode}
     avoid-keyboard={avoidKeyboard}
     bindinput={(event: InputEvent) => {
+      'background only';
+      if (disabled) return;
       nativeValue.current = event.detail.value;
       onInput(event.detail.value);
     }}
-    bindblur={() => onBlur?.()}
+    bindblur={() => { 'background only'; if (!disabled) onBlur?.(); }}
   />;
 }

@@ -79,14 +79,15 @@ function ClearButton({ onClear }: { onClear: () => void }) {
   return <view className="form-field-clear" bindtap={onClear}><text>×</text></view>;
 }
 
+/** @deprecated Prefer FormItem with Input for new forms. */
 export function FormInputRow({ label, value, onInput, onBlur, error, required = false, disabled = false, last = false, maxlength, placeholder, clearable = true }: FormInputRowProps) {
   const { t: localeText } = useLocale();
   placeholder ??= localeText('common.input');
 
   return <FormFieldRow label={label} required={required} disabled={disabled} last={last} error={error}>
     <view className="form-field-control">
-      <SyncedInput className="form-field-input" value={value} maxlength={maxlength} placeholder={placeholder} onInput={onInput} onBlur={onBlur} />
-      {clearable && value ? <ClearButton onClear={() => onInput('')} /> : null}
+      <SyncedInput className="form-field-input" value={value} disabled={disabled} maxlength={maxlength} placeholder={placeholder} onInput={onInput} onBlur={onBlur} />
+      {clearable && value && !disabled ? <ClearButton onClear={() => onInput('')} /> : null}
     </view>
   </FormFieldRow>;
 }
@@ -115,6 +116,7 @@ export function FormNumberRow({ label, value, onChange, onBlur, min, max, step, 
   </FormFieldRow>;
 }
 
+/** @deprecated Prefer FormItem with Textarea for new forms. */
 export function FormTextareaRow({ label, value, onInput, onBlur, error, required = false, disabled = false, last = false, maxlength = 2000, maxlines = 6, placeholder, showWordLimit = true }: FormTextareaRowProps) {
   const { t: localeText } = useLocale();
   placeholder ??= localeText('common.input');
@@ -122,7 +124,7 @@ export function FormTextareaRow({ label, value, onInput, onBlur, error, required
   return <view className={`form-textarea-row ${last ? 'form-field-row-last' : ''} ${disabled ? 'form-field-disabled' : ''} ${error ? 'form-field-row-error' : ''}`}>
     <FieldLabel label={label} required={required} />
     <view className="form-textarea-box">
-      <SyncedTextarea className="form-textarea-input" value={value} maxlength={maxlength} maxlines={maxlines} placeholder={placeholder} onInput={next => { if (!disabled) onInput(next); }} onBlur={onBlur} />
+      <SyncedTextarea className="form-textarea-input" value={value} disabled={disabled} maxlength={maxlength} maxlines={maxlines} placeholder={placeholder} onInput={next => { if (!disabled) onInput(next); }} onBlur={onBlur} />
       {showWordLimit ? <text className="form-textarea-count">{value.length} / {maxlength}</text> : null}
     </view>
     {error ? <text className="form-textarea-error">{error}</text> : null}

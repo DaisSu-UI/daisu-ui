@@ -1,6 +1,6 @@
 # 表单行封装
 
-用于已有业务表单的轻量行布局。新表单推荐使用 [Form / FormItem](form.md)，这些封装不注册 Form 字段、不执行校验，也不自动继承 Form 的禁用状态。required 仅显示星号，error 由调用方提供；last 隐藏末行分隔线。FormFieldRow.disabled 只添加外观类名，自定义 children 的交互需自行拦截。FormInputRow.disabled 也不阻止原生输入或清空；需要完整禁用时使用 Input 配合 FormItem。FormTextareaRow.disabled 仅拦截 onInput 回写，仍可聚焦，不能作为原生输入禁用保证。
+用于已有业务表单的轻量行布局。新表单推荐使用 [Form / FormItem](form.md)，这些封装不注册 Form 字段、不执行校验，也不自动继承 Form 的禁用状态。required 仅显示星号，error 由调用方提供；last 隐藏末行分隔线。FormInputRow、FormTextareaRow 和 FormNumberRow 的 disabled 会传给原生编辑器并拦截输入、清空及失焦归一化。FormFieldRow.disabled 只添加外观类名，自定义 children 的交互仍需自行管理。迁移时用 FormItem + Input / Textarea / InputNumber 替换对应行，保留调用方的值和校验状态；公开旧接口继续可用。
 
 ```tsx
 import { FormFieldRow, FormInputRow, FormNumberRow, FormRadioRow, FormSelectRow, FormTextareaRow } from '@daisu-ui/ui';
@@ -112,7 +112,7 @@ const [city, setCity] = useState('');
 | label | 左侧字段标题 | `string` | 必填 |
 | required | 显示必填星号，不执行校验 | `boolean` | `false` |
 | last | 隐藏底部分隔线 | `boolean` | `false` |
-| disabled | 禁用外观与部分回调拦截；具体边界见本页说明 | `boolean` | `false` |
+| disabled | 内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理 | `boolean` | `false` |
 | error | 调用方提供的错误文案，非空时显示 | `string` | — |
 | children | 自定义内容 | `JSX.Element` | 必填 |
 
@@ -123,7 +123,7 @@ const [city, setCity] = useState('');
 | label | 左侧字段标题 | `string` | 必填 |
 | required | 显示必填星号，不执行校验 | `boolean` | `false` |
 | last | 隐藏底部分隔线 | `boolean` | `false` |
-| disabled | 禁用外观与部分回调拦截；具体边界见本页说明 | `boolean` | `false` |
+| disabled | 内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理 | `boolean` | `false` |
 | error | 调用方提供的错误文案，非空时显示 | `string` | — |
 | value | 受控字符串值 | `string` | 必填 |
 | maxlength | 最大输入长度，-1 表示不限制 | `number` | — |
@@ -137,7 +137,7 @@ const [city, setCity] = useState('');
 | label | 左侧字段标题 | `string` | 必填 |
 | required | 显示必填星号，不执行校验 | `boolean` | `false` |
 | last | 隐藏底部分隔线 | `boolean` | `false` |
-| disabled | 禁用外观与部分回调拦截；具体边界见本页说明 | `boolean` | `false` |
+| disabled | 内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理 | `boolean` | `false` |
 | error | 调用方提供的错误文案，非空时显示 | `string` | — |
 | value | 受控字符串值 | `string` | 必填 |
 | min | 最小值 | `number` | — |
@@ -151,7 +151,7 @@ const [city, setCity] = useState('');
 | label | 左侧字段标题 | `string` | 必填 |
 | required | 显示必填星号，不执行校验 | `boolean` | `false` |
 | last | 隐藏底部分隔线 | `boolean` | `false` |
-| disabled | 禁用外观与部分回调拦截；具体边界见本页说明 | `boolean` | `false` |
+| disabled | 内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理 | `boolean` | `false` |
 | error | 调用方提供的错误文案，非空时显示 | `string` | — |
 | value | 受控字符串值 | `string` | 必填 |
 | options | 选项配置 | `RadioOption[]` | 必填 |
@@ -163,7 +163,7 @@ const [city, setCity] = useState('');
 | label | 左侧字段标题 | `string` | 必填 |
 | required | 显示必填星号，不执行校验 | `boolean` | `false` |
 | last | 隐藏底部分隔线 | `boolean` | `false` |
-| disabled | 禁用外观与部分回调拦截；具体边界见本页说明 | `boolean` | `false` |
+| disabled | 内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理 | `boolean` | `false` |
 | error | 调用方提供的错误文案，非空时显示 | `string` | — |
 | value | 受控字符串值 | `string` | — |
 | placeholder | 占位内容或输入提示 | `string` | 必填 |
@@ -176,7 +176,7 @@ const [city, setCity] = useState('');
 | label | 左侧字段标题 | `string` | 必填 |
 | required | 显示必填星号，不执行校验 | `boolean` | `false` |
 | last | 隐藏底部分隔线 | `boolean` | `false` |
-| disabled | 禁用外观与部分回调拦截；具体边界见本页说明 | `boolean` | `false` |
+| disabled | 内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理 | `boolean` | `false` |
 | error | 调用方提供的错误文案，非空时显示 | `string` | — |
 | value | 受控字符串值 | `string` | 必填 |
 | maxlength | 最大输入长度，-1 表示不限制 | `number` | `2000` |

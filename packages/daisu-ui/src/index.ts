@@ -41,6 +41,7 @@ export { Navbar, NavbarCapsule } from './Navbar.js';
 export type { NavbarProps, NavbarCapsuleProps } from './Navbar.js';
 export { NumberStepper } from './NumberStepper.js';
 export { PagedList } from './PagedList.js';
+export type { PagedListProps } from './PagedList.js';
 export { Radio, RadioGroup } from './Radio.js';
 export type { RadioProps, RadioGroupProps } from './Radio.js';
 export type { RadioOption } from './legacy/RadioGroup.js';

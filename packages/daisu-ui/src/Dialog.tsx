@@ -72,16 +72,26 @@ export function Dialog({ requestKey = 0, show = false, onChange, onResult, title
   const [generation, setGeneration] = useState(0);
   const request = useRef(0);
   const busy = useRef(false);
+  const draft = useRef(value);
+  const latest = useRef({ show, inputValue, requestKey, beforeConfirm, inputValidate, inputPattern, onChange, onResult });
+  latest.current = { show, inputValue, requestKey, beforeConfirm, inputValidate, inputPattern, onChange, onResult };
   useEffect(() => {
     request.current++; busy.current = false; setPending(false);
-    if (show) { setValue(String(inputValue)); setError(showErr ? inputError : ''); setGeneration(v => v + 1); }
+    if (show) { draft.current = String(inputValue); setValue(draft.current); setError(showErr ? inputError : ''); setGeneration(v => v + 1); }
     return () => { request.current++; busy.current = false; };
-  }, [show, inputValue, beforeConfirm, requestKey]);
+  }, [show, inputValue, requestKey]);
+  // New validation rules invalidate an approval, but never recreate the editor.
+  useEffect(() => { request.current++; busy.current = false; setPending(false); }, [beforeConfirm, inputValidate, inputPattern]);
+  const edit = (next: string) => {
+    'background only';
+    request.current++; busy.current = false; setPending(false);
+    draft.current = next; setValue(next); setError('');
+  };
   const finish = (action: DialogResult['action'], index?: number) => {
     'background only';
-    if (!show) return;
+    if (!latest.current.show) return;
     request.current++; busy.current = false; setPending(false);
-    onChange?.(false); onResult?.({ action, value, ...(index === undefined ? {} : { index }) });
+    latest.current.onChange?.(false); latest.current.onResult?.({ action, value: draft.current, ...(index === undefined ? {} : { index }) });
   };
   const confirm = async (action: 'confirm' | 'action' = 'confirm', index?: number) => {
     'background only';
@@ -97,7 +107,8 @@ export function Dialog({ requestKey = 0, show = false, onChange, onResult, title
       const decision = beforeConfirm?.(value) ?? true;
       if (typeof decision !== 'boolean') setPending(true);
       const accepted = await decision;
-      if (request.current !== token) return;
+      const current = latest.current;
+      if (request.current !== token || !current.show || current.requestKey !== requestKey || current.inputValue !== inputValue || current.beforeConfirm !== beforeConfirm || current.inputValidate !== inputValidate || current.inputPattern !== inputPattern || draft.current !== value) return;
       busy.current = false; setPending(false);
       if (accepted) finish(action, index);
     } catch {
@@ -115,7 +126,7 @@ export function Dialog({ requestKey = 0, show = false, onChange, onResult, title
       {title || msg || type === 'prompt' || children || icon ? <view className={`ui-dialog-body ${closeInBody && !title && !iconName ? 'ui-dialog-body-close-only' : ''}`}>
         {iconName ? <view className="ui-dialog-icon"><Icon name={iconName} size={40} color={iconColor} /></view> : null}
         {title ? <view className={`ui-dialog-heading ${closeInBody && !iconName ? 'ui-dialog-heading-closable' : ''}`}>{typeof title === 'string' || typeof title === 'number' ? <text className="ui-dialog-title">{title}</text> : title}</view> : null}
-        {children ?? <>{msg ? <text className={`ui-dialog-message ${title ? 'ui-dialog-message-titled' : ''}`}>{msg}</text> : null}{type === 'prompt' ? <view className={`ui-dialog-input-wrap ${error ? 'ui-dialog-input-error' : ''}`}><PromptInput key={generation} {...inputProps} value={value} onInput={v => { setValue(v); setError(''); }} /></view> : null}</>}
+        {children ?? <>{msg ? <text className={`ui-dialog-message ${title ? 'ui-dialog-message-titled' : ''}`}>{msg}</text> : null}{type === 'prompt' ? <view className={`ui-dialog-input-wrap ${error ? 'ui-dialog-input-error' : ''}`}><PromptInput key={generation} {...inputProps} value={value} onInput={edit} /></view> : null}</>}
         {error ? <text className="ui-dialog-error">{error}</text> : null}
       </view> : null}
       {renderActions ? renderActions({ confirm: () => { void confirm(); }, cancel: () => finish('cancel'), close: () => finish('close'), pending }) : buttons.length ? <view className={`ui-dialog-actions ui-dialog-actions-${actionLayout}`}>{buttons.map(({ text, action = 'action', ...props }, index) => <view key={index} className="ui-dialog-action"><Button {...props} round={props.round ?? false} block label={text} loading={props.loading || (pending && action !== 'cancel')} disabled={props.disabled || (pending && action === 'cancel')} variant={theme === 'text' ? 'text' : props.variant} onTap={() => { if (action === 'cancel') finish('cancel', index); else void confirm(action, index); }} /></view>)}</view> : null}

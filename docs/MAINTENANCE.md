@@ -45,3 +45,9 @@ Lynx API、CSS 兼容性和双线程规则以 [官方文档入口](https://lynxj
 GitHub Actions 负责 UI 验证、npm 发布与项目站部署；组织站使用 ops/root-pages.yml 和 scripts/pull-project-site.mjs 定期同步经 SHA-256 校验的项目站产物；GitHub → GitLab 工作流负责 main / developer 分支同步。GitLab 的验证配置和本地 Runner 工具仍属于现用的仓库运维文件。认证材料放在 CI Secrets 或本机受管配置中。
 
 npm 仅发布 `packages/daisu-ui` 的编译产物、包配置、README、更新记录和许可证；Demo、文档站、开发技能和测试工程不随 npm 包发布。
+
+## 质量门禁
+
+UI validation 在 Node 24 验证主流程；maintenance 工作流核对最低支持的 Node 20.19.0 / 22.12.0 独立包安装，并按周审计组件库和 starter 的依赖。签名序列化基准保留大小及耗时记录，以参考场景单次增量 SVG 小于64 KiB作为确定性门禁，不对共享Runner墙钟耗时设置脆弱阈值。
+
+Android/iOS 验收按 [原生组件验收](quality/native-acceptance.md) 记录设备、实际引擎、Bundle摘要及截图/trace。原生检查待完成时，网页、类型及Node模型通过不能自动更新平台验收状态。

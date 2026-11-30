@@ -5,7 +5,8 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@l
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties, NodesRef, TouchEvent, MouseEvent } from '@lynx-js/types';
 import { Button } from './Button.js';
-import { signatureNumber, signaturePng, signatureSvg, signatureWidth } from './signatureModel.js';
+import { signatureNumber, signaturePng, signatureWidth } from './signatureModel.js';
+import { SignatureLayers } from './SignatureLayers.js';
 import type { SignaturePoint, SignatureResult, SignatureStroke } from './signatureModel.js';
 export type { SignaturePoint, SignatureResult, SignatureStroke } from './signatureModel.js';
 export type SignatureRef = { init: (forceUpdate?:boolean) => Promise<void>; clear:()=>void; confirm:()=>SignatureResult; revoke:()=>void; restore:()=>void };
@@ -56,7 +57,7 @@ export const Signature=forwardRef<SignatureRef,SignatureProps>(function Signatur
   const actions:SignatureFooter={init,clear,confirm,revoke,restore,currentStep:history.current.length,historyList:[...history.current,...redo.current],canUndo:enableHistory&&history.current.length>0,canRedo:enableHistory&&redo.current.length>0};
   return <view className={`ui-signature ${disabled?'ui-signature-disabled':''} ${className}`} style={{width:typeof width==='number'?`${signatureNumber(width,300)}px`:width,...style}}>
     <view className="ui-signature-content"><view ref={board} flatten={false} className="ui-signature-board" style={{height:`${signatureNumber(height,150,1)}px`}} bindlayoutchange={event=>resize(event.detail.width,event.detail.height)} consume-slide-event={!disabled&&disableScroll?[[-180,180]]:undefined} {...gestures} accessibility-element accessibility-label={disabled?localeText('signature.disabled'):localeText('signature.label')}>
-      <svg className="ui-signature-svg" content={signatureSvg(strokes,dimensions.width,dimensions.height,backgroundColor)} style={{width:'100%',height:'100%'}} user-interaction-enabled={false}/>
+      <SignatureLayers strokes={strokes} width={dimensions.width} height={dimensions.height} background={backgroundColor}/>
     </view></view>
     <view className="ui-signature-footer">{renderFooter?renderFooter(actions):<>{enableHistory?<><Button size="small" label={revokeText} onTap={revoke} disabled={!actions.canUndo}/><Button size="small" label={restoreText} onTap={restore} disabled={!actions.canRedo}/></>:null}<Button size="small" label={clearText} onTap={clear}/><Button size="small" label={confirmText} onTap={()=>{ 'background only';confirm();}}/></>}</view>
   </view>;

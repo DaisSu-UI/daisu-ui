@@ -2,7 +2,7 @@ import { g, e } from "./shared.mjs";
 
 export default {
   "form-rows": g(
-    "用于已有业务表单的轻量行布局。新表单推荐使用 [Form / FormItem](form.md)，这些封装不注册 Form 字段、不执行校验，也不自动继承 Form 的禁用状态。required 仅显示星号，error 由调用方提供；last 隐藏末行分隔线。FormFieldRow.disabled 只添加外观类名，自定义 children 的交互需自行拦截。FormInputRow.disabled 也不阻止原生输入或清空；需要完整禁用时使用 Input 配合 FormItem。FormTextareaRow.disabled 仅拦截 onInput 回写，仍可聚焦，不能作为原生输入禁用保证。",
+    "用于已有业务表单的轻量行布局。新表单推荐使用 [Form / FormItem](form.md)，这些封装不注册 Form 字段、不执行校验，也不自动继承 Form 的禁用状态。required 仅显示星号，error 由调用方提供；last 隐藏末行分隔线。FormInputRow、FormTextareaRow 和 FormNumberRow 的 disabled 会传给原生编辑器并拦截输入、清空及失焦归一化。FormFieldRow.disabled 只添加外观类名，自定义 children 的交互仍需自行管理。迁移时用 FormItem + Input / Textarea / InputNumber 替换对应行，保留调用方的值和校验状态；公开旧接口继续可用。",
     "FormFieldRow FormInputRow FormNumberRow FormRadioRow FormSelectRow FormTextareaRow",
     e(
       "基础用法",
@@ -24,7 +24,7 @@ export default {
     ),
   ),
   "synced-input": g(
-    "SyncedInput 与 SyncedTextarea 是受控原生输入封装：首次使用 default-value，外部 value 改变后通过节点 setValue 同步，并记录原生输入值以减少重复写入。需要清空、密码、禁用、计数等完整 UI 时使用 [Input](input.md) / [Textarea](textarea.md)。它们不支持 disabled、readonly 或 Input 的其他参数；聚焦及程序回填效果仍需在目标宿主验证。",
+    "SyncedInput 与 SyncedTextarea 是受控原生输入封装：首次使用 default-value，外部 value 改变后通过节点 setValue 同步，并记录原生输入值以减少重复写入。disabled 会禁用原生编辑器并拦截输入和失焦回调。需要清空、密码、计数等完整 UI 时使用 [Input](input.md) / [Textarea](textarea.md)。它们不支持 readonly 或 Input 的其他参数；聚焦及程序回填效果仍需在目标宿主验证。",
     "SyncedInput SyncedTextarea",
     e(
       "基础用法",
@@ -40,7 +40,7 @@ export default {
     ),
   ),
   "paged-list": g(
-    "PagedList 在官方 @lynx-js/lynx-ui FeedList 上提供原生下拉刷新和触底通知。它不负责请求、分页、错误、去重或结束状态。listId 必须在当前页面及保活场景中唯一，父容器须有明确高度；children 和 footer 应按 FeedList 约定提供带稳定 item-key 的 list-item，不要嵌套另一个纵向滚动容器。",
+    "PagedList 在官方 @lynx-js/lynx-ui FeedList 上提供原生下拉刷新和触底通知。默认刷新头使用本地 Loading，不请求第三方图片；可用 refreshHeader 传入自定义 ReactElement。它不负责请求、分页、错误、去重或结束状态。listId 必须在当前页面及保活场景中唯一，父容器须有明确高度；children 和 footer 应按 FeedList 约定提供带稳定 item-key 的 list-item，不要嵌套另一个纵向滚动容器。",
     "PagedList",
     e(
       "基础用法",
@@ -62,7 +62,7 @@ export default {
       "基础用法",
       "字符串数字步进",
       `const [value, setValue] = useState('1'); return <NumberStepper value={value} min={0} max={10} step={1} onChange={next => { 'background only'; setValue(next); }} />;`,
-      "value / onChange 均为字符串；初始空值会回填 min，按钮和失焦时做范围归一化。默认 min=0、max=Number.MAX_SAFE_INTEGER、step=1。当前输入过滤不适合作为负数或小数录入方案，需要这些能力时使用 InputNumber。disabled 会阻止按钮和输入回调，但不会原生禁用或阻止失焦归一化。",
+      "value / onChange 均为字符串；启用时初始空值会回填 min，按钮和失焦时使用与 InputNumber 相同的数值规则做范围归一化。默认 min=0、max=Number.MAX_SAFE_INTEGER、step=1；支持负数草稿及小数、科学计数法步长。disabled 会禁用原生编辑器，拦截按钮、输入与失焦归一化。NumberStepper 保留旧外观和字符串回调；新页面迁移到 InputNumber 时将 onChange(next) 改为 onChange(({value}) => ...)，并保留业务要求的 min/max/step。",
     ),
   ),
   utilities: g(

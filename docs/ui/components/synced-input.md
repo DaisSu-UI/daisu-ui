@@ -1,6 +1,6 @@
 # 同步输入封装
 
-SyncedInput 与 SyncedTextarea 是受控原生输入封装：首次使用 default-value，外部 value 改变后通过节点 setValue 同步，并记录原生输入值以减少重复写入。需要清空、密码、禁用、计数等完整 UI 时使用 [Input](input.md) / [Textarea](textarea.md)。它们不支持 disabled、readonly 或 Input 的其他参数；聚焦及程序回填效果仍需在目标宿主验证。
+SyncedInput 与 SyncedTextarea 是受控原生输入封装：首次使用 default-value，外部 value 改变后通过节点 setValue 同步，并记录原生输入值以减少重复写入。disabled 会禁用原生编辑器并拦截输入和失焦回调。需要清空、密码、计数等完整 UI 时使用 [Input](input.md) / [Textarea](textarea.md)。它们不支持 readonly 或 Input 的其他参数；聚焦及程序回填效果仍需在目标宿主验证。
 
 ```tsx
 import { SyncedInput, SyncedTextarea } from '@daisu-ui/ui';
@@ -73,6 +73,7 @@ const [value, setValue] = useState('');
 | value | 当前值；传入后由调用方更新 | `string` | 必填 |
 | placeholder | 占位内容或输入提示 | `string` | — |
 | maxlength | 最大输入长度，-1 表示不限制 | `number` | — |
+| disabled | 禁用原生编辑器并拦截输入和失焦回调 | `boolean` | `false` |
 | softInputMode | 宿主键盘调整模式，默认 nothing | `'unspecified' \| 'nothing' \| 'pan' \| 'resize'` | `'nothing'` |
 | avoidKeyboard | 是否启用原生键盘避让，默认 false | `boolean` | `false` |
 
@@ -85,6 +86,7 @@ const [value, setValue] = useState('');
 | placeholder | 占位内容或输入提示 | `string` | — |
 | maxlength | 最大输入长度，-1 表示不限制 | `number` | — |
 | maxlines | 原生多行输入的最大行数 | `number` | — |
+| disabled | 禁用原生编辑器并拦截输入和失焦回调 | `boolean` | `false` |
 
 ## Events 事件
 

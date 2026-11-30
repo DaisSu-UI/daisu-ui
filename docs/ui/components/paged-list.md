@@ -1,6 +1,6 @@
 # PagedList 分页列表
 
-PagedList 在官方 @lynx-js/lynx-ui FeedList 上提供原生下拉刷新和触底通知。它不负责请求、分页、错误、去重或结束状态。listId 必须在当前页面及保活场景中唯一，父容器须有明确高度；children 和 footer 应按 FeedList 约定提供带稳定 item-key 的 list-item，不要嵌套另一个纵向滚动容器。
+PagedList 在官方 @lynx-js/lynx-ui FeedList 上提供原生下拉刷新和触底通知。默认刷新头使用本地 Loading，不请求第三方图片；可用 refreshHeader 传入自定义 ReactElement。它不负责请求、分页、错误、去重或结束状态。listId 必须在当前页面及保活场景中唯一，父容器须有明确高度；children 和 footer 应按 FeedList 约定提供带稳定 item-key 的 list-item，不要嵌套另一个纵向滚动容器。
 
 ```tsx
 import { PagedList } from '@daisu-ui/ui';
@@ -79,6 +79,7 @@ const loadMore = () => {
 | listId | 页面及保活场景内唯一的 FeedList 标识 | `string` | 必填 |
 | listRef | 官方 FeedListRef 引用，可访问列表控制器 | `RefObject<FeedListRef \| null>` | 必填 |
 | refreshing | 下拉刷新状态，回调开始设 true，结束设 false | `boolean` | 必填 |
+| refreshHeader | 自定义刷新头 ReactElement；默认使用本地 Loading，无第三方图片请求 | `ReactElement` | — |
 | footer | FeedList 底部节点，必填，可传 null | `ReactElement \| null` | 必填 |
 | children | 列表项，按 FeedList 约定提供稳定 item-key | `ReactNode` | 必填 |
 

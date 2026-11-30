@@ -80,7 +80,7 @@ VideoPreview / useVideoPreview 与 ImgCropper 已提供浏览器后端：宿主�
 
 ## 补充封装与工具
 
-公开辅助 API 也必须关联使用文档，见 components/form-rows.md、synced-input.md、paged-list.md、compact-controls.md、utilities.md、web-registration.md 与 router.md。Form 行不自动注册 Form 校验；FormInputRow 的 disabled 仅为外观，不能生成完整禁用示例。新页面优先使用标准 Input / FormItem / InputNumber / Empty。Synced 输入的 onInput 是字符串回调，外部 value 由 setValue 同步。PagedList 必须有明确高度、唯一 listId 和 FeedListRef，调用方管理 refreshing 与加载防重，不替换滚动后端。路由 Hook 在正确 Provider / 场景内使用，路由实例保持稳定；usePressState 的 start/end 是后台事件函数。浏览器注册仅在宿主入口运行，不能放进 Lynx Bundle。Hook / 工具函数使用真实调用签名，不把首参展开成组件 Props。
+公开辅助 API 也必须关联使用文档，见 components/form-rows.md、synced-input.md、paged-list.md、compact-controls.md、utilities.md、web-registration.md 与 router.md。Form 行不自动注册 Form 校验；内置输入行及 NumberStepper 的 disabled 原生禁用并拦截回写、清空和失焦归一化。自定义 FormFieldRow.children 的交互由调用方管理。新页面优先使用标准 Input / FormItem / InputNumber / Empty。Synced 输入的 onInput 是字符串回调，外部 value 由 setValue 同步。PagedList 必须有明确高度、唯一 listId 和 FeedListRef，默认刷新头使用本地 Loading，可用 refreshHeader 定制；调用方管理 refreshing 与加载防重，不替换滚动后端。路由 Hook 在正确 Provider / 场景内使用，路由实例保持稳定；usePressState 的 start/end 是后台事件函数。浏览器注册仅在宿主入口运行，不能放进 Lynx Bundle。Hook / 工具函数使用真实调用签名，不把首参展开成组件 Props。
 
 弹层标题与关闭：Popup 的 title 为可选左对齐标题栏；Popup、Dialog、ActionSheet、ImagePreview、VideoPreview 和 Curtain 复用 40px 圆形关闭按钮（24px图标、上/侧边距16px）；标题左边距16px，单行标题栏高72px，长标题为按钮预留空间。VideoPreview 默认右上角，显式位置参数保持可用。关闭走原有受控回调，背景采用主题变量，原生交互仍需设备验证。
 
@@ -93,7 +93,7 @@ ConfigProvider.locale 接受 zh-CN / en-US / zh-TW、内置 zhCN / enUS / zhTW �
 ## 交互状态与 ReactLynx Use
 
 @lynx-js/react-use 0.2.2 为直接依赖。库内 useDragEvents 通过 useTouchEmulation 统一拖动开始、移动、释放/取消，按手势期间启用全局鼠标监听，原生 touch 使用原目标，不为每个实例常驻全局 touchmove；保留 bind/catch 语义与兼容鼠标去重。Slider、Signature、Fab、SlideVerify、SwipeAction、FloatingPanel、IndexBar 复用此内部 Hook，不在 Demo 重复绑定全局移动事件。
-useFrameTask 合并后台渲染工作并在卸载时取消，Slider 释放时提交精确末值；Signature 保留全部采样点，仅合并重绘。Button、Cell、Grid、LayerCloseButton 和 Icon Demo 使用已有 usePressState，回调稳定，只有按下期间启用必要的释放监听。InputNumber 长按只为当前方向启用鼠标释放监听。业务值、日期草稿、滚动锚点与异步确认状态仍由组件负责，不能改为全局状态。
+useFrameTask 合并后台渲染工作并在卸载时取消，Slider 释放时提交精确末值；禁用时不消费滑动，读屏每个手柄可按步长增减。Signature 保留全部采样点，使用最多256点的独立SVG层，封闭层不重复序列化。Button、Cell、Grid、LayerCloseButton 和 Icon Demo 使用已有 usePressState，回调稳定，只有按下期间启用必要的释放监听。InputNumber 长按只为当前方向启用鼠标释放监听。Dialog校验函数引用变化不得清空草稿；输入编辑立即使旧异步确认失效，需要重新确认。业务值、日期草稿、滚动锚点与异步确认状态仍由组件负责，不能改为全局状态。
 
 原生日历/Sticky/Slider/Popup回归：CalendarView Demo 不得无限依赖可视回调，缺失时延迟逐个补齐九个示例；保留首屏单面板及每64ms一项的队列。Sticky 仅使用1px观察节点，单个测量请求与16ms合并，内容/容器独立探针，固定宽度和亚像素容差，禁止用百万像素观察区域或后代布局通知触发容器重测。Slider 使用视口触摸坐标，手柄显式索引与抓取偏移，禁止以局部x/y与视口矩形比较。Popup共享Host内按打开顺序提升层级，zIndex为最低值；嵌套遮罩必须高于父面板且低于子面板，离场完成再释放层级，保留主题和语言Context。
 

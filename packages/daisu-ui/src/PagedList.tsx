@@ -2,25 +2,26 @@ import { useLocale } from './useLocale.js';
 import { FeedList, type FeedListRef } from '@lynx-js/lynx-ui';
 import { useEffect, useMemo, useRef } from '@lynx-js/react';
 import type { ReactElement, ReactNode, RefObject } from '@lynx-js/react';
-
-const REFRESH_SPINNER_URL = 'https://lf-lynx.tiktok-cdns.com/obj/lynx-artifacts-oss-sg/plugin/static/loading.gif';
+import { Loading } from './Loading.js';
 
 /** The platform refresh element owns pull distance, threshold, pinning and rebound. */
-export function PagedList({ listId, listRef, refreshing, onRefresh, onLoadMore, onLayoutComplete, footer, children }: {
+export type PagedListProps = {
   listId: string;
   listRef: RefObject<FeedListRef | null>;
   refreshing: boolean;
   onRefresh: () => void;
   onLoadMore: () => void;
   onLayoutComplete?: () => void;
+  refreshHeader?: ReactElement;
   footer: ReactElement | null;
   children: ReactNode;
-}) {
+};
+export function PagedList({ listId, listRef, refreshing, onRefresh, onLoadMore, onLayoutComplete, refreshHeader, footer, children }: PagedListProps) {
   const { t: localeText } = useLocale();
 
   const pending = useRef(false);
-  const refreshHeader = useMemo(() => <view className="native-refresh-header">
-    <image className="native-refresh-spinner" src={REFRESH_SPINNER_URL} mode="aspectFit" />
+  const defaultHeader = useMemo(() => <view className="native-refresh-header">
+    <Loading className="native-refresh-spinner" size={24} color="var(--cso-ui-text-muted)" />
     <text className="native-refresh-label">{localeText('list.refreshing')}</text>
   </view>, [localeText]);
   useEffect(() => {
@@ -44,7 +45,7 @@ export function PagedList({ listId, listRef, refreshing, onRefresh, onLoadMore, 
       refreshOptions={{
         enableRefresh: true,
         mode: 'native',
-        headerContent: refreshHeader,
+        headerContent: refreshHeader ?? defaultHeader,
         onStartRefresh: () => {
           if (pending.current) return;
           pending.current = true;

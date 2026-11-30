@@ -23,6 +23,7 @@
     "pretest": "npm run ui:build",
     "test:types": "npm run ui:build && npm run typecheck --workspace @daisu-ui/demo",
     "benchmark:area": "node scripts/benchmark-demo-area.mjs",
+    "benchmark:signature": "node scripts/benchmark-signature.mjs",
     "icons:generate": "node scripts/generate-icons.mjs",
     "ui:git:prepare": "npm run ui:build && node scripts/prepare-git-package.mjs",
     "ui:git:publish": "node scripts/publish-git-package.mjs",
@@ -51,7 +52,7 @@
     "@testing-library/jest-dom": "^7.0.0",
     "@types/react": "^18.3.0",
     "css-tree": "3.2.1",
-    "fflate": "0.8.2",
+    "fflate": "0.8.3",
     "jsdom": "^27.4.0",
     "typescript": "^6.0.3"
   },

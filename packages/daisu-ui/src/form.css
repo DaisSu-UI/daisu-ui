@@ -10,6 +10,9 @@
 .ui-form-item .ui-cell-required{font-size:var(--ui-cell-font-size);line-height:var(--ui-cell-line-height);}
 .ui-form-item .ui-cell-required-before{position:absolute;left:-10px;top:0;margin:0;}
 
-.ui-form>.ui-form-item:first-child .ui-cell-border{display:none;}
-
-.ui-form>.ui-cell-group:first-child .ui-form-item:first-child .ui-cell-border{display:none;}
+/* Lynx matches sibling combinators, but not structural pseudo-classes. */
+.ui-form>.ui-form-item .ui-cell-border{display:none;}
+.ui-form>*~.ui-form-item .ui-cell-border{display:flex;}
+.ui-form>.ui-cell-group .ui-cell-group-body>.ui-form-item .ui-cell-border{display:none;}
+.ui-form>.ui-cell-group .ui-cell-group-body>*~.ui-form-item .ui-cell-border,
+.ui-form>*~.ui-cell-group .ui-cell-group-body>.ui-form-item .ui-cell-border{display:flex;}
