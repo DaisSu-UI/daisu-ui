@@ -246,7 +246,7 @@ test("matrix filtering, guides, downloads and dark layout work", async ({
   await page.locator("#compatibility-filter").fill("VideoPreview");
   const rows = page.locator("#article table tbody tr:visible");
   await expect(rows).toHaveCount(1);
-  await expect(rows).toContainText("后端未接入");
+  await expect(rows).toContainText("复用原生 Video 扩展，待实际宿主验收");
   for (const [id, name] of [
     ["web-quickstart", "浏览器完整接入"],
     ["flutter-quickstart", "Flutter 完整接入"],

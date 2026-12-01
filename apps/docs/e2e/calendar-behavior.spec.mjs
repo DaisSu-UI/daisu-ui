@@ -35,6 +35,15 @@ for (const mode of ['none', 'month', 'year-month']) {
     });
     const row = page.locator('.ui-cell').filter({ hasText: '拓展确定区域' });
     const popup = page.locator('.ui-calendar:visible');
+    const selectYesterday = async () => {
+      await expect(popup.locator('.ui-calendar-day').first()).toBeAttached();
+      const day = popup.locator(`[accessibility-label="${dates.yesterday}"]`);
+      // Switchable views render one month; yesterday can be in the prior month.
+      if (mode !== 'none' && await day.count() === 0) {
+        await popup.locator('[accessibility-label="上一月"]').click();
+      }
+      await day.click();
+    };
     const checkToday = async () => {
       const selected = popup.locator('.ui-calendar-day-selected');
       await expect(selected).toHaveAttribute('accessibility-label', dates.today);
@@ -44,13 +53,13 @@ for (const mode of ['none', 'month', 'year-month']) {
       }).toBe(true);
     };
     await row.click();
-    await popup.locator(`[accessibility-label="${dates.yesterday}"]`).click();
+    await selectYesterday();
     await popup.locator('.ui-calendar-confirm-button .ui-button').click();
     await expect(popup).toBeHidden();
     await expect(row).toContainText(dates.yesterdayValue);
     await row.click();
     for (let repeat = 0; repeat < 2; repeat++) {
-      await popup.locator(`[accessibility-label="${dates.yesterday}"]`).click();
+      await selectYesterday();
       await popup.getByText('选择今天', { exact: true }).click();
       await checkToday();
     }

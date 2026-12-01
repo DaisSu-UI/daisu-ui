@@ -33,7 +33,8 @@ test('compatibility matrix keeps platform columns readable before and after filt
   expect((await table.locator('tbody tr:visible').boundingBox()).height).toBeLessThan(400);
   await filter.fill('VideoPreview');
   await expect(table.locator('tbody tr:visible')).toHaveCount(1);
-  await expect(table.locator('tbody tr:visible td').nth(2)).toHaveText('视频后端未接入');
+  await expect(table.locator('tbody tr:visible td').nth(2)).toHaveText('复用原生 Video 扩展，待实际宿主验收');
+  await expect(table.locator('tbody tr:visible td').nth(3)).toHaveText('复用原生 Video 扩展，待实际宿主验收');
   await filter.clear();
   await expect(button).toBeVisible();
   expect((await button.boundingBox()).height).toBeLessThan(180);

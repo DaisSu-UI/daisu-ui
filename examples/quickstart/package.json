@@ -9,19 +9,19 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@daisu-ui/ui": "0.1.0-beta.10",
+    "@daisu-ui/ui": "0.2.0",
     "@lynx-js/lynx-core": "0.1.4",
     "@lynx-js/react": "0.126.2",
     "@lynx-js/web-core": "0.26.5"
   },
   "devDependencies": {
+    "@lynx-js/config-rsbuild-plugin": "0.2.4",
     "@lynx-js/react-rsbuild-plugin": "0.20.3",
     "@lynx-js/rspeedy": "0.18.0",
     "@lynx-js/types": "4.0.0",
     "@rsbuild/core": "2.2.9",
     "@types/react": "18.3.0",
-    "typescript": "6.0.3",
-    "@lynx-js/config-rsbuild-plugin": "0.2.4"
+    "typescript": "6.0.3"
   },
   "overrides": {
     "fflate": "0.8.3",

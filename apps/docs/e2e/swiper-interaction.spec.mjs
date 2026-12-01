@@ -5,7 +5,10 @@ for (const title of ['卡片样式', '同时展示2个滑块']) {
     await page.goto('demo/#/ui-demo/swiper');
     const example = page.locator('.demo-example').filter({ has: page.locator('.demo-example-title', { hasText: title }) });
     const swiper = example.locator('.ui-swiper');
-    await swiper.scrollIntoViewIfNeeded();
+    // Offscreen examples intentionally have no Swiper until their deferred
+    // panel enters the viewport. Scroll the existing panel to mount it first.
+    await example.locator('.demo-deferred-panel').scrollIntoViewIfNeeded();
+    await expect(swiper).toBeVisible();
     await expect(swiper.locator('.lynx-ui-swiper__track')).toBeVisible();
     await expect.poll(() => swiper.locator('.ui-img-success').count()).toBeGreaterThanOrEqual(5);
     const count = await swiper.locator('.ui-swiper-item').count();
