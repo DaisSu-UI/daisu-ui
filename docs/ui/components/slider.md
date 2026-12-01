@@ -4,6 +4,7 @@
 
 ```tsx
 import { Slider } from '@daisu-ui/ui';
+import { SliderRoot, SliderFrame, SliderExtreme, SliderRail, SliderTrack, SliderFill, SliderMark, SliderMarkLabel, SliderThumb, SliderTooltip, SliderTooltipArrow, SliderHandle, SliderGrip } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -49,6 +50,8 @@ const [value, setValue] = useState<SliderValue>(30);
 
 ## Attributes 属性
 
+### Slider
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | — |
@@ -66,17 +69,67 @@ const [value, setValue] = useState<SliderValue>(30);
 | className | 根节点样式类 / 无障碍名称 | `string` | `''` |
 | accessibilityLabel | 根节点样式类 / 无障碍名称 | `string` | — |
 
+### SliderRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | — |
+| defaultValue | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | `0` |
+| min | 默认 0 / 100 / 1，步长以 min 为起点，范围手柄不交叉 | `number` | `0` |
+| max | 默认 0 / 100 / 1，步长以 min 为起点，范围手柄不交叉 | `number` | `100` |
+| step | 默认 0 / 100 / 1，步长以 min 为起点，范围手柄不交叉 | `number` | `1` |
+| disabled | 默认 false | `boolean` | — |
+| vertical | 默认 false | `boolean` | `false` |
+| height | 纵向高度，默认 248px | `number` | `248` |
+| theme | default / capsule | `'default' \| 'capsule'` | `'default'` |
+| showExtremes | 默认 false | `boolean` | `false` |
+| showValue | 拖动时显示值，默认 true | `boolean` | `true` |
+| marks | 数字数组或数字到文字的映射 | `readonly number[] \| Readonly<Record<number, string>>` | — |
+| className | 根节点样式类 / 无障碍名称 | `string` | `''` |
+| accessibilityLabel | 根节点样式类 / 无障碍名称 | `string` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SliderFrame | ViewPartProps |
+| SliderExtreme | TextPartProps |
+| SliderRail | ViewPartProps |
+| SliderTrack | ViewPartProps |
+| SliderFill | ViewPartProps |
+| SliderMark | ViewPartProps |
+| SliderMarkLabel | TextPartProps |
+| SliderThumb | ViewPartProps |
+| SliderTooltip | ViewPartProps |
+| SliderTooltipArrow | ViewPartProps |
+| SliderHandle | ViewPartProps |
+| SliderGrip | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 连续变化 / 拖动结束回调；参数为当前值 | (value: SliderValue) => void |
-| onChangeEnd | 连续变化 / 拖动结束回调；参数为当前值 | (value: SliderValue) => void |
+| Slider.onChange | 连续变化 / 拖动结束回调；参数为当前值 | (value: SliderValue) => void |
+| Slider.onChangeEnd | 连续变化 / 拖动结束回调；参数为当前值 | (value: SliderValue) => void |
+| SliderRoot.onChange | 连续变化 / 拖动结束回调；参数为当前值 | (value: SliderValue) => void |
+| SliderRoot.onChangeEnd | 连续变化 / 拖动结束回调；参数为当前值 | (value: SliderValue) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| SliderRoot.render | 自定义区域内容 | (state: SliderRootState) => ReactNode |
 
 ## 数据类型
 
 ```tsx
 export type SliderValue = number | readonly [number, number];
+
+export type SliderRootState = NonNullable<
+  ReturnType<typeof useSliderController>
+>;
 ```
 
 ## 主题定制
@@ -98,6 +151,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-control-surface` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
@@ -107,4 +162,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Slider 组件源码](./sources/slider/Slider.tsx.txt) · [示例源码](./sources/slider/demo.tsx.txt) · [文档源码](./sources/slider/docs.md.txt)
+[Slider 组件源码](./sources/slider/Slider.tsx.txt) · [SliderRoot 组件源码](./sources/slider/Slider.tsx.txt) · [SliderFrame 组件源码](./sources/slider/Slider.tsx.txt) · [SliderExtreme 组件源码](./sources/slider/Slider.tsx.txt) · [SliderRail 组件源码](./sources/slider/Slider.tsx.txt) · [SliderTrack 组件源码](./sources/slider/Slider.tsx.txt) · [SliderFill 组件源码](./sources/slider/Slider.tsx.txt) · [SliderMark 组件源码](./sources/slider/Slider.tsx.txt) · [SliderMarkLabel 组件源码](./sources/slider/Slider.tsx.txt) · [SliderThumb 组件源码](./sources/slider/Slider.tsx.txt) · [SliderTooltip 组件源码](./sources/slider/Slider.tsx.txt) · [SliderTooltipArrow 组件源码](./sources/slider/Slider.tsx.txt) · [SliderHandle 组件源码](./sources/slider/Slider.tsx.txt) · [SliderGrip 组件源码](./sources/slider/Slider.tsx.txt) · [示例源码](./sources/slider/demo.tsx.txt) · [文档源码](./sources/slider/docs.md.txt)

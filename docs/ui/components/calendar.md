@@ -4,6 +4,7 @@
 
 ```tsx
 import { Calendar } from '@daisu-ui/ui';
+import { CalendarRoot, CalendarShortcuts, CalendarRange, CalendarRangeItem, CalendarRangeEllipsis, CalendarRangeLine, CalendarRangeSeparator, CalendarConfirm, CalendarConfirmLine, CalendarConfirmButton } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -49,12 +50,14 @@ const [visible, setVisible] = useState(false);
 
 ## Attributes 属性
 
+### Calendar
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| style | 根节点样式 | `CSSProperties` | — |
+| className | 根节点自定义类名 | `string` | `''` |
 | type | 类型 | `CalendarType` | `'date'` |
 | disabled | 是否禁用 | `boolean` | — |
-| className | 根节点自定义类名 | `string` | `''` |
-| style | 根节点样式 | `CSSProperties` | — |
 | value | 当前值；传入后由调用方更新 | `CalendarValue` | — |
 | immediateChange | 输入时是否立即触发变化 | `boolean` | — |
 | minDate | 最小可选择日期 | `number` | — |
@@ -77,7 +80,7 @@ const [visible, setVisible] = useState(false);
 | confirmText | 确认文案 | `string` | — |
 | showConfirm | 是否显示确认按钮 | `boolean` | `true` |
 | beforeConfirm | 确认前校验 | `(value: CalendarValue) => boolean \| Promise<boolean>` | — |
-| innerDisplayFormat | 选择器内部显示格式 | `(value: number \| null, endpoint: 'start' \| 'end', type: CalendarType) => string` | — |
+| innerDisplayFormat | 选择器内部显示格式 | `( value: number \| null, endpoint: 'start' \| 'end', type: CalendarType, ) => string` | — |
 | ellipsis | 是否截断超出范围的文字 | `boolean` | `false` |
 | showTypeSwitch | 是否展示日期类型切换 | `boolean` | `false` |
 | shortcuts | 快捷选项列表 | `readonly CalendarShortcut[]` | `[]` |
@@ -91,28 +94,102 @@ const [visible, setVisible] = useState(false);
 | safeAreaBottom | 底部安全区高度 | `number` | `0` |
 | zIndex | 浮层层级 | `number` | `100` |
 
+### CalendarRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| style | 根节点样式 | `CSSProperties` | — |
+| className | 根节点自定义类名 | `string` | `''` |
+| type | 类型 | `CalendarType` | `'date'` |
+| disabled | 是否禁用 | `boolean` | — |
+| value | 当前值；传入后由调用方更新 | `CalendarValue` | — |
+| immediateChange | 输入时是否立即触发变化 | `boolean` | — |
+| minDate | 最小可选择日期 | `number` | — |
+| maxDate | 最大可选择日期 | `number` | — |
+| formatter | 内容格式化函数 | `(day: CalendarDayItem) => Partial<CalendarDayItem>` | — |
+| firstDayOfWeek | 每周起始日期，0 表示星期日 | `number` | — |
+| defaultTime | 未指定时分秒时使用的默认时间 | `string \| readonly string[]` | — |
+| maxRange | 允许选择的最大范围 | `number` | — |
+| allowSameDay | 是否允许范围起止日期相同 | `boolean` | — |
+| panelHeight | 面板高度 | `number` | — |
+| showPanelTitle | 是否显示面板标题 | `boolean` | — |
+| switchMode | 日历切换方式 | `CalendarSwitchMode` | — |
+| rangePrompt | 日期范围选择提示文字 | `string` | — |
+| timeFilter | 时间选项过滤函数 | `DatetimeFilter` | — |
+| timeItemHeight | 时间滚轮行高 | `number` | — |
+| timeVisibleItemCount | 时间滚轮可见行数 | `number` | — |
+| hideSecond | 是否隐藏秒选项 | `boolean` | — |
+| visible | 是否显示选择面板 | `boolean` | — |
+| title | 标题内容 | `string` | — |
+| confirmText | 确认文案 | `string` | — |
+| showConfirm | 是否显示确认按钮 | `boolean` | `true` |
+| beforeConfirm | 确认前校验 | `(value: CalendarValue) => boolean \| Promise<boolean>` | — |
+| innerDisplayFormat | 选择器内部显示格式 | `( value: number \| null, endpoint: 'start' \| 'end', type: CalendarType, ) => string` | — |
+| ellipsis | 是否截断超出范围的文字 | `boolean` | `false` |
+| showTypeSwitch | 是否展示日期类型切换 | `boolean` | `false` |
+| shortcuts | 快捷选项列表 | `readonly CalendarShortcut[]` | `[]` |
+| confirmLeft | confirmLeft 配置 | `ReactNode` | — |
+| confirmRight | confirmRight 配置 | `ReactNode` | — |
+| viewClassName | 选择面板类名 | `string` | `''` |
+| closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| duration | 动画或显示时长，单位 ms | `number` | `200` |
+| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
+| safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
+| safeAreaBottom | 底部安全区高度 | `number` | `0` |
+| zIndex | 浮层层级 | `number` | `100` |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CalendarShortcuts | ViewPartProps |
+| CalendarRange | ViewPartProps |
+| CalendarRangeItem | ViewPartProps |
+| CalendarRangeEllipsis | TextPartProps |
+| CalendarRangeLine | ViewPartProps |
+| CalendarRangeSeparator | ViewPartProps |
+| CalendarConfirm | ViewPartProps |
+| CalendarConfirmLine | ViewPartProps |
+| CalendarConfirmButton | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onPickStart | 对应操作发生时触发 | () => void |
-| onPickEnd | 对应操作发生时触发 | () => void |
-| onOverRange | 对应操作发生时触发 | () => void |
-| onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
-| onConfirm | 确认选择时触发 | (event: { value: CalendarValue; type: CalendarType }) => void |
-| onChange | 值发生变化时触发 | (event: { value: CalendarValue }) => void |
-| onPickChange | 对应操作发生时触发 | (event: { value: CalendarValue }) => void |
-| onCancel | 取消操作时触发 | () => void |
-| onOpen | 打开时触发 | () => void |
-| onClose | 关闭时触发 | () => void |
-| onShortcutsClick | 对应操作发生时触发 | (event: { item: CalendarShortcut; index: number }) => CalendarValue \| Promise<CalendarValue> |
+| Calendar.onPickStart | 对应操作发生时触发 | () => void |
+| Calendar.onPickEnd | 对应操作发生时触发 | () => void |
+| Calendar.onOverRange | 对应操作发生时触发 | () => void |
+| Calendar.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| Calendar.onConfirm | 确认选择时触发 | (event: { value: CalendarValue; type: CalendarType }) => void |
+| Calendar.onChange | 值发生变化时触发 | (event: { value: CalendarValue }) => void |
+| Calendar.onPickChange | 对应操作发生时触发 | (event: { value: CalendarValue }) => void |
+| Calendar.onCancel | 取消操作时触发 | () => void |
+| Calendar.onOpen | 打开时触发 | () => void |
+| Calendar.onClose | 关闭时触发 | () => void |
+| Calendar.onShortcutsClick | 对应操作发生时触发 | (event: { item: CalendarShortcut; index: number; }) => CalendarValue \| Promise<CalendarValue> |
+| CalendarRoot.onPickStart | 对应操作发生时触发 | () => void |
+| CalendarRoot.onPickEnd | 对应操作发生时触发 | () => void |
+| CalendarRoot.onOverRange | 对应操作发生时触发 | () => void |
+| CalendarRoot.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| CalendarRoot.onConfirm | 确认选择时触发 | (event: { value: CalendarValue; type: CalendarType }) => void |
+| CalendarRoot.onChange | 值发生变化时触发 | (event: { value: CalendarValue }) => void |
+| CalendarRoot.onPickChange | 对应操作发生时触发 | (event: { value: CalendarValue }) => void |
+| CalendarRoot.onCancel | 取消操作时触发 | () => void |
+| CalendarRoot.onOpen | 打开时触发 | () => void |
+| CalendarRoot.onClose | 关闭时触发 | () => void |
+| CalendarRoot.onShortcutsClick | 对应操作发生时触发 | (event: { item: CalendarShortcut; index: number; }) => CalendarValue \| Promise<CalendarValue> |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| confirmLeft | 自定义区域内容 | ReactNode |
-| confirmRight | 自定义区域内容 | ReactNode |
+| Calendar.confirmLeft | 自定义区域内容 | ReactNode |
+| Calendar.confirmRight | 自定义区域内容 | ReactNode |
+| CalendarRoot.confirmLeft | 自定义区域内容 | ReactNode |
+| CalendarRoot.confirmRight | 自定义区域内容 | ReactNode |
+| CalendarRoot.render | 自定义区域内容 | (state: CalendarRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -153,6 +230,10 @@ export type CalendarDayItem = {
 export type CalendarSwitchMode = 'none' | 'month' | 'year-month';
 
 export type CalendarShortcut = { text: string; [key: string]: unknown };
+
+export type CalendarRootState = NonNullable<
+  ReturnType<typeof useCalendarController>
+>;
 ```
 
 ## 主题定制
@@ -175,6 +256,16 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-calendar-range-bg` | 当前组件 |
 | `--cso-ui-disabled-text` | 共享主题 |
+| `--cso-ui-font-10` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-font-family` | 共享主题 |
+| `--cso-ui-length-16` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
+| `--cso-ui-length-40` | 共享主题 |
+| `--cso-ui-length-44` | 共享主题 |
+| `--cso-ui-length-60` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-on-primary` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
@@ -188,4 +279,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Calendar 组件源码](./sources/calendar/Calendar.tsx.txt) · [示例源码](./sources/calendar/demo.tsx.txt) · [文档源码](./sources/calendar/docs.md.txt)
+[Calendar 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarRoot 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarShortcuts 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarRange 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarRangeItem 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarRangeEllipsis 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarRangeLine 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarRangeSeparator 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarConfirm 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarConfirmLine 组件源码](./sources/calendar/Calendar.tsx.txt) · [CalendarConfirmButton 组件源码](./sources/calendar/Calendar.tsx.txt) · [示例源码](./sources/calendar/demo.tsx.txt) · [文档源码](./sources/calendar/docs.md.txt)

@@ -1,0 +1,29 @@
+.navbar{height:56px;flex-shrink:0;position:relative;}
+.navbar-content{position:absolute;left:0;right:0;height:56px;}
+.nav-center{flex-direction:column;position:absolute;left:76px;right:112px;top:0;bottom:0;display:flex;align-items:flex-start;justify-content:center;pointer-events:none;}
+.nav-title{width:100%;overflow:hidden;text-overflow:ellipsis;text-align:left;}
+.nav-action{position:absolute;top:0;bottom:0;display:flex;justify-content:center;}
+.nav-left{left:0;width:76px;padding-left:16px;align-items:flex-start;flex-direction:column;}
+.nav-right{right:0;width:112px;padding-right:12px;align-items:flex-end;flex-direction:column;}
+.nav-right-button{min-width:80px;height:34px;padding:0 12px;border-radius:17px;background-color:#f86100;display:flex;align-items:center;justify-content:center;}
+.nav-right-button-disabled{background-color:#f0f1f3;}
+.nav-right-button-label{font-size:var(--cso-ui-font-13, 13px);color:#fff;font-weight:600;}
+.nav-right-button-label-disabled{color:var(--cso-ui-disabled-text);}
+.nav-title{font-size:var(--cso-ui-font-16, 16px);font-weight:600;color:var(--cso-ui-text);}
+.nav-title{font-size:var(--cso-ui-font-18, 18px);}
+.data-list-body{position:relative;flex:1;min-height:0;height:0px;width:100%;}
+.native-refresh-header{width:100vw;height:50px;display:flex;flex-direction:row;align-items:center;justify-content:center;}
+.native-refresh-spinner{width:50px;height:50px;}
+.native-refresh-label{font-size:var(--cso-ui-font-12, 12px);color:var(--cso-ui-text-muted);margin-left:2px;}
+.nav-back-circle{width:44px;height:44px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.nav-circle-button{background-color:rgba(48,49,51,.06);}
+.navbar .action{color:#f86100;}
+.theme-dark .nav-title{color:var(--cso-ui-text);}
+.theme-dark .nav-circle-button{background-color:#222730;}
+.theme-dark .nav-right-button-disabled{background-color:#282d36;}
+.theme-dark .nav-right-button-label-disabled{color:var(--cso-ui-disabled-text);}
+.theme-dark .native-refresh-label{color:var(--cso-ui-text-muted);}
+.nav-icon-button{position:relative;width:44px;height:44px;margin-left:8px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.nav-icon-button-active{background-color:rgba(248,97,0,.12);}
+.theme-dark .nav-icon-button{background-color:#222730;}
+.theme-dark .nav-icon-button-active{background-color:#3a2a20;}

@@ -12,6 +12,16 @@ import type { SwiperRef } from './Swiper.js';
 import { swiperIndex, swiperNumber } from './swiperModel.js';
 import { swiperCardFrame } from './swiperAnimation.js';
 const list=['a.jpg','b.jpg','c.jpg'];
+test('Swiper keeps touch starts inside the carousel while preserving item taps', () => {
+ const parentStart=rstest.fn(),parentTap=rstest.fn(),click=rstest.fn();
+ const screen=render(<view catchtouchstart={parentStart} bindtap={parentTap}><Swiper list={list} autoplay={false} onClick={click}/></view>);
+ const frame=screen.container.querySelector('.ui-swiper')!;resize(frame);
+ fireEvent.touchstart(frame,{eventType:'catchEvent',bubbles:true,touches:[{clientX:50,clientY:100}]});
+ expect(parentStart).not.toHaveBeenCalled();
+ fireEvent.tap(screen.container.querySelector('.ui-swiper-item')!,{bubbles:true});
+ expect(click).toHaveBeenCalledWith(0,'a.jpg');
+ expect(parentTap).toHaveBeenCalledTimes(1);
+});
 function resize(node:Element,width=390,height=192){fireEvent(node.querySelector('.ui-swiper-measure')||node,Object.assign(new Event('bindEvent:layoutchange'),{eventType:'bindEvent',eventName:'layoutchange',detail:{width,height}}));}
 function start(){native.props!.onSwipeStart?.(0);}
 function finish(index:number){native.props!.onSwipeStop?.(index);}
@@ -74,12 +84,27 @@ test('Swiper preserves the old visible-height curve without scaling image conten
  expect(screen.container.querySelector('.ui-swiper-item')?.getAttribute('style')).toContain('height: 192px');
  });
 
+test('Swiper updates its indicator without rebuilding native slides after paging', async () => {
+ const renderItem=rstest.fn(({index}: {index:number})=><text>{index}</text>);
+ const changed=rstest.fn();
+ const screen=render(<Swiper list={list} autoplay={false} neighborHeight={168} renderItem={renderItem} onChange={changed}/>);
+ resize(screen.container.querySelector('.ui-swiper')!);
+ const before=renderItem.mock.calls.length,nativeProps=native.props;
+ start();finish(1);
+ await waitFor(()=>expect(screen.container.querySelectorAll('.ui-swiper-dot')[1]!.className).toContain('ui-swiper-dot-active'));
+ expect(renderItem).toHaveBeenCalledTimes(before);
+ expect(native.props).toBe(nativeProps);
+ expect(changed).toHaveBeenCalledWith(1,'touch');
+});
+
 test('main-thread card frames animate the crop while leaving images and slide geometry unchanged', async () => {
  const screen=render(<Swiper list={list} autoplay={false} neighborHeight={168}/>,{enableMainThread:true,enableBackgroundThread:true});
  resize(screen.container.querySelector('.ui-swiper')!);
  await waitFor(()=>expect(screen.container.querySelectorAll('.ui-swiper-card-viewport')).toHaveLength(3));
  const animate=native.props!['main-thread:customAnimation']!;
  for(const progress of [0,.5,1,1.5,2,-1]){
+  // The test host keeps the last delivered thread selected across awaits.
+  globalThis.lynxTestingEnv.switchToBackgroundThread();
   await runOnMainThread(animate)(progress,0);
   expect((screen.container.querySelector('.ui-swiper-card-viewport') as HTMLElement).style.height).toBe(swiperCardFrame(progress,192,168).height);
   expect((screen.container.querySelector('.ui-swiper-card-image') as HTMLElement).style.height).toBe('192px');

@@ -1,26 +1,26 @@
+import { useContext } from '@lynx-js/react';
+import type { ReactNode } from '@lynx-js/react';
 import { useLocale } from './useLocale.js';
 import { FormFieldContext } from './formContext.js';
-import { useContext, useEffect, useRef, useState } from '@lynx-js/react';
-import type { ReactNode } from '@lynx-js/react';
-import type { CSSProperties } from '@lynx-js/types';
 import { Icon } from './Icon.js';
 import { Loading } from './Loading.js';
 import type { LoadingProps } from './Loading.js';
 import { loadingDimension } from './loadingModel.js';
+import {
+  SwitchRoot,
+  SwitchTrack,
+  SwitchThumb,
+  SwitchLabel,
+  useSwitchState,
+} from './primitives/Switch.js';
+import type { SwitchRootProps } from './primitives/Switch.js';
+export type { SwitchValue } from './primitives/Switch.js';
 
-export type SwitchValue = boolean | string | number;
-export type SwitchProps = {
-  value?: SwitchValue;
-  defaultValue?: SwitchValue;
-  onChange?: (event: { value: SwitchValue }) => void;
-  activeValue?: SwitchValue;
-  inactiveValue?: SwitchValue;
+export type SwitchProps = Omit<SwitchRootProps, 'children' | 'className' | 'viewProps'> & {
   activeColor?: string;
   inactiveColor?: string;
   size?: number | string;
   shape?: 'round' | 'square';
-  disabled?: boolean;
-  loading?: boolean;
   loadingProps?: Partial<LoadingProps>;
   activeText?: string;
   inactiveText?: string;
@@ -28,40 +28,86 @@ export type SwitchProps = {
   inactiveIcon?: string | ReactNode;
   activeActionIcon?: string | ReactNode;
   inactiveActionIcon?: string | ReactNode;
-  beforeChange?: (value: SwitchValue) => boolean | Promise<boolean>;
   className?: string;
-  style?: CSSProperties;
-  accessibilityLabel?: string;
 };
 
-export function Switch({ value, defaultValue = false, onChange, activeValue = true, inactiveValue = false, activeColor, inactiveColor, size = 26, shape = 'round', disabled: disabledProp, loading = false, loadingProps, activeText = '', inactiveText = '', activeIcon, inactiveIcon, activeActionIcon, inactiveActionIcon, beforeChange, className = '', style, accessibilityLabel }: SwitchProps) {
-  const { t: localeText } = useLocale();
-  accessibilityLabel ??= localeText('switch.label');
+function SwitchVisual({
+  activeColor,
+  inactiveColor,
+  activeText,
+  inactiveText,
+  activeIcon,
+  inactiveIcon,
+  activeActionIcon,
+  inactiveActionIcon,
+  loadingProps,
+}: SwitchProps) {
+  const { checked, loading, pending } = useSwitchState();
+  const icon = checked ? activeIcon : inactiveIcon,
+    actionIcon = checked ? activeActionIcon : inactiveActionIcon;
+  return (
+    <>
+      <SwitchTrack
+        className="ui-switch-track"
+        style={{ backgroundColor: checked ? activeColor : inactiveColor }}
+      />
+      <SwitchLabel className="ui-switch-label">
+        {icon ? (
+          typeof icon === 'string' ? (
+            <Icon name={icon} size={13} color="var(--cso-ui-on-primary)" />
+          ) : (
+            icon
+          )
+        ) : (
+          <text>{checked ? activeText : inactiveText}</text>
+        )}
+      </SwitchLabel>
+      <SwitchThumb className="ui-switch-action">
+        {loading || pending ? (
+          <Loading size={14} color={activeColor ?? 'var(--cso-ui-primary)'} {...loadingProps} />
+        ) : actionIcon ? (
+          typeof actionIcon === 'string' ? (
+            <Icon
+              name={actionIcon}
+              size={16}
+              color={
+                checked
+                  ? (activeColor ?? 'var(--cso-ui-primary)')
+                  : 'var(--cso-ui-text-placeholder)'
+              }
+            />
+          ) : (
+            actionIcon
+          )
+        ) : null}
+      </SwitchThumb>
+    </>
+  );
+}
 
-  const field = useContext(FormFieldContext), disabled = disabledProp ?? field?.disabled ?? false;
-  const [inner, setInner] = useState(defaultValue);
-  const [pending, setPending] = useState(false);
-  const sequence = useRef(0); const busy = useRef(false);
-  useEffect(() => { sequence.current++; busy.current = false; setPending(false); return () => { sequence.current++; }; }, [value, activeValue, inactiveValue, disabled, loading]);
-  const active = (value === undefined ? inner : value) === activeValue;
-  const icon = active ? activeIcon : inactiveIcon;
-  const actionIcon = active ? activeActionIcon : inactiveActionIcon;
-  const toggle = async () => {
-    'background only';
-    if (disabled || loading || busy.current) return;
-    const next = active ? inactiveValue : activeValue; const token = ++sequence.current; busy.current = true;
-    try {
-      const decision = beforeChange?.(next) ?? true;
-      if (typeof decision !== 'boolean') setPending(true);
-      if (!await decision || sequence.current !== token) return;
-      if (value === undefined) setInner(next);
-      onChange?.({ value: next });
-    } catch { /* A rejected guard cancels the requested change. */ }
-    finally { if (sequence.current === token) { busy.current = false; setPending(false); } }
-  };
-  const controlStyle = { '--ui-switch-size': loadingDimension(size), backgroundColor: active ? activeColor : inactiveColor, ...style };
-  return <view className={`ui-switch ui-switch-${shape} ${active ? 'ui-switch-active' : ''} ${disabled ? 'ui-switch-disabled' : ''} ${className}`} style={controlStyle} bindtap={() => { void toggle(); }} accessibility-element accessibility-traits="button" accessibility-label={`${accessibilityLabel}，${active ? localeText('switch.on') : localeText('switch.off')}`}>
-    <view className="ui-switch-label">{icon ? typeof icon === 'string' ? <Icon name={icon} size={13} color="#fff" /> : icon : <text>{active ? activeText : inactiveText}</text>}</view>
-    <view className="ui-switch-action">{loading || pending ? <Loading size={14} color={activeColor ?? '#1c64fd'} {...loadingProps} /> : actionIcon ? typeof actionIcon === 'string' ? <Icon name={actionIcon} size={16} color={active ? activeColor ?? '#1c64fd' : 'var(--cso-ui-text-placeholder)'} /> : actionIcon : null}</view>
-  </view>;
+/** Daisu theme composition; value and async guard behavior belongs to SwitchRoot. */
+export function Switch({
+  size = 26,
+  shape = 'round',
+  disabled: disabledProp,
+  className = '',
+  style,
+  accessibilityLabel,
+  ...props
+}: SwitchProps) {
+  const field = useContext(FormFieldContext),
+    { t } = useLocale();
+  return (
+    <SwitchRoot
+      {...props}
+      disabled={disabledProp ?? field?.disabled ?? false}
+      accessibilityLabel={accessibilityLabel ?? t('switch.label')}
+      className={({ checked, disabled }) =>
+        `ui-switch ui-switch-${shape} ${checked ? 'ui-switch-active' : ''} ${disabled ? 'ui-switch-disabled' : ''} ${className}`
+      }
+      style={{ '--ui-switch-size': loadingDimension(size), ...style }}
+    >
+      <SwitchVisual {...props} />
+    </SwitchRoot>
+  );
 }

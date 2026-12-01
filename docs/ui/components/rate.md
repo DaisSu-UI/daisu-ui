@@ -4,6 +4,7 @@
 
 ```tsx
 import { Rate } from '@daisu-ui/ui';
+import { RateRoot, RateFrame, RateItem, RateEmpty, RateGlyph, RateFill, RateHit } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -49,6 +50,8 @@ const [value, setValue] = useState(3);
 
 ## Attributes 属性
 
+### Rate
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | 当前值；传入后由调用方更新 | `number \| null` | — |
@@ -69,16 +72,60 @@ const [value, setValue] = useState(3);
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### RateRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `number \| null` | — |
+| defaultValue | 非受控模式的初始值 | `number` | `0` |
+| num | 评分图标数量 | `number` | `5` |
+| readonly | 是否只读 | `boolean` | `false` |
+| disabled | 是否禁用 | `boolean` | — |
+| size | 尺寸 | `number \| string` | `24` |
+| space | 相邻项间距 | `number \| string` | `6` |
+| color | 内容颜色 | `string` | — |
+| activeColor | 选中状态颜色 | `string \| readonly string[]` | `'#faad14'` |
+| disabledColor | 禁用状态颜色 | `string` | — |
+| icon | 图标内容 | `IconName` | `'star-fill'` |
+| activeIcon | 激活状态图标 | `IconName` | `'star-fill'` |
+| allowHalf | 是否允许选择半星 | `boolean` | `false` |
+| clearable | 是否显示清空入口 | `boolean` | `false` |
+| block | 是否占满父容器宽度 | `boolean` | `false` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| RateFrame | ViewPartProps |
+| RateItem | ViewPartProps |
+| RateEmpty | ViewPartProps |
+| RateGlyph | SvgPartProps |
+| RateFill | ViewPartProps |
+| RateHit | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: { value: number }) => void |
+| Rate.onChange | 值发生变化时触发 | (event: { value: number }) => void |
+| RateRoot.onChange | 值发生变化时触发 | (event: { value: number }) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| RateRoot.render | 自定义区域内容 | (state: RateRootState) => ReactNode |
 
 ## 数据类型
 
 ```tsx
 export type IconName = keyof typeof iconPaths;
+
+export type RateRootState = NonNullable<ReturnType<typeof useRateController>>;
 ```
 
 ## 主题定制
@@ -104,4 +151,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Rate 组件源码](./sources/rate/Rate.tsx.txt) · [示例源码](./sources/rate/demo.tsx.txt) · [文档源码](./sources/rate/docs.md.txt)
+[Rate 组件源码](./sources/rate/Rate.tsx.txt) · [RateRoot 组件源码](./sources/rate/Rate.tsx.txt) · [RateFrame 组件源码](./sources/rate/Rate.tsx.txt) · [RateItem 组件源码](./sources/rate/Rate.tsx.txt) · [RateEmpty 组件源码](./sources/rate/Rate.tsx.txt) · [RateGlyph 组件源码](./sources/rate/Rate.tsx.txt) · [RateFill 组件源码](./sources/rate/Rate.tsx.txt) · [RateHit 组件源码](./sources/rate/Rate.tsx.txt) · [示例源码](./sources/rate/demo.tsx.txt) · [文档源码](./sources/rate/docs.md.txt)

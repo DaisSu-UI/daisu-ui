@@ -15,6 +15,6 @@ export function NotifyExample() {
     <DemoGroup title="组件类型"><ExampleBlock title="通知类型" noPadding><CellGroup>{types.map(({type,title}) => <Cell key={type} title={demoText(title)} arrow onTap={() => { 'background only'; show({ message:'通知内容',type }); }} />)}</CellGroup></ExampleBlock></DemoGroup>
     <DemoGroup title="组件样式"><ExampleBlock title="悬浮通知" noPadding><CellGroup>{types.map(({type,title}) => <Cell key={type} title={demoText(title)} arrow onTap={() => { 'background only'; show({ message:'通知内容',type,variant:'floating',closable:true }); }} />)}</CellGroup></ExampleBlock></DemoGroup>
     <DemoGroup title="内容形态"><ExampleBlock title="使用 Notify 组件" noPadding><CellGroup><Cell title={demoText("使用 Notify 组件")} arrow onTap={() => { 'background only'; setCustom(true); notify.showNotify({ type:'success', duration:2000 }); }} /></CellGroup></ExampleBlock></DemoGroup>
-    <ConfigProvider themeVars={themeVars}><Notify {...demoCopy(notify.props)} safeHeight={44} rootPortal>{custom ? <view className="demo-notify-custom-content"><Icon name="check-outline" size={15} color={config.theme === 'dark' ? '#20c997' : '#12b886'} /><text>{demoText("成功通知")}</text></view> : undefined}</Notify></ConfigProvider>
+    <ConfigProvider themeVars={themeVars}><Notify {...demoCopy(notify.props)} safeHeight={44} rootPortal>{custom ? <view className="demo-notify-custom-content"><Icon name="check" size={15} color={config.theme === 'dark' ? '#20c997' : '#12b886'} /><text>{demoText("成功通知")}</text></view> : undefined}</Notify></ConfigProvider>
   </view>;
 }

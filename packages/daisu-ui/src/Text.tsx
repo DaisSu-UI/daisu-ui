@@ -1,6 +1,9 @@
+import { TextRoot } from './primitives/structure.js';
 import type { ReactNode } from '@lynx-js/react';
 import { formatUiText } from './textModel.js';
 import type { TextMode } from './textModel.js';
+import { useConfigProvider } from './configContext.js';
+import { scaledFontLength, scaledLineLength } from './environmentModel.js';
 
 export type TextProps = {
   text: string | number;
@@ -19,9 +22,40 @@ export type TextProps = {
   onTap?: () => void;
 };
 
-export function Text({ text, type = 'default', mode = 'text', format = false, color, size, bold = false, lines, lineHeight, decoration, prefix, suffix, className = '', onTap }: TextProps) {
-  const unit = (value: string | number | undefined) => typeof value === 'number' ? `${value}px` : value;
-  return <text className={`ui-text ui-text-${type} ${bold ? 'ui-text-bold' : ''} ${className}`} text-maxline={lines === undefined ? undefined : String(Math.max(1, Math.min(5, Math.floor(lines) || 1)))} style={{ color, fontSize: unit(size), lineHeight: unit(lineHeight), textDecoration: decoration }} bindtap={onTap}>
-    {prefix}{formatUiText(text, mode, format)}{suffix}
-  </text>;
+export function Text({
+  text,
+  type = 'default',
+  mode = 'text',
+  format = false,
+  color,
+  size,
+  bold = false,
+  lines,
+  lineHeight,
+  decoration,
+  prefix,
+  suffix,
+  className = '',
+  onTap,
+}: TextProps) {
+  const { environment } = useConfigProvider();
+  return (
+    <TextRoot
+      className={`ui-text ui-text-${type} ${bold ? 'ui-text-bold' : ''} ${className}`}
+      text-maxline={
+        lines === undefined ? undefined : String(Math.max(1, Math.min(5, Math.floor(lines) || 1)))
+      }
+      style={{
+        color,
+        fontSize: scaledFontLength(size, environment),
+        lineHeight: scaledLineLength(lineHeight, environment),
+        textDecoration: decoration,
+      }}
+      bindtap={onTap}
+    >
+      {prefix}
+      {formatUiText(text, mode, format)}
+      {suffix}
+    </TextRoot>
+  );
 }

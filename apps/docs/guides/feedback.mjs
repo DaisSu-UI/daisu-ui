@@ -60,6 +60,12 @@ export default {
       "自定义内容",
       'return <Popover contentNode={<text>自定义气泡内容</text>}><Button label="查看内容" /></Popover>;',
     ),
+    e(
+      "组合用法",
+      "嵌入输入组件",
+      'return <RootPortalHost><Search prefix={<Popover rootPortal mode="menu" content={[{ content: "全部" }, { content: "订单号" }]}><text>类型</text></Popover>} /></RootPortalHost>;',
+      "在 Search 等有层叠边界的组件插槽中使用时，开启 rootPortal 并配置 RootPortalHost，让菜单显示在后续输入框之上。",
+    ),
   ),
   toast: g(
     "轻提示用于短暂反馈操作结果，支持文字、成功、失败和持续加载等状态。",
@@ -140,6 +146,12 @@ export default {
   popup: g(
     "弹出层用于展示临时操作或内容，支持多个弹出方向、遮罩、圆角、左侧标题和右上角圆形关闭按钮。",
     "Popup",
+    e(
+      "组件样式",
+      "Liquid Glass 关闭按钮",
+      'return <Popup show={false} title="等级权益" closable closeButtonEffect="glass"><text>弹层内容</text></Popup>;',
+      'closable 启用的右侧关闭按钮默认使用 Liquid Glass，closeButtonEffect="default" 恢复普通样式。按钮保持40px、图标24px以及顶部和右侧16px边距。iOS 26+且宿主支持时显示原生玻璃，Android使用背景模糊，H5保留半透明外观；材质不改变关闭原因、遮罩及嵌套层级。',
+    ),
     e(
       "组件类型",
       "基础弹层",

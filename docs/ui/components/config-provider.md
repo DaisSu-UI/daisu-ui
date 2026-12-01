@@ -1,9 +1,10 @@
 # ConfigProvider 全局配置
 
-全局配置用于统一组件的主题、语言、颜色变量和默认属性，也可以在局部嵌套覆盖。
+全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。
 
 ```tsx
-import { ConfigProvider, useLocale } from '@daisu-ui/ui';
+import { ConfigProvider, useLocale, useUiEnvironment } from '@daisu-ui/ui';
+import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
 ```
 
 ## 主题模式
@@ -60,19 +61,39 @@ import { Search, Loadmore } from '@daisu-ui/ui';
 </ConfigProvider>
 ```
 
+## 设备适配
+
+### 系统字号与窗口变化
+
+省略 environment 时从宿主 initData、GlobalProps 与 daisu.environment.changed 事件读取。fontScale 未设置时自动继承，设为 1 固定设计字号。字体、行高和主要文本控件高度同步调整；Portal 保留来源配置。宿主仍需更新原生 viewport；Flutter 模板自动同步真实容器尺寸和 TextScaler 非线性字号。详见 Flutter 完整接入。
+
+```tsx
+<ConfigProvider
+  environment={{ viewportWidth: 800, viewportHeight: 600, fontScale: 1.5 }}
+>
+  <Button label="跟随系统字号" />
+  <ConfigProvider fontScale={1}>
+    <Button label="局部固定字号" />
+  </ConfigProvider>
+</ConfigProvider>
+```
+
 ## Attributes 属性
 
 ### ConfigProvider
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| environment | 宿主窗口与系统字体环境 | `UiEnvironmentInput` | — |
+| fontScale | 局部字体缩放覆盖值，1 固定设计字号 | `number` | — |
 | locale | locale 配置 | `UiLocaleInput` | — |
 | theme | 外观主题 | `ConfigProviderTheme` | — |
 | themeVars | 主题变量覆盖值 | `ConfigProviderThemeVars` | — |
 | button | 按钮默认属性 | `ConfigButtonDefaults` | — |
 | tag | 标签默认属性 | `ConfigTagDefaults` | — |
+| motion | motion 配置 | `Partial<MotionConfig>` | — |
 | children | 自定义内容 | `ReactNode` | — |
-| className | 根节点自定义类名 | `string` | `''` |
+| className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
 
 ### useLocale
@@ -81,15 +102,49 @@ import { Search, Loadmore } from '@daisu-ui/ui';
 useLocale(): { locale: import("./locale.js").UiLocale; t: UiTranslate; }
 ```
 
+### useUiEnvironment
+
+```ts
+useUiEnvironment(override?: UiEnvironmentInput, enabled?: boolean): import("./environmentModel.js").UiEnvironment
+```
+
+### ConfigRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| environment | 宿主窗口与系统字体环境 | `UiEnvironmentInput` | — |
+| fontScale | 局部字体缩放覆盖值，1 固定设计字号 | `number` | — |
+| locale | locale 配置 | `UiLocaleInput` | — |
+| theme | 外观主题 | `ConfigProviderTheme` | — |
+| themeVars | 主题变量覆盖值 | `ConfigProviderThemeVars` | — |
+| button | 按钮默认属性 | `ConfigButtonDefaults` | — |
+| tag | 标签默认属性 | `ConfigTagDefaults` | — |
+| motion | motion 配置 | `Partial<MotionConfig>` | — |
+| children | 自定义内容 | `ReactNode` | — |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| ConfigFrame | ViewPartProps |
+
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
 | ConfigProvider.children | 自定义内容 | ReactNode |
+| ConfigRoot.children | 自定义内容 | ReactNode |
+| ConfigRoot.render | 自定义区域内容 | (state: ConfigRootState) => ReactNode |
 
 ## 数据类型
 
 ```tsx
+export type UiEnvironmentInput = Partial<UiEnvironment>;
+
 export type UiLocaleInput = UiLocaleName | UiLocaleOverride;
 
 export type ConfigProviderTheme = 'light' | 'dark';
@@ -99,18 +154,35 @@ export type ConfigProviderThemeVars = Partial<
     | 'primary'
     | 'onPrimary'
     | 'success'
+    | 'onSuccess'
     | 'warning'
+    | 'onWarning'
     | 'danger'
+    | 'onDanger'
     | 'info'
+    | 'onInfo'
     | 'canvas'
+    | 'canvasAmbient'
     | 'surface'
+    | 'surfaceRaised'
     | 'surfaceMuted'
+    | 'surfaceVeil'
+    | 'surfaceFilm'
     | 'text'
+    | 'textRegular'
     | 'textMuted'
+    | 'textPlaceholder'
+    | 'textFaint'
     | 'line'
-    | 'colorTheme'
+    | 'lineStrong'
+    | 'rule'
+    | 'primaryPressed'
+    | 'primarySoft'
+    | 'primarySoftPressed'
+    | 'backdropSubtle'
+    | 'backdrop'
+    | 'backdropHeavy'
     | 'buttonPrimaryBg'
-    | 'buttonPrimaryBgColor'
     | 'buttonPrimaryColor'
     | 'buttonHeight'
     | 'buttonRadius'
@@ -122,10 +194,20 @@ export type ConfigProviderThemeVars = Partial<
 
 export type ConfigButtonDefaults = Pick<
   ButtonProps,
-  'size' | 'tone' | 'round'
-> & { variant?: ButtonProps['variant'] | 'base'; type?: ButtonProps['tone'] };
+  'size' | 'tone' | 'round' | 'variant' | 'effect'
+>;
 
 export type ConfigTagDefaults = Pick<TagProps, 'size' | 'variant' | 'round'>;
+
+export type MotionConfig = { enabled: boolean; reducedMotion: boolean };
+
+export type ConfigRootState = {
+  config: ConfigProviderValue;
+  scope: Record<string, string>;
+  className: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+};
 
 export type UiLocale = {
   readonly name: string;
@@ -156,32 +238,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
-| `--cso-ui-avatar-bg` | 共享主题 |
-| `--cso-ui-avatar-collapse-bg` | 共享主题 |
-| `--cso-ui-avatar-collapse-color` | 共享主题 |
-| `--cso-ui-avatar-text` | 共享主题 |
-| `--cso-ui-dark-display` | 共享主题 |
-| `--cso-ui-disabled-text` | 共享主题 |
-| `--cso-ui-light-display` | 共享主题 |
-| `--cso-ui-picker-fade-bottom` | 共享主题 |
-| `--cso-ui-picker-fade-top` | 共享主题 |
-| `--cso-ui-surface-muted` | 共享主题 |
-| `--cso-ui-tag-default-color` | 共享主题 |
-| `--cso-ui-tag-light-cyan-bg` | 共享主题 |
-| `--cso-ui-tag-light-danger-bg` | 共享主题 |
-| `--cso-ui-tag-light-default-bg` | 共享主题 |
-| `--cso-ui-tag-light-lightblue-bg` | 共享主题 |
-| `--cso-ui-tag-light-pink-bg` | 共享主题 |
-| `--cso-ui-tag-light-primary-bg` | 共享主题 |
-| `--cso-ui-tag-light-purple-bg` | 共享主题 |
-| `--cso-ui-tag-light-success-bg` | 共享主题 |
-| `--cso-ui-tag-light-volcano-bg` | 共享主题 |
-| `--cso-ui-tag-light-warning-bg` | 共享主题 |
-| `--cso-ui-text` | 共享主题 |
-| `--cso-ui-text-auxiliary` | 共享主题 |
-| `--cso-ui-text-muted` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-family` | 共享主题 |
 | `--cso-ui-text-regular` | 共享主题 |
 
 ## 源代码
 
-[ConfigProvider 组件源码](./sources/config-provider/ConfigProvider.tsx.txt) · [useLocale 组件源码](./sources/config-provider/useLocale.ts.txt) · [示例源码](./sources/config-provider/demo.tsx.txt) · [文档源码](./sources/config-provider/docs.md.txt)
+[ConfigProvider 组件源码](./sources/config-provider/ConfigProvider.tsx.txt) · [useLocale 组件源码](./sources/config-provider/useLocale.ts.txt) · [useUiEnvironment 组件源码](./sources/config-provider/useUiEnvironment.ts.txt) · [ConfigRoot 组件源码](./sources/config-provider/Config.tsx.txt) · [ConfigFrame 组件源码](./sources/config-provider/Config.tsx.txt) · [示例源码](./sources/config-provider/demo.tsx.txt) · [文档源码](./sources/config-provider/docs.md.txt)

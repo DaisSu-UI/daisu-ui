@@ -74,12 +74,25 @@ test('SwipeAction recognizes horizontal drag, cancels vertical drag and restores
     const screen = render(<SwipeAction right={side} onChange={value => events.push(value)} />);
     fireEvent.layoutchange(screen.container.querySelector('.ui-swipe-right')!, { detail: { width: 100 } });
     const track = screen.container.querySelector('.ui-swipe-track')!;
-    const touch = (type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel', x: number, y: number) => fireEvent[type](track, { touches: [{ clientX: x, clientY: y }] });
+    const touch = (type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel', x: number, y: number) => fireEvent[type](track, { touches: [{ clientX: x, clientY: y }], ...(type === 'touchstart' ? { eventType: 'catchEvent' } : {}) });
     touch('touchstart', 200, 100); touch('touchmove', 190, 200); touch('touchend', 190, 200); expect(events).toEqual([]);
     touch('touchstart', 200, 100); touch('touchmove', 120, 100); touch('touchcancel', 120, 100); expect(events).toEqual([]);
     touch('touchstart', 200, 100); touch('touchmove', 120, 100); touch('touchend', 120, 100);
     expect(events).toEqual(['right']);
     expect(screen.container.querySelector('.ui-swipe-track')?.getAttribute('style')).toContain('translateX(-100px)');
     fireEvent.tap(screen.container.querySelector('.ui-swipe-body')!, { eventType: 'catchEvent' }); expect(events).toEqual(['right']);
+  } finally { cleanup(); }
+});
+
+test('SwipeAction owns touch start while enabled and leaves disabled gestures to its ancestor', () => {
+  const parent = rstest.fn();
+  try {
+    const screen = render(<view catchtouchstart={parent}><SwipeAction left={side} right={side}><text>内容</text></SwipeAction></view>);
+    const start = { eventType: 'catchEvent' as const, bubbles: true, touches: [{ clientX: 50, clientY: 100 }] };
+    fireEvent.touchstart(screen.container.querySelector('.ui-swipe-track')!, start);
+    expect(parent).not.toHaveBeenCalled();
+    screen.rerender(<view catchtouchstart={parent}><SwipeAction disabled left={side} right={side}><text>内容</text></SwipeAction></view>);
+    fireEvent.touchstart(screen.container.querySelector('.ui-swipe-track')!, start);
+    expect(parent).toHaveBeenCalledTimes(1);
   } finally { cleanup(); }
 });

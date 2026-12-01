@@ -4,6 +4,7 @@
 
 ```tsx
 import { Checkbox, CheckboxGroup } from '@daisu-ui/ui';
+import { CheckboxRoot, CheckboxGroupRoot, CheckboxGroupFrame } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -103,12 +104,68 @@ const [checked, setChecked] = useState(false);
 | min | 最小值 | `number` | — |
 | max | 最大值或数量上限 | `number` | — |
 
+### CheckboxRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| type | 类型 | `ChoiceType` | — |
+| checkedColor | 选中颜色 | `string` | — |
+| uncheckedColor | 未选中颜色 | `string` | — |
+| disabled | 是否禁用 | `boolean \| null` | — |
+| readonly | 是否只读 | `boolean \| null` | — |
+| placement | 浮层相对触发元素的位置 | `'left' \| 'right'` | — |
+| direction | 布局或展开方向 | `'horizontal' \| 'vertical'` | — |
+| size | 尺寸 | `'large'` | — |
+| maxWidth | 最大宽度 | `string` | — |
+| labelClassName | 选项文字类名 | `string` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| children | 自定义内容 | `ReactNode` | — |
+| name | 名称或标识 | `ChoiceValue` | — |
+| value | 当前值；传入后由调用方更新 | `ChoiceValue` | — |
+| defaultValue | 非受控模式的初始值 | `ChoiceValue` | — |
+| trueValue | 选中状态对应的值 | `ChoiceValue` | — |
+| falseValue | 未选中状态对应的值 | `ChoiceValue` | — |
+| indeterminate | 是否显示半选状态 | `boolean` | — |
+
+### CheckboxGroupRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| type | 类型 | `ChoiceType` | — |
+| checkedColor | 选中颜色 | `string` | — |
+| uncheckedColor | 未选中颜色 | `string` | — |
+| disabled | 是否禁用 | `boolean \| null` | — |
+| readonly | 是否只读 | `boolean \| null` | — |
+| placement | 浮层相对触发元素的位置 | `'left' \| 'right'` | — |
+| direction | 布局或展开方向 | `'horizontal' \| 'vertical'` | — |
+| size | 尺寸 | `'large'` | — |
+| maxWidth | 最大宽度 | `string` | — |
+| labelClassName | 选项文字类名 | `string` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| children | 自定义内容 | `ReactNode` | — |
+| value | 当前值；传入后由调用方更新 | `readonly ChoiceValue[]` | — |
+| defaultValue | 非受控模式的初始值 | `readonly ChoiceValue[]` | — |
+| min | 最小值 | `number` | — |
+| max | 最大值或数量上限 | `number` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CheckboxGroupFrame | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | Checkbox.onChange | 值发生变化时触发 | (event: { value: ChoiceValue }) => void |
 | CheckboxGroup.onChange | 值发生变化时触发 | (event: { value: ChoiceValue[] }) => void |
+| CheckboxRoot.onChange | 值发生变化时触发 | (event: { value: ChoiceValue }) => void |
+| CheckboxGroupRoot.onChange | 值发生变化时触发 | (event: { value: ChoiceValue[] }) => void |
 
 ## 内容插槽
 
@@ -118,6 +175,12 @@ const [checked, setChecked] = useState(false);
 | Checkbox.children | 自定义内容 | ReactNode |
 | CheckboxGroup.renderIcon | 自定义图标 | (state: { isChecked: boolean }) => ReactNode |
 | CheckboxGroup.children | 自定义内容 | ReactNode |
+| CheckboxRoot.renderIcon | 自定义图标 | (state: { isChecked: boolean }) => ReactNode |
+| CheckboxRoot.children | 自定义内容 | ReactNode |
+| CheckboxRoot.render | 自定义区域内容 | (state: CheckboxRootState) => ReactNode |
+| CheckboxGroupRoot.renderIcon | 自定义图标 | (state: { isChecked: boolean }) => ReactNode |
+| CheckboxGroupRoot.children | 自定义内容 | ReactNode |
+| CheckboxGroupRoot.render | 自定义区域内容 | (state: CheckboxGroupRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -134,6 +197,14 @@ const [checked, setChecked] = useState(false);
 export type ChoiceType = 'circle' | 'square' | 'dot' | 'button';
 
 export type ChoiceValue = string | number | boolean;
+
+export type CheckboxRootState = NonNullable<
+  ReturnType<typeof useCheckboxController>
+>;
+
+export type CheckboxGroupRootState = NonNullable<
+  ReturnType<typeof useCheckboxGroupController>
+>;
 ```
 
 ## 主题定制
@@ -150,4 +221,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Checkbox 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [CheckboxGroup 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [示例源码](./sources/checkbox/demo.tsx.txt) · [文档源码](./sources/checkbox/docs.md.txt)
+[Checkbox 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [CheckboxGroup 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [CheckboxRoot 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [CheckboxGroupRoot 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [CheckboxGroupFrame 组件源码](./sources/checkbox/Checkbox.tsx.txt) · [示例源码](./sources/checkbox/demo.tsx.txt) · [文档源码](./sources/checkbox/docs.md.txt)

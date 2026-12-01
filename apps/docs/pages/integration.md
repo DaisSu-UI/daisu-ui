@@ -17,12 +17,12 @@
 
 组件包提供保留 JSX 的 ESM、声明文件和样式，由消费项目的 ReactLynx 编译器处理。安装后核对 peerDependencies 和引擎版本。
 
-组件包已发布到 npmjs，当前 beta 通过以下命令安装：
+组件包通过 npmjs 的 latest 渠道安装正式版本：
 
 ```bash
-npm install @daisu-ui/ui@beta
+npm install @daisu-ui/ui@latest
 # 固定当前已发布版本
-npm install --save-exact @daisu-ui/ui@0.1.0-beta.7
+npm install --save-exact @daisu-ui/ui@0.2.0
 ```
 
 升级和回退均显式安装对应版本，并提交消费项目的 package.json 与锁文件。npm 安装不需要源码仓库 SSH 权限；Git 安装标签与本地 tarball 作为补充分发方式，详见 [版本发布](#/publishing)。组件库与 CLI 独立安装和发版。

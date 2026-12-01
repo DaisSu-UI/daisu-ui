@@ -1,6 +1,6 @@
 .ui-badge { position: relative; display: flex; flex-direction: row; align-items: center; align-self: flex-start; }
 .ui-badge-content { min-width: 16px; height: 16px; padding: 0 4px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; }
-.ui-badge-label { font-size: 10px; line-height: 16px; font-weight: 400; color: #fff; white-space: nowrap; }
+.ui-badge-label { font-size: var(--cso-ui-font-10, 10px); line-height: var(--cso-ui-length-16, 16px); font-weight: 400; color: #fff; white-space: nowrap; }
 .ui-badge-fixed { position: absolute; top: 0; right: 0; transform: translate(50%, -50%); }
 .ui-badge-circle { border-radius: 9999px; }
 .ui-badge-square { border-radius: 4px; }

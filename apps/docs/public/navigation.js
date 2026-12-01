@@ -9,12 +9,12 @@ export const relatedAiPages = [
 ];
 export const relatedGuidePages = [{ id: 'local-runner', label: '本地 GitLab Runner', source: 'docs/ci/local-runner.md' }];
 export const supportingPages = [
-  { id: 'form-rows', label: '表单行封装', source: 'docs/ui/components/form-rows.md' },
-  { id: 'synced-input', label: '同步输入封装', source: 'docs/ui/components/synced-input.md' },
   { id: 'paged-list', label: 'PagedList 分页列表', source: 'docs/ui/components/paged-list.md' },
   { id: 'compact-controls', label: '轻量控件', source: 'docs/ui/components/compact-controls.md' },
   { id: 'utilities', label: '工具与按压反馈', source: 'docs/ui/components/utilities.md' },
   { id: 'web-registration', label: '浏览器能力注册', source: 'docs/ui/components/web-registration.md' },
+  { id: 'primitives', label: 'Primitives 与 Parts', source: 'docs/ui/components/primitives.md' },
+  { id: 'motion', label: '完整 Motion', source: 'docs/ui/components/motion.md' },
 ];
 export const documentationGroups = [
   { id: 'quickstart', label: '快速开始', section: 'guide', pages: [
@@ -28,6 +28,8 @@ export const documentationGroups = [
     { id: 'internationalization', label: '国际化', source: 'apps/docs/pages/internationalization.md' },
     { id: 'dark-mode', label: '深色模式', source: 'apps/docs/pages/dark-mode.md' },
     { id: 'style-overrides', label: '样式覆盖', source: 'apps/docs/pages/styles.md' },
+    { id: 'component-architecture', label: '组件分层与迁移', source: 'docs/architecture/components.md' },
+    { id: 'semantic-tokens', label: 'Daisu 语义 Token', source: 'docs/architecture/themes.md' },
   ] },
   { id: 'ai', label: 'AI', section: 'ai', pages: aiPages },
   { id: 'practice', label: '工程实践', section: 'practice', pages: [

@@ -12,7 +12,7 @@ export function SearchExample({ theme }: { theme: 'light' | 'dark' }) {
   const [basic, setBasic] = useState(''), [searchType, setSearchType] = useState('全部'), [filterOpen, setFilterOpen] = useState(false);
   const popovers = useRef<Record<string, PopoverRef | null>>({}), toast = useToast();
   const closeAll = (except?: string) => { 'background only'; for (const [key, ref] of Object.entries(popovers.current)) if (key !== except) ref?.close(); };
-  const popoverProps = (key: string) => ({ ref: (ref: PopoverRef | null) => { 'background only'; popovers.current[key] = ref; }, onOpen: () => { 'background only'; closeAll(key); } });
+  const popoverProps = (key: string) => ({ rootPortal: true, ref: (ref: PopoverRef | null) => { 'background only'; popovers.current[key] = ref; }, onOpen: () => { 'background only'; closeAll(key); } });
   const scan = <Icon name="scan" size={20} color={iconColor} />;
   const actions = <view className="demo-search-actions"><Icon name="filter" size={20} color={iconColor} onTap={() => { 'background only'; toast.show('筛选'); }} /><Icon name="plus-circle-fill" size={20} color={primaryColor} onTap={() => { 'background only'; toast.show('新增'); }} /></view>;
   return <view className="demo-search-page" bindtap={() => { 'background only'; closeAll(); }}>

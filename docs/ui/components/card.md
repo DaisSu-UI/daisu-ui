@@ -4,6 +4,7 @@
 
 ```tsx
 import { Card } from '@daisu-ui/ui';
+import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardSeparator } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -48,6 +49,8 @@ import { Button } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Card
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | title | ReactNode；字符串/数字用原生text，standard单行省略；复杂标题使用 ReactNode | `ReactNode` | — |
@@ -62,13 +65,27 @@ import { Button } from '@daisu-ui/ui';
 | className | 根节点样式 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CardRoot | ViewPartProps |
+| CardHeader | ViewPartProps |
+| CardTitle | TextPartProps |
+| CardDescription | TextPartProps |
+| CardContent | ViewPartProps |
+| CardFooter | ViewPartProps |
+| CardSeparator | ViewPartProps |
+
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| title | ReactNode；字符串/数字用原生text，standard单行省略；复杂标题使用 ReactNode | ReactNode |
-| children | 卡片内容，原始字符串/数字自动包text；standard始终保留内容容器 | ReactNode |
-| footer | 底部ReactNode；未提供/false不渲染，0有效 | ReactNode |
+| Card.title | ReactNode；字符串/数字用原生text，standard单行省略；复杂标题使用 ReactNode | ReactNode |
+| Card.children | 卡片内容，原始字符串/数字自动包text；standard始终保留内容容器 | ReactNode |
+| Card.footer | 底部ReactNode；未提供/false不渲染，0有效 | ReactNode |
 
 ## 主题定制
 
@@ -88,6 +105,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-18` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
@@ -95,4 +115,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Card 组件源码](./sources/card/Card.tsx.txt) · [示例源码](./sources/card/demo.tsx.txt) · [文档源码](./sources/card/docs.md.txt)
+[Card 组件源码](./sources/card/Card.tsx.txt) · [CardRoot 组件源码](./sources/card/structure.ts.txt) · [CardHeader 组件源码](./sources/card/structure.ts.txt) · [CardTitle 组件源码](./sources/card/structure.ts.txt) · [CardDescription 组件源码](./sources/card/structure.ts.txt) · [CardContent 组件源码](./sources/card/structure.ts.txt) · [CardFooter 组件源码](./sources/card/structure.ts.txt) · [CardSeparator 组件源码](./sources/card/structure.ts.txt) · [示例源码](./sources/card/demo.tsx.txt) · [文档源码](./sources/card/docs.md.txt)

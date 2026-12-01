@@ -618,7 +618,9 @@
   },
   "sort-button": {},
   "steps": {},
-  "sticky": {},
+  "sticky": {
+    "scrollTop": "所属滚动容器的当前位置，用于校正遗漏的观察回调；也可在 bindscroll 中调用 StickyRef.refresh()，避免逐帧更新页面状态"
+  },
   "swipe-action": {},
   "swiper": {
     "list": "图片地址或对象列表；空列表不创建分页内核",
@@ -783,29 +785,6 @@
     "style": "根层样式"
   },
   "watermark": {},
-  "form-rows": {
-    "label": "左侧字段标题",
-    "required": "显示必填星号，不执行校验",
-    "last": "隐藏底部分隔线",
-    "disabled": "内置编辑行原生禁用并拦截输入、清空和失焦归一化；自定义 children 自行管理",
-    "error": "调用方提供的错误文案，非空时显示",
-    "onInput": "输入后的字符串回调，调用方回写 value",
-    "onChange": "变化后的字符串回调，调用方回写 value",
-    "onBlur": "失焦通知，无事件参数",
-    "onTap": "请求打开调用方的选择面板",
-    "onClear": "请求清空选择值，必填回调",
-    "value": "受控字符串值",
-    "clearable": "是否显示清空入口",
-    "maxlines": "原生多行输入的最大行数"
-  },
-  "synced-input": {
-    "disabled": "禁用原生编辑器并拦截输入和失焦回调",
-    "onInput": "输入后的字符串回调，非原生事件；调用方回写 value",
-    "onBlur": "失焦通知，无事件参数",
-    "softInputMode": "宿主键盘调整模式，默认 nothing",
-    "avoidKeyboard": "是否启用原生键盘避让，默认 false",
-    "maxlines": "原生多行输入的最大行数"
-  },
   "paged-list": {
     "listId": "页面及保活场景内唯一的 FeedList 标识",
     "listRef": "官方 FeedListRef 引用，可访问列表控制器",

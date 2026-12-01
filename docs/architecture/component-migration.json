@@ -1,0 +1,829 @@
+{
+  "version": "0.2.0",
+  "scope": "全部公开组件；允许破坏性变更；完整Motion",
+  "components": [
+    {
+      "name": "Button",
+      "source": "Button.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ButtonRoot"
+    },
+    {
+      "name": "Text",
+      "source": "Text.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TextRoot"
+    },
+    {
+      "name": "Transition",
+      "source": "Transition.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "Presence"
+    },
+    {
+      "name": "Resize",
+      "source": "Resize.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ResizeRoot"
+    },
+    {
+      "name": "Icon",
+      "source": "Icon.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "IconRoot"
+    },
+    {
+      "name": "Row",
+      "source": "Layout.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RowRoot"
+    },
+    {
+      "name": "Col",
+      "source": "Layout.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ColRoot"
+    },
+    {
+      "name": "Card",
+      "source": "Card.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CardRoot"
+    },
+    {
+      "name": "SectionTitle",
+      "source": "Card.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SectionTitleRoot"
+    },
+    {
+      "name": "Collapse",
+      "source": "Collapse.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CollapseRoot"
+    },
+    {
+      "name": "CollapseItem",
+      "source": "Collapse.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CollapseItemRoot"
+    },
+    {
+      "name": "CollapseViewMore",
+      "source": "Collapse.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CollapseViewMoreRoot"
+    },
+    {
+      "name": "Cell",
+      "source": "Cell.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CellRoot"
+    },
+    {
+      "name": "CellGroup",
+      "source": "Cell.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CellGroupRoot"
+    },
+    {
+      "name": "Slider",
+      "source": "Slider.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SliderRoot"
+    },
+    {
+      "name": "Divider",
+      "source": "Divider.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "DividerRoot"
+    },
+    {
+      "name": "EmptyState",
+      "source": "EmptyState.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "EmptyStateRoot"
+    },
+    {
+      "name": "Loading",
+      "source": "Loading.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "LoadingRoot"
+    },
+    {
+      "name": "Tabs",
+      "source": "Tabs.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TabsRoot"
+    },
+    {
+      "name": "Tag",
+      "source": "Tag.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TagRoot"
+    },
+    {
+      "name": "Navbar",
+      "source": "Navbar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "NavbarRoot"
+    },
+    {
+      "name": "NavbarCapsule",
+      "source": "Navbar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "NavbarCapsuleRoot"
+    },
+    {
+      "name": "NumberStepper",
+      "source": "NumberStepper.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "InputNumber"
+      ]
+    },
+    {
+      "name": "PagedList",
+      "source": "PagedList.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PagedListRoot"
+    },
+    {
+      "name": "Radio",
+      "source": "Radio.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RadioRoot"
+    },
+    {
+      "name": "RadioGroup",
+      "source": "Radio.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RadioGroupRoot"
+    },
+    {
+      "name": "SyncedInput",
+      "source": "SyncedInput.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "Input"
+      ]
+    },
+    {
+      "name": "SyncedTextarea",
+      "source": "SyncedTextarea.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "Textarea"
+      ]
+    },
+    {
+      "name": "FormFieldRow",
+      "source": "FormFieldRow.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "FormItem"
+      ]
+    },
+    {
+      "name": "FormInputRow",
+      "source": "FormFieldRow.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "FormItem",
+        "Input"
+      ]
+    },
+    {
+      "name": "FormNumberRow",
+      "source": "FormFieldRow.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "FormItem",
+        "InputNumber"
+      ]
+    },
+    {
+      "name": "FormRadioRow",
+      "source": "FormFieldRow.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "FormItem",
+        "RadioGroup",
+        "Radio"
+      ]
+    },
+    {
+      "name": "FormSelectRow",
+      "source": "FormFieldRow.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "FormItem",
+        "Picker"
+      ]
+    },
+    {
+      "name": "FormTextareaRow",
+      "source": "FormFieldRow.tsx",
+      "status": "removed",
+      "primitiveEntry": null,
+      "replacement": [
+        "FormItem",
+        "Textarea"
+      ]
+    },
+    {
+      "name": "RootPortal",
+      "source": "RootPortal.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RootPortalRoot"
+    },
+    {
+      "name": "RootPortalHost",
+      "source": "RootPortal.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RootPortalHostRoot"
+    },
+    {
+      "name": "Fab",
+      "source": "Fab.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "FabRoot"
+    },
+    {
+      "name": "Pagination",
+      "source": "Pagination.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PaginationRoot"
+    },
+    {
+      "name": "Tabbar",
+      "source": "Tabbar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TabbarRoot"
+    },
+    {
+      "name": "Segmented",
+      "source": "Segmented.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SegmentedRoot"
+    },
+    {
+      "name": "Sidebar",
+      "source": "Sidebar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SidebarRoot"
+    },
+    {
+      "name": "IndexBar",
+      "source": "IndexBar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "IndexBarRoot"
+    },
+    {
+      "name": "IndexAnchor",
+      "source": "IndexBar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "IndexAnchorRoot"
+    },
+    {
+      "name": "Backtop",
+      "source": "Backtop.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "BacktopRoot"
+    },
+    {
+      "name": "Gap",
+      "source": "Gap.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "GapRoot"
+    },
+    {
+      "name": "Badge",
+      "source": "Badge.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "BadgeRoot"
+    },
+    {
+      "name": "Avatar",
+      "source": "Avatar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "AvatarRoot"
+    },
+    {
+      "name": "AvatarGroup",
+      "source": "Avatar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "AvatarGroupRoot"
+    },
+    {
+      "name": "Loadmore",
+      "source": "Loadmore.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "LoadmoreRoot"
+    },
+    {
+      "name": "Overlay",
+      "source": "Overlay.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "OverlayRoot"
+    },
+    {
+      "name": "Popup",
+      "source": "Popup.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PopupRoot"
+    },
+    {
+      "name": "ActionSheet",
+      "source": "ActionSheet.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ActionSheetRoot"
+    },
+    {
+      "name": "Dialog",
+      "source": "Dialog.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "DialogRoot"
+    },
+    {
+      "name": "Switch",
+      "source": "Switch.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SwitchRoot"
+    },
+    {
+      "name": "Rate",
+      "source": "Rate.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RateRoot"
+    },
+    {
+      "name": "SortButton",
+      "source": "SortButton.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SortButtonRoot"
+    },
+    {
+      "name": "DropMenu",
+      "source": "DropMenu.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "DropMenuRoot"
+    },
+    {
+      "name": "DropMenuItem",
+      "source": "DropMenu.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "DropMenuItemRoot"
+    },
+    {
+      "name": "Tooltip",
+      "source": "Tooltip.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TooltipRoot"
+    },
+    {
+      "name": "Toast",
+      "source": "Toast.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ToastRoot"
+    },
+    {
+      "name": "Popover",
+      "source": "Popover.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PopoverRoot"
+    },
+    {
+      "name": "FloatingPanel",
+      "source": "FloatingPanel.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "FloatingPanelRoot"
+    },
+    {
+      "name": "SwipeAction",
+      "source": "SwipeAction.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SwipeActionRoot"
+    },
+    {
+      "name": "Tour",
+      "source": "Tour.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TourRoot"
+    },
+    {
+      "name": "Input",
+      "source": "Input.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TextFieldRoot"
+    },
+    {
+      "name": "Textarea",
+      "source": "Textarea.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TextFieldRoot"
+    },
+    {
+      "name": "InputNumber",
+      "source": "InputNumber.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "InputNumberRoot"
+    },
+    {
+      "name": "Search",
+      "source": "Search.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SearchRoot"
+    },
+    {
+      "name": "Form",
+      "source": "Form.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "FormRoot"
+    },
+    {
+      "name": "FormItem",
+      "source": "Form.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "FormItemRoot"
+    },
+    {
+      "name": "Checkbox",
+      "source": "Checkbox.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CheckboxRoot"
+    },
+    {
+      "name": "CheckboxGroup",
+      "source": "Checkbox.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CheckboxGroupRoot"
+    },
+    {
+      "name": "Picker",
+      "source": "Picker.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PickerRoot"
+    },
+    {
+      "name": "PickerView",
+      "source": "PickerView.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PickerViewRoot"
+    },
+    {
+      "name": "SelectPicker",
+      "source": "SelectPicker.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SelectPickerRoot"
+    },
+    {
+      "name": "DatetimePicker",
+      "source": "DatetimePicker.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "DatetimePickerRoot"
+    },
+    {
+      "name": "DatetimePickerView",
+      "source": "DatetimePickerView.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "DatetimePickerViewRoot"
+    },
+    {
+      "name": "Calendar",
+      "source": "Calendar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CalendarRoot"
+    },
+    {
+      "name": "CalendarView",
+      "source": "CalendarView.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CalendarViewRoot"
+    },
+    {
+      "name": "Cascader",
+      "source": "Cascader.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CascaderRoot"
+    },
+    {
+      "name": "Upload",
+      "source": "Upload.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "UploadRoot"
+    },
+    {
+      "name": "SlideVerify",
+      "source": "SlideVerify.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SlideVerifyRoot"
+    },
+    {
+      "name": "Keyboard",
+      "source": "Keyboard.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "KeyboardRoot"
+    },
+    {
+      "name": "PasswordInput",
+      "source": "PasswordInput.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "PasswordInputRoot"
+    },
+    {
+      "name": "ConfigProvider",
+      "source": "ConfigProvider.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ConfigRoot"
+    },
+    {
+      "name": "Progress",
+      "source": "Progress.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ProgressRoot"
+    },
+    {
+      "name": "Circle",
+      "source": "Circle.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CircleRoot"
+    },
+    {
+      "name": "Notify",
+      "source": "Notify.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "NotifyRoot"
+    },
+    {
+      "name": "Signature",
+      "source": "Signature.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SignatureRoot"
+    },
+    {
+      "name": "Grid",
+      "source": "Grid.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "GridRoot"
+    },
+    {
+      "name": "GridItem",
+      "source": "Grid.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "GridItemRoot"
+    },
+    {
+      "name": "CountDown",
+      "source": "CountDown.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CountDownRoot"
+    },
+    {
+      "name": "CountTo",
+      "source": "CountTo.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CountToRoot"
+    },
+    {
+      "name": "Img",
+      "source": "Img.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ImgRoot"
+    },
+    {
+      "name": "Empty",
+      "source": "Empty.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "EmptyRoot"
+    },
+    {
+      "name": "NoticeBar",
+      "source": "NoticeBar.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "NoticeBarRoot"
+    },
+    {
+      "name": "Skeleton",
+      "source": "Skeleton.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SkeletonRoot"
+    },
+    {
+      "name": "Steps",
+      "source": "Steps.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "StepsRoot"
+    },
+    {
+      "name": "Step",
+      "source": "Steps.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "StepRoot"
+    },
+    {
+      "name": "Sticky",
+      "source": "Sticky.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "StickyRoot"
+    },
+    {
+      "name": "StickyBox",
+      "source": "Sticky.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "StickyBoxRoot"
+    },
+    {
+      "name": "Curtain",
+      "source": "Curtain.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "CurtainRoot"
+    },
+    {
+      "name": "Watermark",
+      "source": "Watermark.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "WatermarkRoot"
+    },
+    {
+      "name": "Swiper",
+      "source": "Swiper.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SwiperRoot"
+    },
+    {
+      "name": "ImagePreview",
+      "source": "ImagePreview.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ImagePreviewRoot"
+    },
+    {
+      "name": "SwiperNav",
+      "source": "SwiperNav.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "SwiperNavRoot"
+    },
+    {
+      "name": "Table",
+      "source": "Table.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "TableRoot"
+    },
+    {
+      "name": "BarCode",
+      "source": "BarCode.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "BarCodeRoot"
+    },
+    {
+      "name": "QrCode",
+      "source": "QrCode.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "QrCodeRoot"
+    },
+    {
+      "name": "RichText",
+      "source": "RichText.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "RichTextRoot"
+    },
+    {
+      "name": "VideoPreview",
+      "source": "VideoPreview.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "VideoPreviewRoot"
+    },
+    {
+      "name": "ImgCropper",
+      "source": "ImgCropper.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "ImgCropperRoot"
+    },
+    {
+      "name": "MapView",
+      "source": "MapView.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "MapViewRoot"
+    },
+    {
+      "name": "Video",
+      "source": "Video.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "VideoRoot"
+    }
+  ],
+  "verification": "源码分层完成；以自动化检查和设备验收记录分别确认，implemented 不代表已发布或真机通过。"
+}

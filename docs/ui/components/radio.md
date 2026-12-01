@@ -4,6 +4,7 @@
 
 ```tsx
 import { Radio, RadioGroup } from '@daisu-ui/ui';
+import { RadioRoot, RadioGroupRoot, RadioGroupFrame } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -92,15 +93,65 @@ const [value, setValue] = useState<string | null>('one');
 | value | 当前值；传入后由调用方更新 | `T \| null` | — |
 | defaultValue | 非受控模式的初始值 | `T \| null` | — |
 | allowUncheck | 是否允许取消当前选项 | `boolean` | — |
-| options | 选项配置 | `RadioOption[]` | — |
 
 泛型约束：`T extends ChoiceValue = ChoiceValue`。
+
+### RadioRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| type | 类型 | `ChoiceType` | — |
+| checkedColor | 选中颜色 | `string` | — |
+| uncheckedColor | 未选中颜色 | `string` | — |
+| disabled | 是否禁用 | `boolean \| null` | — |
+| readonly | 是否只读 | `boolean \| null` | — |
+| placement | 浮层相对触发元素的位置 | `'left' \| 'right'` | — |
+| direction | 布局或展开方向 | `'horizontal' \| 'vertical'` | — |
+| size | 尺寸 | `'large'` | — |
+| maxWidth | 最大宽度 | `string` | — |
+| labelClassName | 选项文字类名 | `string` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| children | 自定义内容 | `ReactNode` | — |
+| value | 当前值；传入后由调用方更新 | `ChoiceValue` | 必填 |
+
+### RadioGroupRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| type | 类型 | `ChoiceType` | — |
+| checkedColor | 选中颜色 | `string` | — |
+| uncheckedColor | 未选中颜色 | `string` | — |
+| disabled | 是否禁用 | `boolean \| null` | — |
+| readonly | 是否只读 | `boolean \| null` | — |
+| placement | 浮层相对触发元素的位置 | `'left' \| 'right'` | — |
+| direction | 布局或展开方向 | `'horizontal' \| 'vertical'` | — |
+| size | 尺寸 | `'large'` | — |
+| maxWidth | 最大宽度 | `string` | — |
+| labelClassName | 选项文字类名 | `string` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| children | 自定义内容 | `ReactNode` | — |
+| value | 当前值；传入后由调用方更新 | `T \| null` | — |
+| defaultValue | 非受控模式的初始值 | `T \| null` | — |
+| allowUncheck | 是否允许取消当前选项 | `boolean` | — |
+
+泛型约束：`T extends ChoiceValue = ChoiceValue`。
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| RadioGroupFrame | ViewPartProps |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | RadioGroup.onChange | 值发生变化时触发 | (value: T \| null) => void |
+| RadioGroupRoot.onChange | 值发生变化时触发 | (value: T \| null) => void |
 
 ## 内容插槽
 
@@ -110,6 +161,12 @@ const [value, setValue] = useState<string | null>('one');
 | Radio.children | 自定义内容 | ReactNode |
 | RadioGroup.renderIcon | 自定义图标 | (state: { isChecked: boolean }) => ReactNode |
 | RadioGroup.children | 自定义内容 | ReactNode |
+| RadioRoot.renderIcon | 自定义图标 | (state: { isChecked: boolean }) => ReactNode |
+| RadioRoot.children | 自定义内容 | ReactNode |
+| RadioRoot.render | 自定义区域内容 | (state: RadioRootState) => ReactNode |
+| RadioGroupRoot.renderIcon | 自定义图标 | (state: { isChecked: boolean }) => ReactNode |
+| RadioGroupRoot.children | 自定义内容 | ReactNode |
+| RadioGroupRoot.render | 自定义区域内容 | (state: RadioGroupRootState<T>) => ReactNode |
 
 ## 数据类型
 
@@ -118,11 +175,10 @@ export type ChoiceType = 'circle' | 'square' | 'dot' | 'button';
 
 export type ChoiceValue = string | number | boolean;
 
-export type RadioOption = {
-  label: string;
-  value: string;
-  disabled?: boolean;
-};
+export type RadioRootState = NonNullable<ReturnType<typeof useRadioController>>;
+
+export type RadioGroupRootState<T extends ChoiceValue = ChoiceValue> =
+  ReturnType<typeof useRadioGroupController<T>>;
 ```
 
 ## 主题定制
@@ -139,4 +195,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Radio 组件源码](./sources/radio/Radio.tsx.txt) · [RadioGroup 组件源码](./sources/radio/Radio.tsx.txt) · [示例源码](./sources/radio/demo.tsx.txt) · [文档源码](./sources/radio/docs.md.txt)
+[Radio 组件源码](./sources/radio/Radio.tsx.txt) · [RadioGroup 组件源码](./sources/radio/Radio.tsx.txt) · [RadioRoot 组件源码](./sources/radio/Radio.tsx.txt) · [RadioGroupRoot 组件源码](./sources/radio/Radio.tsx.txt) · [RadioGroupFrame 组件源码](./sources/radio/Radio.tsx.txt) · [示例源码](./sources/radio/demo.tsx.txt) · [文档源码](./sources/radio/docs.md.txt)

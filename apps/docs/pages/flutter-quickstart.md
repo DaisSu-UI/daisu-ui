@@ -32,6 +32,20 @@ flutter run --dart-define=LYNX_MANIFEST_URL=https://your-domain.example/ui/manif
 
 模板保留 lynx_view 1.13.4 的真实 Dart API 作为核对基线，搭配 4.0 目标 Bundle。模板不包含账号、Token、原生 SDK 或 Bundle。Android 配置网络权限；开发 HTTP 例外只用于调试，线上使用 HTTPS。iOS 真机也应使用可访问的 HTTPS 地址。
 
+## 折叠屏与系统字号
+
+模板使用 `LayoutBuilder` 获取 LynxView 实际可用宽高，使用 `MediaQuery` 获取当前应用窗口尺寸和系统 `TextScaler`。这两组尺寸不同，例如 AppBar 下的 LynxView 高度小于窗口高度。折叠、展开、旋转和系统字号变化都只更新环境数据，不重新下载 Bundle 或重建控制器，保留当前路由和输入草稿。
+
+首屏通过 `initData` 传入 `screenWidth`、`screenHeight`、`viewportWidth`、`viewportHeight`、`fontScale` 和 `fontSizes`。运行时布局完成后通过 `controller.sendEvent('daisu.environment.changed', snapshot)` 同步；`environmentBridge: 'flutter'` 启用 Bundle 就绪握手，补发下载和加载期间发生的环境变化。模板合并同一帧的更新并跳过未变化的数据。
+
+页面根部使用 `ConfigProvider`，默认自动跟随宿主字号。嵌套 Provider 和 RootPortal 继承当前环境；`fontScale={1}` 固定局部设计字号，移除此属性恢复继承。`useConfigProvider().environment` 可读取当前页面可用尺寸。默认字体、行高和主要文字控件高度一起调整；业务自定义固定尺寸、复杂表格和特殊排版仍应验证大字号下的换行与截断。条码、二维码和水印等编码/绘图输出保持自身尺寸协议。
+
+Flutter 的 `TextScaler` 在 Android 14+ 可能是非线性缩放，模板传递 1–128px 的实际字号映射，不能仅使用旧 `textScaleFactor` 统一相乘。`fontScale` 是 14px 的参考比例，用于行高和控件空间；范围外自定义字号使用该参考比例。不要同时开启原生引擎字体缩放再应用前端字号映射，以免重复缩放。
+
+原生宿主也可通过 GlobalProps 提供相同字段，支持 reactive 和 event 两种渲染模式；组件库显式订阅变化。当前 Flutter 插件已通过原生布局同步 viewport，适用于本库的 `%`、`vw`、`vh` 和 Flex 布局；它没有更新 screen metrics 的 Dart API，业务自定义 `rpx` 时仍需按 [官方折叠屏指南](https://lynxjs.org/zh/guide/inclusion/foldable-devices.html) 补原生 screen metrics 更新，不能仅发送事件替代引擎尺寸更新。
+
+Demo 和 quickstart 的 Lynx 4.0 配置启用 `enableCSSRule: true`，允许按视口宽度使用媒体查询。原生折叠屏、Android/iOS 系统大字号和键盘共存场景需要各自真机验证，浏览器窗口模拟不代替这些结果。
+
 ## 构建并发布 Bundle
 
 先运行 [浏览器完整接入](./web-quickstart.md) 的最小工程，取得 dist/app.lynx.bundle。将它上传到版本化资源目录，生成以下 Manifest；哈希必须来自上传的同一份文件：

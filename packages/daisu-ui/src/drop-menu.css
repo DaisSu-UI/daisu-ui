@@ -1,7 +1,7 @@
 .ui-drop-menu { position: relative; height: 48px; min-width: 0; display: flex; flex-direction: row; background-color: var(--cso-ui-surface); }
 .ui-drop-menu-item { flex: 1; min-width: 0; padding: 12px; display: flex; flex-direction: row; justify-content: center; align-items: center; }
 .ui-drop-menu-title { min-width: 0; max-width: 100%; display: flex; flex-direction: row; align-items: center; }
-.ui-drop-menu-title-text { min-width: 0; flex-shrink: 1; font-size: 16px; line-height: 24px; color: var(--cso-ui-text); }
+.ui-drop-menu-title-text { min-width: 0; flex-shrink: 1; font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); color: var(--cso-ui-text); }
 .ui-drop-menu-arrow { margin-left: 4px; flex-shrink: 0; transition-property: transform; transition-timing-function: ease; }
 .ui-drop-menu-item-open .ui-drop-menu-title-text { color: var(--cso-ui-primary); }
 .ui-drop-menu-item-disabled { opacity: .4; }
@@ -14,8 +14,8 @@
 .ui-drop-menu-options { width: 100%; display: flex; flex-direction: column; }
 .ui-drop-menu-option { min-height: 48px; padding: 12px; display: flex; flex-direction: row; justify-content: space-between; align-items: center; }
 .ui-drop-menu-option-copy { min-width: 0; flex: 1; display: flex; flex-direction: row; align-items: center; }
-.ui-drop-menu-option-label { min-width: 0; flex-shrink: 1; color: var(--cso-ui-text); font-size: 16px; line-height: 24px; }
-.ui-drop-menu-option-tip { min-width: 0; flex-shrink: 1; margin-left: 8px; color: var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); font-size: 14px; line-height: 20px; }
+.ui-drop-menu-option-label { min-width: 0; flex-shrink: 1; color: var(--cso-ui-text); font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); }
+.ui-drop-menu-option-tip { min-width: 0; flex-shrink: 1; margin-left: 8px; color: var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); }
 .ui-drop-menu-option-selected .ui-drop-menu-option-label, .ui-drop-menu-option-selected .ui-drop-menu-option-tip { color: var(--cso-ui-primary); }
 
 

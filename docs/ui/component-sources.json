@@ -14,6 +14,22 @@
       {
         "name": "Icon",
         "path": "packages/daisu-ui/src/Icon.tsx"
+      },
+      {
+        "name": "IconRoot",
+        "path": "packages/daisu-ui/src/primitives/Icon.tsx"
+      },
+      {
+        "name": "IconFrame",
+        "path": "packages/daisu-ui/src/primitives/Icon.tsx"
+      },
+      {
+        "name": "IconSvg",
+        "path": "packages/daisu-ui/src/primitives/Icon.tsx"
+      },
+      {
+        "name": "IconSvgImage",
+        "path": "packages/daisu-ui/src/primitives/Icon.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/icon.tsx",
@@ -24,6 +40,10 @@
       {
         "name": "Text",
         "path": "packages/daisu-ui/src/Text.tsx"
+      },
+      {
+        "name": "TextRoot",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/text.tsx",
@@ -38,6 +58,22 @@
       {
         "name": "Col",
         "path": "packages/daisu-ui/src/Layout.tsx"
+      },
+      {
+        "name": "RowRoot",
+        "path": "packages/daisu-ui/src/primitives/Layout.tsx"
+      },
+      {
+        "name": "ColRoot",
+        "path": "packages/daisu-ui/src/primitives/Layout.tsx"
+      },
+      {
+        "name": "RowFrame",
+        "path": "packages/daisu-ui/src/primitives/Layout.tsx"
+      },
+      {
+        "name": "ColFrame",
+        "path": "packages/daisu-ui/src/primitives/Layout.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/layout.tsx",
@@ -48,6 +84,34 @@
       {
         "name": "Card",
         "path": "packages/daisu-ui/src/Card.tsx"
+      },
+      {
+        "name": "CardRoot",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "CardHeader",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "CardTitle",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "CardDescription",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "CardContent",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "CardFooter",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "CardSeparator",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/card.tsx",
@@ -62,6 +126,98 @@
       {
         "name": "CellGroup",
         "path": "packages/daisu-ui/src/Cell.tsx"
+      },
+      {
+        "name": "CellRoot",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupRoot",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellFrame",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellBorder",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellWrapper",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellMain",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellIcon",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellCopy",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellTitleRow",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellRequired",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellTitle",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellDescription",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellRight",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellValueWrap",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellValue",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellArrow",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellArrowMark",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupFrame",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupTitle",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupHeading",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupValue",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupTitleLine",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
+      },
+      {
+        "name": "CellGroupBody",
+        "path": "packages/daisu-ui/src/primitives/Cell.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/cell.tsx",
@@ -72,6 +228,22 @@
       {
         "name": "Divider",
         "path": "packages/daisu-ui/src/Divider.tsx"
+      },
+      {
+        "name": "DividerRoot",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "DividerLine",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "DividerContent",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "DividerLabel",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/divider.tsx",
@@ -82,6 +254,30 @@
       {
         "name": "Fab",
         "path": "packages/daisu-ui/src/Fab.tsx"
+      },
+      {
+        "name": "FabRoot",
+        "path": "packages/daisu-ui/src/primitives/Fab.tsx"
+      },
+      {
+        "name": "FabViewport",
+        "path": "packages/daisu-ui/src/primitives/Fab.tsx"
+      },
+      {
+        "name": "FabFrame",
+        "path": "packages/daisu-ui/src/primitives/Fab.tsx"
+      },
+      {
+        "name": "FabTrigger",
+        "path": "packages/daisu-ui/src/primitives/Fab.tsx"
+      },
+      {
+        "name": "FabTriggerMeasure",
+        "path": "packages/daisu-ui/src/primitives/Fab.tsx"
+      },
+      {
+        "name": "FabActionContent",
+        "path": "packages/daisu-ui/src/primitives/Fab.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/fab.tsx",
@@ -102,6 +298,18 @@
       {
         "name": "Resize",
         "path": "packages/daisu-ui/src/Resize.tsx"
+      },
+      {
+        "name": "ResizeRoot",
+        "path": "packages/daisu-ui/src/primitives/Resize.tsx"
+      },
+      {
+        "name": "ResizeFrame",
+        "path": "packages/daisu-ui/src/primitives/Resize.tsx"
+      },
+      {
+        "name": "ResizeContainer",
+        "path": "packages/daisu-ui/src/primitives/Resize.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/resize.tsx",
@@ -116,6 +324,18 @@
       {
         "name": "useLocale",
         "path": "packages/daisu-ui/src/useLocale.ts"
+      },
+      {
+        "name": "useUiEnvironment",
+        "path": "packages/daisu-ui/src/useUiEnvironment.ts"
+      },
+      {
+        "name": "ConfigRoot",
+        "path": "packages/daisu-ui/src/primitives/Config.tsx"
+      },
+      {
+        "name": "ConfigFrame",
+        "path": "packages/daisu-ui/src/primitives/Config.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/config-provider.tsx",
@@ -130,6 +350,22 @@
       {
         "name": "RootPortalHost",
         "path": "packages/daisu-ui/src/RootPortal.tsx"
+      },
+      {
+        "name": "RootPortalHostRoot",
+        "path": "packages/daisu-ui/src/primitives/RootPortal.tsx"
+      },
+      {
+        "name": "RootPortalRoot",
+        "path": "packages/daisu-ui/src/primitives/RootPortal.tsx"
+      },
+      {
+        "name": "PortalTargetPart",
+        "path": "packages/daisu-ui/src/primitives/RootPortal.tsx"
+      },
+      {
+        "name": "PortalScope",
+        "path": "packages/daisu-ui/src/primitives/RootPortal.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/root-portal.tsx",
@@ -202,6 +438,66 @@
       {
         "name": "NavbarCapsule",
         "path": "packages/daisu-ui/src/Navbar.tsx"
+      },
+      {
+        "name": "NavbarRoot",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarCapsuleRoot",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarPlaceholder",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarFrame",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarContent",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarTitle",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarTitleText",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarCapsuleSlot",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarAction",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarBackCircle",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarRightButton",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarRightButtonLabel",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarCapsuleFrame",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarCapsuleButton",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
+      },
+      {
+        "name": "NavbarCapsuleDivider",
+        "path": "packages/daisu-ui/src/primitives/Navbar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/navigation.tsx",
@@ -212,6 +508,30 @@
       {
         "name": "Tabbar",
         "path": "packages/daisu-ui/src/Tabbar.tsx"
+      },
+      {
+        "name": "TabbarRoot",
+        "path": "packages/daisu-ui/src/primitives/Tabbar.tsx"
+      },
+      {
+        "name": "TabbarFrame",
+        "path": "packages/daisu-ui/src/primitives/Tabbar.tsx"
+      },
+      {
+        "name": "TabbarItemPart",
+        "path": "packages/daisu-ui/src/primitives/Tabbar.tsx"
+      },
+      {
+        "name": "TabbarItemBody",
+        "path": "packages/daisu-ui/src/primitives/Tabbar.tsx"
+      },
+      {
+        "name": "TabbarItemTitle",
+        "path": "packages/daisu-ui/src/primitives/Tabbar.tsx"
+      },
+      {
+        "name": "TabbarPlaceholder",
+        "path": "packages/daisu-ui/src/primitives/Tabbar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/tabbar.tsx",
@@ -222,6 +542,70 @@
       {
         "name": "Tabs",
         "path": "packages/daisu-ui/src/Tabs.tsx"
+      },
+      {
+        "name": "TabsRoot",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsStandard",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsStandardHeader",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsNavScroll",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsNavTrack",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsNavItem",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsNavLabel",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsLine",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsMapToggle",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsMapTitle",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsMapItems",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsMapItem",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsContent",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsPanels",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsPane",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
+      },
+      {
+        "name": "TabsMapMask",
+        "path": "packages/daisu-ui/src/primitives/Tabs.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/tabs.tsx",
@@ -232,6 +616,34 @@
       {
         "name": "Segmented",
         "path": "packages/daisu-ui/src/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedRoot",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedFrame",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedTrack",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedSlider",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedItem",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedLabel",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
+      },
+      {
+        "name": "SegmentedOutlineBorder",
+        "path": "packages/daisu-ui/src/primitives/Segmented.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/segmented.tsx",
@@ -242,6 +654,30 @@
       {
         "name": "Sidebar",
         "path": "packages/daisu-ui/src/Sidebar.tsx"
+      },
+      {
+        "name": "SidebarRoot",
+        "path": "packages/daisu-ui/src/primitives/Sidebar.tsx"
+      },
+      {
+        "name": "SidebarFrame",
+        "path": "packages/daisu-ui/src/primitives/Sidebar.tsx"
+      },
+      {
+        "name": "SidebarItemPart",
+        "path": "packages/daisu-ui/src/primitives/Sidebar.tsx"
+      },
+      {
+        "name": "SidebarIndicator",
+        "path": "packages/daisu-ui/src/primitives/Sidebar.tsx"
+      },
+      {
+        "name": "SidebarIcon",
+        "path": "packages/daisu-ui/src/primitives/Sidebar.tsx"
+      },
+      {
+        "name": "SidebarLabel",
+        "path": "packages/daisu-ui/src/primitives/Sidebar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/sidebar.tsx",
@@ -256,6 +692,38 @@
       {
         "name": "IndexAnchor",
         "path": "packages/daisu-ui/src/IndexBar.tsx"
+      },
+      {
+        "name": "IndexAnchorRoot",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexAnchorFrame",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexBarFrame",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexBarSticky",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexBarCurrent",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexBarRail",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexBarIndex",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
+      },
+      {
+        "name": "IndexBarRoot",
+        "path": "packages/daisu-ui/src/primitives/IndexBar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/index-bar.tsx",
@@ -266,6 +734,42 @@
       {
         "name": "Pagination",
         "path": "packages/daisu-ui/src/Pagination.tsx"
+      },
+      {
+        "name": "PaginationRoot",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationFrame",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationContent",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationArrow",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationSize",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationCurrent",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationSeparator",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationTotal",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
+      },
+      {
+        "name": "PaginationMessage",
+        "path": "packages/daisu-ui/src/primitives/Pagination.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/pagination.tsx",
@@ -276,6 +780,26 @@
       {
         "name": "Backtop",
         "path": "packages/daisu-ui/src/Backtop.tsx"
+      },
+      {
+        "name": "BacktopRoot",
+        "path": "packages/daisu-ui/src/primitives/Backtop.tsx"
+      },
+      {
+        "name": "BacktopPosition",
+        "path": "packages/daisu-ui/src/primitives/Backtop.tsx"
+      },
+      {
+        "name": "BacktopFrame",
+        "path": "packages/daisu-ui/src/primitives/Backtop.tsx"
+      },
+      {
+        "name": "BacktopContent",
+        "path": "packages/daisu-ui/src/primitives/Backtop.tsx"
+      },
+      {
+        "name": "BacktopText",
+        "path": "packages/daisu-ui/src/primitives/Backtop.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/backtop.tsx",
@@ -286,6 +810,34 @@
       {
         "name": "Tour",
         "path": "packages/daisu-ui/src/Tour.tsx"
+      },
+      {
+        "name": "TourRoot",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
+      },
+      {
+        "name": "TourViewport",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
+      },
+      {
+        "name": "TourBlocker",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
+      },
+      {
+        "name": "TourHighlight",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
+      },
+      {
+        "name": "TourPopover",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
+      },
+      {
+        "name": "TourInfo",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
+      },
+      {
+        "name": "TourButtons",
+        "path": "packages/daisu-ui/src/primitives/Tour.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/tour.tsx",
@@ -304,6 +856,34 @@
       {
         "name": "zodAdapter",
         "path": "packages/daisu-ui/src/formModel.ts"
+      },
+      {
+        "name": "FormRoot",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
+      },
+      {
+        "name": "FormItemRoot",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
+      },
+      {
+        "name": "FormFrame",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
+      },
+      {
+        "name": "FormItemFrame",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
+      },
+      {
+        "name": "FormItemContent",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
+      },
+      {
+        "name": "FormItemPlaceholder",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
+      },
+      {
+        "name": "FormItemError",
+        "path": "packages/daisu-ui/src/primitives/Form.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/form.tsx",
@@ -314,6 +894,34 @@
       {
         "name": "Rate",
         "path": "packages/daisu-ui/src/Rate.tsx"
+      },
+      {
+        "name": "RateRoot",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
+      },
+      {
+        "name": "RateFrame",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
+      },
+      {
+        "name": "RateItem",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
+      },
+      {
+        "name": "RateEmpty",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
+      },
+      {
+        "name": "RateGlyph",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
+      },
+      {
+        "name": "RateFill",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
+      },
+      {
+        "name": "RateHit",
+        "path": "packages/daisu-ui/src/primitives/Rate.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/rate.tsx",
@@ -334,6 +942,58 @@
       {
         "name": "Input",
         "path": "packages/daisu-ui/src/Input.tsx"
+      },
+      {
+        "name": "TextFieldRoot",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldFrame",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldBody",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldPrefix",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldEditor",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldTextarea",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldInput",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldMirror",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldMirrorLine",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldClear",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldEye",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldSuffix",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
+      },
+      {
+        "name": "TextFieldCount",
+        "path": "packages/daisu-ui/src/primitives/TextField.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/input.tsx",
@@ -354,6 +1014,34 @@
       {
         "name": "InputNumber",
         "path": "packages/daisu-ui/src/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberRoot",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberAction",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberHorizontal",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberVertical",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberDivider",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberFrame",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
+      },
+      {
+        "name": "InputNumberInner",
+        "path": "packages/daisu-ui/src/primitives/InputNumber.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/input-number.tsx",
@@ -364,6 +1052,62 @@
       {
         "name": "Search",
         "path": "packages/daisu-ui/src/Search.tsx"
+      },
+      {
+        "name": "SearchRoot",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchGlyph",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchFrame",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchBlock",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchOutline",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchPrefix",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchField",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchEditArea",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchCover",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchPlaceholder",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchClear",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchInputSuffix",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchSuffix",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
+      },
+      {
+        "name": "SearchCancel",
+        "path": "packages/daisu-ui/src/primitives/Search.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/search.tsx",
@@ -378,6 +1122,18 @@
       {
         "name": "CheckboxGroup",
         "path": "packages/daisu-ui/src/Checkbox.tsx"
+      },
+      {
+        "name": "CheckboxRoot",
+        "path": "packages/daisu-ui/src/primitives/Checkbox.tsx"
+      },
+      {
+        "name": "CheckboxGroupRoot",
+        "path": "packages/daisu-ui/src/primitives/Checkbox.tsx"
+      },
+      {
+        "name": "CheckboxGroupFrame",
+        "path": "packages/daisu-ui/src/primitives/Checkbox.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/checkbox.tsx",
@@ -392,6 +1148,18 @@
       {
         "name": "RadioGroup",
         "path": "packages/daisu-ui/src/Radio.tsx"
+      },
+      {
+        "name": "RadioRoot",
+        "path": "packages/daisu-ui/src/primitives/Radio.tsx"
+      },
+      {
+        "name": "RadioGroupRoot",
+        "path": "packages/daisu-ui/src/primitives/Radio.tsx"
+      },
+      {
+        "name": "RadioGroupFrame",
+        "path": "packages/daisu-ui/src/primitives/Radio.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/radio.tsx",
@@ -402,6 +1170,58 @@
       {
         "name": "Slider",
         "path": "packages/daisu-ui/src/Slider.tsx"
+      },
+      {
+        "name": "SliderRoot",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderFrame",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderExtreme",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderRail",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderTrack",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderFill",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderMark",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderMarkLabel",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderThumb",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderTooltip",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderTooltipArrow",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderHandle",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
+      },
+      {
+        "name": "SliderGrip",
+        "path": "packages/daisu-ui/src/primitives/Slider.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/slider.tsx",
@@ -412,6 +1232,46 @@
       {
         "name": "Keyboard",
         "path": "packages/daisu-ui/src/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardRoot",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardKeyWrap",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardKeyPart",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardFrame",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardHeader",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardTitle",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardClose",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardBody",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardKeys",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
+      },
+      {
+        "name": "KeyboardSidebar",
+        "path": "packages/daisu-ui/src/primitives/Keyboard.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/keyboard.tsx",
@@ -422,6 +1282,38 @@
       {
         "name": "PasswordInput",
         "path": "packages/daisu-ui/src/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputRoot",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputFrame",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputSecurity",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputItem",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputCursor",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputDot",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputValue",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
+      },
+      {
+        "name": "PasswordInputInfo",
+        "path": "packages/daisu-ui/src/primitives/PasswordInput.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/password-input.tsx",
@@ -432,6 +1324,26 @@
       {
         "name": "Picker",
         "path": "packages/daisu-ui/src/Picker.tsx"
+      },
+      {
+        "name": "PickerRoot",
+        "path": "packages/daisu-ui/src/primitives/Picker.tsx"
+      },
+      {
+        "name": "PickerToolbar",
+        "path": "packages/daisu-ui/src/primitives/Picker.tsx"
+      },
+      {
+        "name": "PickerCancel",
+        "path": "packages/daisu-ui/src/primitives/Picker.tsx"
+      },
+      {
+        "name": "PickerTitle",
+        "path": "packages/daisu-ui/src/primitives/Picker.tsx"
+      },
+      {
+        "name": "PickerConfirm",
+        "path": "packages/daisu-ui/src/primitives/Picker.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/picker.tsx",
@@ -442,6 +1354,38 @@
       {
         "name": "PickerView",
         "path": "packages/daisu-ui/src/PickerView.tsx"
+      },
+      {
+        "name": "PickerViewRoot",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerColumn",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerOptionPart",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerViewFrame",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerIndicator",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerColumnsPart",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerFade",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
+      },
+      {
+        "name": "PickerViewLoading",
+        "path": "packages/daisu-ui/src/primitives/PickerView.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/picker-view.tsx",
@@ -452,6 +1396,42 @@
       {
         "name": "SelectPicker",
         "path": "packages/daisu-ui/src/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerRoot",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerLabel",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerTextActive",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerContent",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerScroll",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "PickerEmpty",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerLoading",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerFooter",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
+      },
+      {
+        "name": "SelectPickerFooterLine",
+        "path": "packages/daisu-ui/src/primitives/SelectPicker.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/select-picker.tsx",
@@ -462,6 +1442,42 @@
       {
         "name": "Cascader",
         "path": "packages/daisu-ui/src/Cascader.tsx"
+      },
+      {
+        "name": "CascaderRoot",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderConfirm",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderContent",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderScroll",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderOptionPart",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderOptionContent",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderOptionLabel",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderTip",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
+      },
+      {
+        "name": "CascaderLoading",
+        "path": "packages/daisu-ui/src/primitives/Cascader.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/cascader.tsx",
@@ -472,6 +1488,10 @@
       {
         "name": "DatetimePickerView",
         "path": "packages/daisu-ui/src/DatetimePickerView.tsx"
+      },
+      {
+        "name": "DatetimePickerViewRoot",
+        "path": "packages/daisu-ui/src/primitives/DatetimePickerView.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/datetime-picker-view.tsx",
@@ -482,6 +1502,42 @@
       {
         "name": "DatetimePicker",
         "path": "packages/daisu-ui/src/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerRoot",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerToolbar",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerCancel",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerTitle",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerConfirm",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerRange",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerRangeItem",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerRangeLine",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
+      },
+      {
+        "name": "DatetimePickerRangeSeparator",
+        "path": "packages/daisu-ui/src/primitives/DatetimePicker.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/datetime-picker.tsx",
@@ -492,6 +1548,46 @@
       {
         "name": "Calendar",
         "path": "packages/daisu-ui/src/Calendar.tsx"
+      },
+      {
+        "name": "CalendarRoot",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarShortcuts",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarRange",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarRangeItem",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarRangeEllipsis",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarRangeLine",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarRangeSeparator",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarConfirm",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarConfirmLine",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
+      },
+      {
+        "name": "CalendarConfirmButton",
+        "path": "packages/daisu-ui/src/primitives/Calendar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/calendar.tsx",
@@ -502,6 +1598,58 @@
       {
         "name": "CalendarView",
         "path": "packages/daisu-ui/src/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarViewRoot",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarControl",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarViewFrame",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarControls",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarControlSide",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarWeekdays",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarPanelTitle",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarScrollViewport",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarScroll",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarScrollContent",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarTime",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarTimeLabel",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
+      },
+      {
+        "name": "CalendarTimePicker",
+        "path": "packages/daisu-ui/src/primitives/CalendarView.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/calendar-view.tsx",
@@ -512,6 +1660,46 @@
       {
         "name": "Upload",
         "path": "packages/daisu-ui/src/Upload.tsx"
+      },
+      {
+        "name": "UploadRoot",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadFrame",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadPreview",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadPicture",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadImage",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadBorder",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadStatus",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadRemove",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadEvokeSlot",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
+      },
+      {
+        "name": "UploadCount",
+        "path": "packages/daisu-ui/src/primitives/Upload.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/upload.tsx",
@@ -522,6 +1710,10 @@
       {
         "name": "ImgCropper",
         "path": "packages/daisu-ui/src/ImgCropper.tsx"
+      },
+      {
+        "name": "ImgCropperRoot",
+        "path": "packages/daisu-ui/src/primitives/ImgCropper.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/img-cropper.tsx",
@@ -532,6 +1724,26 @@
       {
         "name": "Signature",
         "path": "packages/daisu-ui/src/Signature.tsx"
+      },
+      {
+        "name": "SignatureRoot",
+        "path": "packages/daisu-ui/src/primitives/Signature.tsx"
+      },
+      {
+        "name": "SignatureFrame",
+        "path": "packages/daisu-ui/src/primitives/Signature.tsx"
+      },
+      {
+        "name": "SignatureContent",
+        "path": "packages/daisu-ui/src/primitives/Signature.tsx"
+      },
+      {
+        "name": "SignatureBoard",
+        "path": "packages/daisu-ui/src/primitives/Signature.tsx"
+      },
+      {
+        "name": "SignatureFooterPart",
+        "path": "packages/daisu-ui/src/primitives/Signature.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/signature.tsx",
@@ -542,6 +1754,30 @@
       {
         "name": "SlideVerify",
         "path": "packages/daisu-ui/src/SlideVerify.tsx"
+      },
+      {
+        "name": "SlideVerifyRoot",
+        "path": "packages/daisu-ui/src/primitives/SlideVerify.tsx"
+      },
+      {
+        "name": "SlideVerifyFrame",
+        "path": "packages/daisu-ui/src/primitives/SlideVerify.tsx"
+      },
+      {
+        "name": "SlideVerifyCopy",
+        "path": "packages/daisu-ui/src/primitives/SlideVerify.tsx"
+      },
+      {
+        "name": "SlideVerifyTrack",
+        "path": "packages/daisu-ui/src/primitives/SlideVerify.tsx"
+      },
+      {
+        "name": "SlideVerifySuccessCopy",
+        "path": "packages/daisu-ui/src/primitives/SlideVerify.tsx"
+      },
+      {
+        "name": "SlideVerifyButton",
+        "path": "packages/daisu-ui/src/primitives/SlideVerify.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/slide-verify.tsx",
@@ -552,6 +1788,34 @@
       {
         "name": "NoticeBar",
         "path": "packages/daisu-ui/src/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarRoot",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarFrame",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarPrefix",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarSuffix",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarLabel",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarViewport",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
+      },
+      {
+        "name": "NoticeBarContent",
+        "path": "packages/daisu-ui/src/primitives/NoticeBar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/notice-bar.tsx",
@@ -562,6 +1826,26 @@
       {
         "name": "SwipeAction",
         "path": "packages/daisu-ui/src/SwipeAction.tsx"
+      },
+      {
+        "name": "SwipeActionRoot",
+        "path": "packages/daisu-ui/src/primitives/SwipeAction.tsx"
+      },
+      {
+        "name": "SwipeActionFrame",
+        "path": "packages/daisu-ui/src/primitives/SwipeAction.tsx"
+      },
+      {
+        "name": "SwipeTrack",
+        "path": "packages/daisu-ui/src/primitives/SwipeAction.tsx"
+      },
+      {
+        "name": "SwipeSide",
+        "path": "packages/daisu-ui/src/primitives/SwipeAction.tsx"
+      },
+      {
+        "name": "SwipeBody",
+        "path": "packages/daisu-ui/src/primitives/SwipeAction.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/swipe-action.tsx",
@@ -572,6 +1856,34 @@
       {
         "name": "FloatingPanel",
         "path": "packages/daisu-ui/src/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelRoot",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelViewport",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelFrame",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelHeader",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelBar",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelScroll",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
+      },
+      {
+        "name": "FloatingPanelContent",
+        "path": "packages/daisu-ui/src/primitives/FloatingPanel.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/floating-panel.tsx",
@@ -582,6 +1894,34 @@
       {
         "name": "Popover",
         "path": "packages/daisu-ui/src/Popover.tsx"
+      },
+      {
+        "name": "PopoverRoot",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
+      },
+      {
+        "name": "PopoverMenu",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
+      },
+      {
+        "name": "PopoverMenuItemPart",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
+      },
+      {
+        "name": "PopoverMenuLine",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
+      },
+      {
+        "name": "PopoverMenuIcon",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
+      },
+      {
+        "name": "PopoverMenuText",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
+      },
+      {
+        "name": "PopoverText",
+        "path": "packages/daisu-ui/src/primitives/Popover.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/popover.tsx",
@@ -592,6 +1932,22 @@
       {
         "name": "Toast",
         "path": "packages/daisu-ui/src/Toast.tsx"
+      },
+      {
+        "name": "ToastRoot",
+        "path": "packages/daisu-ui/src/primitives/Toast.tsx"
+      },
+      {
+        "name": "ToastPositionPart",
+        "path": "packages/daisu-ui/src/primitives/Toast.tsx"
+      },
+      {
+        "name": "ToastIcon",
+        "path": "packages/daisu-ui/src/primitives/Toast.tsx"
+      },
+      {
+        "name": "ToastMsg",
+        "path": "packages/daisu-ui/src/primitives/Toast.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/toast.tsx",
@@ -602,6 +1958,14 @@
       {
         "name": "Tooltip",
         "path": "packages/daisu-ui/src/Tooltip.tsx"
+      },
+      {
+        "name": "TooltipRoot",
+        "path": "packages/daisu-ui/src/primitives/Tooltip.tsx"
+      },
+      {
+        "name": "TooltipText",
+        "path": "packages/daisu-ui/src/primitives/Tooltip.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/tooltip.tsx",
@@ -616,6 +1980,66 @@
       {
         "name": "DropMenuItem",
         "path": "packages/daisu-ui/src/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuItemRoot",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuRoot",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuFrame",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuLayer",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuScroll",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuContent",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuOptions",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuOptionPart",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuOptionCopy",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuOptionLabel",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuOptionTip",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuItemFrame",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuTitle",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuTitleText",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
+      },
+      {
+        "name": "DropMenuArrow",
+        "path": "packages/daisu-ui/src/primitives/DropMenu.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/drop-menu.tsx",
@@ -626,6 +2050,42 @@
       {
         "name": "Dialog",
         "path": "packages/daisu-ui/src/Dialog.tsx"
+      },
+      {
+        "name": "DialogAction",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogContainer",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogBody",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogHeading",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogTitle",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogMessage",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogActions",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogInputFrame",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogError",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/dialog.tsx",
@@ -636,6 +2096,70 @@
       {
         "name": "ActionSheet",
         "path": "packages/daisu-ui/src/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetRoot",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetHeader",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetTitle",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanels",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanelRow",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanelPart",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanelIcon",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanelImage",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanelTitle",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetActionPart",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetLine",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetName",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetDescription",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetCancelWrap",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetCancel",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
+      },
+      {
+        "name": "ActionSheetPanelScroll",
+        "path": "packages/daisu-ui/src/primitives/ActionSheet.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/action-sheet.tsx",
@@ -656,6 +2180,14 @@
       {
         "name": "Overlay",
         "path": "packages/daisu-ui/src/Overlay.tsx"
+      },
+      {
+        "name": "OverlayRoot",
+        "path": "packages/daisu-ui/src/primitives/Overlay.tsx"
+      },
+      {
+        "name": "OverlayContent",
+        "path": "packages/daisu-ui/src/primitives/Overlay.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/overlay.tsx",
@@ -666,6 +2198,22 @@
       {
         "name": "CountTo",
         "path": "packages/daisu-ui/src/CountTo.tsx"
+      },
+      {
+        "name": "CountToRoot",
+        "path": "packages/daisu-ui/src/primitives/CountTo.tsx"
+      },
+      {
+        "name": "CountToAffix",
+        "path": "packages/daisu-ui/src/primitives/CountTo.tsx"
+      },
+      {
+        "name": "CountToFrame",
+        "path": "packages/daisu-ui/src/primitives/CountTo.tsx"
+      },
+      {
+        "name": "CountToValue",
+        "path": "packages/daisu-ui/src/primitives/CountTo.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/count-to.tsx",
@@ -676,6 +2224,18 @@
       {
         "name": "CountDown",
         "path": "packages/daisu-ui/src/CountDown.tsx"
+      },
+      {
+        "name": "CountDownRoot",
+        "path": "packages/daisu-ui/src/primitives/CountDown.tsx"
+      },
+      {
+        "name": "CountDownFrame",
+        "path": "packages/daisu-ui/src/primitives/CountDown.tsx"
+      },
+      {
+        "name": "CountDownText",
+        "path": "packages/daisu-ui/src/primitives/CountDown.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/count-down.tsx",
@@ -686,6 +2246,38 @@
       {
         "name": "Notify",
         "path": "packages/daisu-ui/src/Notify.tsx"
+      },
+      {
+        "name": "NotifyRoot",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyAnchor",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyBody",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyMeasure",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyPrefix",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyContent",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyMessage",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
+      },
+      {
+        "name": "NotifyClose",
+        "path": "packages/daisu-ui/src/primitives/Notify.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/notify.tsx",
@@ -696,6 +2288,26 @@
       {
         "name": "Circle",
         "path": "packages/daisu-ui/src/Circle.tsx"
+      },
+      {
+        "name": "CircleRoot",
+        "path": "packages/daisu-ui/src/primitives/Circle.tsx"
+      },
+      {
+        "name": "CircleFrame",
+        "path": "packages/daisu-ui/src/primitives/Circle.tsx"
+      },
+      {
+        "name": "CircleSvg",
+        "path": "packages/daisu-ui/src/primitives/Circle.tsx"
+      },
+      {
+        "name": "CircleContent",
+        "path": "packages/daisu-ui/src/primitives/Circle.tsx"
+      },
+      {
+        "name": "CircleText",
+        "path": "packages/daisu-ui/src/primitives/Circle.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/circle.tsx",
@@ -706,6 +2318,30 @@
       {
         "name": "Progress",
         "path": "packages/daisu-ui/src/Progress.tsx"
+      },
+      {
+        "name": "ProgressRoot",
+        "path": "packages/daisu-ui/src/primitives/Progress.tsx"
+      },
+      {
+        "name": "ProgressIcon",
+        "path": "packages/daisu-ui/src/primitives/Progress.tsx"
+      },
+      {
+        "name": "ProgressLabel",
+        "path": "packages/daisu-ui/src/primitives/Progress.tsx"
+      },
+      {
+        "name": "ProgressFrame",
+        "path": "packages/daisu-ui/src/primitives/Progress.tsx"
+      },
+      {
+        "name": "ProgressTrack",
+        "path": "packages/daisu-ui/src/primitives/Progress.tsx"
+      },
+      {
+        "name": "ProgressFill",
+        "path": "packages/daisu-ui/src/primitives/Progress.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/progress.tsx",
@@ -716,6 +2352,54 @@
       {
         "name": "Loading",
         "path": "packages/daisu-ui/src/Loading.tsx"
+      },
+      {
+        "name": "LoadingRoot",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingFrame",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingSpinner",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingCircle",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingInner",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingSpoke",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingSpokeTip",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingDot",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingWaveBar",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingWaveInner",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingLabel",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
+      },
+      {
+        "name": "LoadingLabelView",
+        "path": "packages/daisu-ui/src/primitives/Loading.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/loading.tsx",
@@ -726,6 +2410,26 @@
       {
         "name": "Empty",
         "path": "packages/daisu-ui/src/Empty.tsx"
+      },
+      {
+        "name": "EmptyRoot",
+        "path": "packages/daisu-ui/src/primitives/Empty.tsx"
+      },
+      {
+        "name": "EmptyFrame",
+        "path": "packages/daisu-ui/src/primitives/Empty.tsx"
+      },
+      {
+        "name": "EmptyIcon",
+        "path": "packages/daisu-ui/src/primitives/Empty.tsx"
+      },
+      {
+        "name": "EmptyTip",
+        "path": "packages/daisu-ui/src/primitives/Empty.tsx"
+      },
+      {
+        "name": "EmptyTipView",
+        "path": "packages/daisu-ui/src/primitives/Empty.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/display.tsx",
@@ -736,6 +2440,62 @@
       {
         "name": "RichText",
         "path": "packages/daisu-ui/src/RichText.tsx"
+      },
+      {
+        "name": "RichTextRoot",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextImageAlt",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextMissingImage",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextLine",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextTable",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextCell",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextMedia",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextHr",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextList",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextLi",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextMarker",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextLiContent",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextBlock",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
+      },
+      {
+        "name": "RichTextFrame",
+        "path": "packages/daisu-ui/src/primitives/RichText.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/rich-text.tsx",
@@ -746,6 +2506,26 @@
       {
         "name": "QrCode",
         "path": "packages/daisu-ui/src/QrCode.tsx"
+      },
+      {
+        "name": "QrCodeRoot",
+        "path": "packages/daisu-ui/src/primitives/QrCode.tsx"
+      },
+      {
+        "name": "QrCodeFrame",
+        "path": "packages/daisu-ui/src/primitives/QrCode.tsx"
+      },
+      {
+        "name": "QrCodeSurface",
+        "path": "packages/daisu-ui/src/primitives/QrCode.tsx"
+      },
+      {
+        "name": "QrCodeSurfaceSvg",
+        "path": "packages/daisu-ui/src/primitives/QrCode.tsx"
+      },
+      {
+        "name": "QrCodeLogo",
+        "path": "packages/daisu-ui/src/primitives/QrCode.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/qr-code.tsx",
@@ -756,6 +2536,26 @@
       {
         "name": "BarCode",
         "path": "packages/daisu-ui/src/BarCode.tsx"
+      },
+      {
+        "name": "BarCodeRoot",
+        "path": "packages/daisu-ui/src/primitives/BarCode.tsx"
+      },
+      {
+        "name": "BarCodeFrame",
+        "path": "packages/daisu-ui/src/primitives/BarCode.tsx"
+      },
+      {
+        "name": "BarCodeSvg",
+        "path": "packages/daisu-ui/src/primitives/BarCode.tsx"
+      },
+      {
+        "name": "BarCodeLabel",
+        "path": "packages/daisu-ui/src/primitives/BarCode.tsx"
+      },
+      {
+        "name": "BarCodeMeasure",
+        "path": "packages/daisu-ui/src/primitives/BarCode.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/bar-code.tsx",
@@ -766,6 +2566,62 @@
       {
         "name": "Table",
         "path": "packages/daisu-ui/src/Table.tsx"
+      },
+      {
+        "name": "TableRoot",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableValue",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableBorders",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableHeaderCell",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableLastRow",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableContent",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableHeader",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableFixed",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableFrame",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableMeasures",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableMeasure",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableHorizontal",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableVertical",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
+      },
+      {
+        "name": "TableBody",
+        "path": "packages/daisu-ui/src/primitives/Table.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/table.tsx",
@@ -776,16 +2632,100 @@
       {
         "name": "ImagePreview",
         "path": "packages/daisu-ui/src/ImagePreview.tsx"
+      },
+      {
+        "name": "ImagePreviewRoot",
+        "path": "packages/daisu-ui/src/primitives/ImagePreview.tsx"
+      },
+      {
+        "name": "ImagePreviewItem",
+        "path": "packages/daisu-ui/src/primitives/ImagePreview.tsx"
+      },
+      {
+        "name": "ImagePreviewCustomIndicator",
+        "path": "packages/daisu-ui/src/primitives/ImagePreview.tsx"
+      },
+      {
+        "name": "ImagePreviewIndex",
+        "path": "packages/daisu-ui/src/primitives/ImagePreview.tsx"
+      },
+      {
+        "name": "ImagePreviewCustomClose",
+        "path": "packages/daisu-ui/src/primitives/ImagePreview.tsx"
+      },
+      {
+        "name": "ImagePreviewContent",
+        "path": "packages/daisu-ui/src/primitives/ImagePreview.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/image-preview.tsx",
     "doc": "docs/ui/components/image-preview.md"
+  },
+  "map": {
+    "components": [
+      {
+        "name": "MapView",
+        "path": "packages/daisu-ui/src/MapView.tsx"
+      },
+      {
+        "name": "MapViewRoot",
+        "path": "packages/daisu-ui/src/primitives/MapView.tsx"
+      },
+      {
+        "name": "MapViewSurface",
+        "path": "packages/daisu-ui/src/primitives/MapView.tsx"
+      },
+      {
+        "name": "MapViewFrame",
+        "path": "packages/daisu-ui/src/primitives/MapView.tsx"
+      },
+      {
+        "name": "MapViewFallback",
+        "path": "packages/daisu-ui/src/primitives/MapView.tsx"
+      }
+    ],
+    "demo": "apps/demo/src/features/ui-demo/examples/map.tsx",
+    "doc": "docs/ui/components/map.md"
+  },
+  "video": {
+    "components": [
+      {
+        "name": "Video",
+        "path": "packages/daisu-ui/src/Video.tsx"
+      },
+      {
+        "name": "VideoRoot",
+        "path": "packages/daisu-ui/src/primitives/Video.tsx"
+      },
+      {
+        "name": "VideoSurface",
+        "path": "packages/daisu-ui/src/primitives/Video.tsx"
+      },
+      {
+        "name": "VideoFrame",
+        "path": "packages/daisu-ui/src/primitives/Video.tsx"
+      },
+      {
+        "name": "VideoFallback",
+        "path": "packages/daisu-ui/src/primitives/Video.tsx"
+      }
+    ],
+    "demo": "apps/demo/src/features/ui-demo/examples/video.tsx",
+    "doc": "docs/ui/components/video.md"
   },
   "video-preview": {
     "components": [
       {
         "name": "VideoPreview",
         "path": "packages/daisu-ui/src/VideoPreview.tsx"
+      },
+      {
+        "name": "VideoPreviewRoot",
+        "path": "packages/daisu-ui/src/primitives/VideoPreview.tsx"
+      },
+      {
+        "name": "VideoPreviewStage",
+        "path": "packages/daisu-ui/src/primitives/VideoPreview.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/video-preview.tsx",
@@ -800,6 +2740,62 @@
       {
         "name": "SwiperNav",
         "path": "packages/daisu-ui/src/SwiperNav.tsx"
+      },
+      {
+        "name": "SwiperIndicator",
+        "path": "packages/daisu-ui/src/primitives/SwiperNav.tsx"
+      },
+      {
+        "name": "SwiperNavRoot",
+        "path": "packages/daisu-ui/src/primitives/SwiperNav.tsx"
+      },
+      {
+        "name": "SwiperFraction",
+        "path": "packages/daisu-ui/src/primitives/SwiperNav.tsx"
+      },
+      {
+        "name": "SwiperDot",
+        "path": "packages/daisu-ui/src/primitives/SwiperNav.tsx"
+      },
+      {
+        "name": "SwiperControl",
+        "path": "packages/daisu-ui/src/primitives/SwiperNav.tsx"
+      },
+      {
+        "name": "SwiperRoot",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperCardViewportPart",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperCardContent",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperClip",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperNative",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperTitle",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperItemPart",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperFrame",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
+      },
+      {
+        "name": "SwiperMeasure",
+        "path": "packages/daisu-ui/src/primitives/Swiper.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/swiper.tsx",
@@ -810,6 +2806,34 @@
       {
         "name": "Watermark",
         "path": "packages/daisu-ui/src/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkRoot",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkFrame",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkTile",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkMark",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkImage",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkImageImage",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
+      },
+      {
+        "name": "WatermarkText",
+        "path": "packages/daisu-ui/src/primitives/Watermark.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/watermark.tsx",
@@ -820,6 +2844,18 @@
       {
         "name": "Curtain",
         "path": "packages/daisu-ui/src/Curtain.tsx"
+      },
+      {
+        "name": "CurtainRoot",
+        "path": "packages/daisu-ui/src/primitives/Curtain.tsx"
+      },
+      {
+        "name": "CurtainContent",
+        "path": "packages/daisu-ui/src/primitives/Curtain.tsx"
+      },
+      {
+        "name": "CurtainImage",
+        "path": "packages/daisu-ui/src/primitives/Curtain.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/curtain.tsx",
@@ -834,6 +2870,42 @@
       {
         "name": "StickyBox",
         "path": "packages/daisu-ui/src/Sticky.tsx"
+      },
+      {
+        "name": "StickyBoxRoot",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyRoot",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyFrame",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickySentinel",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyContainer",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyContent",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyContentMeasure",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyBoxFrame",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
+      },
+      {
+        "name": "StickyBoxMeasure",
+        "path": "packages/daisu-ui/src/primitives/Sticky.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/sticky.tsx",
@@ -848,6 +2920,50 @@
       {
         "name": "Step",
         "path": "packages/daisu-ui/src/Steps.tsx"
+      },
+      {
+        "name": "StepsRoot",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepsFrame",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepFrame",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepHeader",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepLine",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepIndicator",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepDot",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepCircle",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepNumber",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepContent",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
+      },
+      {
+        "name": "StepRoot",
+        "path": "packages/daisu-ui/src/primitives/Steps.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/steps.tsx",
@@ -858,6 +2974,30 @@
       {
         "name": "Skeleton",
         "path": "packages/daisu-ui/src/Skeleton.tsx"
+      },
+      {
+        "name": "SkeletonRoot",
+        "path": "packages/daisu-ui/src/primitives/Skeleton.tsx"
+      },
+      {
+        "name": "SkeletonFrame",
+        "path": "packages/daisu-ui/src/primitives/Skeleton.tsx"
+      },
+      {
+        "name": "SkeletonContent",
+        "path": "packages/daisu-ui/src/primitives/Skeleton.tsx"
+      },
+      {
+        "name": "SkeletonRowPart",
+        "path": "packages/daisu-ui/src/primitives/Skeleton.tsx"
+      },
+      {
+        "name": "SkeletonCol",
+        "path": "packages/daisu-ui/src/primitives/Skeleton.tsx"
+      },
+      {
+        "name": "SkeletonShimmer",
+        "path": "packages/daisu-ui/src/primitives/Skeleton.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/skeleton.tsx",
@@ -868,6 +3008,22 @@
       {
         "name": "Img",
         "path": "packages/daisu-ui/src/Img.tsx"
+      },
+      {
+        "name": "ImgRoot",
+        "path": "packages/daisu-ui/src/primitives/Img.tsx"
+      },
+      {
+        "name": "ImgFrame",
+        "path": "packages/daisu-ui/src/primitives/Img.tsx"
+      },
+      {
+        "name": "ImgImage",
+        "path": "packages/daisu-ui/src/primitives/Img.tsx"
+      },
+      {
+        "name": "ImgPlaceholder",
+        "path": "packages/daisu-ui/src/primitives/Img.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/img.tsx",
@@ -882,6 +3038,46 @@
       {
         "name": "GridItem",
         "path": "packages/daisu-ui/src/Grid.tsx"
+      },
+      {
+        "name": "GridRoot",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridItemRoot",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridFrame",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridItemFrame",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridItemContent",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridItemIcon",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridItemText",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridItemLabel",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridLineTop",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
+      },
+      {
+        "name": "GridLineRight",
+        "path": "packages/daisu-ui/src/primitives/Grid.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/grid.tsx",
@@ -892,6 +3088,34 @@
       {
         "name": "SortButton",
         "path": "packages/daisu-ui/src/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonRoot",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonArrow",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonCaret",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonFrame",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonTitle",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonArrows",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
+      },
+      {
+        "name": "SortButtonIndicator",
+        "path": "packages/daisu-ui/src/primitives/SortButton.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/sort-button.tsx",
@@ -906,6 +3130,66 @@
       {
         "name": "CollapseViewMore",
         "path": "packages/daisu-ui/src/Collapse.tsx"
+      },
+      {
+        "name": "CollapseRoot",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseItemRoot",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseViewMoreRoot",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseItemFrame",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseHeader",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseIcon",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseIconView",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseTitle",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseChevron",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseRegion",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseBody",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseFrame",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseViewMoreFrame",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseViewMoreText",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
+      },
+      {
+        "name": "CollapseViewMoreAction",
+        "path": "packages/daisu-ui/src/primitives/Collapse.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/collapse.tsx",
@@ -920,6 +3204,34 @@
       {
         "name": "AvatarGroup",
         "path": "packages/daisu-ui/src/Avatar.tsx"
+      },
+      {
+        "name": "AvatarGroupRoot",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
+      },
+      {
+        "name": "AvatarImagePart",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
+      },
+      {
+        "name": "AvatarText",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
+      },
+      {
+        "name": "AvatarIcon",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
+      },
+      {
+        "name": "AvatarFrame",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
+      },
+      {
+        "name": "AvatarGroupFrame",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
+      },
+      {
+        "name": "AvatarRoot",
+        "path": "packages/daisu-ui/src/primitives/Avatar.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/avatar.tsx",
@@ -930,6 +3242,22 @@
       {
         "name": "Badge",
         "path": "packages/daisu-ui/src/Badge.tsx"
+      },
+      {
+        "name": "BadgeRoot",
+        "path": "packages/daisu-ui/src/primitives/Badge.tsx"
+      },
+      {
+        "name": "BadgeFrame",
+        "path": "packages/daisu-ui/src/primitives/Badge.tsx"
+      },
+      {
+        "name": "BadgeContent",
+        "path": "packages/daisu-ui/src/primitives/Badge.tsx"
+      },
+      {
+        "name": "BadgeLabel",
+        "path": "packages/daisu-ui/src/primitives/Badge.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/badge.tsx",
@@ -940,6 +3268,10 @@
       {
         "name": "Gap",
         "path": "packages/daisu-ui/src/Gap.tsx"
+      },
+      {
+        "name": "GapRoot",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/gap.tsx",
@@ -950,6 +3282,22 @@
       {
         "name": "Loadmore",
         "path": "packages/daisu-ui/src/Loadmore.tsx"
+      },
+      {
+        "name": "LoadmoreRoot",
+        "path": "packages/daisu-ui/src/primitives/Loadmore.tsx"
+      },
+      {
+        "name": "LoadmoreText",
+        "path": "packages/daisu-ui/src/primitives/Loadmore.tsx"
+      },
+      {
+        "name": "LoadmoreFrame",
+        "path": "packages/daisu-ui/src/primitives/Loadmore.tsx"
+      },
+      {
+        "name": "LoadmoreRetry",
+        "path": "packages/daisu-ui/src/primitives/Loadmore.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/loadmore.tsx",
@@ -960,60 +3308,60 @@
       {
         "name": "Tag",
         "path": "packages/daisu-ui/src/Tag.tsx"
+      },
+      {
+        "name": "TagRoot",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagInput",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagGlyph",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagFrame",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagBorder",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagContent",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagLabel",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagIcon",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
+      },
+      {
+        "name": "TagClose",
+        "path": "packages/daisu-ui/src/primitives/Tag.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/tag.tsx",
     "doc": "docs/ui/components/tag.md"
-  },
-  "form-rows": {
-    "components": [
-      {
-        "name": "FormFieldRow",
-        "path": "packages/daisu-ui/src/FormFieldRow.tsx"
-      },
-      {
-        "name": "FormInputRow",
-        "path": "packages/daisu-ui/src/FormFieldRow.tsx"
-      },
-      {
-        "name": "FormNumberRow",
-        "path": "packages/daisu-ui/src/FormFieldRow.tsx"
-      },
-      {
-        "name": "FormRadioRow",
-        "path": "packages/daisu-ui/src/FormFieldRow.tsx"
-      },
-      {
-        "name": "FormSelectRow",
-        "path": "packages/daisu-ui/src/FormFieldRow.tsx"
-      },
-      {
-        "name": "FormTextareaRow",
-        "path": "packages/daisu-ui/src/FormFieldRow.tsx"
-      }
-    ],
-    "demo": null,
-    "doc": "docs/ui/components/form-rows.md"
-  },
-  "synced-input": {
-    "components": [
-      {
-        "name": "SyncedInput",
-        "path": "packages/daisu-ui/src/SyncedInput.tsx"
-      },
-      {
-        "name": "SyncedTextarea",
-        "path": "packages/daisu-ui/src/SyncedTextarea.tsx"
-      }
-    ],
-    "demo": null,
-    "doc": "docs/ui/components/synced-input.md"
   },
   "paged-list": {
     "components": [
       {
         "name": "PagedList",
         "path": "packages/daisu-ui/src/PagedList.tsx"
+      },
+      {
+        "name": "PagedListRoot",
+        "path": "packages/daisu-ui/src/primitives/PagedList.tsx"
+      },
+      {
+        "name": "DataListBody",
+        "path": "packages/daisu-ui/src/primitives/PagedList.tsx"
       }
     ],
     "demo": null,
@@ -1026,8 +3374,32 @@
         "path": "packages/daisu-ui/src/EmptyState.tsx"
       },
       {
-        "name": "NumberStepper",
-        "path": "packages/daisu-ui/src/NumberStepper.tsx"
+        "name": "EmptyStateRoot",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
+      },
+      {
+        "name": "EmptyStateFrame",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
+      },
+      {
+        "name": "EmptyMark",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
+      },
+      {
+        "name": "EmptyMarkLine",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
+      },
+      {
+        "name": "EmptyTitle",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
+      },
+      {
+        "name": "EmptyDescription",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
+      },
+      {
+        "name": "EmptyAction",
+        "path": "packages/daisu-ui/src/primitives/EmptyState.tsx"
       }
     ],
     "demo": null,
@@ -1080,9 +3452,209 @@
       {
         "name": "registerQrCodeExport",
         "path": "packages/daisu-ui/src/web/qrCodeExportElement.ts"
+      },
+      {
+        "name": "registerMapElement",
+        "path": "packages/daisu-ui/src/web/mapElement.ts"
+      },
+      {
+        "name": "registerVideoElement",
+        "path": "packages/daisu-ui/src/web/videoElement.ts"
       }
     ],
     "demo": null,
     "doc": "docs/ui/components/web-registration.md"
+  },
+  "primitives": {
+    "components": [
+      {
+        "name": "ButtonRoot",
+        "path": "packages/daisu-ui/src/primitives/Button.tsx"
+      },
+      {
+        "name": "ButtonLabel",
+        "path": "packages/daisu-ui/src/primitives/Button.tsx"
+      },
+      {
+        "name": "ButtonIcon",
+        "path": "packages/daisu-ui/src/primitives/Button.tsx"
+      },
+      {
+        "name": "ButtonLoading",
+        "path": "packages/daisu-ui/src/primitives/Button.tsx"
+      },
+      {
+        "name": "useButtonState",
+        "path": "packages/daisu-ui/src/primitives/Button.tsx"
+      },
+      {
+        "name": "SwitchRoot",
+        "path": "packages/daisu-ui/src/primitives/Switch.tsx"
+      },
+      {
+        "name": "SwitchTrack",
+        "path": "packages/daisu-ui/src/primitives/Switch.tsx"
+      },
+      {
+        "name": "SwitchThumb",
+        "path": "packages/daisu-ui/src/primitives/Switch.tsx"
+      },
+      {
+        "name": "SwitchLabel",
+        "path": "packages/daisu-ui/src/primitives/Switch.tsx"
+      },
+      {
+        "name": "useSwitchState",
+        "path": "packages/daisu-ui/src/primitives/Switch.tsx"
+      },
+      {
+        "name": "Presence",
+        "path": "packages/daisu-ui/src/primitives/Presence.tsx"
+      },
+      {
+        "name": "PopupRoot",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupBackdrop",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupContent",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupClose",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupAnchor",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupHeader",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupTitle",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "PopupBody",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "usePopupState",
+        "path": "packages/daisu-ui/src/primitives/Popup.tsx"
+      },
+      {
+        "name": "DialogRoot",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogInput",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogConfirm",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogCancel",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "DialogClose",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "useDialogState",
+        "path": "packages/daisu-ui/src/primitives/Dialog.tsx"
+      },
+      {
+        "name": "SectionTitleRoot",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "SectionTitleEyebrow",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "SectionTitleHeading",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      },
+      {
+        "name": "SectionTitleDescription",
+        "path": "packages/daisu-ui/src/primitives/structure.ts"
+      }
+    ],
+    "demo": null,
+    "doc": "docs/ui/components/primitives.md"
+  },
+  "motion": {
+    "components": [
+      {
+        "name": "animateStyles",
+        "path": "packages/daisu-ui/src/motion/animateStyles.ts"
+      },
+      {
+        "name": "usePressMotion",
+        "path": "packages/daisu-ui/src/motion/usePressMotion.ts"
+      },
+      {
+        "name": "animate",
+        "path": "packages/daisu-ui/src/motion/official.ts"
+      },
+      {
+        "name": "stagger",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "motionValue",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "spring",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "springValue",
+        "path": "packages/daisu-ui/src/motion/official.ts"
+      },
+      {
+        "name": "mix",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "progress",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "mapValue",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "clamp",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "transformValue",
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+      },
+      {
+        "name": "styleEffect",
+        "path": "packages/daisu-ui/src/motion/official.ts"
+      },
+      {
+        "name": "useMotionValueRef",
+        "path": "node_modules/@lynx-js/motion/dist/hooks/useMotionValueRef.d.ts"
+      },
+      {
+        "name": "useMotionValueRefEvent",
+        "path": "node_modules/@lynx-js/motion/dist/hooks/useMotionEvent.d.ts"
+      }
+    ],
+    "demo": null,
+    "doc": "docs/ui/components/motion.md"
   }
 }

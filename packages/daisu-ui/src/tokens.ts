@@ -1,8 +1,22 @@
-/** Semantic tokens shared by the CSO Lynx UI public surface. */
+import { configThemeTokens } from './configTheme.js';
+export { semanticTokenGroups } from './configTheme.js';
+export type { SemanticToken } from './configTheme.js';
+
+/** The same definitions drive static CSS, scoped providers and native portals. */
+export const uiThemes = { light: configThemeTokens('light'), dark: configThemeTokens('dark') };
+const light = (name: string) => uiThemes.light[`--cso-ui-${name}`]!;
 export const uiTokens = {
   color: {
-    canvas: '#f5f7fa', surface: '#ffffff', text: '#17212e', textMuted: '#697586', line: '#e6eaf0',
-    primary: '#f86100', success: '#1f9d67', info: '#236fd4', warning: '#b86b00', danger: '#d63b47',
+    canvas: light('canvas'),
+    surface: light('surface'),
+    text: light('text'),
+    textMuted: light('text-muted'),
+    line: light('line'),
+    primary: light('primary'),
+    success: light('success'),
+    info: light('info'),
+    warning: light('warning'),
+    danger: light('danger'),
   },
   radius: { small: 6, medium: 8, large: 12 },
   spacing: { xs: 4, small: 8, medium: 12, large: 16, xl: 24 },

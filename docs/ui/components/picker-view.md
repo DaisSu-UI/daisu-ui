@@ -4,6 +4,7 @@
 
 ```tsx
 import { PickerView } from '@daisu-ui/ui';
+import { PickerViewRoot, PickerColumn, PickerOptionPart, PickerViewFrame, PickerIndicator, PickerColumnsPart, PickerFade, PickerViewLoading } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -43,6 +44,8 @@ import { PickerView } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### PickerView
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | valueKey | 选项值字段名 | `string` | — |
@@ -59,13 +62,54 @@ import { PickerView } from '@daisu-ui/ui';
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### PickerViewRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| valueKey | 选项值字段名 | `string` | — |
+| labelKey | 显示文案字段名 | `string` | — |
+| childrenKey | 子节点字段名 | `string` | — |
+| value | 当前值；传入后由调用方更新 | `readonly PickerValue[]` | — |
+| columns | 列或选项配置 | `PickerColumns` | 必填 |
+| cascade | 是否联动后续选项列 | `boolean` | `false` |
+| itemHeight | 数据项高度 | `number` | `44` |
+| visibleItemCount | 滚轮可见行数 | `number` | `6` |
+| immediateChange | 输入时是否立即触发变化 | `boolean` | `false` |
+| disabled | 是否禁用 | `boolean` | — |
+| loading | 加载状态或自定义加载内容 | `boolean` | `false` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| PickerColumn | ScrollPartProps |
+| PickerOptionPart | ViewPartProps |
+| PickerViewFrame | ViewPartProps |
+| PickerIndicator | ViewPartProps |
+| PickerColumnsPart | ViewPartProps |
+| PickerFade | ViewPartProps |
+| PickerViewLoading | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: PickerChange) => void |
-| onPickStart | 对应操作发生时触发 | () => void |
-| onPickEnd | 对应操作发生时触发 | () => void |
+| PickerView.onChange | 值发生变化时触发 | (event: PickerChange) => void |
+| PickerView.onPickStart | 对应操作发生时触发 | () => void |
+| PickerView.onPickEnd | 对应操作发生时触发 | () => void |
+| PickerViewRoot.onChange | 值发生变化时触发 | (event: PickerChange) => void |
+| PickerViewRoot.onPickStart | 对应操作发生时触发 | () => void |
+| PickerViewRoot.onPickEnd | 对应操作发生时触发 | () => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| PickerViewRoot.render | 自定义区域内容 | (state: PickerViewRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -101,6 +145,10 @@ export type PickerChange = {
   selectedIndexes: number[];
   columnIndex: number;
 };
+
+export type PickerViewRootState = NonNullable<
+  ReturnType<typeof usePickerViewController>
+>;
 ```
 
 ## 主题定制
@@ -117,4 +165,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[PickerView 组件源码](./sources/picker-view/PickerView.tsx.txt) · [示例源码](./sources/picker-view/demo.tsx.txt) · [文档源码](./sources/picker-view/docs.md.txt)
+[PickerView 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerViewRoot 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerColumn 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerOptionPart 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerViewFrame 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerIndicator 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerColumnsPart 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerFade 组件源码](./sources/picker-view/PickerView.tsx.txt) · [PickerViewLoading 组件源码](./sources/picker-view/PickerView.tsx.txt) · [示例源码](./sources/picker-view/demo.tsx.txt) · [文档源码](./sources/picker-view/docs.md.txt)

@@ -25,7 +25,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `IndexBar` / `IndexAnchor`：listId必填且同页/保活实例唯一；sections: {index:string|number,data:readonly T[]}[]，renderItem({item,itemIndex,section,sectionIndex})、renderAnchor({section,sectionIndex})、getItemKey、sticky默认false、itemHeight默认44、anchorHeight默认36、onChange({index})、className/style。官方List固定尺寸虚拟行、按原生行索引定位、滚动联动；18px索引、56px按住提示、释放/取消隐藏，支持触屏与鼠标。固定标题与下组推挤，过滤改变分组/行数后恢复首项，空数据无索引。IndexAnchor支持index/children/className/style。任意高度行和异步高度未支持，custom内容必须与尺寸参数一致；标题渲染纯展示。完整映射及平台限制见 `docs/ui/components/index-bar.md`，示例index-bar。
 
-- `Sidebar`：items: SidebarItem[]{value,label,disabled?,icon?,renderIcon({active,disabled})?,badge?,isDot?,max?,badgeProps?,className?,style?}；value/defaultValue默认0，onChange({value,label})，值严格匹配。beforeChange(value)返回boolean/Promise，拒绝/异常取消、仅最新点击生效，value或items标识/禁用态变化及卸载取消旧请求。badgeProps支持除children外全部公共BadgeProps，覆盖简写；旧badge数字字符串仍截断，显式badgeProps.value仅截断数值；className/style。默认114px宽、52px项、相邻圆角、竖线与深色主题；自定义图标颜色用renderIcon传实际色值，不支持web iconfont。详情sidebar及sidebar-anchor/sidebar-page/sidebar-icons三个隐藏子页，官方List双向锚点/300ms切页/七类图标，初始分类二。见 `docs/ui/components/sidebar.md`。
+- `Sidebar`：items: SidebarItem[]{value,label,disabled?,icon?,renderIcon({active,disabled})?,badge?,isDot?,max?,badgeProps?,className?,style?}；value/defaultValue默认0，onChange({value,label})，值严格匹配。beforeChange(value)返回boolean/Promise，拒绝/异常取消、仅最新点击生效，value或items标识/禁用态变化及卸载取消旧请求。badgeProps支持除children外全部公共BadgeProps，覆盖简写；旧badge数字字符串仍截断，显式badgeProps.value仅截断数值；className/style。默认114px宽、52px项、相邻圆角、竖线与深色主题；自定义图标颜色用renderIcon传实际色值，不支持web iconfont。详情sidebar及sidebar-anchor/sidebar-page/sidebar-icons三个隐藏子页，官方List双向锚点/当前分类列表300ms淡入切页/七类图标，初始分类二。见 `docs/ui/components/sidebar.md`。
 
 - `Segmented`：options支持字符串/数值/SegmentedOption<T>{value,disabled?,payload?}，value/onChange(option)或defaultValue；theme(card/outline)、整体disabled、onClick(option)（先change后click）、renderLabel({option,active,disabled})、className。无效或缺省value显示首项，空列表无滑块，不在挂载时回调；值严格匹配。卡片滑块200ms cubic-bezier(.645,.045,.355,1)，百分比定位自动适应缩放/弹窗。未提供vibrateShort（宿主无协议）、updateActiveStyle（无需测量）、旧版size；五组六例及平台差异见 `docs/ui/components/segmented.md`。
 
@@ -57,7 +57,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 - `Slider`：`value` / `defaultValue` 为数字或 `[下限, 上限]`；受控时通过 `onChange` 回写值，`onChangeEnd` 在操作结束时触发。支持 `min`（默认 0）、`max`（默认 100）、`step`（默认 1）、`disabled`、`vertical`、`height`（纵向默认 248px）、`theme: default | capsule`、`showExtremes`、`showValue`、`marks`（数字数组或数值到文案的映射）、`className`、`accessibilityLabel`。范围手柄不交叉，步长从 min 开始计算；以视口clientX/clientY与轨道boundingClientRect比较，不混用命中节点的局部x/y。直接按住手柄时锁定其索引并保留按下偏移，两个范围手柄可分别拖动，管道样式不因手柄移动而左右跳动。拖动通过 Lynx 触摸事件与原生元素测量实现，支持 H5 鼠标拖动，不使用浏览器 DOM API。示例位于“录入”分类，可用 `?demo=ui&component=slider` 直达。
 - 数据展示：`Collapse`、`CollapseItem`、`CollapseViewMore`；示例入口为首页“数据展示”分类。
 - `CollapseItem` 保留内容节点，通过 `bindlayoutchange` 测量内容自然高度，以 300ms 高度过渡展开/收起；内容更新后重新测量，避免使用固定最大高度裁切内容。`icon` 支持文本或 ReactNode。
-- 表单：`FormInputRow`、`FormSelectRow`、`FormRadioRow`、`FormNumberRow`、`FormTextareaRow`、`RadioGroup`、`NumberStepper`、`Tabs`。
+- 表单：`Form`、`FormItem`、`Input`、`Textarea`、`InputNumber`、`RadioGroup`、`Tabs`。
 - 列表：`PagedList` 基于官方 `FeedList`，不得在未完成目标设备回归时替换滚动后端。
 - 展示：`EmptyState`、`StatusBadge`、`BusinessListState`、`ReadonlyField`、`ReadonlySection`、`Navbar`。
 
@@ -119,13 +119,13 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `Tour`：show/onShowChange、steps:TourStep[]{element,content纯文本,padding?,offset?,placement?}、current/defaultCurrent0/onCurrentChange/onChange({current})；masktrue/maskColor rgba(0,0,0,.55)、padding8/borderRadius4/offset20/duration300；prevText/nextText/skipText/finishText、clickMaskNextfalse/showTourButtonstrue/highlightStyle/zIndex999/rootPortalfalse/className/style。missingStrategy stop|skip|hide，onError；onPrev/onNext({prevCurrent,current,total,isElementInTop})/onFinish/onSkip({current,total})；scrollToTarget async在测量前接入实际滚动，getTargetRect适配原生作用域/NodesRef；renderContent/renderHighlight/renderPrev/renderNext/renderSkip/renderFinish接收TourRenderState含动作。ref handlePrev/handleNext/handleSkip/handleFinish/updatePosition。原生透明阴影洞和目标测量，无DOM，竞态取消与关闭去重；原生scroll控制必须显式接入，不仿造uni页面滚动。详见components/tour.md，示例/ui-demo/tour。
 
-- `Input`：value/defaultValue(string|number，0保留)/onChange(string)/onInput(TextFieldEvent保留原生selection与isComposing)，placeholder/placeholderColor/maxlength-1、type text|number|digit|password|tel|email/inputFilter、disabled/readonly/error、clearable/clearTrigger always|focus/focusWhenCleartrue、showPassword、prefixIcon/suffixIcon/onClickPrefixIcon/onClickSuffixIcon、prefix/suffix ReactNode、compact/alignRight/showWordLimit、focus/selectionStart/End、confirmType/confirmHold、avoidKeyboardtrue/cursorSpacing0/softInputModenothing/holdKeyboard/showSoftInputOnFocus、ignoreCompositionEventtrue缓冲IME、onFocus/onBlur/onConfirm/onClear/onTap/onKeyboardHeightChange、className/inputClassName/style。ref focus/blur/setSelectionRange。挂载只通过default-value初始化，外部值或受控拒绝才用原生setValue同步；maxlength=-1在原生侧转换为2147483647，不能直接交给Android负数长度过滤器；清空input/change/clear顺序；密码不重建节点；标题/必填/图标布局复用Cell（高按钮设置center），不把Form校验伪装成输入功能。H5原生part占位符颜色由宿主injectStyleRules适配，Lynx无DOM。详见components/input.md，示例/ui-demo/input。
+- `Input`：value/defaultValue(string|number，0保留)/onChange(string)/onInput(TextFieldEvent保留原生selection与isComposing)，placeholder/placeholderColor/maxlength-1、type text|number|digit|password|tel|email/inputFilter、disabled/readonly/error、clearable/clearTrigger always|focus/focusWhenCleartrue、showPassword、prefixIcon/suffixIcon/onClickPrefixIcon/onClickSuffixIcon、prefix/suffix ReactNode、compact/alignRight/showWordLimit、focus/selectionStart/End、confirmType/confirmHold、avoidKeyboardtrue/cursorSpacing0/softInputModenothing/holdKeyboard/showSoftInputOnFocus、ignoreCompositionEventtrue缓冲IME、onFocus/onBlur/onConfirm/onClear/onTap/onKeyboardHeightChange、className/inputClassName/style。ref focus/blur/setSelectionRange。挂载通过固定的value属性初始化（不随每次输入重写），外部值或受控拒绝才用原生setValue同步；maxlength=-1在原生侧转换为2147483647，不能直接交给Android负数长度过滤器；清空input/change/clear顺序；密码不重建节点；标题/必填/图标布局复用Cell（高按钮设置center），不把Form校验伪装成输入功能。H5原生part占位符颜色由宿主injectStyleRules适配，Lynx无DOM。详见components/input.md，示例/ui-demo/input。
 
 - `Textarea`：复用Input的TextFieldProps（无suffixIcon/suffix）、value/defaultValue/onChange(string)/onInput(TextFieldEvent)、disabled/readonly/error、clearable/clearTrigger/focusWhenClear、maxlength/showWordLimit、compact/prefixIcon/prefix、焦点/选择区间、原生键盘/确认及合成事件；另有height150/autoHeightfalse/minHeight20/maxHeight/maxlines和onLineChange({lineCount})。ref focus/blur/setSelectionRange。autoHeight通过相同字号宽度的原生text镜像逐段测高，支持折行/空行，无DOM或字符宽度估算；H5真实输入20→80px、清空20px验证。标题/必填用公共Cell，无Form校验伪实现；不支持uni专属键盘工具栏/fixed等，无跨平台textarea密码。详情components/textarea.md，示例/ui-demo/textarea。
 
 Input/Textarea共用TextField的受控回退保证：即使编辑草稿未变，拒绝的重复输入和清空也必须重新同步原生value；不得只依赖value/草稿变化触发同步。必填态由Cell或FormItem容器提供；示例前置星号间距4px，Textarea保持顶部对齐。
 
-- `InputNumber`：value/defaultValue(number|string)、onChange({value})，min1/max安全整数/step1/precision0、stepStrictly、allowNull、四种theme/round、单独禁用按钮或输入、withoutInput/inputWidth、beforeChange异步拦截、longPress600ms后每250ms重复、immediateChange/updateOnInit、原生inputType/avoidKeyboard；编辑器复用TextField，受控回退/IME同Input。旧NumberStepper保留字符串接口与外观，复用数值规则并补齐原生禁用和负数草稿。示例input-number，旧stepper地址兼容，详见 `docs/ui/components/input-number.md`。
+- `InputNumber`：value/defaultValue(number|string)、onChange({value})，min1/max安全整数/step1/precision0、stepStrictly、allowNull、四种theme/round、单独禁用按钮或输入、withoutInput/inputWidth、beforeChange异步拦截、longPress600ms后每250ms重复、immediateChange/updateOnInit、原生inputType/avoidKeyboard；编辑器复用TextField，受控回退/IME同Input。示例input-number，旧stepper地址兼容，详见 `docs/ui/components/input-number.md`。
 
 - `Search`：value/defaultValue(string)、onChange/onSearch/onCancel({value})，type原生六类型、variant(plain/filled/light)、placeholder/cancelTxt、hideCancel/disabled、maxlength、placeholderLeft、focus/focusWhenClear=false、placeholderColor、prefix/inputSuffix/suffix、onClear/onFocus/onBlur/onTap(仅禁用点击)，ref同Input。始终保留原生Input节点，空值居中占位与失焦150ms切换，公共Icon浅深分支每次仅显示一个；示例search复用Popover菜单。详见 `docs/ui/components/search.md`。
 
@@ -440,7 +440,7 @@ const verify = useRef<SlideVerifyRef>(null);
 
 ## 布局与禁用
 
-Form/FormItem共用 `disabled`、`border`、`center`、`size(medium/large)`、`titleWidth`（数值px/长度字符串，默认98）、`layout(horizontal/vertical)`、`valueAlign(left/center/right)`、`asteriskPosition(start/end)`、`hideAsterisk`、`ellipsis`。FormItem显式参数覆盖表单，必填以 `required` 或schema.isRequired为准。FormItem复用公共Cell，children为右侧控件；也支持title/value/placeholder/prefixIcon/icon/iconSize/label/isLink/clickable/onTap/className/style。value支持数值0。标题、描述与上下布局的字段内容使用Cell内容左边缘；上下布局的标题区域占满整行，titleWidth只约束左右布局，避免center时标题缩为窄列再水平居中；起始星号绝对定位在已有左侧内边距中，不额外缩进文字。可选、必填、隐藏星号和末尾星号的文字保持同一横向起点，标记沿用对应Cell字号与行高。旧FormFieldRow系列保留独立标记列。
+Form/FormItem共用 `disabled`、`border`、`center`、`size(medium/large)`、`titleWidth`（数值px/长度字符串，默认98）、`layout(horizontal/vertical)`、`valueAlign(left/center/right)`、`asteriskPosition(start/end)`、`hideAsterisk`、`ellipsis`。FormItem显式参数覆盖表单，必填以 `required` 或schema.isRequired为准。FormItem复用公共Cell，children为右侧控件；也支持title/value/placeholder/prefixIcon/icon/iconSize/label/isLink/clickable/onTap/className/style。value支持数值0。标题、描述与上下布局的字段内容使用Cell内容左边缘；上下布局的标题区域占满整行，titleWidth只约束左右布局，避免center时标题缩为窄列再水平居中；起始星号绝对定位在已有左侧内边距中，不额外缩进文字。可选、必填、隐藏星号和末尾星号的文字保持同一横向起点，标记沿用对应Cell字号与行高。
 
 Input/Textarea、Switch、Rate、InputNumber、Slider及本批关联控件读取字段上下文，无Form时保留原有行为。禁用FormItem拦截入口点击，单项 `disabled={false}` 可以显式恢复；这不是业务权限控制。
 
@@ -1456,7 +1456,7 @@ Demo 排版核对：状态区使用三个 small 实心按钮，正文不增加�
 
 # VideoPreview 视频预览
 
-浏览器版本，位于 `packages/daisu-ui/src/VideoPreview.tsx`；独立示例 `/ui-demo/video-preview`。默认248px播放区、全屏区域、左右关闭位置、ref及两个独立hook实例。实际播放使用 HTML5 video。
+跨端视频预览，位于 `packages/daisu-ui/src/VideoPreview.tsx`；独立示例 `/ui-demo/video-preview`。默认248px播放区、全屏区域、左右关闭位置、ref及两个独立hook实例。内部复用 Video：默认 mode=auto，通过 SystemInfo.platform（Web 运行时为 web）与 initData.nativeElements 选择浏览器或已注册的原生后端，不需要业务页面重复判断平台。
 
 浏览器宿主入口先注册：
 
@@ -1468,13 +1468,14 @@ registerDaisuWebComponents(); // 挂载 lynx-view 之前执行，不能放入 Ly
 ```tsx
 const preview = useVideoPreview();
 <Button label="预览" onTap={() => preview.previewVideo({ url: 'https://example.com/video.mp4', poster: 'https://example.com/poster.jpg', title: '视频' })} />
-<VideoPreview {...preview.props} mediaMode="browser" rootPortal />
+<VideoPreview {...preview.props} rootPortal />
 ```
 
 | 参数 | 默认 | 说明 |
 | --- | --- | --- |
-| mediaMode | none | browser 开启已经注册的浏览器播放器；Flutter暂无后端 |
-| url / poster / title | 无 | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 |
+| mode | auto | 自动选择平台；native/browser/none 可显式覆盖。原生需注册 daisu-video 并声明 initData.nativeElements |
+| mediaMode | 无 | 兼容旧调用的 browser/none 别名；显式 mode 优先 |
+| url / poster / title | 无 | 视频、封面与标题；原生支持HTTP(S)，浏览器另支持相对资源；不执行脚本/data/file地址 |
 | show / onShowChange | 非受控 | 可选受控显示；hook提供同一组合 |
 | fullScreen | false | 播放区域填满预览层；默认区域高度248px；HTML5控件仍可进入浏览器原生全屏 |
 | closePosition | right-top | left-top / right-top，40px圆形按钮，距顶部与侧边16px |
@@ -1485,13 +1486,13 @@ const preview = useVideoPreview();
 | duration | 300 | 公共Overlay淡入淡出毫秒数 |
 | className / style | 无 | 根层样式 |
 
-Ref：`open(VideoPreviewOptions):boolean`、`close()`；open按当前调用替换旧参数，无效地址或无浏览器后端返回false。`VideoPreviewOptions` 含 url/poster/title/fullScreen/closePosition/zIndex/onOpen/onClose；此次传入的配置高于组件默认配置。受控模式中调用open/close通过onShowChange通知调用方。
+Ref：`open(VideoPreviewOptions):boolean`、`close()`；open按当前调用替换旧参数，无效地址或当前平台缺少视频能力返回false。`VideoPreviewOptions` 含 url/poster/title/fullScreen/closePosition/zIndex/onOpen/onClose；此次传入的配置高于组件默认配置。受控模式中调用open/close通过onShowChange通知调用方。
 
 `useVideoPreview(defaults?)` 返回 `{props,previewVideo(video),closeVideoPreview()}`。每个hook绑定自己的VideoPreview，无需Vue的selector/注入机制；两个实例不会串用选项。调用方需要将props挂到对应组件，hook不会自行往页面插入DOM。
 
 点击关闭按钮、播放器外的遮罩或Escape关闭预览并暂停；关闭、替换及组件卸载会移除播放器、释放src及其监听。Escape退出HTML5原生全屏时先由浏览器处理。页面隐藏/pagehide自动暂停。视频不自动播放，浏览器可能要求用户点击播放器后才允许播放。
 
-主题：--cso-ui-video-preview-bg、--cso-ui-video-preview-video-height。浏览器主线程实现仅存在于daisu-ui/web；Flutter端尚未接入video元素及播放协议，不能把本页浏览器通过视为真机支持。当前不提供无效果的selector或原生临时视频文件接口。
+主题：--cso-ui-video-preview-bg、--cso-ui-video-preview-video-height。浏览器主线程实现仅存在于daisu-ui/web；Flutter端已实现 daisu-video 扩展，但完整构建及实际播放仍待设备验收，不能把本页浏览器通过视为真机支持。当前不提供无效果的selector或原生临时视频文件接口。
 
 # ImgCropper 图片裁剪
 
@@ -1535,10 +1536,8 @@ Ref：`open(src?):boolean`、`close()`、`chooseImage():boolean`、`confirm():bo
 
 ## Auxiliary public APIs
 
-- 表单行：FormFieldRow / FormInputRow / FormNumberRow / FormRadioRow / FormSelectRow / FormTextareaRow，见 components/form-rows.md；仅布局和回调，不自动绑定 Form 校验，禁用边界以文档为准。
-- 受控原生输入：SyncedInput / SyncedTextarea，见 components/synced-input.md；onInput 接收字符串，不是原生事件。
 - PagedList：见 components/paged-list.md；FeedList 原生刷新封装，数据、请求防重和完成态由调用方管理。
-- EmptyState / NumberStepper：见 components/compact-controls.md；保留的轻量封装，新页面可选标准 Empty / InputNumber。
+- EmptyState：见 components/compact-controls.md；保留的轻量封装，新页面可选标准 Empty / InputNumber。
 - usePressState、calendarValues、calendarWeekNumber、datetimeLabel、datetimePad、swiperIndex：见 components/utilities.md。
 - RouterProvider / RouteScreen 和路由 Hook、路径/历史工具：见 components/router.md。保持 Router 实例稳定，遵守 Provider 与场景作用域。
 - zodAdapter：见 components/form.md；通过 safeParseAsync 适配，不从 schema 内部自动推断必填。
@@ -1568,5 +1567,5 @@ ReactLynx Use 为 UI 包直接依赖，触摸/鼠标适配收口到内部 useDra
 内部 useFrameTask 负责约16ms合并后台渲染、更新最新回调、卸载取消；Slider 保留精确结束值，Signature 不丢采样点。Button/Cell/Grid/关闭按钮/Icon Demo 共用 usePressState，稳定事件函数并管理释放。InputNumber 仅在当前方向长按时启用全局释放监听。useDragEvents/useFrameTask 是内部实现，未新增公开 Hook API；usePressState 仍从 utils 导出。维护清单见 docs/ui/INTERACTION_STATE.md。
 
 审计修复约束：Dialog 在父组件重建 beforeConfirm/inputValidate 时保留 prompt 草稿；继续编辑、规则替换或请求关闭会使旧异步确认失效，编辑后须重新确认。Slider 禁用时撤销 consume-slide-event，启用时只消费自身轴向滑动；每个手柄提供本地化读屏增减动作及 accessibility-value，遵守边界、步长和手柄顺序。Signature 使用最多256点的独立SVG层，封闭分段保持稳定，不反复提交全量历史；PNG复用覆盖缓冲并只混合受影响区域，完整采样及撤销/恢复保持不变。原生样式不得使用结构伪类或属性选择器；首尾装饰用显式类，Form首行边线用支持的兄弟组合器。
-辅助输入的 disabled 传给原生 input/textarea，拦截输入和失焦回调；旧FormInputRow/NumberStepper/FormTextareaRow保留接口并提供迁移说明。PagedList导出PagedListProps，默认刷新头使用本地Loading，可传refreshHeader:ReactElement定制；不改变FeedList滚动后端。fflate固定0.8.3，独立示例在安装已发布旧UI时用同版本override规避旧解压依赖。
+辅助输入的 disabled 传给原生 input/textarea，拦截输入和失焦回调；Input / Textarea 统一使用 TextFieldRoot；旧表单行与同步输入封装已删除。PagedList导出PagedListProps，默认刷新头使用本地Loading，可传refreshHeader:ReactElement定制；不改变FeedList滚动后端。fflate固定0.8.3，独立示例在安装已发布旧UI时用同版本override规避旧解压依赖。
 UI构建及浏览器示例要求Node>=22.12.0；最低版本门禁覆盖22.12.0，主流程在24验证。Node20.19.0不能实例化当前Web编译器的WebAssembly模块。独立CLI的Node要求按其自身包配置执行，不把UI构建要求误写成离线CLI查询要求。

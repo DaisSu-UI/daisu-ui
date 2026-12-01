@@ -1,17 +1,12 @@
 import { useDemoLocale } from '../demoLocale.js';
 import { useMemo,useRef,useState } from '@lynx-js/react';
-import { z } from 'zod';
 import { getDemoAreaOptions } from '../areaOptions.js';
 import { platforms, promotions, formatDate } from './formShared.js';
-import { Button, Calendar, Cascader, CellGroup, Checkbox, CheckboxGroup, DatetimePicker, Form, FormItem, Input, InputNumber, Picker, Radio, RadioGroup, Rate, SelectPicker, Slider, SlideVerify, Switch, Textarea, Toast, Upload, useToast, zodAdapter } from '@daisu-ui/ui';
-import type { CascaderOption, FormRef, FormSchema, FormSchemaIssue, SlideVerifyRef, UploadFile } from '@daisu-ui/ui';
+import { Button, Calendar, Cascader, CellGroup, Checkbox, CheckboxGroup, DatetimePicker, Form, FormItem, Input, InputNumber, Picker, Radio, RadioGroup, Rate, SelectPicker, Slider, SlideVerify, Switch, Textarea, Toast, Upload, useToast } from '@daisu-ui/ui';
+import type { CascaderOption, FormRef, SlideVerifyRef } from '@daisu-ui/ui';
 import type { HostClient } from '../../../lib/host.js';import { createHostUploadAdapter } from '../../../lib/uiUpload.js';
-type Coupon={couponName:string;platform:string[];promotion:string[];threshold:string;price:string;date:number|null;time:string|number;address:string;count:number;content:string;switchVal:boolean;cardId:string;phone:string;read:boolean;fileList:UploadFile[];discount:number|string;priority:number;tags:(string|number|boolean)[];rate:number;budget:number;verified:boolean};
-const required=new Set(['couponName','content','threshold','platform','promotion','time','date','address','count','cardId','phone','fileList','discount','priority','tags','rate','budget','verified']);
-const requiredPath=(path:string)=>required.has(path);
-const couponShape=z.object({couponName:z.string().regex(/\d{6}/,'优惠券名称6个字以上'),content:z.string().min(3,'请输入活动细则信息'),threshold:z.string().min(1,'请输入满减金额'),price:z.string().optional(),platform:z.array(z.string()).min(1,'请选择推广平台'),promotion:z.array(z.string()).min(1,'请选择推广平台'),time:z.union([z.string(),z.number()]).refine(value=>!!value,'请选择时间'),date:z.number().nullable().refine(value=>!!value,'请选择日期'),address:z.string().min(1,'请选择地址'),count:z.number().gt(1,'发货数量需要大于1'),cardId:z.string().min(1,'请输入歪比巴卜'),phone:z.string().min(1,'请输入玛卡巴卡'),fileList:z.array(z.unknown()).min(1,'请选择活动图片'),discount:z.union([z.string(),z.number()]).optional(),priority:z.number(),tags:z.array(z.union([z.string(),z.number(),z.boolean()])).min(1,'请至少选择一个投放标签'),rate:z.number(),budget:z.number(),verified:z.boolean().refine(v=>v,'请完成滑块验证')});
-const zodSchema=zodAdapter(couponShape,{isRequired:requiredPath});
-const customSchema:FormSchema={isRequired:requiredPath,validate(model){const issues:FormSchemaIssue[]=[];const push=(path:string,message:string)=>issues.push({path,message});if(!model.couponName)push('couponName','请输入优惠券名称');else if(!/\d{6}/.test(String(model.couponName)))push('couponName','优惠券名称6个字以上');if(String(model.content).length<=2)push('content','请输入活动细则信息');if(!model.threshold||!model.price)push('threshold','请输入满减金额');for(const [path,message] of Object.entries({platform:'请选择推广平台',promotion:'请选择推广平台',time:'请选择时间',date:'请选择日期',address:'请选择地址',cardId:'请输入歪比巴卜',phone:'请输入玛卡巴卡',fileList:'请选择活动图片',discount:'请输入优惠金额',tags:'请至少选择一个投放标签',verified:'请完成滑块验证'})){const value=model[path];if(Array.isArray(value)?!value.length:!value)push(path,message);}if(Number(model.count)<=1)push('count','发货数量需要大于1');return issues;}};
+import { couponCustomSchema as customSchema, couponZodSchema as zodSchema } from './complexFormSchema.js';
+import type { Coupon } from './complexFormSchema.js';
 export function ComplexFormExample({host}:{host?:HostClient|null}){
   const { text: demoText, copy: demoCopy } = useDemoLocale();
  const [model,setModel]=useState<Coupon>({couponName:'',platform:[],promotion:[],threshold:'',price:'',date:null,time:'',address:'',count:1,content:'',switchVal:true,cardId:'',phone:'',read:false,fileList:[],discount:1,priority:2,tags:[],rate:3.5,budget:35,verified:false}),[vertical,setVertical]=useState(false),[useZod,setUseZod]=useState(true),[opened,setOpened]=useState(''),[addressLabel,setAddressLabel]=useState('');

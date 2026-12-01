@@ -71,14 +71,6 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: artifacts/docs-site/
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: docs-browser-report
-          path: |
-            artifacts/docs-browser-report/
-            artifacts/docs-browser-results/
-          retention-days: 7
 
   flutter-template:
     runs-on: ubuntu-24.04

@@ -29,6 +29,9 @@ const guides = {
   ...display,
   ...supporting,
 };
+const authoredGuideComponents = Object.entries(guides).flatMap(([id, guide]) =>
+  guide.components.map(name => ({ id, name })),
+);
 const descriptionsByPage = JSON.parse(
   await readFile(resolve(here, "guides/api-descriptions.json"), "utf8"),
 );
@@ -46,6 +49,8 @@ for (const [entry, from] of [
   ["src/router/index.ts", "@daisu-ui/ui/router"],
   ["src/utils.ts", "@daisu-ui/ui/utils"],
   ["src/web/index.ts", "@daisu-ui/ui/web"],
+  ["src/primitives.ts", "@daisu-ui/ui/primitives"],
+  ["src/motion.ts", "@daisu-ui/ui/motion"],
 ]) {
   const module = program.getSourceFile(resolve(uiRoot, entry));
   for (let symbol of checker.getExportsOfModule(
@@ -56,6 +61,23 @@ for (const [entry, from] of [
       symbol = checker.getAliasedSymbol(symbol);
     exports.set(name, { symbol, from });
   }
+}
+// Primitive/part APIs live with their themed component's guide; keep the
+// standalone Primitives page focused on the Button composition introduction.
+for (const [name, entry] of exports) {
+  if (entry.from !== '@daisu-ui/ui/primitives') continue;
+  const declaration = entry.symbol.valueDeclaration || entry.symbol.declarations?.[0];
+  if (!(entry.symbol.flags & ts.SymbolFlags.Value) || !declaration ||
+      !checker.getTypeOfSymbolAtLocation(entry.symbol, declaration).getCallSignatures().length) continue;
+  if (Object.values(guides).some(guide => guide.components.includes(name))) continue;
+  const normalized = name.replace(/^use(?=[A-Z])/, '');
+  const sourceName = basename(declaration.getSourceFile().fileName, '.tsx');
+  const sourceOwner = authoredGuideComponents.find(item => item.name === sourceName)?.id;
+  const owner = name === 'Presence' ? 'transition' : sourceName === 'TextField' ? 'input' : sourceName === 'Config' ? 'config-provider' : sourceOwner || authoredGuideComponents
+    .filter(item => normalized.startsWith(item.name))
+    .sort((a, b) => b.name.length - a.name.length)[0]?.id;
+  const guide = guides[owner && owner !== 'button' ? owner : 'primitives'];
+  guide.components.push(name);
 }
 const catalogText = await readFile(
   resolve(root, "apps/demo/src/features/ui-demo/catalog.ts"),
@@ -228,7 +250,8 @@ function defaults(component) {
         ts.isFunctionExpression(node) ||
         ts.isArrowFunction(node)) &&
       (node.name?.text === component ||
-        node.name?.text === `Standard${component}`)
+        node.name?.text === `use${component.replace(/Root$/, '')}Controller` ||
+        ['Input', 'Textarea', 'TextFieldRoot'].includes(component) && node.name?.text === 'useTextFieldController')
     ) {
       for (const parameter of node.parameters)
         if (ts.isObjectBindingPattern(parameter.name))
@@ -253,6 +276,8 @@ function defaults(component) {
     ts.forEachChild(node, visit);
   }
   visit(source);
+  const primitiveSource = program.getSourceFile(resolve(uiRoot, 'src/primitives', ['Input', 'Textarea'].includes(component) ? 'TextField.tsx' : basename(source.fileName)));
+  if (primitiveSource && primitiveSource !== source) visit(primitiveSource);
   return values;
 }
 function exampleCode(body) {
@@ -277,10 +302,11 @@ function exampleCode(body) {
   visit(source);
   for (const name of names) {
     if (
-      ["useState", "useRef", "useEffect", "useMemo", "createRef"].includes(name)
+      ["useState", "useRef", "useEffect", "useMemo", "createRef", "useMainThreadRef", "runOnMainThread", "runOnBackground"].includes(name)
     )
       add("@lynx-js/react", name);
     else if (name === "FeedListRef") add("@lynx-js/lynx-ui", name, true);
+    else if (name === 'MainThread') add('@lynx-js/types', name, true);
     else if (["createRootRoute", "createRoute"].includes(name))
       add("@tanstack/react-router", name);
     else if (exports.has(name)) {
@@ -517,6 +543,7 @@ for (const item of catalog) {
     ? "\n## Attributes 属性\n"
     : "\n## 函数签名\n";
   const all = [];
+  const structuralParts = [];
   const callableTypes = [];
   for (const name of names) {
     const entry = exports.get(name);
@@ -527,6 +554,11 @@ for (const item of catalog) {
       declaration,
     );
     const signature = callable.getCallSignatures()[0];
+    const factory = ts.isVariableDeclaration(declaration) && declaration.initializer && ts.isCallExpression(declaration.initializer) ? declaration.initializer.expression.getText() : '';
+    if (/^create(?:View|Text|Svg|Image|Scroll|Input|Textarea|List|ListItem)Part$/.test(factory)) {
+      structuralParts.push([name, factory.replace(/^create/, '').replace(/Part$/, 'PartProps')]);
+      continue;
+    }
     if (!/^[A-Z]/.test(name)) {
       callableTypes.push(
         checker.signatureToString(
@@ -535,10 +567,10 @@ for (const item of catalog) {
           ts.TypeFormatFlags.NoTruncation,
         ),
       );
-      content += `\n### ${name}\n\n\`\`\`ts\n${name}${checker.signatureToString(signature, declaration, ts.TypeFormatFlags.NoTruncation)}\n\`\`\`\n`;
+      content += `\n### ${name}\n\n\`\`\`ts\n${callable.getCallSignatures().map(overload => name + checker.signatureToString(overload, declaration, ts.TypeFormatFlags.NoTruncation)).join('\n')}\n\`\`\`\n`;
       continue;
     }
-    const typeName = name === "Tabs" ? "StandardTabsProps" : `${name}Props`;
+    const typeName = `${name}Props`;
     const props = fields(typeName);
     if (!props.length) {
       if (signature?.parameters.length)
@@ -551,7 +583,7 @@ for (const item of catalog) {
     const rows = props
       .filter(
         (field) =>
-          !/^on[A-Z]/.test(field.name) && !/^render[A-Z]/.test(field.name),
+          !/^on[A-Z]/.test(field.name) && !/^render(?:[A-Z]|$)/.test(field.name),
       )
       .map((field) => [
         field.name,
@@ -571,6 +603,7 @@ for (const item of catalog) {
     if (parameters?.length)
       content += `\n泛型约束：${parameters.map((parameter) => "`" + parameter.getText() + "`").join("、")}。\n`;
   }
+  if (structuralParts.length) content += '\n## Parts 结构\n\n从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。\n\n' + table(['名称', '参数契约'], structuralParts);
   const events = all.filter((field) => /^on[A-Z]/.test(field.name));
   if (events.length)
     content += `\n## Events 事件\n\n${table(
@@ -586,7 +619,7 @@ for (const item of catalog) {
     )}`;
   const slots = all.filter(
     (field) =>
-      /^render[A-Z]/.test(field.name) ||
+      /^render(?:[A-Z]|$)/.test(field.name) ||
       (!/^on[A-Z]/.test(field.name) && field.type.includes("ReactNode")),
   );
   if (slots.length)

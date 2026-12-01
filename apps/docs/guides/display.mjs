@@ -1,5 +1,17 @@
 import { g, e } from "./shared.mjs";
 export default {
+  map: g(
+    '页面内地图，原生使用高德，H5 使用 高德 JSAPI 2.0。统一 GCJ-02 坐标，支持标记、拖动选址、地图手势、倾斜视角及地点查询。',
+    'MapView',
+    e('组件类型', '原生地图', 'return <MapView center={{ latitude: 39.9087, longitude: 116.3975 }} zoom={14} markers={[{ id: "beijing", latitude: 39.9087, longitude: 116.3975, title: "北京", draggable: true }]} onSelect={point => { \'background only\'; console.log(point); }} />;',
+      '默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。Demo 的地图选址与位置详情复用 FloatingPanel；不自动获取用户位置。'),
+  ),
+  video: g(
+    '页面内嵌视频，原生使用系统播放器，H5 使用 HTML5 video。提供播放控件、暂停、静音、循环和进度定位。',
+    'Video',
+    e('组件类型', '原生视频播放', 'return <Video src="https://media.w3.org/2010/05/sintel/trailer.mp4" controls />;',
+      '默认 mode=auto，内部识别平台并核对原生 daisu-video 能力；H5 入口调用 registerDaisuWebComponents。原生宿主须注册 daisu-video。默认不自动播放。paused 为受控指令，seekTime 配合递增 seekToken 发出定位请求；onEvent 回传状态。隐藏、返回后台和卸载时暂停或释放。mode=none 明确提示后端不可用。Video 用于页面内播放，VideoPreview 在弹层内复用 Video；共享平台选择、配置、事件和播放器生命周期。'),
+  ),
   "rich-text": g(
     "富文本用于展示 HTML 内容，支持段落、图片、表格和媒体内容，并提供点击、加载与预览事件。",
     "RichText",
@@ -78,17 +90,17 @@ export default {
     ),
   ),
   "video-preview": g(
-    "视频预览用于展示可播放的视频内容，支持独立预览实例、全屏选项和打开、关闭、错误事件；当前提供浏览器后端。",
+    "视频预览在弹层内复用 Video，默认自动选择浏览器或已声明的原生播放器，支持独立实例、全屏选项和打开、关闭、错误事件。",
     "VideoPreview",
     e(
       "基础用法",
       "预览视频",
-      'const preview = useVideoPreview(); return <><Button label="播放视频" onTap={() => { \'background only\'; preview.previewVideo({ url: "https://example.com/movie.mp4" }); }} /><VideoPreview {...preview.props} mediaMode="browser" /></>;',
+      'const preview = useVideoPreview(); return <><Button label="播放视频" onTap={() => { \'background only\'; preview.previewVideo({ url: "https://example.com/movie.mp4" }); }} /><VideoPreview {...preview.props} /></>;',
     ),
     e(
       "组件样式",
       "全屏预览",
-      'const preview = useVideoPreview(); return <><Button label="全屏播放" onTap={() => { \'background only\'; preview.previewVideo({ url: "https://example.com/movie.mp4", fullScreen: true }); }} /><VideoPreview {...preview.props} mediaMode="browser" /></>;',
+      'const preview = useVideoPreview(); return <><Button label="全屏播放" onTap={() => { \'background only\'; preview.previewVideo({ url: "https://example.com/movie.mp4", fullScreen: true }); }} /><VideoPreview {...preview.props} /></>;',
     ),
   ),
   swiper: g(
@@ -150,6 +162,12 @@ export default {
       "组件样式",
       "顶部偏移",
       "return <Sticky offsetTop={44}><text>为导航栏预留位置</text></Sticky>;",
+    ),
+    e(
+      "滚动同步",
+      "通过实例重新测量",
+      'const sticky = useRef<StickyRef>(null); return <scroll-view style={{ height: "480px" }} scroll-orientation="vertical" bindscroll={() => { \'background only\'; sticky.current?.refresh(); }}><view style={{ height: "120px" }} /><StickyBox><Sticky ref={sticky} offsetTop={44}><text>吸顶标题</text></Sticky><view style={{ height: "800px" }}><text>滚动内容</text></view></StickyBox></scroll-view>;',
+      '在所属滚动容器的 bindscroll 中调用 StickyRef.refresh()，无需为每一帧 scrollTop 更新整页状态。refresh 只排入既有的16ms合并测量队列；容器末尾约束、动态内容和卸载取消保持生效。多个实例分别调用各自的 refresh；StickyRoot 使用同一实例契约。',
     ),
   ),
   steps: g(

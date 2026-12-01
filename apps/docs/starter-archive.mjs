@@ -15,10 +15,17 @@ export async function starterArchive(directory) {
     ".flutter-plugins",
     ".packages",
     "build",
+    ".ssh",
+    ".aws",
+    ".agents",
+    ".codex",
   ]);
   async function visit(path) {
     for (const item of await readdir(path, { withFileTypes: true })) {
-      if (excluded.has(item.name)) continue;
+      if (excluded.has(item.name) ||
+          item.name.startsWith('.env') && item.name !== '.env.example' ||
+          item.name === '.npmrc' || /\.(?:pem|key)$/i.test(item.name) ||
+          /^id_(?:rsa|ed25519|ecdsa)(?:\.|$)/.test(item.name)) continue;
       const target = resolve(path, item.name);
       if ((await lstat(target)).isSymbolicLink())
         throw Error("Starter archive must not contain symlinks");

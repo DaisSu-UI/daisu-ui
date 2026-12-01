@@ -8,7 +8,7 @@ test('Loadmore only retries errors, preserves custom slots and composes public L
     const screen = render(<Loadmore onReload={() => reloads++} />);
     fireEvent.tap(screen.container.querySelector('.ui-loadmore')!);
     expect(reloads).toBe(0);
-    expect(screen.container.querySelector('.ui-loading')).toBeNull();
+    expect(screen.container.querySelector('.ui-loading-root')).toBeNull();
     screen.rerender(<Loadmore state="loading" loadingText="正在读取" loadingProps={{ type: 'wave', className: 'caller-loading', size: 20 }} onReload={() => reloads++} />);
     expect(screen.getByText('正在读取')).toBeTruthy();
     expect(screen.container.querySelector('.ui-loadmore-loading.caller-loading .ui-loading-spinner-wave')).toBeTruthy();
@@ -30,6 +30,6 @@ test('Loadmore only retries errors, preserves custom slots and composes public L
     expect(reloads).toBe(2);
     screen.rerender(<Loadmore state="loading" loading={0} />);
     expect(screen.getByText('0')).toBeTruthy();
-    expect(screen.container.querySelector('.ui-loading')).toBeNull();
+    expect(screen.container.querySelector('.ui-loading-root')).toBeNull();
   } finally { cleanup(); }
 });

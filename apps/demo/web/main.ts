@@ -10,7 +10,11 @@ import { applyDemoPresentation, readDemoLocale } from './presentation';
 import { demoProjectLinks } from '../src/features/ui-demo/demoProject';
 import './style.css';
 
-registerDaisuWebComponents();
+registerDaisuWebComponents({ map: {
+  key: import.meta.env.PUBLIC_AMAP_JS_KEY,
+  securityJsCode: import.meta.env.PUBLIC_AMAP_SECURITY_JS_CODE,
+  serviceHost: import.meta.env.PUBLIC_AMAP_SERVICE_HOST,
+} });
 async function mount() {
   await customElements.whenDefined('lynx-view');
   const query = new URLSearchParams(location.search);
@@ -19,11 +23,36 @@ async function mount() {
   const view = document.createElement('lynx-view') as LynxViewElement;
   const navigation = createBrowserRouterHistory(window, '/ui-demo/index', state => view.sendGlobalEvent('demo.navigation', [state]));
   const scheme = matchMedia('(prefers-color-scheme: dark)');
+  // A medium-sized probe follows the browser's default text-size preference.
+  const fontProbe = document.createElement('span');
+  fontProbe.textContent = 'M';
+  fontProbe.style.cssText = 'position:absolute;visibility:hidden;font-size:medium;line-height:normal;pointer-events:none';
+  document.body.append(fontProbe);
+  const environment = () => {
+    const bounds = view.getBoundingClientRect();
+    return {
+      screenWidth: innerWidth, screenHeight: innerHeight,
+      viewportWidth: bounds.width || innerWidth, viewportHeight: bounds.height || innerHeight,
+      fontScale: (Number.parseFloat(getComputedStyle(fontProbe).fontSize) || 16) / 16,
+    };
+  };
+  let lastEnvironment = '';
+  const publishEnvironment = () => {
+    const snapshot = environment(), encoded = JSON.stringify(snapshot);
+    if (encoded === lastEnvironment) return;
+    lastEnvironment = encoded;
+    view.updateGlobalProps({ ...view.globalProps, ...snapshot });
+  };
+  const observer = new ResizeObserver(publishEnvironment);
+  observer.observe(view);
+  observer.observe(fontProbe);
+  window.addEventListener('resize', publishEnvironment);
   view.injectStyleRules = ['x-input.ui-textfield-native::part(input), x-textarea.ui-textfield-native::part(textarea) { --placeholder-color: var(--ui-textfield-placeholder, var(--cso-ui-text-placeholder, #a9acb8)); }'];
   view.initData = {
     locale: readDemoLocale(window), browserMedia: true, page: navigation.initialPage, navigation: navigation.initialState,
-    theme: query.get('theme') || (scheme.matches ? 'dark' : 'light'), viewportWidth: innerWidth,
+    theme: query.get('theme') || (scheme.matches ? 'dark' : 'light'), ...environment(),
   };
+  view.globalProps = environment();
   const entry = [...document.scripts].find(script => /\/static\/js\/index(?:\.[^/]+)?\.js$/.test(new URL(script.src, location.href).pathname));
   if (!entry) throw new Error('Demo entry script was not found');
   const base = new URL('../../', entry.src);
@@ -43,7 +72,10 @@ async function mount() {
     return true;
   };
   const preview = connectDocsPreview(view, query.get('docsToken'), query.get('component') || 'index');
-  window.addEventListener('pagehide', () => { navigation.dispose(); preview.dispose(); }, { once: true });
+  window.addEventListener('pagehide', () => {
+    navigation.dispose(); preview.dispose(); observer.disconnect(); fontProbe.remove();
+    window.removeEventListener('resize', publishEnvironment);
+  }, { once: true });
   view.addEventListener('error', () => preview.error());
   view.addEventListener('error', event => console.error('Demo runtime error', event));
   document.body.append(view);
@@ -51,6 +83,8 @@ async function mount() {
   // A fresh documentation preview must load the same release as its page shell.
   const previewToken = query.get('docsToken');
   if (previewToken) bundleUrl.searchParams.set('docsToken', previewToken);
+  const version = query.get('v');
+  if (version) bundleUrl.searchParams.set('v', version);
   view.url = bundleUrl.href;
 }
 void mount().catch(error => {

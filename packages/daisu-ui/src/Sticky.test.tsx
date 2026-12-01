@@ -1,8 +1,9 @@
-import { useState } from '@lynx-js/react';
+import { createRef, useState } from '@lynx-js/react';
 import { afterEach, expect, rstest, test } from '@rstest/core';
 import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-library';
 import type { NodesRef, ObserveCallback } from '@lynx-js/types';
 import { Sticky, StickyBox } from './Sticky.js';
+import type { StickyRef } from './Sticky.js';
 const originalObserver=lynx.createIntersectionObserver;
 afterEach(()=>{cleanup();rstest.restoreAllMocks();rstest.useRealTimers();if(!originalObserver)delete (lynx as unknown as Record<string,unknown>).createIntersectionObserver;});
 function nativeGeometry(withBox=false){
@@ -100,4 +101,76 @@ test('Sticky keeps bounded native geometry and coalesces bottom-edge notificatio
  screen.unmount();
  await rstest.runOnlyPendingTimersAsync();
  expect(rstest.getTimerCount()).toBe(0);
+});
+
+test('Sticky ref refresh corrects missed observations without rerendering the scroll owner and cancels on unmount', async()=>{
+ const native=nativeGeometry(true),ref=createRef<StickyRef>();let ownerRenders=0;
+ function ScrollOwner(){ownerRenders++;return <StickyBox><Sticky ref={ref} offsetTop={44}><StatefulContent/></Sticky></StickyBox>;}
+ const screen=render(<ScrollOwner/>);
+ layout(screen.container.querySelector('.ui-sticky-content-measure')!);
+ await waitFor(()=>expect(native.listeners.length).toBeGreaterThan(0));
+ fireEvent.tap(screen.getByText('原始内容0'));
+ await waitFor(()=>expect(screen.getByText('原始内容1')).toBeTruthy());
+ const handle=ref.current!,container=()=>screen.container.querySelector('.ui-sticky-container') as HTMLElement;
+ rstest.useFakeTimers();
+ const before=native.reads();native.set(20,0,160);
+ for(let index=0;index<200;index++)handle.refresh();
+ expect(native.reads()).toBe(before);
+ await rstest.advanceTimersByTimeAsync(16);
+ expect(native.reads()-before).toBe(2);
+ expect(container().style.position).toBe('fixed');
+ native.set(-100,-120,160);handle.refresh();
+ await rstest.advanceTimersByTimeAsync(16);
+ expect(container().style.position).toBe('absolute');
+ expect(container().style.top).toBe('100px');
+ native.set(100,80,160);handle.refresh();
+ await rstest.advanceTimersByTimeAsync(16);
+ expect(container().style.position).toBe('relative');
+ expect(screen.getByText('原始内容1')).toBeTruthy();
+ expect(ownerRenders).toBe(1);
+ handle.refresh();const reads=native.reads();screen.unmount();handle.refresh();
+ await rstest.runOnlyPendingTimersAsync();
+ expect(native.reads()).toBe(reads);expect(ref.current).toBeNull();
+ expect(rstest.getTimerCount()).toBe(0);
+});
+
+test('Sticky bounds preserve native height through repeated layout callbacks and allow intrinsic resize', async()=>{
+ const native=nativeGeometry(true),ref=createRef<StickyRef>();
+ const screen=render(<StickyBox><Sticky ref={ref} offsetTop={44}><StatefulContent/></Sticky></StickyBox>);
+ const probe=()=>screen.container.querySelector('.ui-sticky-content-measure')!;
+ const container=()=>screen.container.querySelector('.ui-sticky-container') as HTMLElement;
+ const frame=()=>screen.container.querySelector('.ui-sticky') as HTMLElement;
+ layout(probe(),100,40);
+ native.set(20,0,160);ref.current?.refresh();
+ await waitFor(()=>expect(container().style.position).toBe('fixed'));
+ expect(container().style.height).toBe('40px');
+ native.set(-70,-110,160);ref.current?.refresh();
+ await waitFor(()=>expect(container().style.position).toBe('absolute'));
+ expect(container().style.height).toBe('40px');
+ expect(container().style.top).toBe('80px');
+ // Reproduce the observed Android feedback: auto-height absolute content collapsed
+ // to its 1px min-height, changing the boundary calculation back to fixed.
+ for(let index=0;index<4;index++){
+  layout(probe(),100,container().style.height==='auto'?1:40);
+  ref.current?.refresh();
+  await new Promise(resolve=>setTimeout(resolve,20));
+  expect(container().style.position).toBe('absolute');
+  expect(container().style.height).toBe('40px');
+  expect(frame().style.height).toBe('40px');
+ }
+ // Intrinsic content still reports a genuine resize while the container is pinned.
+ layout(probe(),100,64);
+ await waitFor(()=>expect(container().style.height).toBe('64px'));
+ await waitFor(()=>expect(container().style.top).toBe('56px'));
+ expect(frame().style.height).toBe('64px');
+ fireEvent.tap(screen.getByText('原始内容0'));
+ await waitFor(()=>expect(screen.getByText('原始内容1')).toBeTruthy());
+ native.set(20,0,160);ref.current?.refresh();
+ await waitFor(()=>expect(container().style.position).toBe('fixed'));
+ expect(container().style.height).toBe('64px');
+ native.set(100,80,160);ref.current?.refresh();
+ await waitFor(()=>expect(container().style.position).toBe('relative'));
+ expect(container().style.height).toBe('auto');
+ expect(frame().style.height).toBe('auto');
+ expect(screen.getByText('原始内容1')).toBeTruthy();
 });

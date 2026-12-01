@@ -4,6 +4,7 @@
 
 ```tsx
 import { PasswordInput } from '@daisu-ui/ui';
+import { PasswordInputRoot, PasswordInputFrame, PasswordInputSecurity, PasswordInputItem, PasswordInputCursor, PasswordInputDot, PasswordInputValue, PasswordInputInfo } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -48,6 +49,8 @@ const [visible, setVisible] = useState(false);
 
 ## Attributes 属性
 
+### PasswordInput
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | 受控展示值，超出 length 的字符不展示，不修改调用方数据 | `string` | `''` |
@@ -61,11 +64,55 @@ const [visible, setVisible] = useState(false);
 | className | 根容器样式 | `string` | `''` |
 | style | 根容器样式 | `CSSProperties` | — |
 
+### PasswordInputRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 受控展示值，超出 length 的字符不展示，不修改调用方数据 | `string` | `''` |
+| mask | 用10px圆点隐藏字符；false展示明文 | `boolean` | `true` |
+| info | 底部提示；错误优先，错误清空后恢复普通提示 | `string` | `''` |
+| errorInfo | 底部提示；错误优先，错误清空后恢复普通提示 | `string` | `''` |
+| gutter | 数字/数字字符串按px；支持px/rem/em/vw/vh/%和rpx（750设计单位换算vw） | `number \| string` | `0` |
+| length | 格子数量；小数取整、负数归零、NaN/Infinity回落6；最多1000，避免异常分配 | `number` | `6` |
+| focused | 当前值之后的空格显示1s闪烁光标，满位无光标；通常绑定Keyboard显隐 | `boolean` | `true` |
+| disabled | 禁止触发聚焦、隐藏光标；未显式传入时继承FormItem禁用 | `boolean` | — |
+| className | 根容器样式 | `string` | `''` |
+| style | 根容器样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| PasswordInputFrame | ViewPartProps |
+| PasswordInputSecurity | ViewPartProps |
+| PasswordInputItem | ViewPartProps |
+| PasswordInputCursor | ViewPartProps |
+| PasswordInputDot | ViewPartProps |
+| PasswordInputValue | TextPartProps |
+| PasswordInputInfo | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onFocus | 获得焦点时触发 | (event: CommonEvent) => void |
+| PasswordInput.onFocus | 获得焦点时触发 | (event: CommonEvent) => void |
+| PasswordInputRoot.onFocus | 获得焦点时触发 | (event: CommonEvent) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| PasswordInputRoot.render | 自定义区域内容 | (state: PasswordInputRootState) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type PasswordInputRootState = NonNullable<
+  ReturnType<typeof usePasswordInputController>
+>;
+```
 
 ## 主题定制
 
@@ -86,6 +133,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-20` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
@@ -94,4 +145,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[PasswordInput 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [示例源码](./sources/password-input/demo.tsx.txt) · [文档源码](./sources/password-input/docs.md.txt)
+[PasswordInput 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputRoot 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputFrame 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputSecurity 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputItem 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputCursor 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputDot 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputValue 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [PasswordInputInfo 组件源码](./sources/password-input/PasswordInput.tsx.txt) · [示例源码](./sources/password-input/demo.tsx.txt) · [文档源码](./sources/password-input/docs.md.txt)

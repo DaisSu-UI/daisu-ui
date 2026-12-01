@@ -38,7 +38,7 @@ test('live language changes update defaults and accessibility while preserving i
   const tree = (locale: 'zh-CN' | 'en-US' | 'zh-TW') => <ConfigProvider locale={locale}><Search defaultValue="typed" /><Search cancelTxt="Keep" placeholder="Custom" /><Signature /><Loadmore state="finished" /></ConfigProvider>;
   const screen = render(tree('zh-CN'));
   screen.rerender(tree('en-US'));
-  expect(screen.container.querySelector('input')?.getAttribute('default-value')).toBe('typed');
+  expect(screen.container.querySelector('input')?.getAttribute('value')).toBe('typed');
   expect(screen.container.querySelector('input')?.getAttribute('placeholder')).toBe('Search');
   expect(screen.getByText('Cancel')).toBeTruthy();
   expect(screen.getByText('Keep')).toBeTruthy();

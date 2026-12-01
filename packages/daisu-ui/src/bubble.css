@@ -3,8 +3,9 @@
 .ui-bubble-viewport { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; }
 .ui-bubble-anchor { max-width: 100vw; display: flex; flex-direction: column; pointer-events: none; }
 .ui-bubble-panel { display: flex; flex-direction: column; box-sizing: border-box; flex-shrink: 0; border-radius: 4px; background-color: var(--cso-ui-surface); box-shadow: 0 12px 48px 16px rgba(39,43,59,.03), 0 9px 28px 8px rgba(39,43,59,.05), 0 5px 12px 4px rgba(39,43,59,.06); pointer-events: auto; }
-.ui-bubble-body { position: relative; display: flex; flex-direction: column; }
-.ui-bubble-text { padding: 12px; color: var(--cso-ui-text-muted); font-size: 14px; line-height: 20px; }
+/* Measure natural content: a flex column can shrink wrapped text to the old panel height. */
+.ui-bubble-body { position: relative; display: linear; linear-direction: column; flex-shrink: 0; }
+.ui-bubble-text { padding: 12px; color: var(--cso-ui-text-muted); font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); }
 .ui-bubble-closable { padding-right: 16px; }
 .ui-bubble-close { position: absolute; top: 6px; right: 6px; width: 12px; height: 12px; }
 .ui-bubble-arrow { position: absolute; width: 0; height: 0; }

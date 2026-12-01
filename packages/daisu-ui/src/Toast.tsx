@@ -1,4 +1,7 @@
-import { useEffect, useRef } from '@lynx-js/react';
+import { ToastPositionPart, ToastIcon, ToastMsg } from './primitives/Toast.js';
+import { ToastRoot } from './primitives/Toast.js';
+import type { ToastRootState } from './primitives/Toast.js';
+
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { Icon } from './Icon.js';
@@ -41,27 +44,80 @@ export type ToastProps = ToastOptions & {
   style?: CSSProperties;
 };
 
-const icons: Record<Exclude<ToastIconType, 'loading'>, string> = { success: 'check-circle', error: 'close-circle', warning: 'exclamation-circle', info: 'info-circle' };
+const icons: Record<Exclude<ToastIconType, 'loading'>, string> = {
+  success: 'check-circle',
+  error: 'close-circle',
+  warning: 'exclamation-circle',
+  info: 'info-circle',
+};
 
-export function Toast({ show = false, onChange, options, requestKey = 0, rootPortal = false, className = '', style, ...defaults }: ToastProps) {
-  const settings = { ...defaults, ...options };
-  const { msg = '', duration = 2000, direction = 'horizontal', iconName, iconClass, iconNode, iconSize = 24, loadingType = 'circular', loadingColor = '#ffffff', loadingSize = 24, iconColor = '#ffffff', position = 'middle', zIndex = 100, cover = false, opened, closed } = settings;
-  const callbacks = useRef({ onChange, opened, closed });
-  callbacks.current = { onChange, opened, closed };
-  useEffect(() => {
-    if (!show || !Number.isFinite(duration) || duration <= 0) return;
-    const timer = setTimeout(() => callbacks.current.onChange?.(false), duration);
-    return () => clearTimeout(timer);
-  }, [show, requestKey, duration]);
-  const icon = iconNode ?? (iconClass ? <Icon name={iconClass} size={iconSize} color={iconColor} /> : iconName === 'loading' ? <Loading size={loadingSize} type={loadingType} color={loadingColor} /> : iconName ? <Icon name={icons[iconName]} size={iconSize} color={iconColor} /> : null);
-  const layer = <>
-    {cover ? <Overlay show={show} duration={200} zIndex={zIndex} style={{ backgroundColor: 'transparent' }} /> : null}
-    <view className={`ui-toast-position ui-toast-position-${position}`} style={{ zIndex: zIndex + 1 }} event-through>
-      <Transition show={show} name="fade" duration={200} lazyRender destroy={false} className={`ui-toast ui-toast-${direction} ${icon ? 'ui-toast-with-icon' : ''} ${className}`} style={style} onAfterEnter={() => callbacks.current.opened?.()} onAfterLeave={() => callbacks.current.closed?.()}>
-        {icon ? <view className="ui-toast-icon">{icon}</view> : null}
-        {msg ? <text className="ui-toast-msg" accessibility-element accessibility-label={msg}>{msg}</text> : null}
-      </Transition>
-    </view>
-  </>;
+export function Toast(props: ToastProps) {
+  return <ToastRoot {...props} render={(state) => <ToastVisual {...state} />} />;
+}
+function ToastVisual({
+  iconNode,
+  iconClass,
+  iconSize,
+  iconColor,
+  iconName,
+  loadingSize,
+  loadingType,
+  loadingColor,
+  cover,
+  show,
+  zIndex,
+  position,
+  direction,
+  className,
+  style,
+  callbacks,
+  msg,
+  rootPortal,
+}: ToastRootState) {
+  const icon =
+    iconNode ??
+    (iconClass ? (
+      <Icon name={iconClass} size={iconSize} color={iconColor} />
+    ) : iconName === 'loading' ? (
+      <Loading size={loadingSize} type={loadingType} color={loadingColor} />
+    ) : iconName ? (
+      <Icon name={icons[iconName]} size={iconSize} color={iconColor} />
+    ) : null);
+  const layer = (
+    <>
+      {cover ? (
+        <Overlay
+          show={show}
+          duration={200}
+          zIndex={zIndex}
+          style={{ backgroundColor: 'transparent' }}
+        />
+      ) : null}
+      <ToastPositionPart
+        className={`ui-toast-position ui-toast-position-${position}`}
+        style={{ zIndex: zIndex + 1 }}
+        event-through
+      >
+        <Transition
+          show={show}
+          name="fade"
+          duration={200}
+          lazyRender
+          destroy={false}
+          className={`ui-toast ui-toast-${direction} ${icon ? 'ui-toast-with-icon' : ''} ${className}`}
+          style={style}
+          onAfterEnter={() => callbacks.current.opened?.()}
+          onAfterLeave={() => callbacks.current.closed?.()}
+        >
+          {icon ? <ToastIcon className="ui-toast-icon">{icon}</ToastIcon> : null}
+          {msg ? (
+            <ToastMsg className="ui-toast-msg" accessibility-element accessibility-label={msg}>
+              {msg}
+            </ToastMsg>
+          ) : null}
+        </Transition>
+      </ToastPositionPart>
+    </>
+  );
   return rootPortal ? <RootPortal>{layer}</RootPortal> : layer;
 }

@@ -1,9 +1,10 @@
 # VideoPreview 视频预览
 
-视频预览用于展示可播放的视频内容，支持独立预览实例、全屏选项和打开、关闭、错误事件；当前提供浏览器后端。
+视频预览在弹层内复用 Video，默认自动选择浏览器或已声明的原生播放器，支持独立实例、全屏选项和打开、关闭、错误事件。
 
 ```tsx
 import { VideoPreview } from '@daisu-ui/ui';
+import { VideoPreviewRoot, VideoPreviewStage } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -24,7 +25,7 @@ const preview = useVideoPreview();
     preview.previewVideo({ url: 'https://example.com/movie.mp4' });
   }}
 />
-<VideoPreview {...preview.props} mediaMode="browser" />
+<VideoPreview {...preview.props} />
 ```
 
 ## 组件样式
@@ -46,14 +47,16 @@ const preview = useVideoPreview();
     });
   }}
 />
-<VideoPreview {...preview.props} mediaMode="browser" />
+<VideoPreview {...preview.props} />
 ```
 
 ## 平台与资源说明
 
-浏览器宿主须在挂载 lynx-view 前调用 daisu-ui/web 的 registerDaisuWebComponents，并设置 mediaMode="browser"。使用 HTML5 播放控件，默认不自动播放，页面隐藏时暂停，关闭或卸载释放播放器。useVideoPreview 返回 props、previewVideo 和 closeVideoPreview，调用方须渲染绑定 props 的 VideoPreview，每个实例互相隔离。Flutter 后端待接入。
+内部复用 Video，默认 mode=auto。SystemInfo.platform 为 web/web-ssr 时使用 HTML5 video；原生须先注册 daisu-video 并在 initData.nativeElements 声明实际能力，缺失能力时拒绝打开。H5 宿主仍需在挂载 lynx-view 前注册 daisu-ui/web。mediaMode 是兼容旧调用的别名，建议使用 mode；显式 mode 优先。默认不自动播放，浏览器支持 poster/title/Escape，退出原生全屏时优先由浏览器处理。关闭、换源或卸载释放媒体资源；各 hook 实例独立。真实 Android/iOS 播放与生命周期仍待设备验收。
 
 ## Attributes 属性
+
+### VideoPreview
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
@@ -66,20 +69,59 @@ const preview = useVideoPreview();
 | show | 可选受控显示；hook提供同一组合 | `boolean` | — |
 | options | 选项配置 | `VideoPreviewOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
-| mediaMode | browser 开启已经注册的浏览器播放器；Flutter暂无后端 | `'browser' \| 'none'` | `'none'` |
+| mode | 展示或格式化模式 | `ElementMode` | — |
+| mediaMode | browser 开启已经注册的浏览器播放器；Flutter暂无后端 | `'browser' \| 'none'` | — |
 | rootPortal | 使用时根部须已放置RootPortalHost | `boolean` | `false` |
 | duration | 公共Overlay淡入淡出毫秒数 | `number` | `300` |
 | className | 根层样式 | `string` | `''` |
 | style | 根层样式 | `CSSProperties` | — |
 
+### VideoPreviewRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| url | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
+| poster | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
+| title | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
+| zIndex | 公共Overlay层级 | `number` | — |
+| fullScreen | 播放区域填满预览层；默认区域高度248px；HTML5控件仍可进入浏览器原生全屏 | `boolean` | — |
+| closePosition | left-top / right-top；默认 right-top，按钮40px，距顶部及对应侧边16px | `'left-top' \| 'right-top'` | — |
+| show | 可选受控显示；hook提供同一组合 | `boolean` | — |
+| options | 选项配置 | `VideoPreviewOptions` | — |
+| requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
+| mode | 展示或格式化模式 | `ElementMode` | — |
+| mediaMode | browser 开启已经注册的浏览器播放器；Flutter暂无后端 | `'browser' \| 'none'` | — |
+| rootPortal | 使用时根部须已放置RootPortalHost | `boolean` | `false` |
+| duration | 公共Overlay淡入淡出毫秒数 | `number` | `300` |
+| className | 根层样式 | `string` | `''` |
+| style | 根层样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| VideoPreviewStage | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onOpen | 层实际打开和关闭时各触发一次；重复关闭不重复回调 | () => void |
-| onClose | 层实际打开和关闭时各触发一次；重复关闭不重复回调 | () => void |
-| onShowChange | 可选受控显示；hook提供同一组合 | (show: boolean) => void |
-| onError | {src,message}，实际资源加载/播放失败及不支持的调用 | (error: { src: string; message: string }) => void |
+| VideoPreview.onOpen | 层实际打开和关闭时各触发一次；重复关闭不重复回调 | () => void |
+| VideoPreview.onClose | 层实际打开和关闭时各触发一次；重复关闭不重复回调 | () => void |
+| VideoPreview.onShowChange | 可选受控显示；hook提供同一组合 | (show: boolean) => void |
+| VideoPreview.onError | {src,message}，实际资源加载/播放失败及不支持的调用 | (error: { src: string; message: string }) => void |
+| VideoPreviewRoot.onOpen | 层实际打开和关闭时各触发一次；重复关闭不重复回调 | () => void |
+| VideoPreviewRoot.onClose | 层实际打开和关闭时各触发一次；重复关闭不重复回调 | () => void |
+| VideoPreviewRoot.onShowChange | 可选受控显示；hook提供同一组合 | (show: boolean) => void |
+| VideoPreviewRoot.onError | {src,message}，实际资源加载/播放失败及不支持的调用 | (error: { src: string; message: string }) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| VideoPreviewRoot.render | 自定义区域内容 | (state: VideoPreviewRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -100,6 +142,10 @@ export type VideoPreviewOptions = PreviewVideo & {
   onOpen?: () => void;
   onClose?: () => void;
 };
+
+export type VideoPreviewRootState = NonNullable<
+  ReturnType<typeof useVideoPreviewController>
+>;
 ```
 
 ## 主题定制
@@ -125,4 +171,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[VideoPreview 组件源码](./sources/video-preview/VideoPreview.tsx.txt) · [示例源码](./sources/video-preview/demo.tsx.txt) · [文档源码](./sources/video-preview/docs.md.txt)
+[VideoPreview 组件源码](./sources/video-preview/VideoPreview.tsx.txt) · [VideoPreviewRoot 组件源码](./sources/video-preview/VideoPreview.tsx.txt) · [VideoPreviewStage 组件源码](./sources/video-preview/VideoPreview.tsx.txt) · [示例源码](./sources/video-preview/demo.tsx.txt) · [文档源码](./sources/video-preview/docs.md.txt)

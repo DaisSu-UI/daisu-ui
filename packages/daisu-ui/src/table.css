@@ -15,7 +15,7 @@
 .ui-table-center{justify-content:center;}
 .ui-table-right{justify-content:flex-end;}
 .ui-table-content{flex-shrink:0;max-width:100%;}
-.ui-table-value{font-size:14px;line-height:20px;color:var(--cso-ui-text);}
+.ui-table-value{font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);color:var(--cso-ui-text);}
 .ui-table-header-cell .ui-sort-button{height:20px;align-self:center;}
 .ui-table-header-cell .ui-sort-button-title{color:var(--cso-ui-text);}
 .ui-table-header-cell .ui-sort-button-active .ui-sort-button-title{color:var(--cso-ui-primary);}

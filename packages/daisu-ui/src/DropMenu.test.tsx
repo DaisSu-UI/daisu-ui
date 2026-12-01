@@ -31,6 +31,7 @@ test('DropMenu selects strict typed values and returns the original mapped optio
     fireEvent.tap(headers[0]!, { eventType: 'catchEvent' });
     await waitFor(() => expect(screen.container.querySelector('.ui-drop-menu-item-open')).not.toBeNull());
     expect(screen.container.querySelector('.ui-overlay')?.getAttribute('style')).toContain('178px');
+    expect(screen.container.querySelector('.ui-drop-menu-content')?.getAttribute('event-through')).toBe('false');
     fireEvent.tap(screen.container.querySelectorAll('.ui-drop-menu-option')[1]!);
     expect(changes).toEqual([{ value: '0', selectedItem: options[1] }]);
     expect((changes[0] as { selectedItem: unknown }).selectedItem).toBe(options[1]);

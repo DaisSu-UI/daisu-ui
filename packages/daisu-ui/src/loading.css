@@ -1,4 +1,4 @@
-.ui-loading { display: flex; align-items: center; justify-content: center; align-self: flex-start; }
+.ui-loading-root { display: flex; align-items: center; justify-content: center; align-self: flex-start; }
 .ui-loading-vertical { flex-direction: column; }
 .ui-loading-horizontal { flex-direction: row; }
 .ui-loading-spinner { position: relative; flex-shrink: 0; padding: 2px; box-sizing: border-box; }
@@ -17,10 +17,10 @@
 .ui-loading-wave-bar-2 .ui-loading-wave-inner { animation-name: ui-loading-wave-2; }
 .ui-loading-wave-bar-3 .ui-loading-wave-inner { animation-name: ui-loading-wave-3; }
 .ui-loading-wave-bar-4 .ui-loading-wave-inner { animation-name: ui-loading-wave-4; }
-.ui-loading-label { font-size: 14px; line-height: 20px; color: inherit; }
+.ui-loading-label { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: inherit; }
 .ui-loading-vertical .ui-loading-label { margin-top: 6px; }
 .ui-loading-horizontal .ui-loading-label { margin-left: 6px; }
-.ui-loading-legacy-label .ui-loading-label { font-size: 13px; line-height: 18px; color: var(--cso-ui-text-muted); }
+.ui-loading-legacy-label .ui-loading-label { font-size: var(--cso-ui-font-13, 13px); line-height: var(--cso-ui-length-18, 18px); color: var(--cso-ui-text-muted); }
 .ui-loading-legacy-label.ui-loading-horizontal .ui-loading-label { margin-left: 8px; }
 .ui-loading-custom-text { display: flex; flex-direction: row; }
 @keyframes ui-loading-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

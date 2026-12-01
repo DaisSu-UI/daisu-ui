@@ -4,6 +4,7 @@
 
 ```tsx
 import { Toast } from '@daisu-ui/ui';
+import { ToastRoot, ToastPositionPart, ToastIcon, ToastMsg } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -62,6 +63,8 @@ const toast = useToast();
 
 ## Attributes 属性
 
+### Toast
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | msg | 消息正文 | `string` | — |
@@ -87,17 +90,57 @@ const toast = useToast();
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### ToastRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| msg | 消息正文 | `string` | — |
+| duration | 动画或显示时长，单位 ms | `number` | — |
+| direction | 布局或展开方向 | `ToastDirection` | — |
+| iconName | 状态图标类型 | `ToastIconType` | — |
+| iconSize | 图标尺寸 | `number` | — |
+| loadingType | 加载动画类型 | `ToastLoadingType` | — |
+| loadingColor | 加载指示器颜色 | `string` | — |
+| loadingSize | 加载指示器尺寸 | `number` | — |
+| iconColor | 图标颜色 | `string` | — |
+| position | 显示位置 | `ToastPosition` | — |
+| zIndex | 浮层层级 | `number` | — |
+| cover | 是否添加覆盖层 | `boolean` | — |
+| iconClass | A public Icon name or image URL, rather than an iconfont class. | `string` | — |
+| iconNode | 自定义图标内容 | `ReactNode` | — |
+| opened | 打开动画结束回调 | `() => void` | — |
+| closed | 关闭动画结束回调 | `() => void` | — |
+| show | 是否显示 | `boolean` | `false` |
+| options | 选项配置 | `ToastOptions` | — |
+| requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
+| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| ToastPositionPart | ViewPartProps |
+| ToastIcon | ViewPartProps |
+| ToastMsg | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (show: boolean) => void |
+| Toast.onChange | 值发生变化时触发 | (show: boolean) => void |
+| ToastRoot.onChange | 值发生变化时触发 | (show: boolean) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| iconNode | 自定义图标内容 | ReactNode |
+| Toast.iconNode | 自定义图标内容 | ReactNode |
+| ToastRoot.iconNode | 自定义图标内容 | ReactNode |
+| ToastRoot.render | 自定义区域内容 | (state: ToastRootState) => ReactNode |
 
 ## 数据类型
 
@@ -134,6 +177,8 @@ export type ToastOptions = {
   opened?: () => void;
   closed?: () => void;
 };
+
+export type ToastRootState = NonNullable<ReturnType<typeof useToastController>>;
 ```
 
 ## 主题定制
@@ -148,6 +193,16 @@ import { ConfigProvider } from '@daisu-ui/ui';
 </ConfigProvider>
 ```
 
+### CSS 变量
+
+以下变量可通过 ConfigProvider 的 themeVars 覆盖，未设置时使用当前主题与组件的默认样式。
+
+| 变量 | 作用范围 |
+| --- | --- |
+| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-font-family` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
+
 ## 源代码
 
-[Toast 组件源码](./sources/toast/Toast.tsx.txt) · [示例源码](./sources/toast/demo.tsx.txt) · [文档源码](./sources/toast/docs.md.txt)
+[Toast 组件源码](./sources/toast/Toast.tsx.txt) · [ToastRoot 组件源码](./sources/toast/Toast.tsx.txt) · [ToastPositionPart 组件源码](./sources/toast/Toast.tsx.txt) · [ToastIcon 组件源码](./sources/toast/Toast.tsx.txt) · [ToastMsg 组件源码](./sources/toast/Toast.tsx.txt) · [示例源码](./sources/toast/demo.tsx.txt) · [文档源码](./sources/toast/docs.md.txt)

@@ -4,6 +4,7 @@
 
 ```tsx
 import { Dialog } from '@daisu-ui/ui';
+import { DialogAction, DialogContainer, DialogBody, DialogHeading, DialogTitle, DialogMessage, DialogActions, DialogInputFrame, DialogError } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -64,65 +65,78 @@ const dialog = useDialog();
 
 ## Attributes 属性
 
+### Dialog
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | title | ReactNode 标题 / 纯文本正文 | `ReactNode` | — |
 | msg | ReactNode 标题 / 纯文本正文 | `string` | — |
-| type | alert/confirm/prompt | `'alert' \| 'confirm' \| 'prompt'` | `'alert'` |
-| theme | button/text；horizontal/vertical | `'button' \| 'text'` | `'button'` |
-| actionLayout | button/text；horizontal/vertical | `'horizontal' \| 'vertical'` | `'horizontal'` |
+| type | alert/confirm/prompt | `'alert' \| 'confirm' \| 'prompt'` | — |
+| theme | button/text；horizontal/vertical | `'button' \| 'text'` | — |
+| actionLayout | button/text；horizontal/vertical | `'horizontal' \| 'vertical'` | — |
 | actions | {text,action?:confirm/cancel/action,...公共ButtonProps}[]，优先于默认按钮 | `readonly DialogAction[]` | — |
 | showCancelButton | 取消按钮 | `boolean` | — |
 | confirmButtonText | 默认文案 | `string` | — |
 | cancelButtonText | 默认文案 | `string` | — |
 | confirmButtonProps | 部分DialogAction或string；null隐藏按钮 | `Partial<DialogAction> \| string \| null` | — |
 | cancelButtonProps | 部分DialogAction或string；null隐藏按钮 | `Partial<DialogAction> \| string \| null` | — |
-| inputValue | 初始值；{placeholder,maxlength,type,multiline,maxlines} | `string \| number` | `''` |
+| inputValue | 初始值；{placeholder,maxlength,type,multiline,maxlines} | `string \| number` | — |
 | inputProps | 初始值；{placeholder,maxlength,type,multiline,maxlines} | `DialogInputProps` | — |
 | inputPattern | 正则 / (string)=>boolean或错误字符串 | `RegExp` | — |
 | inputValidate | 正则 / (string)=>boolean或错误字符串 | `(value: string) => boolean \| string` | — |
 | inputError | 校验提示 | `string` | — |
-| showErr | 校验提示 | `boolean` | `false` |
+| showErr | 校验提示 | `boolean` | — |
 | beforeConfirm | (string)=>boolean或Promise<boolean>；false拦截，异常显示可重试错误 | `(value: string) => boolean \| Promise<boolean>` | — |
 | icon | 公共Icon名称/语义success、danger、warning、info / 颜色 / 头图地址 | `string` | — |
 | iconColor | 公共Icon名称/语义success、danger、warning、info / 颜色 / 头图地址 | `string` | — |
 | headerImage | 公共Icon名称/语义success、danger、warning、info / 颜色 / 头图地址 | `string` | — |
-| closeOnClickModal | 遮罩关闭 / 关闭按钮 | `boolean` | `false` |
-| showClose | 遮罩关闭 / 关闭按钮 | `boolean` | `false` |
-| zIndex | 层级 / 懒挂载 | `number` | `99` |
-| lazyRender | 层级 / 懒挂载 | `boolean` | `true` |
-| requestKey | useDialog内部请求编号，替换请求时使旧确认失效 | `number` | `0` |
-| show | 受控显示 / 关闭请求 / {action,value,index?}结果 | `boolean` | `false` |
-| rootPortal | 原生Portal，需Host | `boolean` | `false` |
-| className | 自定义样式 | `string` | `''` |
+| closeOnClickModal | 遮罩关闭 / 关闭按钮 | `boolean` | — |
+| showClose | 遮罩关闭 / 关闭按钮 | `boolean` | — |
+| zIndex | 层级 / 懒挂载 | `number` | — |
+| lazyRender | 层级 / 懒挂载 | `boolean` | — |
+| requestKey | useDialog内部请求编号，替换请求时使旧确认失效 | `number` | — |
+| show | 受控显示 / 关闭请求 / {action,value,index?}结果 | `boolean` | — |
+| rootPortal | 原生Portal，需Host | `boolean` | — |
+| className | 自定义样式 | `string` | — |
 | style | 自定义样式 | `CSSProperties` | — |
 | children | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | `ReactNode` | — |
 | header | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | `ReactNode` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| DialogAction | ViewPartProps |
+| DialogContainer | ViewPartProps |
+| DialogBody | ViewPartProps |
+| DialogHeading | ViewPartProps |
+| DialogTitle | TextPartProps |
+| DialogMessage | TextPartProps |
+| DialogActions | ViewPartProps |
+| DialogInputFrame | ViewPartProps |
+| DialogError | TextPartProps |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 受控显示 / 关闭请求 / {action,value,index?}结果 | (show: boolean) => void |
-| onResult | 受控显示 / 关闭请求 / {action,value,index?}结果 | (result: DialogResult) => void |
+| Dialog.onChange | 受控显示 / 关闭请求 / {action,value,index?}结果 | (show: boolean) => void |
+| Dialog.onResult | 受控显示 / 关闭请求 / {action,value,index?}结果 | (result: DialogResult) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| title | ReactNode 标题 / 纯文本正文 | ReactNode |
-| children | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | ReactNode |
-| header | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | ReactNode |
-| renderActions | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | (controls: { confirm: () => void; cancel: () => void; close: () => void; pending: boolean }) => ReactNode |
+| Dialog.title | ReactNode 标题 / 纯文本正文 | ReactNode |
+| Dialog.children | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | ReactNode |
+| Dialog.header | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | ReactNode |
+| Dialog.renderActions | 内容、头部、操作区；renderActions接收confirm/cancel/close/pending | (controls: { confirm: () => void; cancel: () => void; close: () => void; pending: boolean; }) => ReactNode |
 
 ## 数据类型
 
 ```tsx
-export type DialogAction = Omit<ButtonProps, 'onTap' | 'label'> & {
-  text: string;
-  action?: 'confirm' | 'cancel' | 'action';
-};
-
 export type DialogResult = {
   action: 'confirm' | 'cancel' | 'modal' | 'close' | 'action';
   value: string;
@@ -150,6 +164,15 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-canvas` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-font-12` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-20` | 共享主题 |
+| `--cso-ui-length-18` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-28` | 共享主题 |
+| `--cso-ui-length-40` | 共享主题 |
+| `--cso-ui-length-48` | 共享主题 |
+| `--cso-ui-length-80` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
@@ -157,4 +180,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Dialog 组件源码](./sources/dialog/Dialog.tsx.txt) · [示例源码](./sources/dialog/demo.tsx.txt) · [文档源码](./sources/dialog/docs.md.txt)
+[Dialog 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogAction 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogContainer 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogBody 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogHeading 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogTitle 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogMessage 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogActions 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogInputFrame 组件源码](./sources/dialog/Dialog.tsx.txt) · [DialogError 组件源码](./sources/dialog/Dialog.tsx.txt) · [示例源码](./sources/dialog/demo.tsx.txt) · [文档源码](./sources/dialog/docs.md.txt)

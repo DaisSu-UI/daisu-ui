@@ -1,5 +1,16 @@
-import { forwardRef, useImperativeHandle, useRef } from '@lynx-js/react';
-import { AnchoredBubble } from './AnchoredBubble.js';
+import {
+  PopoverMenu,
+  PopoverMenuItemPart,
+  PopoverMenuLine,
+  PopoverMenuIcon,
+  PopoverMenuText,
+  PopoverText,
+} from './primitives/Popover.js';
+import { PopoverRoot } from './primitives/Popover.js';
+import type { PopoverRootState } from './primitives/Popover.js';
+
+import { forwardRef } from '@lynx-js/react';
+import { BubbleSurface } from './AnchoredBubble.js';
 import type { AnchoredBubbleProps, BubbleRef } from './AnchoredBubble.js';
 import { Icon } from './Icon.js';
 
@@ -11,16 +22,41 @@ export type PopoverProps = Omit<AnchoredBubbleProps, 'kind'> & {
   onMenuClick?: (event: { item: PopoverMenuItem; index: number }) => void;
 };
 
-export const Popover = forwardRef<PopoverRef, PopoverProps>(function Popover({ content = '', contentNode, mode = 'normal', onMenuClick, onOpen, onClose, disabled, ...props }, ref) {
-  const bubble = useRef<BubbleRef>(null);
-  const visible = useRef(false);
-  useImperativeHandle(ref, () => ({ open: () => { 'background only'; bubble.current?.open(); }, close: () => { 'background only'; bubble.current?.close(); }, updatePosition: () => { 'background only'; bubble.current?.updatePosition(); } }), []);
-  const items = Array.isArray(content) ? content as readonly PopoverMenuItem[] : [];
-  const body = contentNode ?? (mode === 'menu' ? <view className="ui-popover-menu">{items.map((item, index) => <view key={index} className="ui-popover-menu-item" accessibility-element accessibility-traits="button" accessibility-label={item.content} catchtap={() => {
-    'background only';
-    if (disabled || !visible.current) return;
-    visible.current = false;
-    bubble.current?.close(); onMenuClick?.({ item, index });
-  }}>{index ? <view className="ui-popover-menu-line" /> : null}{item.iconClass ? <view className="ui-popover-menu-icon"><Icon name={item.iconClass} size={14} /></view> : null}<text className="ui-popover-menu-text">{item.content}</text></view>)}</view> : <text className="ui-bubble-text">{typeof content === 'string' ? content : ''}</text>);
-  return <AnchoredBubble {...props} disabled={disabled} ref={bubble} kind="popover" contentNode={body} onOpen={() => { 'background only'; visible.current = true; onOpen?.(); }} onClose={() => { 'background only'; visible.current = false; onClose?.(); }} />;
+export const Popover = forwardRef<PopoverRef, PopoverProps>(function Popover(props, ref) {
+  return <PopoverRoot {...props} ref={ref} render={(state) => <PopoverVisual {...state} />} />;
 });
+function PopoverVisual(state: PopoverRootState) {
+  const { contentNode, mode, items, content, choose } = state;
+  const body =
+    contentNode ??
+    (mode === 'menu' ? (
+      <PopoverMenu className="ui-popover-menu">
+        {items.map((item, index) => (
+          <PopoverMenuItemPart
+            key={index}
+            className="ui-popover-menu-item"
+            accessibility-element
+            accessibility-traits="button"
+            accessibility-label={item.content}
+            catchtap={() => {
+              'background only';
+              choose(item, index);
+            }}
+          >
+            {index ? <PopoverMenuLine className="ui-popover-menu-line" /> : null}
+            {item.iconClass ? (
+              <PopoverMenuIcon className="ui-popover-menu-icon">
+                <Icon name={item.iconClass} size={14} />
+              </PopoverMenuIcon>
+            ) : null}
+            <PopoverMenuText className="ui-popover-menu-text">{item.content}</PopoverMenuText>
+          </PopoverMenuItemPart>
+        ))}
+      </PopoverMenu>
+    ) : (
+      <PopoverText className="ui-bubble-text">
+        {typeof content === 'string' ? content : ''}
+      </PopoverText>
+    ));
+  return <BubbleSurface state={state} contentNode={body} />;
+}

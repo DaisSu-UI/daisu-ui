@@ -5,6 +5,7 @@ import type { AnyRoute } from '@tanstack/react-router';
 import type { Router } from './core.js';
 import { RouterProvider, RouteContext, MatchContext, RouteScreen, useRouterSnapshot } from './hooks.js';
 import './router.css';
+import { useConfigProvider } from '../configContext.js';
 
 export type RouterViewController = { back(): void; isBusy(): boolean };
 export type RouterViewProps<R, TTree extends AnyRoute = AnyRoute> = {
@@ -25,7 +26,8 @@ export function shouldFinishBack(distance: number, width: number, velocity: numb
 
 /** Retains covered pages and unmounts only entries actually removed from the stack. */
 export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, renderRoute, controllerRef, onExit, canSwipeBack = () => true,
-  sceneClassName = () => '', viewportWidth = 375, platform, systemGestureInsetLeft = 0 }: RouterViewProps<R, TTree>) {
+  sceneClassName = () => '', viewportWidth, platform, systemGestureInsetLeft = 0 }: RouterViewProps<R, TTree>) {
+  const { environment } = useConfigProvider();
   const snapshot = useRouterSnapshot(router);
   const entries = snapshot.entries;
   const currentRoute = entries[entries.length - 1]!.route;
@@ -45,7 +47,15 @@ export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, rende
     isBusy() { 'background only'; return settling.current || Boolean(drag.current?.locked); },
   }), [router, onExit]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
-  const width = viewportWidth || 375;
+  const width = viewportWidth || environment.viewportWidth || 375;
+  // A fold/rotation changes the gesture distance basis; abandon an in-flight
+  // swipe rather than completing navigation using an obsolete width.
+  useEffect(() => {
+    drag.current = null;
+    settling.current = false;
+    if (timer.current) clearTimeout(timer.current);
+    setSwipe({ x: 0, settling: false, active: false });
+  }, [width]);
   const insetGesture = platform !== 'iOS' && platform !== 'ios';
   const gestureLeft = insetGesture ? Math.max(40, systemGestureInsetLeft + 16) : 0;
   const gestureWidth = insetGesture ? 32 : 24;
@@ -108,13 +118,16 @@ export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, rende
       const x = top ? swipe.x : previous && swipe.active ? -width * 0.25 + swipe.x * 0.25 : 0;
       return <RouteContext.Provider key={entry.key} value={entry.route}>
         <view className={`route-scene ${sceneClassName(entry.route)} ${top && !swipe.active && !suppressAnimation.current ? `route-${snapshot.direction}` : ''}`}
+          {...(top && entries.length > 1 && canSwipeBack(currentRoute) ? {
+            bindtouchstart: startSwipe,
+            bindtouchmove: moveSwipe,
+            bindtouchend: endSwipe,
+            bindtouchcancel: () => finishSwipe(false),
+          } : {})}
           style={{ visibility: top || previous && swipe.active ? 'visible' : 'hidden', transform: `translateX(${x}px)`, transitionProperty: 'transform', transitionDuration: swipe.settling ? '240ms' : '0ms', transitionTimingFunction: 'cubic-bezier(.22,1,.36,1)', zIndex: index }}>
           <MatchContext.Provider value={entry.matches}>{renderRoute ? renderRoute(entry.route) : <RouteScreen />}</MatchContext.Provider>
         </view>
       </RouteContext.Provider>;
     })}
-    {entries.length > 1 && canSwipeBack(currentRoute) ? <view className={`route-back-edge ${insetGesture ? 'route-back-inset' : ''}`} flatten={false}
-      style={{ left: `${gestureLeft}px`, width: `${gestureWidth}px` }}
-      bindtouchstart={startSwipe} bindtouchmove={moveSwipe} bindtouchend={endSwipe} bindtouchcancel={() => finishSwipe(false)} /> : null}
   </RouterProvider>;
 }

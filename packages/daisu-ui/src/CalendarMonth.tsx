@@ -1,3 +1,4 @@
+import { useConfigProvider } from './configContext.js';
 import { useLocale } from './useLocale.js';
 import { localeDate } from './locale.js';
 import { memo, useMemo } from '@lynx-js/react';
@@ -14,6 +15,7 @@ type Props = {
 /** Stable native month geometry; scrolling only changes the nearby date rows. */
 export const CalendarMonth = memo(function CalendarMonth({ panel, type, first, model, bounds, current, disabled, formatter, onPick, startRow, endRow }: Props) {
   const { locale, t: localeText } = useLocale();
+  const { environment: { fontScale } } = useConfigProvider();
   const rows = useMemo(() => calendarPanelDates(panel, type, first), [panel, type, first]);
   const monthly = calendarMonth(type), date = new Date(panel.date);
   const incomplete = calendarRange(type) && calendarValues(current).length < 2 && !type.startsWith('week');
@@ -21,10 +23,10 @@ export const CalendarMonth = memo(function CalendarMonth({ panel, type, first, m
   return <view className="ui-calendar-month" flatten={false} style={{ top: `${panel.offset}px`, height: `${panel.height}px` }}>
     {panel.title ? <text className="ui-calendar-panel-title">{localeDate(locale, panel.date, monthly ? 'year' : 'month')}</text> : null}
     <view className="ui-calendar-days">
-      {startRow > 0 ? <view style={{ height: `${startRow * 64}px`, flexShrink: 0 }} /> : null}
+      {startRow > 0 ? <view style={{ height: `${startRow * 64 * fontScale}px`, flexShrink: 0 }} /> : null}
       {rows.slice(startRow, endRow + 1).map((row, index) => {
         const rowIndex = startRow + index;
-        return <view className="ui-calendar-row" key={rowIndex} style={{ marginBottom: rowIndex === rows.length - 1 ? '0px' : '4px' }}>{row.map((stamp, column) => {
+        return <view className="ui-calendar-row" key={rowIndex} style={{ marginBottom: rowIndex === rows.length - 1 ? '0px' : `${4 * fontScale}px` }}>{row.map((stamp, column) => {
           if (stamp === null) return <view key={`empty-${column}`} className="ui-calendar-cell ui-calendar-empty" />;
           const d = new Date(stamp), year = d.getFullYear(), month = d.getMonth(), day = d.getDate();
           const base: CalendarDayItem = { date: stamp, text: monthly ? localeText('calendar.monthLabel', { month: month + 1, monthName: localeText(`calendar.monthName${month + 1}` as import('./locale.js').UiMessageKey) }) : String(day), type: calendarState(stamp, current, model), disabled: monthly ? new Date(year, month + 1, 0).getTime() < bounds.minDay || stamp > bounds.maxDay : stamp < bounds.minDay || stamp > bounds.maxDay };
@@ -36,7 +38,7 @@ export const CalendarMonth = memo(function CalendarMonth({ panel, type, first, m
           </view>;
         })}</view>;
       })}
-      {trailingRows > 0 ? <view style={{ height: `${trailingRows * 64 - 4}px`, flexShrink: 0 }} /> : null}
+      {trailingRows > 0 ? <view style={{ height: `${(trailingRows * 64 - 4) * fontScale}px`, flexShrink: 0 }} /> : null}
     </view>
   </view>;
 });

@@ -79,20 +79,20 @@ export function calendarPanelDates(panel: CalendarPanel, type: CalendarType = 'd
     return index < 0 || index >= count ? null : new Date(year, monthly ? index : month, monthly ? 1 : index + 1).getTime();
   }));
 }
-export function calendarPanels(props: CalendarModelProps, switching: boolean, display: number): CalendarPanel[] {
+export function calendarPanels(props: CalendarModelProps, switching: boolean, display: number, fontScale = 1): CalendarPanel[] {
   const { min, max } = calendarBounds(props), monthly = calendarMonth(props.type), first = new Date(min), last = new Date(max), count = monthly ? last.getFullYear() - first.getFullYear() + 1 : (last.getFullYear() - first.getFullYear()) * 12 + last.getMonth() - first.getMonth() + 1;
   if (!switching && count > 240) throw new Error('Calendar flat mode is limited to 240 panels; use switchMode="month" or "year-month"');
   let offset = 0;
   return Array.from({ length: switching ? 1 : count }, (_, index) => {
     const d = switching ? new Date(display) : new Date(first.getFullYear(), monthly ? 0 : first.getMonth() + index, 1); if (monthly && !switching) d.setFullYear(first.getFullYear() + index);
     const date = new Date(d.getFullYear(), monthly ? 0 : d.getMonth(), 1).getTime(), start = (new Date(date).getDay() - (props.firstDayOfWeek ?? 0) % 7 + 7) % 7, days = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-    const rows = monthly ? 3 : Math.ceil((start + days) / 7), title = !switching && index > 0, height = rows * 60 + (rows - 1) * 4 + (title ? 40 : 0), panel = { date, offset, height, rows, title }; offset += height; return panel;
+    const rows = monthly ? 3 : Math.ceil((start + days) / 7), title = !switching && index > 0, height = (rows * 60 + (rows - 1) * 4 + (title ? 40 : 0)) * fontScale, panel = { date, offset, height, rows, title }; offset += height; return panel;
   });
 }
-export function calendarScrollTarget(panels: CalendarPanel[], value: CalendarValue, props: CalendarModelProps) {
+export function calendarScrollTarget(panels: CalendarPanel[], value: CalendarValue, props: CalendarModelProps, fontScale = 1) {
   const { min, max } = calendarBounds(props), selected = calendarValues(value)[0] ?? Date.now(), target = Math.max(min, Math.min(max, selected)), monthly = calendarMonth(props.type), date = new Date(target);
   let index = panels.findIndex(panel => new Date(panel.date).getFullYear() === date.getFullYear() && (monthly || new Date(panel.date).getMonth() === date.getMonth())); if (index < 0) index = 0;
   const panel = panels[index]; if (!panel) return { index: 0, offset: 0 };
   const day = ((props.firstDayOfWeek ?? 0) % 7 + 7) % 7, row = monthly ? 0 : Math.floor(((new Date(date.getFullYear(), date.getMonth(), 1).getDay() - day + 7) % 7 + date.getDate() - 1) / 7);
-  return { index, offset: panel.offset + (panel.title ? 40 : 0) + row * 64 };
+  return { index, offset: panel.offset + ((panel.title ? 40 : 0) + row * 64) * fontScale };
 }

@@ -1,6 +1,10 @@
 import { useConfigProvider } from './configContext.js';
 import type { ReactNode } from '@lynx-js/react';
-import { usePressState } from './usePressState.js';
+import { GlassSurface } from './GlassSurface.js';
+import { ButtonRoot, ButtonLabel, ButtonIcon, ButtonLoading } from './primitives/Button.js';
+import { usePressMotion } from './motion/usePressMotion.js';
+import { Loading } from './Loading.js';
+import { useThemeColor } from './themeColor.js';
 
 export type ButtonTone = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral';
 export type ButtonVariant = 'solid' | 'plain' | 'dashed' | 'soft' | 'subtle' | 'text';
@@ -11,6 +15,8 @@ export type ButtonProps = {
   onTap?: () => void;
   tone?: ButtonTone;
   variant?: ButtonVariant;
+  /** Native Liquid Glass on supported iOS 26+ hosts; translucent fallback elsewhere. */
+  effect?: 'default' | 'glass';
   size?: ButtonSize;
   block?: boolean;
   loading?: boolean;
@@ -23,30 +29,60 @@ export type ButtonProps = {
 };
 
 /** A Lynx-native command button using bindtap rather than browser click events. */
-export function Button({ label, onTap, tone: toneProp, variant: variantProp, size: sizeProp, block = false, loading = false, disabled = false, icon, round: roundProp, hairline = false, className = '', accessibilityLabel }: ButtonProps) {
+export function Button({
+  label,
+  onTap,
+  tone: toneProp,
+  variant: variantProp,
+  effect: effectProp,
+  size: sizeProp,
+  block = false,
+  loading = false,
+  disabled = false,
+  icon,
+  round: roundProp,
+  hairline = false,
+  className = '',
+  accessibilityLabel,
+}: ButtonProps) {
   const config = useConfigProvider().button;
-  const tone = toneProp ?? config.tone ?? config.type ?? 'primary', variant = variantProp ?? (config.variant === 'base' ? 'solid' : config.variant) ?? 'solid', size = sizeProp ?? config.size ?? 'medium', round = roundProp ?? config.round ?? false;
+  const tone = toneProp ?? config.tone ?? 'primary',
+    variant = variantProp ?? config.variant ?? 'solid',
+    size = sizeProp ?? config.size ?? 'medium',
+    round = roundProp ?? config.round ?? false;
+  const effect = effectProp ?? config.effect ?? 'default';
   const inactive = disabled || loading;
-  const press = usePressState(!inactive);
-  const handleTap = () => {
-    'background only';
-    if (!inactive) onTap?.();
-  };
-  return <view
-    className={`ui-button ui-button-${tone} ui-button-${variant} ui-button-${size} ${block ? 'ui-button-block' : ''} ${disabled ? 'ui-button-disabled' : ''} ${inactive ? '' : 'ui-button-interactive'} ${press.pressed ? 'ui-button-pressed' : ''} ${round ? 'ui-button-round' : ''} ${hairline ? 'ui-button-hairline' : ''} ${!label && icon ? 'ui-button-icon-only' : ''} ${className}`}
-    bindtap={handleTap}
-    {...press.events}
-
-
-    bindtouchmove={press.end}
-
-
-    accessibility-element
-    accessibility-traits="button"
-    accessibility-label={accessibilityLabel ?? label}
-  >
-    <view className="ui-button-border" />
-    {loading ? <view className="ui-button-spinner"><view className="ui-button-spinner-ring" /></view> : icon ? <view className="ui-button-icon">{typeof icon === 'string' ? <text>{icon}</text> : icon}</view> : null}
-    {label ? <text className="ui-button-label">{label}</text> : null}
-  </view>;
+  const spinnerPaint = tone === 'info'
+    ? 'var(--cso-ui-text)'
+    : variant === 'solid' && effect !== 'glass'
+      ? tone === 'primary' || tone === 'neutral'
+        ? 'var(--cso-ui-button-primary-color, var(--cso-ui-on-primary))'
+        : `var(--cso-ui-on-${tone})`
+      : `var(--cso-ui-${tone === 'neutral' ? 'text-muted' : tone})`;
+  const spinnerColor = useThemeColor(spinnerPaint);
+  const pressMotion = usePressMotion(!inactive);
+  return (
+    <ButtonRoot
+      disabled={disabled}
+      loading={loading}
+      onTap={onTap}
+      viewProps={pressMotion}
+      className={({ pressed }) =>
+        `ui-button ui-button-${tone} ui-button-${variant} ui-button-${size} ${effect === 'glass' ? 'ui-button-glass' : ''} ${block ? 'ui-button-block' : ''} ${disabled ? 'ui-button-disabled' : ''} ${inactive ? '' : 'ui-button-interactive'} ${pressed ? 'ui-button-pressed' : ''} ${round ? 'ui-button-round' : ''} ${hairline ? 'ui-button-hairline' : ''} ${!label && icon ? 'ui-button-icon-only' : ''} ${className}`
+      }
+      accessibilityLabel={accessibilityLabel ?? label}
+    >
+      {effect === 'glass' ? <GlassSurface interactive={!inactive} /> : null}
+      <view className="ui-button-border" />
+      <ButtonLoading className="ui-button-spinner">
+        <Loading size={20} color={spinnerColor} />
+      </ButtonLoading>
+      {icon ? (
+        <ButtonIcon className="ui-button-icon">
+          {typeof icon === 'string' ? <text>{icon}</text> : icon}
+        </ButtonIcon>
+      ) : null}
+      {label ? <ButtonLabel className="ui-button-label">{label}</ButtonLabel> : null}
+    </ButtonRoot>
+  );
 }

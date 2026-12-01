@@ -1,0 +1,110 @@
+import type { ConfigProviderProps } from '../ConfigProvider.js';
+import { useContext, useMemo } from '@lynx-js/react';
+import type { ReactNode } from '@lynx-js/react';
+import type { CSSProperties } from '@lynx-js/types';
+import { resolveLocale } from '../locale.js';
+
+import { ConfigContext, configThemeVars } from '../configContext.js';
+import type {
+  ConfigButtonDefaults,
+  ConfigProviderTheme,
+  ConfigProviderThemeVars,
+  ConfigProviderValue,
+  ConfigTagDefaults,
+  MotionConfig,
+} from '../configContext.js';
+import { configThemeAppearance, configThemeTokens } from '../configTheme.js';
+import { useUiEnvironment } from '../useUiEnvironment.js';
+import { resolveUiEnvironment, scaledFontLength, scaledLineLength, typographyTokens } from '../environmentModel.js';
+export { useConfigProvider } from '../configContext.js';
+export type {
+  ConfigButtonDefaults,
+  ConfigProviderTheme,
+  ConfigProviderThemeVars,
+  ConfigProviderValue,
+  ConfigTagDefaults,
+  MotionConfig,
+} from '../configContext.js';
+
+export type ConfigRootState = {
+  config: ConfigProviderValue;
+  scope: Record<string, string>;
+  className: string;
+  style?: CSSProperties;
+  children?: ReactNode;
+};
+export type ConfigRootProps = ConfigProviderProps & {
+  render: (state: ConfigRootState) => ReactNode;
+};
+export function ConfigRoot({
+  environment: environmentInput,
+  fontScale,
+  locale,
+  theme,
+  themeVars,
+  button,
+  tag,
+  motion,
+  children,
+  className = '',
+  style,
+  render,
+}: ConfigRootProps) {
+  const parent = useContext(ConfigContext);
+  const host = useUiEnvironment(parent?.environment, !parent);
+  const environment = useMemo(() => {
+    const source = resolveUiEnvironment(environmentInput, host);
+    return fontScale === undefined || !Number.isFinite(fontScale) || fontScale <= 0
+      ? source : resolveUiEnvironment({ fontScale, fontSizes: {} }, source);
+  }, [host, environmentInput, fontScale]);
+  const { config, scope } = useMemo(() => {
+    const own = {
+      ...configThemeVars(themeVars),
+      ...Object.fromEntries(
+        Object.entries(style ?? {})
+          .filter(([key, value]) => key.startsWith('--cso-ui-') && value !== undefined)
+          .map(([key, value]) => [key, String(value)]),
+      ),
+    };
+    const variables = { ...parent?.themeVars, ...own };
+    const themeScope =
+      theme === undefined
+        ? { ...configThemeAppearance(parent?.theme ?? 'light'), ...variables }
+        : { ...configThemeTokens(theme), ...variables };
+    const scope = { ...typographyTokens(environment), ...Object.fromEntries(
+      Object.entries(themeScope).map(([key, value]) => [key,
+        key.endsWith('font-size') ? scaledFontLength(value, environment)!
+          : /(?:line-height|button-height)$/.test(key) ? scaledLineLength(value, environment)! : value,
+      ]),
+    ) };
+    const config: ConfigProviderValue = {
+      environment,
+      locale: resolveLocale(locale, parent?.locale),
+      theme: theme ?? parent?.theme ?? 'light',
+      themeVars: variables,
+      button: {
+        ...parent?.button,
+        ...Object.fromEntries(
+          Object.entries(button ?? {}).filter(([, value]) => value !== undefined),
+        ),
+      },
+      tag: {
+        ...parent?.tag,
+        ...Object.fromEntries(Object.entries(tag ?? {}).filter(([, value]) => value !== undefined)),
+      },
+      motion: {
+        enabled: motion?.enabled ?? parent?.motion.enabled ?? true,
+        reducedMotion: motion?.reducedMotion ?? parent?.motion.reducedMotion ?? false,
+      },
+      tokens: { ...parent?.tokens, ...scope },
+    };
+    return { config, scope };
+  }, [parent, locale, theme, themeVars, button, tag, motion, style, environment]);
+  return (
+    <ConfigContext.Provider value={config}>
+      {render({ config, scope, className, style, children })}
+    </ConfigContext.Provider>
+  );
+}
+import { createViewPart } from './parts.js';
+export const ConfigFrame = createViewPart('ConfigFrame');

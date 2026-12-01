@@ -41,8 +41,8 @@ export function UploadExample({ host }: { host?: HostClient | null }) {
       <ExampleBlock title="自定义预览样式"><UploadCase {...demoCopy(common)} initial={[{ url: panda, name: 'panda' }]} imageMode="aspectFill" renderPreviewCover={({ file, index }) => <text className="demo-upload-preview-cover">{demoText(file.name || `文件${index}`)}</text>} /></ExampleBlock>
     </DemoGroup>
     <DemoGroup title="特殊样式">
-      <ExampleBlock title="拦截预览图片操作"><UploadCase {...demoCopy(common)} beforePreview={() => { 'background only'; return confirm('是否预览图片', '取消预览操作'); }} /></ExampleBlock>
-      <ExampleBlock title="移除图片前置处理"><UploadCase {...demoCopy(common)} beforeRemove={() => { 'background only'; return confirm('是否删除', '取消删除操作'); }} onRemove={() => { 'background only'; toast.success('删除成功'); }} /></ExampleBlock>
+      <ExampleBlock title="拦截预览图片操作"><UploadCase {...demoCopy(common)} initial={[{ url: panda }]} beforePreview={() => { 'background only'; return confirm('是否预览图片', '取消预览操作'); }} /></ExampleBlock>
+      <ExampleBlock title="移除图片前置处理"><UploadCase {...demoCopy(common)} initial={[{ url: panda }]} beforeRemove={() => { 'background only'; return confirm('是否删除', '取消删除操作'); }} onRemove={() => { 'background only'; toast.success('删除成功'); }} /></ExampleBlock>
       <ExampleBlock title="选择文件前置处理"><UploadCase {...demoCopy(common)} beforeChoose={() => { 'background only'; return confirm('是否选择', '取消选择操作'); }} /></ExampleBlock>
       <ExampleBlock title="自定义上传方法"><UploadCase {...demoCopy(common)} adapter={customAdapter} /></ExampleBlock>
     </DemoGroup>

@@ -1,0 +1,84 @@
+import { createViewPart, createTextPart } from './parts.js';
+import { useLocale } from '../useLocale.js';
+import { useEffect, useRef, useState } from '@lynx-js/react';
+import type { ReactNode } from '@lynx-js/react';
+
+import { createTabbarGuard } from '../tabbarModel.js';
+import type { TabbarValue } from '../tabbarModel.js';
+
+import { PartStateProvider, controllerPartState } from './state.js';
+
+import type { TabbarProps } from '../Tabbar.js';
+function useTabbarController({
+  items,
+  value,
+  defaultValue = 0,
+  onChange,
+  beforeChange,
+  fixed = false,
+  placeholder = false,
+  bordered = false,
+  safeAreaInsetBottom = false,
+  bottomSafeAreaHeight = 0,
+  shape = 'default',
+  activeColor,
+  inactiveColor,
+  zIndex = 10,
+  className = '',
+}: TabbarProps) {
+  const { t: localeText } = useLocale();
+  const [inner, setInner] = useState(defaultValue);
+  const selected = value ?? inner;
+  const guard = useRef(createTabbarGuard());
+  const names = JSON.stringify(items.map((item, index) => item.name ?? index));
+  useEffect(() => {
+    guard.current.cancel();
+  }, [selected, names]);
+  useEffect(() => () => guard.current.cancel(), []);
+  const change = (next: TabbarValue) => {
+    'background only';
+    if (next === selected) {
+      guard.current.cancel();
+      return;
+    }
+    void guard.current.request(next, beforeChange, () => {
+      'background only';
+      if (value === undefined) setInner(next);
+      onChange?.({ value: next });
+    });
+  };
+  const safe =
+    safeAreaInsetBottom && Number.isFinite(bottomSafeAreaHeight)
+      ? Math.max(0, bottomSafeAreaHeight)
+      : 0;
+  return {
+    shape,
+    bordered,
+    fixed,
+    className,
+    safe,
+    zIndex,
+    items,
+    selected,
+    activeColor,
+    inactiveColor,
+    localeText,
+    change,
+    placeholder,
+  } as const;
+}
+export type TabbarRootState = NonNullable<ReturnType<typeof useTabbarController>>;
+export type TabbarRootProps = TabbarProps & { render: (state: TabbarRootState) => ReactNode };
+/** Unstyled state/interaction root. The render callback supplies structure and visuals. */
+export function TabbarRoot({ render, ...props }: TabbarRootProps) {
+  const state = useTabbarController(props);
+  return state == null ? null : (
+    <PartStateProvider state={controllerPartState(state)}>{render(state)}</PartStateProvider>
+  );
+}
+
+export const TabbarFrame = createViewPart('TabbarFrame');
+export const TabbarItemPart = createViewPart('TabbarItemPart');
+export const TabbarItemBody = createViewPart('TabbarItemBody');
+export const TabbarItemTitle = createTextPart('TabbarItemTitle');
+export const TabbarPlaceholder = createViewPart('TabbarPlaceholder');

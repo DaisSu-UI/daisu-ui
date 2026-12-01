@@ -1,6 +1,6 @@
 {
   "name": "@daisu-ui/ui",
-  "version": "0.1.0-beta.10",
+  "version": "0.2.0",
   "description": "Daisu UI · 袋鼠 UI，面向 ReactLynx 的组件库",
   "license": "MIT",
   "type": "module",
@@ -38,6 +38,16 @@
     "./web": {
       "types": "./dist/web/index.d.ts",
       "default": "./dist/web/index.js"
+    },
+    "./primitives": {
+      "types": "./dist/primitives.d.ts",
+      "import": "./dist/primitives.js",
+      "default": "./dist/primitives.js"
+    },
+    "./motion": {
+      "types": "./dist/motion.d.ts",
+      "import": "./dist/motion.js",
+      "default": "./dist/motion.js"
     }
   },
   "files": [
@@ -66,7 +76,8 @@
     "htmlparser2": "10.0.0",
     "jsbarcode": "3.12.3",
     "qrcode-generator": "2.0.4",
-    "url-search-params-polyfill": "8.2.5"
+    "url-search-params-polyfill": "8.2.5",
+    "@lynx-js/motion": "0.0.3"
   },
   "peerDependencies": {
     "@lynx-js/react": "^0.126.2",

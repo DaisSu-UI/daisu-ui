@@ -5,3 +5,7 @@
 lynx_view 1.13.4 的 Dart API 已核对，其平台包声明的 Lynx 4.0.0 与当前 UI Bundle 的 4.0 编译目标对齐。仍需核对实际锁定的原生引擎与 XElement 注册，重新构建、替换远端 Bundle 并更新 Manifest 哈希；本模板不宣称原生真机验收通过，不包含 Bundle。详见文档站 Flutter 接入与兼容性总表。
 
 模板校验后通过 127.0.0.1 提供本机 Bundle 服务。Android 发布构建需配置 INTERNET 权限及仅针对回环地址的 HTTP 例外；iOS 需核对 ATS 本机访问策略。具体片段见文档站 Flutter 完整接入。
+
+窗口与字号：LayoutBuilder 读取 LynxView 实际可用尺寸，MediaQuery 读取当前窗口与系统 TextScaler。首次通过 initData 注入，变化后在布局完成时通过 daisu.environment.changed 事件同步；Bundle 发出 daisu.environment.ready 后重新发送最新快照，避免加载期间的变化丢失。控制器不重建，输入和路由状态保留。Android 14+ 非线性字号按 1–128px 的实际缩放值传递。
+
+Bundle 页面根部使用 ConfigProvider，默认跟随宿主字号；fontScale={1} 可固定局部字号。viewport 由当前插件的原生布局同步，UI 默认使用 %/vw/Flex；本插件没有更新 screen metrics 的 Dart API，自定义 rpx 页面仍需在原生宿主接入 screen metrics 更新。不要同时开启原生引擎字号缩放再应用这套前端缩放，以免重复放大。折叠屏和 Android/iOS 大字号真机验收独立记录。

@@ -32,7 +32,7 @@ test('ConfigProvider merges nested defaults and variables, preserves false/expli
 test('ConfigProvider updates live, removes stale variables/defaults and reads scoped state without global mutations', () => {
   let count=0;
   try {
-    const screen=render(<ConfigProvider theme="dark" themeVars={{buttonPrimaryBg:'#07c160'}} button={{type:'danger',variant:'base'}}><Button label="action" onTap={()=>count++}/><Snapshot/></ConfigProvider>);
+    const screen=render(<ConfigProvider theme="dark" themeVars={{buttonPrimaryBg:'#07c160'}} button={{tone:'danger',variant:'solid'}}><Button label="action" onTap={()=>count++}/><Snapshot/></ConfigProvider>);
     expect(screen.container.querySelector('.ui-button')!.className).toContain('ui-button-danger'); expect(screen.container.querySelector('.ui-button')!.className).toContain('ui-button-solid');
     fireEvent.tap(screen.container.querySelector('.ui-button')!);expect(count).toBe(1);
     screen.rerender(<ConfigProvider theme="light"><Button label="action"/><Snapshot/></ConfigProvider>);
@@ -44,7 +44,7 @@ test('ConfigProvider updates live, removes stale variables/defaults and reads sc
 });
 
 test('ConfigProvider maps supported aliases/units, skips unknown or nonfinite variables and preserves raw tokens', () => {
-  expect(configThemeVars({buttonPrimaryBgColor:'#07c160',buttonPrimaryColor:'#fff',buttonHeight:44,onPrimary:'#111','--cso-ui-custom-gap':'2rem',buttonRadius:Infinity})).toEqual({'--cso-ui-button-primary-bg':'#07c160','--cso-ui-button-primary-color':'#fff','--cso-ui-button-height':'44px','--cso-ui-on-primary':'#111','--cso-ui-custom-gap':'2rem'});
+  expect(configThemeVars({buttonPrimaryBg:'#07c160',buttonPrimaryColor:'#fff',buttonHeight:44,onPrimary:'#111','--cso-ui-custom-gap':'2rem',buttonRadius:Infinity})).toEqual({'--cso-ui-button-primary-bg':'#07c160','--cso-ui-button-primary-color':'#fff','--cso-ui-button-height':'44px','--cso-ui-on-primary':'#111','--cso-ui-custom-gap':'2rem'});
 });
 
 test('nested configuration carries its theme selector and tokens across a native portal', async () => {

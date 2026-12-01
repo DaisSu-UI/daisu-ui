@@ -1,6 +1,6 @@
 # Router 路由
 
-路由用于组织页面导航、返回栈和页面转场，支持页面保活、导航守卫与侧滑返回。RouterView 已包含 RouterProvider；仅需要上下文而不使用内置页面栈时才单独使用 RouterProvider。useRouter / useRoute 必须在提供者内调用；useRouteMatch / RouteScreen 还必须位于 RouterView 的场景内。RouteScreen 无属性，用于渲染路由树叶节点注册的 component。useRoute 返回保活场景自己的路由，不会把被覆盖页面替换为顶部页面参数。useRouterSnapshot(router) 订阅并返回 entries、action、direction、revision，卸载时自动取消订阅；避免额外重复 Provider。路由实例需保持稳定，不要每次渲染重建。
+路由用于组织页面导航、返回栈和页面转场，支持页面保活、导航守卫与侧滑返回。返回手势监听页面冒泡事件，不创建覆盖内容的透明触摸区域；Signature、Slider 等控件通过 catchtouchstart / catchtouchmove 消费自身拖动，避免绘制或调值时误返回。自定义手势控件也应明确设置事件传播；canSwipeBack 可按页面关闭返回手势。RouterView 已包含 RouterProvider；仅需要上下文而不使用内置页面栈时才单独使用 RouterProvider。useRouter / useRoute 必须在提供者内调用；useRouteMatch / RouteScreen 还必须位于 RouterView 的场景内。RouteScreen 无属性，用于渲染路由树叶节点注册的 component。useRoute 返回保活场景自己的路由，不会把被覆盖页面替换为顶部页面参数。useRouterSnapshot(router) 订阅并返回 entries、action、direction、revision，卸载时自动取消订阅；避免额外重复 Provider。路由实例需保持稳定，不要每次渲染重建。
 
 ```tsx
 import { RouterView, RouterProvider, RouteScreen, useRouter, useRoute, useRouterSnapshot, useRouteMatch, createRouter, connectRouterHistory, parseRoutePath, routePath, parseRouterHistoryState, shouldFinishBack } from '@daisu-ui/ui/router';
@@ -121,7 +121,7 @@ const history = parseRouterHistoryState({
 | controllerRef | 页面栈控制器引用 | `MutableRefObject<RouterViewController \| null>` | — |
 | canSwipeBack | 判断当前页面是否允许侧滑返回 | `boolean` | — |
 | sceneClassName | 页面场景类名生成函数 | `string` | — |
-| viewportWidth | 页面可用宽度 | `number` | `375` |
+| viewportWidth | 页面可用宽度 | `number` | — |
 | platform | 当前运行平台 | `string` | — |
 | systemGestureInsetLeft | 系统左侧手势区域宽度 | `number` | `0` |
 

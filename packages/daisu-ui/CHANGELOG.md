@@ -2,13 +2,45 @@
 
 记录 Daisu UI 的版本变化。npm 组件包名为 `@daisu-ui/ui`，源码与自动发布入口为 GitHub。
 
-## 未发布
+## 0.2.0
+
+2026-12-01 · 正式版：组件分层、语义主题与完整 Motion
+
+此版本包含破坏性 API 变更。升级前请核对组件迁移说明与同版本文档；发布不代表所有宿主和属性组合均已完成逐组件性能验收。
+
+- 接入窗口与系统字号环境：ConfigProvider 默认跟随宿主，支持 fontScale 局部覆盖、非线性 fontSizes、嵌套和 Portal 继承。默认字体、行高与主要文本控件高度同步变化；路由返回手势使用最新视口宽度。
+- Flutter 模板通过 LayoutBuilder / MediaQuery 同步折叠、旋转与系统 TextScaler，合并同帧更新并用就绪握手补发，保留控制器与输入状态；Demo 同步浏览器容器尺寸和默认字号，Demo / quickstart 开启 Lynx 4.0 CSS Rule 编码。
+
+### 架构与默认外观
+
+面向全库的 Primitive / Parts / 主题 / 完整 Motion 源码分层已完成；同版本文档明确各组件的参数与平台范围。
+
+- 新增 MapView / Video 及对应结构 Parts，统一浏览器后端与宿主注册能力的选择；地图 Key、安全代理和媒体权限由宿主或环境提供，组件包不内置业务凭据。
+- 文档站下载模板排除本地环境、npm 认证文件和私钥；发布流程仅上传正式包与站点产物，测试报告保留在本地或作业日志。
+
+- 新增不自动加载默认样式的 `@daisu-ui/ui/primitives` 入口，全部组件迁移至共享交互 Root 与结构 Parts，Input / Textarea 共用 TextFieldRoot。
+- 新增完整 `@daisu-ui/ui/motion` 入口与主线程按压动画，使用官方 `@lynx-js/motion`，不使用 Motion Mini。
+- ConfigProvider 新增 motion.enabled / motion.reducedMotion，支持容器范围的动画关闭与减少动态效果。
+
+### 原生交互与性能修复
+
+- 修复 Sticky 吸顶高度反馈循环、Tag 原生输入长度、Textarea 自适应高度裁切，以及 Switch / Dialog / InputNumber 初次交互失效。
+- Icon 示例使用原生 List 行单元并复用完整目录，避免搜索清空时重建全部图标；Dialog 与 PickerView 示例隔离无关面板的更新。
+- 修复横屏签名工具栏、预览层级、日期时间选项截断、搜索插槽菜单层级和 Notify 连续调用；明确真实宿主媒体能力与降级行为。
 
 2026-11-30 · 审计问题修复
 
+- 真机修复 Button 空主线程 tap 监听遮蔽正常回调，以及 FAB 首次菜单高度为零、图标裁切与菜单覆盖主按钮；菜单改为原生明确的内容尺寸和边缘锚定，移除冗余的 FabActionMeasure。Button 加载图标复用 SVG Loading。
+- 区分关闭动画与减少动态效果：后者保留短暂透明度反馈，移除位移、缩放和弹簧反馈；切换配置时清理旧动画。
+- 修复 Input / Textarea / InputNumber 与 Dialog 输入的 H5 预填值，原生和 Web 分别使用对应初始化属性，保持输入期间不重复写回。
+- 修复 Table 百分比列宽测量节点不可见导致的默认列宽回退；Loading 横排示例按内容分配宽度并换行，避免压缩或截断文字。
+- 扩充明暗主题、375 / 430px 页面截图与布局断言，覆盖弹层间距、FAB 菜单、通知关闭、气泡背景和随页滚动的定位元素。
+- Button 新增 effect="glass" 与多语言 Liquid Glass 示例；Popup 右侧关闭和 Navbar 内置返回按钮默认开启玻璃材质，保留 default 关闭配置及原有关闭、禁用和加载语义。
 - Dialog 保留父组件重渲染时的输入草稿，编辑、规则替换、关闭及卸载取消旧异步确认，避免提交过期值。
 - 替换 Divider、Form、Choice 和旧数字步进样式中的原生不匹配结构伪类，增加选择器及分组边线回归。
-- 旧输入、数字和表单行补齐原生禁用；数字步进复用 InputNumber 的规范化规则，支持负数草稿及科学计数法步长，保留旧接口并提供迁移说明。
+- 删除旧同步输入、NumberStepper、Form*Row 和 RadioGroup.options / Tabs.options，统一使用 Input / Textarea / InputNumber / FormItem 及组合式单选。同步迁移 Demo、文档和 CLI 开发快照。
+- 将分组、表单与 Portal 的 Context 移入行为层，定制 Parts 与默认主题共享注册、校验、禁用和异步失效处理。
+- 分离 ui-loading 状态类与 Loading 视觉类，修复按钮加载图标上偏；主题 Token 由单一源码生成静态 CSS，并区分表面、前景、强调、分隔及遮罩。
 - Slider 禁用时释放原生手势，启用时按方向消费；为读屏增加手柄增减动作、当前值及边界处理。
 - Signature 按最多256点的独立SVG层增量更新，保留全部采样点、笔锋及历史；PNG导出复用覆盖缓冲并限制到笔画影响区域。
 - PagedList 默认刷新头改用本地 Loading，支持 refreshHeader 定制，移除第三方刷新图片依赖。

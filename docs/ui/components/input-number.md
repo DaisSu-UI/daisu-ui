@@ -4,6 +4,7 @@
 
 ```tsx
 import { InputNumber } from '@daisu-ui/ui';
+import { InputNumberRoot, InputNumberAction, InputNumberHorizontal, InputNumberVertical, InputNumberDivider, InputNumberFrame, InputNumberInner } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -53,6 +54,8 @@ const [value, setValue] = useState<InputNumberValue>(1);
 
 ## Attributes 属性
 
+### InputNumber
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | min | 最小值 | `number` | `1` |
@@ -81,13 +84,65 @@ const [value, setValue] = useState<InputNumberValue>(1);
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### InputNumberRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| min | 最小值 | `number` | `1` |
+| max | 最大值或数量上限 | `number` | — |
+| step | 每次增加或减少的步长 | `number` | `1` |
+| precision | 小数精度 | `number \| string` | `0` |
+| stepStrictly | 是否严格按步长变化 | `boolean` | `false` |
+| allowNull | 是否允许空值 | `boolean` | `false` |
+| value | 当前值；传入后由调用方更新 | `InputNumberValue` | — |
+| defaultValue | 非受控模式的初始值 | `InputNumberValue` | `1` |
+| disabled | 是否禁用 | `boolean` | — |
+| disableInput | 是否禁止手动输入 | `boolean` | `false` |
+| disableMinus | 是否禁用减号 | `boolean` | `false` |
+| disablePlus | 是否禁用加号 | `boolean` | `false` |
+| withoutInput | 是否隐藏中间输入区域 | `boolean` | `false` |
+| inputWidth | 输入区域宽度 | `number \| string` | `36` |
+| placeholder | 占位内容或输入提示 | `string` | `''` |
+| avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
+| beforeChange | 变化前校验；返回 false 或拒绝 Promise 可阻止变化 | `(value: InputNumberValue) => boolean \| Promise<boolean>` | — |
+| longPress | 是否支持长按连续调整 | `boolean` | `false` |
+| immediateChange | 输入时是否立即触发变化 | `boolean` | `true` |
+| updateOnInit | 初始化时是否触发数值更新 | `boolean` | `true` |
+| inputType | 原生输入类型 | `'number' \| 'digit'` | `'digit'` |
+| theme | 外观主题 | `InputNumberTheme` | `'default'` |
+| round | 圆角样式 | `boolean` | `false` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| InputNumberAction | ViewPartProps |
+| InputNumberHorizontal | ViewPartProps |
+| InputNumberVertical | ViewPartProps |
+| InputNumberDivider | ViewPartProps |
+| InputNumberFrame | ViewPartProps |
+| InputNumberInner | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: { value: InputNumberValue }) => void |
-| onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
-| onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+| InputNumber.onChange | 值发生变化时触发 | (event: { value: InputNumberValue }) => void |
+| InputNumber.onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
+| InputNumber.onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+| InputNumberRoot.onChange | 值发生变化时触发 | (event: { value: InputNumberValue }) => void |
+| InputNumberRoot.onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
+| InputNumberRoot.onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| InputNumberRoot.render | 自定义区域内容 | (state: InputNumberRootState) => ReactNode |
 
 ## 数据类型
 
@@ -106,6 +161,10 @@ export type TextFieldEvent = {
   selectionEnd?: number;
   isComposing?: boolean;
 };
+
+export type InputNumberRootState = NonNullable<
+  ReturnType<typeof useInputNumberController>
+>;
 ```
 
 ## 主题定制
@@ -127,6 +186,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-canvas` | 共享主题 |
+| `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-line-strong` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
@@ -136,4 +196,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[InputNumber 组件源码](./sources/input-number/InputNumber.tsx.txt) · [示例源码](./sources/input-number/demo.tsx.txt) · [文档源码](./sources/input-number/docs.md.txt)
+[InputNumber 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberRoot 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberAction 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberHorizontal 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberVertical 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberDivider 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberFrame 组件源码](./sources/input-number/InputNumber.tsx.txt) · [InputNumberInner 组件源码](./sources/input-number/InputNumber.tsx.txt) · [示例源码](./sources/input-number/demo.tsx.txt) · [文档源码](./sources/input-number/docs.md.txt)

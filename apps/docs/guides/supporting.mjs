@@ -1,43 +1,19 @@
 import { g, e } from "./shared.mjs";
 
 export default {
-  "form-rows": g(
-    "用于已有业务表单的轻量行布局。新表单推荐使用 [Form / FormItem](form.md)，这些封装不注册 Form 字段、不执行校验，也不自动继承 Form 的禁用状态。required 仅显示星号，error 由调用方提供；last 隐藏末行分隔线。FormInputRow、FormTextareaRow 和 FormNumberRow 的 disabled 会传给原生编辑器并拦截输入、清空及失焦归一化。FormFieldRow.disabled 只添加外观类名，自定义 children 的交互仍需自行管理。迁移时用 FormItem + Input / Textarea / InputNumber 替换对应行，保留调用方的值和校验状态；公开旧接口继续可用。",
-    "FormFieldRow FormInputRow FormNumberRow FormRadioRow FormSelectRow FormTextareaRow",
-    e(
-      "基础用法",
-      "受控输入与错误展示",
-      `const [name, setName] = useState(''); return <FormInputRow label="姓名" required value={name} onInput={value => { 'background only'; setName(value); }} maxlength={30} error={name ? undefined : '请输入姓名'} />;`,
-      "value 必须是字符串；onInput 直接接收字符串，不是原生事件。required 不会自动验证，示例由调用方计算 error。",
-    ),
-    e(
-      "基础用法",
-      "数字、单选与多行输入",
-      `const [count, setCount] = useState('1'); const [choice, setChoice] = useState('a'); const [note, setNote] = useState(''); return <><FormNumberRow label="数量" value={count} min={1} max={10} onChange={value => { 'background only'; setCount(value); }} /><FormRadioRow label="选项" value={choice} options={[{ value: 'a', label: '选项 A' }, { value: 'b', label: '选项 B' }]} onChange={value => { 'background only'; setChoice(value); }} /><FormTextareaRow label="备注" value={note} maxlength={200} maxlines={4} onInput={value => { 'background only'; setNote(value); }} last /></>;`,
-      "数字行使用字符串状态；单选的 options 使用 value / label。多行输入默认 maxlength=2000、maxlines=6、显示字数。",
-    ),
-    e(
-      "组合用法",
-      "外部选择器与自定义内容",
-      `const [city, setCity] = useState(''); return <><FormSelectRow label="城市" value={city} placeholder="请选择城市" onTap={() => { 'background only'; setCity('杭州'); }} onClear={() => { 'background only'; setCity(''); }} /><FormFieldRow label="说明" last><text>选择面板及其草稿由调用方管理</text></FormFieldRow></>;`,
-      "FormSelectRow 只展示文本并发出点击、清空回调，不包含选择器。示例点击直接回填固定值，实际项目应打开公共 Picker 等组件并在确认时回填；onClear 为必填回调。",
-    ),
+  primitives: g(
+    '0.2.0 正式版接口：全部组件已经拆分共享行为 Root 与结构 Parts。完整清单、删除接口和验收边界见[组件分层与迁移](../../../docs/architecture/components.md)。只使用实际导出的名称。根入口继续提供 Daisu 默认主题组合；Primitives 入口不自动加载样式。',
+    'ButtonRoot ButtonLabel ButtonIcon ButtonLoading useButtonState SwitchRoot SwitchTrack SwitchThumb SwitchLabel useSwitchState Presence PopupRoot PopupBackdrop PopupContent PopupClose PopupAnchor PopupHeader PopupTitle PopupBody usePopupState DialogRoot DialogInput DialogConfirm DialogCancel DialogClose useDialogState',
+    e('按钮组合', '无样式按钮', 'return <ButtonRoot className="custom-button" accessibilityLabel="提交" onTap={() => { \'background only\'; console.log("提交"); }}><ButtonIcon className="custom-button-icon"><text>+</text></ButtonIcon><ButtonLoading className="custom-button-loading"><text>…</text></ButtonLoading><ButtonLabel className="custom-button-label">提交</ButtonLabel></ButtonRoot>;', '自行定义 custom-button 的布局、尺寸、颜色和按压样式。Root 与 Parts 暴露 ui-active、ui-disabled、ui-loading；加载期间隐藏 ButtonIcon，显示 ButtonLoading，并阻止重复提交。'),
+    e('开关组合', '无样式开关', 'const [value, setValue] = useState(false); return <SwitchRoot value={value} onChange={event => { \'background only\'; setValue(Boolean(event.value)); }} className="custom-switch" accessibilityLabel="消息通知"><SwitchTrack className="custom-switch-track" /><SwitchThumb className="custom-switch-thumb" /></SwitchRoot>;', '布局及运动由自定义样式决定。Root 与 Parts 同步 ui-checked、ui-disabled、ui-loading 和 ui-active；异步守卫归 Root 管理。'),
+    e('弹层组合', '无样式弹出层', 'const [show, setShow] = useState(false); return <><Button label="打开" onTap={() => { \'background only\'; setShow(true); }} /><PopupRoot show={show} onChange={setShow}><PopupBackdrop className="custom-backdrop" /><PopupAnchor className="custom-anchor"><PopupContent className="custom-panel"><PopupTitle className="custom-title">标题</PopupTitle><PopupClose accessibilityLabel="关闭"><ButtonLabel>关闭</ButtonLabel></PopupClose></PopupContent></PopupAnchor></PopupRoot></>;', 'custom-backdrop 必须覆盖视口；custom-anchor 决定位置并使用 usePopupState().layer + 1。每个 PopupRoot 保持一个 PopupContent，离场完成后释放堆叠；嵌套或 rootPortal 延续原生 portal 协议。'),
   ),
-  "synced-input": g(
-    "SyncedInput 与 SyncedTextarea 是受控原生输入封装：首次使用 default-value，外部 value 改变后通过节点 setValue 同步，并记录原生输入值以减少重复写入。disabled 会禁用原生编辑器并拦截输入和失焦回调。需要清空、密码、计数等完整 UI 时使用 [Input](input.md) / [Textarea](textarea.md)。它们不支持 readonly 或 Input 的其他参数；聚焦及程序回填效果仍需在目标宿主验证。",
-    "SyncedInput SyncedTextarea",
-    e(
-      "基础用法",
-      "输入和外部回填",
-      `const [value, setValue] = useState('初始值'); return <><SyncedInput value={value} placeholder="请输入" maxlength={40} onInput={next => { 'background only'; setValue(next); }} /><Button label="回填" onTap={() => { 'background only'; setValue('回填内容'); }} /><Button label="清空" onTap={() => { 'background only'; setValue(''); }} /></>;`,
-      "onInput 直接接收 string，调用方必须回写 value；onBlur 不带事件参数。外部回填在 useEffect 中同步到原生节点。",
-    ),
-    e(
-      "基础用法",
-      "多行输入与键盘策略",
-      `const [value, setValue] = useState(''); return <SyncedTextarea value={value} maxlength={200} maxlines={4} placeholder="请输入备注" onInput={next => { 'background only'; setValue(next); }} />;`,
-      'SyncedInput 默认 softInputMode="nothing"、avoidKeyboard=false，可显式调整；SyncedTextarea 固定采用这两项设置，没有对应的公开参数。键盘避让应由页面及宿主统一管理。',
-    ),
+  motion: g(
+    '使用完整 @lynx-js/motion，未使用 Motion Mini。@daisu-ui/ui/motion 导出官方数值、颜色、关键帧、序列、派生值和样式绑定 API，以及 Daisu 的按压组合 Hook。官方 API 在主线程调用；不提供浏览器 motion.div、hover、scroll 等未经 Lynx 适配的 API。主线程每帧更新不经过 React 状态。元素动画使用 animateStyles：由完整 Motion 插值并通过 Lynx setStyleProperties 写入，避开官方 DOM 适配器在 H5 上的 instanceof 差异。官方 animate 的 MotionValue / 数值 / 对象 / 序列接口继续完整导出；不要把浏览器 DOM 手势 API 当成 Lynx 能力。',
+    'animateStyles usePressMotion animate stagger motionValue spring springValue mix progress mapValue clamp transformValue styleEffect useMotionValueRef useMotionValueRefEvent',
+    e('元素动画', '跨端样式写入', 'const node = useMainThreadRef<MainThread.Element | null>(null); const snapshot = useMainThreadRef<MotionStyleSnapshot>({ x: 0, scale: 1 }); function play() { \'main thread\'; if (node.current) animateStyles(node.current, { x: [0, 48, 0], scale: [1, 1.08, 1], backgroundColor: ["#236fd4", "#a855f7", "#236fd4"] }, { duration: 1.1 }, snapshot.current); } return <view main-thread:ref={node} main-thread:bindtap={play} style={{ width: "180px", height: "44px", backgroundColor: "#236fd4" }}><text>播放</text></view>;', 'animateStyles 的 duration 使用秒；返回完整 Motion 的播放控制器。snapshot 须来自主线程 ref，以便中断后从当前位置继续；关闭或卸载停止旧控制器。Presence 与按压反馈复用这一条路径。'),
+    e('按压反馈', 'Primitive 与完整 Motion 组合', 'const press = usePressMotion(true); return <ButtonRoot viewProps={press} className="custom-motion-button" accessibilityLabel="确认"><ButtonLabel>确认</ButtonLabel></ButtonRoot>;', 'usePressMotion 返回主线程 ref 和触摸处理器；释放及取消回弹，重复 move 不重启动画，卸载停止动画。动画使用根节点的 transform / opacity，业务位移与透明度放在外层。motion.enabled=false 完全关闭反馈；motion.reducedMotion=true 使用 100ms 透明度反馈，不再缩放或弹跳。'),
+    e('进出动画', '完整 Motion Presence', 'const [show, setShow] = useState(true); return <><Button label="切换" onTap={() => { \'background only\'; setShow(old => !old); }} /><Presence show={show} initial={{ opacity: 0, transform: "scale(.9)" }} enter={{ opacity: 1, transform: "scale(1)" }} exit={{ opacity: 0, transform: "scale(.9)" }} duration={240} style={{ width: "160px", height: "80px" }}><text>内容</text></Presence></>;', 'initial 使用原生 CSS 属性；enter/exit 接收 Motion targets。动画完成后调用生命周期；中断和卸载取消旧结果。主线程完成后回到后台提交隐藏状态；不使用固定定时器猜测动画完成。'),
   ),
   "paged-list": g(
     "PagedList 在官方 @lynx-js/lynx-ui FeedList 上提供原生下拉刷新和触底通知。默认刷新头使用本地 Loading，不请求第三方图片；可用 refreshHeader 传入自定义 ReactElement。它不负责请求、分页、错误、去重或结束状态。listId 必须在当前页面及保活场景中唯一，父容器须有明确高度；children 和 footer 应按 FeedList 约定提供带稳定 item-key 的 list-item，不要嵌套另一个纵向滚动容器。",
@@ -50,20 +26,15 @@ export default {
     ),
   ),
   "compact-controls": g(
-    "EmptyState 和 NumberStepper 是保留给轻量业务界面的封装。新页面需要更多外观和交互配置时，优先使用 [Empty](empty.md) 和 [InputNumber](input-number.md)。",
-    "EmptyState NumberStepper",
+    "EmptyState 提供简洁的空状态组合；图片与插槽场景使用 [Empty](empty.md)。",
+    "EmptyState",
     e(
       "基础用法",
       "空状态与重试",
       `return <EmptyState title="暂无记录" description="请调整条件后重试" actionLabel="重试" onAction={() => { 'background only'; console.log('重试'); }} />;`,
       "默认标题为“暂无数据”。仅设置 actionLabel 时显示按钮，点击调用 onAction；它不会自动重新请求数据，也不支持 Empty 的图片和插槽属性。",
     ),
-    e(
-      "基础用法",
-      "字符串数字步进",
-      `const [value, setValue] = useState('1'); return <NumberStepper value={value} min={0} max={10} step={1} onChange={next => { 'background only'; setValue(next); }} />;`,
-      "value / onChange 均为字符串；启用时初始空值会回填 min，按钮和失焦时使用与 InputNumber 相同的数值规则做范围归一化。默认 min=0、max=Number.MAX_SAFE_INTEGER、step=1；支持负数草稿及小数、科学计数法步长。disabled 会禁用原生编辑器，拦截按钮、输入与失焦归一化。NumberStepper 保留旧外观和字符串回调；新页面迁移到 InputNumber 时将 onChange(next) 改为 onChange(({value}) => ...)，并保留业务要求的 min/max/step。",
-    ),
+
   ),
   utilities: g(
     "这些函数从 @daisu-ui/ui/utils 导入。日期工具按设备本地时区处理毫秒时间戳，不负责校验业务日期范围。CalendarValue 是 number | readonly (number | null)[] | null；DatetimePickerValue 是 number | string；DatetimePickerType 为 datetime / date / year-month / time / year。usePressState 是 Hook，必须在组件顶层调用；不要将返回函数用于 main-thread 事件。",
@@ -83,9 +54,9 @@ export default {
   ),
   "web-registration": {
     ...g(
-      "浏览器扩展入口 @daisu-ui/ui/web 用于 H5 媒体、图片裁剪与二维码导出。注册代码运行在浏览器宿主入口，在创建 lynx-view 之前调用；不能放入 ReactLynx 页面或原生 Bundle。原生环境继续使用宿主能力，这些函数不会为 Flutter 自动安装原生组件。",
-      "registerDaisuWebComponents registerRichTextMedia registerImgCropper registerQrCodeExport",
+      "浏览器扩展入口 @daisu-ui/ui/web 用于 H5 地图、视频、富文本媒体、图片裁剪与二维码导出。注册代码运行在浏览器宿主入口，在创建 lynx-view 之前调用；不能放入 ReactLynx 页面或原生 Bundle。原生环境继续使用宿主能力，这些函数不会为 Flutter 自动安装原生组件。",
+      "registerDaisuWebComponents registerRichTextMedia registerImgCropper registerQrCodeExport registerMapElement registerVideoElement",
     ),
-    details: `## 浏览器入口\n\n统一注册会依次注册富文本音视频、图片裁剪与二维码导出，也可以只调用需要的单项函数。注册函数无参数、无返回值；已有同名自定义元素时跳过注册，可重复调用。\n\n\x60\x60\x60ts\nimport { registerDaisuWebComponents } from '@daisu-ui/ui/web';\n\n// 在浏览器宿主挂载 lynx-view 前执行。\nregisterDaisuWebComponents();\n\x60\x60\x60\n\nregisterRichTextMedia 对应 [RichText 富文本](rich-text.md) 音视频；registerImgCropper 对应 [ImgCropper 图片裁剪](img-cropper.md)；registerQrCodeExport 对应 [QRCode 二维码](qr-code.md) 导出。图片跨域读取和媒体播放遵循浏览器权限与资源 CORS 设置，注册不代表目标资源一定可播放或导出。`,
+    details: `## 浏览器入口\n\n统一注册会依次注册富文本音视频、图片裁剪、二维码导出、高德 JSAPI 2.0 地图与 HTML5 视频，也可以只调用需要的单项函数。统一注册支持可选的 map 配置（key、securityJsCode、serviceHost），registerMapElement 也接收此配置；其他单项注册无参数，所有注册函数无返回值；已有同名自定义元素时跳过注册，可重复调用。\n\n\x60\x60\x60ts\nimport { registerDaisuWebComponents } from '@daisu-ui/ui/web';\n\n// 在浏览器宿主挂载 lynx-view 前执行。\nregisterDaisuWebComponents({ map: { key: "你的 Web Key", securityJsCode: "你的安全密钥" } });\n\x60\x60\x60\n\nregisterRichTextMedia 对应 [RichText 富文本](rich-text.md) 音视频；registerImgCropper 对应 [ImgCropper 图片裁剪](img-cropper.md)；registerQrCodeExport 对应 [QRCode 二维码](qr-code.md) 导出。registerMapElement 对应 [MapView 地图](map.md)；registerVideoElement 对应 [Video 视频](video.md)。地图 SDK 按需从 webapi.amap.com 加载，底图与地点来自高德，需配置 Web Key 和 securityJsCode 或 serviceHost。图片跨域读取和媒体播放遵循浏览器权限与资源 CORS 设置，注册不代表目标资源一定可播放或导出。`,
   },
 };

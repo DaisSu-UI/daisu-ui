@@ -1,6 +1,6 @@
 import { useDemoLocale } from '../demoLocale.js';
 import { useRef, useState } from '@lynx-js/react';
-import { Button, Popup, Signature, Toast, useToast } from '@daisu-ui/ui';
+import { Button, Popup, RootPortal, Signature, Toast, useToast } from '@daisu-ui/ui';
 import type { SignatureRef, SignatureResult } from '@daisu-ui/ui';
 import { DemoGroup, ExampleBlock } from './shared.js';
 export function SignatureExample({onOpen}:{onOpen:(page:'signature-landscape')=>void}){
@@ -20,5 +20,5 @@ function SignaturePreview({src,onClose}:{src:string;onClose:()=>void}){return <P
 export function SignatureLandscapeExample(){
   const { text: demoText, copy: demoCopy } = useDemoLocale();
   const [height,setHeight]=useState(600),[image,setImage]=useState(''),toast=useToast();
-  return <view className="demo-signature-landscape" bindlayoutchange={event=>setHeight(Math.max(1,event.detail.height-48))}><Signature width="100%" height={height} enableHistory pressure backgroundColor="#f5f5f5" onConfirm={result=>{ 'background only';if(result.success)setImage(result.dataUrl);else toast.show(result.error??'导出失败');}} renderFooter={actions=><view className="demo-signature-landscape-actions"><Button size="small" label={demoText("撤回")} variant="plain" onTap={actions.revoke} disabled={!actions.canUndo}/><Button size="small" label={demoText("恢复")} variant="plain" onTap={actions.restore} disabled={!actions.canRedo}/><Button size="small" label={demoText("清除")} variant="plain" onTap={actions.clear}/><Button size="small" label={demoText("完成")} onTap={()=>{ 'background only';actions.confirm();}}/></view>}/><SignaturePreview src={image} onClose={()=>{ 'background only';setImage('');}}/><Toast {...demoCopy(toast.props)}/></view>;
+  return <view className="demo-signature-landscape" bindlayoutchange={event=>setHeight(Math.max(1,event.detail.height-48))}><Signature width="100%" height={height} enableHistory pressure backgroundColor="#f5f5f5" onConfirm={result=>{ 'background only';if(result.success)setImage(result.dataUrl);else toast.show(result.error??'导出失败');}} renderFooter={actions=><RootPortal><view className="demo-signature-landscape-toolbar" event-through><view className="demo-signature-landscape-actions" event-through={false}><Button size="small" label={demoText("撤回")} variant="plain" onTap={actions.revoke} disabled={!actions.canUndo}/><Button size="small" label={demoText("恢复")} variant="plain" onTap={actions.restore} disabled={!actions.canRedo}/><Button size="small" label={demoText("清除")} variant="plain" onTap={actions.clear}/><Button size="small" label={demoText("完成")} onTap={()=>{ 'background only';actions.confirm();}}/></view></view></RootPortal>}/><SignaturePreview src={image} onClose={()=>{ 'background only';setImage('');}}/><Toast {...demoCopy(toast.props)}/></view>;
 }

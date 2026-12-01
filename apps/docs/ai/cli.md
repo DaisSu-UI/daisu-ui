@@ -16,7 +16,7 @@
 
 ## 安装
 
-需要 Node.js >=20.19.0。当前发布在 npmjs，预发布建议显式安装 beta 标签：
+需要 Node.js >=20.19.0。当前正式版发布在 npmjs，使用 latest 标签安装：
 
 ```bash
 npm install -g @daisu-ui/cli@latest
@@ -234,4 +234,4 @@ daisu docs export --ui-dir /absolute/path/to/daisu-ui --check
 
 --check 严格只读。版本数据提交到 CLI，接入页面和摘要清单提交到 UI，不手工修改生成页。开发文档、CLI npm 发布、组件 npm 发布与业务 Bundle 分别执行。
 
-本文由 `@daisu-ui/cli@0.1.0-beta.9` 生成。内容在 CLI 仓库维护；更新方式见 [CLI 工具](#/ai-cli)。
+本文由 `@daisu-ui/cli@0.2.0` 生成。内容在 CLI 仓库维护；更新方式见 [CLI 工具](#/ai-cli)。

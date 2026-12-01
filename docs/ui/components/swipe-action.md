@@ -4,6 +4,7 @@
 
 ```tsx
 import { SwipeAction } from '@daisu-ui/ui';
+import { SwipeActionRoot, SwipeActionFrame, SwipeTrack, SwipeSide, SwipeBody } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -34,6 +35,8 @@ import { Button, Cell } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### SwipeAction
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | 当前值；传入后由调用方更新 | `SwipeActionStatus` | — |
@@ -47,20 +50,52 @@ import { Button, Cell } from '@daisu-ui/ui';
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### SwipeActionRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `SwipeActionStatus` | — |
+| defaultValue | 非受控模式的初始值 | `SwipeActionStatus` | `'close'` |
+| disabled | 是否禁用 | `boolean` | `false` |
+| beforeClose | 关闭前校验 | `SwipeActionBeforeClose` | — |
+| left | 左侧内容 | `ReactNode` | — |
+| right | 右侧内容 | `ReactNode` | — |
+| children | 自定义内容 | `ReactNode` | — |
+| duration | 动画或显示时长，单位 ms | `number` | `600` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SwipeActionFrame | ViewPartProps |
+| SwipeTrack | ViewPartProps |
+| SwipeSide | ViewPartProps |
+| SwipeBody | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (value: SwipeActionStatus) => void |
-| onClick | 点击时触发 | (event: SwipeActionClickEvent) => void |
+| SwipeAction.onChange | 值发生变化时触发 | (value: SwipeActionStatus) => void |
+| SwipeAction.onClick | 点击时触发 | (event: SwipeActionClickEvent) => void |
+| SwipeActionRoot.onChange | 值发生变化时触发 | (value: SwipeActionStatus) => void |
+| SwipeActionRoot.onClick | 点击时触发 | (event: SwipeActionClickEvent) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| left | 左侧内容 | ReactNode |
-| right | 右侧内容 | ReactNode |
-| children | 自定义内容 | ReactNode |
+| SwipeAction.left | 左侧内容 | ReactNode |
+| SwipeAction.right | 右侧内容 | ReactNode |
+| SwipeAction.children | 自定义内容 | ReactNode |
+| SwipeActionRoot.left | 左侧内容 | ReactNode |
+| SwipeActionRoot.right | 右侧内容 | ReactNode |
+| SwipeActionRoot.children | 自定义内容 | ReactNode |
+| SwipeActionRoot.render | 自定义区域内容 | (state: SwipeActionRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -81,6 +116,10 @@ export type SwipeActionBeforeClose = (
 ) => boolean | Promise<boolean>;
 
 export type SwipeActionClickEvent = { value: SwipeActionPosition };
+
+export type SwipeActionRootState = NonNullable<
+  ReturnType<typeof useSwipeActionController>
+>;
 ```
 
 ## 主题定制
@@ -97,4 +136,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[SwipeAction 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [示例源码](./sources/swipe-action/demo.tsx.txt) · [文档源码](./sources/swipe-action/docs.md.txt)
+[SwipeAction 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [SwipeActionRoot 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [SwipeActionFrame 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [SwipeTrack 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [SwipeSide 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [SwipeBody 组件源码](./sources/swipe-action/SwipeAction.tsx.txt) · [示例源码](./sources/swipe-action/demo.tsx.txt) · [文档源码](./sources/swipe-action/docs.md.txt)

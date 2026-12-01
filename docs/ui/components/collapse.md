@@ -4,6 +4,7 @@
 
 ```tsx
 import { Collapse, CollapseViewMore } from '@daisu-ui/ui';
+import { CollapseRoot, CollapseItemRoot, CollapseViewMoreRoot, CollapseItemFrame, CollapseHeader, CollapseIcon, CollapseIconView, CollapseTitle, CollapseChevron, CollapseRegion, CollapseBody, CollapseFrame, CollapseViewMoreFrame, CollapseViewMoreText, CollapseViewMoreAction } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -91,12 +92,76 @@ import { Collapse, CollapseViewMore } from '@daisu-ui/ui';
 | defaultValue | 非受控模式的初始值 | `boolean` | `false` |
 | lineCount | lineCount 配置 | `number` | `2` |
 
+### CollapseRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| items | 数据项配置 | `CollapseItemData[]` | 必填 |
+| value | 当前值；传入后由调用方更新 | `string[]` | — |
+| defaultValue | 非受控模式的初始值 | `string[]` | `[]` |
+| accordion | 是否每次只展开一项 | `boolean` | `false` |
+| className | 根节点自定义类名 | `string` | `''` |
+
+### CollapseItemRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| name | 名称或标识 | `string` | 必填 |
+| title | 标题内容 | `string` | 必填 |
+| content | 内容 | `ReactNode` | 必填 |
+| icon | 图标内容 | `ReactNode` | — |
+| disabled | 是否禁用 | `boolean` | `false` |
+| beforeExpand | beforeExpand 配置 | `(name: string) => boolean \| Promise<boolean>` | — |
+| expanded | expanded 配置 | `boolean` | 必填 |
+| last | 是否为分组最后一项 | `boolean` | `false` |
+
+### CollapseViewMoreRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| text | 显示文字 | `string` | 必填 |
+| value | 当前值；传入后由调用方更新 | `boolean` | — |
+| defaultValue | 非受控模式的初始值 | `boolean` | `false` |
+| lineCount | lineCount 配置 | `number` | `2` |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CollapseItemFrame | ViewPartProps |
+| CollapseHeader | ViewPartProps |
+| CollapseIcon | TextPartProps |
+| CollapseIconView | ViewPartProps |
+| CollapseTitle | TextPartProps |
+| CollapseChevron | ViewPartProps |
+| CollapseRegion | ViewPartProps |
+| CollapseBody | ViewPartProps |
+| CollapseFrame | ViewPartProps |
+| CollapseViewMoreFrame | ViewPartProps |
+| CollapseViewMoreText | TextPartProps |
+| CollapseViewMoreAction | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | Collapse.onChange | 值发生变化时触发 | (value: string[]) => void |
 | CollapseViewMore.onChange | 值发生变化时触发 | (value: boolean) => void |
+| CollapseRoot.onChange | 值发生变化时触发 | (value: string[]) => void |
+| CollapseItemRoot.onToggle | 对应操作发生时触发 | () => void |
+| CollapseViewMoreRoot.onChange | 值发生变化时触发 | (value: boolean) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| CollapseRoot.render | 自定义区域内容 | (state: CollapseRootState) => ReactNode |
+| CollapseItemRoot.content | 内容 | ReactNode |
+| CollapseItemRoot.icon | 图标内容 | ReactNode |
+| CollapseItemRoot.render | 自定义区域内容 | (state: CollapseItemRootState) => ReactNode |
+| CollapseViewMoreRoot.render | 自定义区域内容 | (state: CollapseViewMoreRootState) => ReactNode |
 
 ## 数据类型
 
@@ -109,6 +174,18 @@ export type CollapseItemData = {
   disabled?: boolean;
   beforeExpand?: (name: string) => boolean | Promise<boolean>;
 };
+
+export type CollapseRootState = NonNullable<
+  ReturnType<typeof useCollapseController>
+>;
+
+export type CollapseItemRootState = NonNullable<
+  ReturnType<typeof useCollapseItemController>
+>;
+
+export type CollapseViewMoreRootState = NonNullable<
+  ReturnType<typeof useCollapseViewMoreController>
+>;
 ```
 
 ## 主题定制
@@ -125,4 +202,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Collapse 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseViewMore 组件源码](./sources/collapse/Collapse.tsx.txt) · [示例源码](./sources/collapse/demo.tsx.txt) · [文档源码](./sources/collapse/docs.md.txt)
+[Collapse 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseViewMore 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseRoot 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseItemRoot 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseViewMoreRoot 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseItemFrame 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseHeader 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseIcon 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseIconView 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseTitle 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseChevron 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseRegion 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseBody 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseFrame 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseViewMoreFrame 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseViewMoreText 组件源码](./sources/collapse/Collapse.tsx.txt) · [CollapseViewMoreAction 组件源码](./sources/collapse/Collapse.tsx.txt) · [示例源码](./sources/collapse/demo.tsx.txt) · [文档源码](./sources/collapse/docs.md.txt)

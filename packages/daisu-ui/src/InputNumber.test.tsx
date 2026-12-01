@@ -1,5 +1,6 @@
 import { expect, rstest, test } from '@rstest/core';
-import { useState } from '@lynx-js/react';
+import { useEffect, useState } from '@lynx-js/react';
+import { InputNumberRoot } from './primitives/InputNumber.js';
 import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-library';
 import type { NodesRef } from '@lynx-js/types';
 import { InputNumber } from './InputNumber.js';
@@ -14,7 +15,7 @@ function setupNative() {
     return result;
   });
   const emit = (event: string, next: string) => { value = next; fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element, Object.assign(new Event(`bindEvent:${event}`), { eventName: event, eventType: 'bindEvent', detail: { value: next } })); };
-  const mount = (container: ParentNode) => { value = container.querySelector('.ui-textfield-native')?.getAttribute('default-value') ?? ''; };
+  const mount = (container: ParentNode) => { value = container.querySelector('.ui-textfield-native')?.getAttribute('value') ?? ''; };
   return { mock, emit, mount, value: () => value };
 }
 const tap = (container: HTMLElement, direction: 'plus' | 'minus') => fireEvent.tap(container.querySelector(`.ui-input-number-${direction}`)!, { eventType: 'catchEvent' });
@@ -75,4 +76,24 @@ test('InputNumber long press repeats on controlled updates and stops on touch ca
     fireEvent.touchcancel(plus); await rstest.advanceTimersByTimeAsync(1000); expect(native.value()).toBe('4');
     tap(screen.container, 'plus'); await Promise.resolve(); expect(native.value()).toBe('4');
   } finally { cleanup(); rstest.useRealTimers(); native.mock.mockRestore(); }
+});
+
+
+function CommitBeforeInputNumberRootEffect({ commit }: { commit: (value: InputNumberValue) => Promise<void> }) {
+  useEffect(() => { void commit(2); }, []);
+  return <view className="initial-input-number-commit" bindtap={() => { void commit(2); }} />;
+}
+
+test('InputNumber preserves its first asynchronous change and duplicate guard across mount effects', async () => {
+  const changes: InputNumberValue[] = []; let calls = 0;
+  let accept: (value: boolean) => void = () => {};
+  const beforeChange = () => { calls++; return new Promise<boolean>(resolve => { accept = resolve; }); };
+  try {
+    const screen = render(<InputNumberRoot beforeChange={beforeChange} onChange={event => changes.push(event.value)} render={({ commit }) => <CommitBeforeInputNumberRootEffect commit={commit} />} />);
+    expect(calls).toBe(1);
+    fireEvent.tap(screen.container.querySelector('.initial-input-number-commit')!);
+    expect(calls).toBe(1);
+    accept(true);
+    await waitFor(() => expect(changes).toEqual([2]));
+  } finally { cleanup(); }
 });

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-libr
 import { Toast } from './Toast.js';
 import { useToast } from './useToast.js';
 
+
 test('Toast call options override component defaults and reuse public Loading and Icon', async () => {
   try {
     const screen = render(<Toast show duration={0} direction="vertical" msg="默认" iconName="success" options={{ direction: 'horizontal', msg: '本次', iconName: 'loading', loadingType: 'dots', loadingSize: 30 }} />);
@@ -27,7 +28,7 @@ test('useToast replaces messages, cancels old timers and keeps loading open unti
     fireEvent.tap(screen.container.querySelector('.loading')!);
     await new Promise(resolve => setTimeout(resolve, 130));
     expect(screen.getByText('waiting')).toBeTruthy();
-    expect(screen.container.querySelector('.ui-transition-fade-leave-from')).toBeNull();
+    expect(screen.container.querySelector('.ui-leaving')).toBeNull();
     fireEvent.tap(screen.container.querySelector('.close')!);
     await waitFor(() => expect(screen.container.querySelector('.ui-toast')?.getAttribute('style')).toContain('display: none'));
   } finally { cleanup(); }

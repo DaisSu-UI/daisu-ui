@@ -4,6 +4,7 @@
 
 ```tsx
 import { ActionSheet } from '@daisu-ui/ui';
+import { ActionSheetRoot, ActionSheetHeader, ActionSheetTitle, ActionSheetPanels, ActionSheetPanelRow, ActionSheetPanelPart, ActionSheetPanelIcon, ActionSheetPanelImage, ActionSheetPanelTitle, ActionSheetActionPart, ActionSheetLine, ActionSheetName, ActionSheetDescription, ActionSheetCancelWrap, ActionSheetCancel, ActionSheetPanelScroll } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -56,12 +57,14 @@ const [show, setShow] = useState(false);
 
 ## Attributes 属性
 
+### ActionSheet
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | zIndex | 对应 Popup 参数 | `number` | — |
-| show | 受控显示 | `boolean` | `false` |
-| duration | 对应 Popup 参数 | `number \| boolean` | `200` |
 | rootPortal | 原生 Portal，需要 RootPortalHost | `boolean` | — |
+| show | 受控显示 | `boolean` | `false` |
+| duration | 对应 Popup 参数 | `number` | `200` |
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |
@@ -76,26 +79,82 @@ const [show, setShow] = useState(false);
 | className | 自定义样式 | `string` | `''` |
 | style | 自定义样式 | `CSSProperties` | — |
 
+### ActionSheetRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| zIndex | 对应 Popup 参数 | `number` | — |
+| rootPortal | 原生 Portal，需要 RootPortalHost | `boolean` | — |
+| show | 受控显示 | `boolean` | `false` |
+| duration | 对应 Popup 参数 | `number` | `200` |
+| closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
+| safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
+| safeAreaBottom | 宿主安全区数值，px | `number` | — |
+| lazyRender | 对应 Popup 参数 | `boolean` | — |
+| actions | {name?,description?,color?,disabled?,loading?}[] | `readonly ActionSheetAction[]` | `[]` |
+| panels | 一维 Panel[] / 二维 Panel[][]；有 panels 时优先显示 | `readonly ActionSheetPanel[] \| readonly (readonly ActionSheetPanel[])[]` | `[]` |
+| title | 标题 / 取消按钮文案 | `string` | — |
+| cancelText | 标题 / 取消按钮文案 | `string` | — |
+| closeOnClickAction | 选择 / 点击遮罩后请求关闭 | `boolean` | `true` |
+| children | 自定义内容优先于 actions/panels | `ReactNode` | — |
+| titleClassName | 自定义样式 | `string` | `''` |
+| className | 自定义样式 | `string` | `''` |
+| style | 自定义样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| ActionSheetHeader | ViewPartProps |
+| ActionSheetTitle | TextPartProps |
+| ActionSheetPanels | ViewPartProps |
+| ActionSheetPanelRow | ViewPartProps |
+| ActionSheetPanelPart | ViewPartProps |
+| ActionSheetPanelIcon | ViewPartProps |
+| ActionSheetPanelImage | ImagePartProps |
+| ActionSheetPanelTitle | TextPartProps |
+| ActionSheetActionPart | ViewPartProps |
+| ActionSheetLine | ViewPartProps |
+| ActionSheetName | TextPartProps |
+| ActionSheetDescription | TextPartProps |
+| ActionSheetCancelWrap | ViewPartProps |
+| ActionSheetCancel | ViewPartProps |
+| ActionSheetPanelScroll | ScrollPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 受控显示 | (show: boolean) => void |
-| onEnter | 动画生命周期 | () => void |
-| onAfterEnter | 动画生命周期 | () => void |
-| onLeave | 动画生命周期 | () => void |
-| onAfterLeave | 动画生命周期 | () => void |
-| onClickModal | 取消 / 请求关闭 / 点击遮罩 | () => void |
-| onClose | 取消 / 请求关闭 / 点击遮罩 | () => void |
-| onCancel | 取消 / 请求关闭 / 点击遮罩 | () => void |
-| onSelect | actions/单行面板：{item,index}；多行：{item,rowIndex,colIndex} | (selection: ActionSheetSelection) => void |
+| ActionSheet.onChange | 受控显示 | (show: boolean) => void |
+| ActionSheet.onEnter | 动画生命周期 | () => void |
+| ActionSheet.onAfterEnter | 动画生命周期 | () => void |
+| ActionSheet.onLeave | 动画生命周期 | () => void |
+| ActionSheet.onAfterLeave | 动画生命周期 | () => void |
+| ActionSheet.onClickModal | 取消 / 请求关闭 / 点击遮罩 | () => void |
+| ActionSheet.onClose | 取消 / 请求关闭 / 点击遮罩 | () => void |
+| ActionSheet.onCancel | 取消 / 请求关闭 / 点击遮罩 | () => void |
+| ActionSheet.onSelect | actions/单行面板：{item,index}；多行：{item,rowIndex,colIndex} | (selection: ActionSheetSelection) => void |
+| ActionSheetRoot.onChange | 受控显示 | (show: boolean) => void |
+| ActionSheetRoot.onEnter | 动画生命周期 | () => void |
+| ActionSheetRoot.onAfterEnter | 动画生命周期 | () => void |
+| ActionSheetRoot.onLeave | 动画生命周期 | () => void |
+| ActionSheetRoot.onAfterLeave | 动画生命周期 | () => void |
+| ActionSheetRoot.onClickModal | 取消 / 请求关闭 / 点击遮罩 | () => void |
+| ActionSheetRoot.onClose | 取消 / 请求关闭 / 点击遮罩 | () => void |
+| ActionSheetRoot.onCancel | 取消 / 请求关闭 / 点击遮罩 | () => void |
+| ActionSheetRoot.onSelect | actions/单行面板：{item,index}；多行：{item,rowIndex,colIndex} | (selection: ActionSheetSelection) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 自定义内容优先于 actions/panels | ReactNode |
-| renderClose | 自定义区域内容 | (close: () => void) => ReactNode |
+| ActionSheet.children | 自定义内容优先于 actions/panels | ReactNode |
+| ActionSheet.renderClose | 自定义区域内容 | (close: () => void) => ReactNode |
+| ActionSheetRoot.children | 自定义内容优先于 actions/panels | ReactNode |
+| ActionSheetRoot.renderClose | 自定义区域内容 | (close: () => void) => ReactNode |
+| ActionSheetRoot.render | 自定义区域内容 | (state: ActionSheetRootState) => ReactNode |
 
 ## 数据类型
 
@@ -120,6 +179,10 @@ export type ActionSheetSelection =
   | { item: ActionSheetAction; index: number }
   | { item: ActionSheetPanel; index: number }
   | { item: ActionSheetPanel; rowIndex: number; colIndex: number };
+
+export type ActionSheetRootState = NonNullable<
+  ReturnType<typeof useActionSheetController>
+>;
 ```
 
 ## 主题定制
@@ -140,6 +203,14 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-12` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-18` | 共享主题 |
+| `--cso-ui-font-20` | 共享主题 |
+| `--cso-ui-length-18` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-26` | 共享主题 |
+| `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
@@ -149,4 +220,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[ActionSheet 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [示例源码](./sources/action-sheet/demo.tsx.txt) · [文档源码](./sources/action-sheet/docs.md.txt)
+[ActionSheet 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetRoot 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetHeader 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetTitle 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanels 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanelRow 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanelPart 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanelIcon 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanelImage 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanelTitle 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetActionPart 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetLine 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetName 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetDescription 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetCancelWrap 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetCancel 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [ActionSheetPanelScroll 组件源码](./sources/action-sheet/ActionSheet.tsx.txt) · [示例源码](./sources/action-sheet/demo.tsx.txt) · [文档源码](./sources/action-sheet/docs.md.txt)

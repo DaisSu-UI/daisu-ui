@@ -1,6 +1,7 @@
 import { afterEach, expect, test } from '@rstest/core';
 import { cleanup, render } from '@lynx-js/react/testing-library';
-import { Skeleton, skeletonRows } from './Skeleton.js';
+import { Skeleton } from './Skeleton.js';
+import { skeletonRows } from './primitives/Skeleton.js';
 afterEach(cleanup);
 test('Skeleton presets and numeric counts produce the documented columns',()=>{
  expect(skeletonRows(undefined,'avatar')).toEqual([[{type:'circle',size:64}]]);expect(skeletonRows([],'paragraph')).toHaveLength(4);expect(skeletonRows([1,1,2],'text').map(row=>row.length)).toEqual([1,1,2]);expect(skeletonRows([Infinity,-1,2.9],'text').map(row=>row.length)).toEqual([0,0,2]);

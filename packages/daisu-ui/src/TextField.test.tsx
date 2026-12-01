@@ -23,8 +23,8 @@ function nativeEditor() {
     fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element,
       Object.assign(new Event('bindEvent:input'), { eventName: 'input', eventType: 'bindEvent', detail: { value: next, isComposing } }));
   };
-  // Native default-value is applied before mount effects without a setValue call.
-  const mount = (container: ParentNode) => { value = container.querySelector('.ui-textfield-native')?.getAttribute('default-value') ?? ''; };
+  // Native mount value is applied before mount effects without a setValue call.
+  const mount = (container: ParentNode) => { value = container.querySelector('.ui-textfield-native')?.getAttribute('value') ?? ''; };
   return { mock, input, writes, mount, value: () => value };
 }
 

@@ -4,6 +4,7 @@
 
 ```tsx
 import { Resize } from '@daisu-ui/ui';
+import { ResizeRoot, ResizeFrame, ResizeContainer } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -58,23 +59,45 @@ const [expanded, setExpanded] = useState(false);
 
 ## Attributes 属性
 
+### Resize
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | children | 被监听的内容 | `ReactNode` | — |
 | className | 根节点类名 | `string` | `''` |
 | containerClassName | 监听容器类名 | `string` | `''` |
 
+### ResizeRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| children | 被监听的内容 | `ReactNode` | — |
+| className | 根节点类名 | `string` | `''` |
+| containerClassName | 监听容器类名 | `string` | `''` |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| ResizeFrame | ViewPartProps |
+| ResizeContainer | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onResize | 首次布局和宽 / 高变化时回调 `ResizeRect` | (rect: ResizeRect) => void |
+| Resize.onResize | 首次布局和宽 / 高变化时回调 `ResizeRect` | (rect: ResizeRect) => void |
+| ResizeRoot.onResize | 首次布局和宽 / 高变化时回调 `ResizeRect` | (rect: ResizeRect) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 被监听的内容 | ReactNode |
+| Resize.children | 被监听的内容 | ReactNode |
+| ResizeRoot.children | 被监听的内容 | ReactNode |
+| ResizeRoot.render | 自定义区域内容 | (state: ResizeRootState) => ReactNode |
 
 ## 数据类型
 
@@ -87,6 +110,10 @@ export type ResizeRect = {
   bottom: number;
   left: number;
 };
+
+export type ResizeRootState = NonNullable<
+  ReturnType<typeof useResizeController>
+>;
 ```
 
 ## 主题定制
@@ -103,4 +130,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Resize 组件源码](./sources/resize/Resize.tsx.txt) · [示例源码](./sources/resize/demo.tsx.txt) · [文档源码](./sources/resize/docs.md.txt)
+[Resize 组件源码](./sources/resize/Resize.tsx.txt) · [ResizeRoot 组件源码](./sources/resize/Resize.tsx.txt) · [ResizeFrame 组件源码](./sources/resize/Resize.tsx.txt) · [ResizeContainer 组件源码](./sources/resize/Resize.tsx.txt) · [示例源码](./sources/resize/demo.tsx.txt) · [文档源码](./sources/resize/docs.md.txt)

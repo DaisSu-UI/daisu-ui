@@ -4,6 +4,7 @@
 
 ```tsx
 import { CountDown } from '@daisu-ui/ui';
+import { CountDownRoot, CountDownFrame, CountDownText } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -28,28 +29,55 @@ import { CountDown } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### CountDown
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | time | 剩余时长，单位 ms | `number` | `0` |
 | millisecond | 是否启用毫秒级更新 | `boolean` | `false` |
 | autoStart | 是否自动开始 | `boolean` | `true` |
 | format | 显示格式或是否启用格式化 | `string` | `'HH:mm:ss'` |
-| children | 自定义内容 | `ReactNode\|((current:TimeData)=>ReactNode)` | — |
+| children | 自定义内容 | `ReactNode \| ((current: TimeData) => ReactNode)` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
+
+### CountDownRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| time | 剩余时长，单位 ms | `number` | `0` |
+| millisecond | 是否启用毫秒级更新 | `boolean` | `false` |
+| autoStart | 是否自动开始 | `boolean` | `true` |
+| format | 显示格式或是否启用格式化 | `string` | `'HH:mm:ss'` |
+| children | 自定义内容 | `ReactNode \| ((current: TimeData) => ReactNode)` | — |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CountDownFrame | ViewPartProps |
+| CountDownText | TextPartProps |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (current:TimeData)=>void |
-| onFinish | 对应操作发生时触发 | ()=>void |
+| CountDown.onChange | 值发生变化时触发 | (current: TimeData) => void |
+| CountDown.onFinish | 对应操作发生时触发 | () => void |
+| CountDownRoot.onChange | 值发生变化时触发 | (current: TimeData) => void |
+| CountDownRoot.onFinish | 对应操作发生时触发 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 自定义内容 | ReactNode\|((current:TimeData)=>ReactNode) |
+| CountDown.children | 自定义内容 | ReactNode \| ((current: TimeData) => ReactNode) |
+| CountDownRoot.children | 自定义内容 | ReactNode \| ((current: TimeData) => ReactNode) |
+| CountDownRoot.render | 自定义区域内容 | (state: CountDownRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -57,9 +85,9 @@ import { CountDown } from '@daisu-ui/ui';
 
 | 方法 | 说明 | 类型 |
 | --- | --- | --- |
-| start | 调用实例方法 | ()=>void |
-| pause | 调用实例方法 | ()=>void |
-| reset | 重置状态 | ()=>void |
+| start | 调用实例方法 | () => void |
+| pause | 调用实例方法 | () => void |
+| reset | 重置状态 | () => void |
 
 ## 数据类型
 
@@ -72,6 +100,10 @@ export type TimeData = {
   seconds: number;
   milliseconds: number;
 };
+
+export type CountDownRootState = NonNullable<
+  ReturnType<typeof useCountDownController>
+>;
 ```
 
 ## 主题定制
@@ -92,8 +124,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 
 ## 源代码
 
-[CountDown 组件源码](./sources/count-down/CountDown.tsx.txt) · [示例源码](./sources/count-down/demo.tsx.txt) · [文档源码](./sources/count-down/docs.md.txt)
+[CountDown 组件源码](./sources/count-down/CountDown.tsx.txt) · [CountDownRoot 组件源码](./sources/count-down/CountDown.tsx.txt) · [CountDownFrame 组件源码](./sources/count-down/CountDown.tsx.txt) · [CountDownText 组件源码](./sources/count-down/CountDown.tsx.txt) · [示例源码](./sources/count-down/demo.tsx.txt) · [文档源码](./sources/count-down/docs.md.txt)

@@ -1,12 +1,19 @@
 import { useLocale } from './useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
-import { Overlay } from './Overlay.js';
 import type { LayerLifecycle } from './Overlay.js';
-import { Transition } from './Transition.js';
 import type { TransitionName } from './Transition.js';
-import { RootPortal, RootPortalHost, useHasRootPortal } from './RootPortal.js';
-import { PopupParentContext, usePopupLayer } from './popupLayer.js';
+import { transitionTargets } from './Transition.js';
+import {
+  PopupRoot,
+  PopupBackdrop,
+  PopupContent,
+  PopupAnchor,
+  PopupHeader,
+  PopupTitle,
+  PopupBody,
+  usePopupState,
+} from './primitives/Popup.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
 
 export type PopupPosition = 'center' | 'top' | 'right' | 'bottom' | 'left';
@@ -18,8 +25,10 @@ export type PopupProps = LayerLifecycle & {
   onClickModal?: () => void;
   position?: PopupPosition;
   transition?: TransitionName | readonly TransitionName[];
-  duration?: number | boolean;
+  duration?: number;
   closable?: boolean;
+  /** Close control material; defaults to native Liquid Glass where supported. */
+  closeButtonEffect?: 'default' | 'glass';
   /** Optional heading, aligned left with space reserved for the close control. */
   title?: ReactNode;
   closeOnClickModal?: boolean;
@@ -38,40 +47,125 @@ export type PopupProps = LayerLifecycle & {
   children?: ReactNode;
 };
 
-const motions = { center: ['fade', 'zoom-in'], top: 'slide-down', right: 'slide-right', bottom: 'slide-up', left: 'slide-left' } as const;
+const motions = {
+  center: ['fade', 'zoom-in'],
+  top: 'slide-down',
+  right: 'slide-right',
+  bottom: 'slide-up',
+  left: 'slide-left',
+} as const;
 
-export function Popup(props: PopupProps) {
-  const hasPortal = useHasRootPortal();
-  // The local target sits beside the outer anchor, outside its centering transform.
-  // An explicitly requested root portal still requires a page-level host.
-  return !hasPortal && !props.rootPortal ? <RootPortalHost><PopupSurface {...props} /></RootPortalHost> : <PopupSurface {...props} />;
+export function Popup({
+  show = false,
+  onChange,
+  onClose,
+  onClickModal,
+  closeOnClickModal = true,
+  zIndex = 10,
+  rootPortal = false,
+  closeButtonEffect = 'glass',
+  ...props
+}: PopupProps) {
+  return (
+    <PopupRoot
+      show={show}
+      onChange={onChange}
+      onClose={onClose}
+      onClickModal={onClickModal}
+      closeOnClickModal={closeOnClickModal}
+      zIndex={zIndex}
+      rootPortal={rootPortal}
+    >
+      <PopupSurface {...props} closeButtonEffect={closeButtonEffect} />
+    </PopupRoot>
+  );
 }
 
-function PopupSurface({ show = false, onChange, onClose, onClickModal, position = 'center', transition, duration = 300, closable = false, title, closeOnClickModal = true, modal = true, modalStyle, zIndex = 10, lazyRender = true, lockScroll = true, rootPortal = false, round = false, safeAreaInsetBottom = false, safeAreaBottom = 0, className = '', style, children, ...lifecycle }: PopupProps) {
-  const { t: localeText } = useLocale();
-  const { layer: layerIndex, nested, release } = usePopupLayer(show, zIndex);
-  const hasPortal = useHasRootPortal();
-
-  const close = (reason: PopupCloseReason) => {
-    'background only';
-    if (!show) return;
-    onChange?.(false);
-    onClose?.(reason);
-  };
-  const layer = <>
-    {modal ? <Overlay show={show} duration={duration} lockScroll={lockScroll} zIndex={layerIndex} style={modalStyle} onTap={() => { 'background only'; onClickModal?.(); if (closeOnClickModal) close('modal'); }} /> : null}
-    <view className={`ui-popup-anchor ui-popup-anchor-${position}`} style={{ zIndex: layerIndex + 1 }}>
-      <Transition {...lifecycle} onAfterLeave={() => { 'background only'; release(); lifecycle.onAfterLeave?.(); }} show={show} name={transition ?? motions[position]} duration={duration} lazyRender={lazyRender} destroy={false} interactiveDuringLeave className={`ui-popup ui-popup-${position} ${round ? 'ui-popup-round' : ''} ${className}`} style={style}>
-        <view className="ui-popup-body" event-through={false} catchtap={() => {}}>
-          {title != null && title !== false ? <view className={`ui-popup-header ${closable ? 'ui-popup-header-closable' : ''}`}>
-            {typeof title === 'string' || typeof title === 'number' ? <text className="ui-popup-title">{title}</text> : title}
-          </view> : null}
-          {children}
-          {safeAreaInsetBottom && position === 'bottom' ? <view className="ui-popup-safe-area" style={{ height: `${Math.max(0, Number.isFinite(safeAreaBottom) ? safeAreaBottom : 0)}px` }} /> : null}
-          {closable ? <LayerCloseButton show={show} className="ui-popup-close" label={localeText('close.popup')} onClose={() => { 'background only'; close('close'); }} /> : null}
-        </view>
-      </Transition>
-    </view>
-  </>;
-  return <PopupParentContext.Provider value={layerIndex}>{rootPortal || (nested && hasPortal) ? <RootPortal>{layer}</RootPortal> : layer}</PopupParentContext.Provider>;
+function PopupSurface({
+  position = 'center',
+  transition,
+  duration = 300,
+  closable = false,
+  closeButtonEffect,
+  title,
+  modal = true,
+  modalStyle,
+  lazyRender = true,
+  lockScroll = true,
+  round = false,
+  safeAreaInsetBottom = false,
+  safeAreaBottom = 0,
+  className = '',
+  style,
+  children,
+  ...lifecycle
+}: PopupProps) {
+  const { t } = useLocale(),
+    popup = usePopupState();
+  const targets = transitionTargets(transition ?? motions[position]),
+    fade = transitionTargets('fade');
+  return (
+    <>
+      {modal ? (
+        <PopupBackdrop
+          {...fade}
+          duration={duration}
+          lockScroll={lockScroll}
+          lazyRender
+          destroy={false}
+          className="ui-overlay"
+          style={modalStyle}
+        />
+      ) : null}
+      <PopupAnchor
+        className={`ui-popup-anchor ui-popup-anchor-${position}`}
+        style={{ zIndex: popup.layer + 1 }}
+      >
+        <PopupContent
+          {...lifecycle}
+          {...targets}
+          duration={duration}
+          lazyRender={lazyRender}
+          destroy={false}
+          className={`ui-popup ui-popup-${position} ${round ? 'ui-popup-round' : ''} ${className}`}
+          style={{ display: 'flex', ...style }}
+        >
+          <PopupBody className="ui-popup-body">
+            {title != null && title !== false ? (
+              <PopupHeader
+                className={`ui-popup-header ${closable ? 'ui-popup-header-closable' : ''}`}
+              >
+                {typeof title === 'string' || typeof title === 'number' ? (
+                  <PopupTitle className="ui-popup-title">{title}</PopupTitle>
+                ) : (
+                  title
+                )}
+              </PopupHeader>
+            ) : null}
+            {children}
+            {safeAreaInsetBottom && position === 'bottom' ? (
+              <view
+                className="ui-popup-safe-area"
+                style={{
+                  height: `${Math.max(0, Number.isFinite(safeAreaBottom) ? safeAreaBottom : 0)}px`,
+                }}
+              />
+            ) : null}
+            {closable ? (
+              <LayerCloseButton
+                show={popup.show}
+                effect={closeButtonEffect}
+                className="ui-popup-close"
+                label={t('close.popup')}
+                onClose={() => {
+                  'background only';
+                  popup.close('close');
+                }}
+              />
+            ) : null}
+          </PopupBody>
+        </PopupContent>
+      </PopupAnchor>
+    </>
+  );
 }

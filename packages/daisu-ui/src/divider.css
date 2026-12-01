@@ -2,7 +2,7 @@
 .ui-divider-line { flex: 1; height: var(--cso-ui-divider-line-width, 1px); border-top-width: var(--cso-ui-divider-line-width, 1px); border-top-style: solid; border-color: var(--cso-ui-divider-line-color, var(--cso-ui-line)); }
 .ui-divider-hairline .ui-divider-line { transform: scaleY(.5); }
 .ui-divider-content { margin: 0 16px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
-.ui-divider-label { font-size: 14px; line-height: 20px; color: var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); }
+.ui-divider-label { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); }
 .ui-divider-left.ui-divider-with-content .ui-divider-line-leading { max-width: 10%; }
 .ui-divider-right.ui-divider-with-content .ui-divider-line-trailing { max-width: 10%; }
 .ui-divider-dashed .ui-divider-line { border-top-style: dashed; }

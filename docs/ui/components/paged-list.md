@@ -4,6 +4,7 @@ PagedList 在官方 @lynx-js/lynx-ui FeedList 上提供原生下拉刷新和触�
 
 ```tsx
 import { PagedList } from '@daisu-ui/ui';
+import { PagedListRoot, DataListBody } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -74,6 +75,8 @@ const loadMore = () => {
 
 ## Attributes 属性
 
+### PagedList
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | listId | 页面及保活场景内唯一的 FeedList 标识 | `string` | 必填 |
@@ -83,19 +86,51 @@ const loadMore = () => {
 | footer | FeedList 底部节点，必填，可传 null | `ReactElement \| null` | 必填 |
 | children | 列表项，按 FeedList 约定提供稳定 item-key | `ReactNode` | 必填 |
 
+### PagedListRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| listId | 页面及保活场景内唯一的 FeedList 标识 | `string` | 必填 |
+| listRef | 官方 FeedListRef 引用，可访问列表控制器 | `RefObject<FeedListRef \| null>` | 必填 |
+| refreshing | 下拉刷新状态，回调开始设 true，结束设 false | `boolean` | 必填 |
+| refreshHeader | 自定义刷新头 ReactElement；默认使用本地 Loading，无第三方图片请求 | `ReactElement` | — |
+| footer | FeedList 底部节点，必填，可传 null | `ReactElement \| null` | 必填 |
+| children | 列表项，按 FeedList 约定提供稳定 item-key | `ReactNode` | 必填 |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| DataListBody | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onRefresh | 原生下拉刷新开始通知，调用方发起刷新 | () => void |
-| onLoadMore | 触底通知，调用方负责防重和结束判断 | () => void |
-| onLayoutComplete | FeedList 布局完成通知 | () => void |
+| PagedList.onRefresh | 原生下拉刷新开始通知，调用方发起刷新 | () => void |
+| PagedList.onLoadMore | 触底通知，调用方负责防重和结束判断 | () => void |
+| PagedList.onLayoutComplete | FeedList 布局完成通知 | () => void |
+| PagedListRoot.onRefresh | 原生下拉刷新开始通知，调用方发起刷新 | () => void |
+| PagedListRoot.onLoadMore | 触底通知，调用方负责防重和结束判断 | () => void |
+| PagedListRoot.onLayoutComplete | FeedList 布局完成通知 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 列表项，按 FeedList 约定提供稳定 item-key | ReactNode |
+| PagedList.children | 列表项，按 FeedList 约定提供稳定 item-key | ReactNode |
+| PagedListRoot.children | 列表项，按 FeedList 约定提供稳定 item-key | ReactNode |
+| PagedListRoot.render | 自定义区域内容 | (state: PagedListRootState) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type PagedListRootState = NonNullable<
+  ReturnType<typeof usePagedListController>
+>;
+```
 
 ## 主题定制
 
@@ -111,4 +146,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[PagedList 组件源码](./sources/paged-list/PagedList.tsx.txt) · [文档源码](./sources/paged-list/docs.md.txt)
+[PagedList 组件源码](./sources/paged-list/PagedList.tsx.txt) · [PagedListRoot 组件源码](./sources/paged-list/PagedList.tsx.txt) · [DataListBody 组件源码](./sources/paged-list/PagedList.tsx.txt) · [文档源码](./sources/paged-list/docs.md.txt)

@@ -4,6 +4,7 @@
 
 ```tsx
 import { CalendarView } from '@daisu-ui/ui';
+import { CalendarViewRoot, CalendarControl, CalendarViewFrame, CalendarControls, CalendarControlSide, CalendarWeekdays, CalendarPanelTitle, CalendarScrollViewport, CalendarScroll, CalendarScrollContent, CalendarTime, CalendarTimeLabel, CalendarTimePicker } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -35,6 +36,8 @@ import { CalendarView } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### CalendarView
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | type | 类型 | `CalendarType` | `'date'` |
@@ -59,14 +62,69 @@ import { CalendarView } from '@daisu-ui/ui';
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### CalendarViewRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| type | 类型 | `CalendarType` | `'date'` |
+| minDate | 最小可选择日期 | `number` | — |
+| maxDate | 最大可选择日期 | `number` | — |
+| firstDayOfWeek | 每周起始日期，0 表示星期日 | `number` | `0` |
+| defaultTime | 未指定时分秒时使用的默认时间 | `string \| readonly string[]` | — |
+| maxRange | 允许选择的最大范围 | `number` | — |
+| allowSameDay | 是否允许范围起止日期相同 | `boolean` | `false` |
+| value | 当前值；传入后由调用方更新 | `CalendarValue` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| panelHeight | 面板高度 | `number` | `316` |
+| showPanelTitle | 是否显示面板标题 | `boolean` | `true` |
+| switchMode | 日历切换方式 | `CalendarSwitchMode` | `'none'` |
+| rangePrompt | 日期范围选择提示文字 | `string` | — |
+| formatter | 内容格式化函数 | `(day: CalendarDayItem) => Partial<CalendarDayItem>` | — |
+| timeFilter | 时间选项过滤函数 | `DatetimeFilter` | — |
+| timeItemHeight | 时间滚轮行高 | `number` | `44` |
+| timeVisibleItemCount | 时间滚轮可见行数 | `number` | `3` |
+| hideSecond | 是否隐藏秒选项 | `boolean` | `false` |
+| immediateChange | 输入时是否立即触发变化 | `boolean` | `false` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CalendarControl | ViewPartProps |
+| CalendarViewFrame | ViewPartProps |
+| CalendarControls | ViewPartProps |
+| CalendarControlSide | ViewPartProps |
+| CalendarWeekdays | ViewPartProps |
+| CalendarPanelTitle | TextPartProps |
+| CalendarScrollViewport | ViewPartProps |
+| CalendarScroll | ScrollPartProps |
+| CalendarScrollContent | ViewPartProps |
+| CalendarTime | ViewPartProps |
+| CalendarTimeLabel | ViewPartProps |
+| CalendarTimePicker | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: { value: CalendarValue }) => void |
-| onOverRange | 对应操作发生时触发 | () => void |
-| onPickStart | 对应操作发生时触发 | () => void |
-| onPickEnd | 对应操作发生时触发 | () => void |
+| CalendarView.onChange | 值发生变化时触发 | (event: { value: CalendarValue }) => void |
+| CalendarView.onOverRange | 对应操作发生时触发 | () => void |
+| CalendarView.onPickStart | 对应操作发生时触发 | () => void |
+| CalendarView.onPickEnd | 对应操作发生时触发 | () => void |
+| CalendarViewRoot.onChange | 值发生变化时触发 | (event: { value: CalendarValue }) => void |
+| CalendarViewRoot.onOverRange | 对应操作发生时触发 | () => void |
+| CalendarViewRoot.onPickStart | 对应操作发生时触发 | () => void |
+| CalendarViewRoot.onPickEnd | 对应操作发生时触发 | () => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| CalendarViewRoot.render | 自定义区域内容 | (state: CalendarViewRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -104,6 +162,10 @@ export type CalendarDayItem = {
   bottomInfo?: string;
   customClass?: string;
 };
+
+export type CalendarViewRootState = NonNullable<
+  ReturnType<typeof useCalendarViewController>
+>;
 ```
 
 ## 主题定制
@@ -120,4 +182,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[CalendarView 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [示例源码](./sources/calendar-view/demo.tsx.txt) · [文档源码](./sources/calendar-view/docs.md.txt)
+[CalendarView 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarViewRoot 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarControl 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarViewFrame 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarControls 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarControlSide 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarWeekdays 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarPanelTitle 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarScrollViewport 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarScroll 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarScrollContent 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarTime 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarTimeLabel 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [CalendarTimePicker 组件源码](./sources/calendar-view/CalendarView.tsx.txt) · [示例源码](./sources/calendar-view/demo.tsx.txt) · [文档源码](./sources/calendar-view/docs.md.txt)

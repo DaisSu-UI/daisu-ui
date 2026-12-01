@@ -1,18 +1,15 @@
 const special = {
+  map: ['高德 JSAPI 2.0 浏览器后端；选址与位置详情示例', '已实现原生扩展，待实际宿主验收', 'Web 注册 @daisu-ui/ui/web，需 高德 Web Key/安全配置/域名白名单/网络；原生注册 daisu-map，复用高德 SDK、Key 与隐私状态；统一 GCJ-02 坐标'],
+  video: ['HTML5 内嵌播放器', '已实现原生播放器扩展，待实际宿主验收', 'Web 注册 @daisu-ui/ui/web；原生注册 daisu-video；解码、网络、格式和生命周期需各端验证'],
   "rich-text": [
     "图文可预览；音视频需 browser 后端",
     "图文待验收；音视频后端未接入",
     "注册媒体元素、CORS、自动播放策略",
   ],
   "video-preview": [
-    "需 browser 后端",
-    "视频后端未接入",
-    "HTML5 媒体；原生播放器生命周期协议",
-  ],
-  "img-cropper": [
-    "需 browser 后端",
-    "裁剪/位图导出后端未接入",
-    "文件选择、图片解码、CORS、Blob URL 生命周期",
+    "复用 Video；自动选择 HTML5 后端",
+    "复用原生 Video 扩展，待实际宿主验收",
+    "默认 auto；原生声明 daisu-video 能力；Web 注册 @daisu-ui/ui/web",
   ],
   "qr-code": [
     "SVG；PNG 需 browser 后端",

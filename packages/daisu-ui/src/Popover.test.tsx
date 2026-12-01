@@ -9,7 +9,7 @@ test('Popover menu returns the original item and index, requests close before se
   const events: unknown[] = [];
   try {
     const screen = render(<Popover defaultShow mode="menu" content={[{ content: '置顶' }, item]} onShowChange={show => events.push(show)} onMenuClick={event => events.push(event)}><text>目标</text></Popover>);
-    await waitFor(() => expect(screen.container.querySelector('.ui-transition-fade-enter-from')).toBeTruthy());
+    await waitFor(() => expect(screen.container.querySelector('.ui-bubble-panel.ui-open')).toBeTruthy());
     const option = screen.container.querySelectorAll('.ui-popover-menu-item')[1]!;
     fireEvent.tap(option, { eventType: 'catchEvent' }); fireEvent.tap(option, { eventType: 'catchEvent' });
     expect(events).toEqual([false, { item, index: 1 }]);
@@ -22,10 +22,10 @@ test('Popover controlled selection waits for its owner and disabled menu stays i
   const props = { ref, mode: 'menu' as const, content: [{ content: '选项' }], onShowChange: (show: boolean) => requests.push(show), onMenuClick: () => count++ };
   try {
     const screen = render(<Popover {...props} show />);
-    await waitFor(() => expect(screen.container.querySelector('.ui-transition-fade-enter-from')).toBeTruthy());
+    await waitFor(() => expect(screen.container.querySelector('.ui-bubble-panel.ui-open')).toBeTruthy());
     fireEvent.tap(screen.container.querySelector('.ui-popover-menu-item')!, { eventType: 'catchEvent' });
     expect(requests).toEqual([false]); expect(count).toBe(1);
-    expect(screen.container.querySelector('.ui-transition-fade-leave-from')).toBeNull();
+    expect(screen.container.querySelector('.ui-leaving')).toBeNull();
     screen.rerender(<Popover {...props} show disabled />);
     ref.current?.open();
     fireEvent.tap(screen.container.querySelector('.ui-popover-menu-item')!, { eventType: 'catchEvent' });

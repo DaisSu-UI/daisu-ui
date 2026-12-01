@@ -117,6 +117,18 @@ import { Button } from '@daisu-ui/ui';
 
 ## 特殊样式
 
+### Liquid Glass
+
+设置 `effect="glass"` 使用液态玻璃材质，可与尺寸、圆角、禁用和加载状态组合。普通 Button 默认保持 `effect="default"`。
+
+```tsx
+<Button label="玻璃按钮" effect="glass" tone="info" round />
+<Button label="禁用" effect="glass" tone="info" round disabled />
+<Button label="加载中" effect="glass" tone="info" round loading />
+```
+
+基于 Lynx `blur-view`：iOS 26+ 且宿主支持时呈现原生 Liquid Glass；Android 使用背景模糊，H5 保留半透明背景、边框及按钮内容。H5 外观不代表原生材质验收。玻璃材质替换变体的底色，文字跟随语义颜色；点击、禁用和加载语义保持不变。
+
 ### 自定义类名
 
 使用 `className` 添加业务需要的样式。
@@ -186,6 +198,7 @@ import { Button, Icon } from '@daisu-ui/ui';
 | label | 按钮文本 | `string` | — |
 | tone | 语义颜色 | `primary` / `success` / `info` / `warning` / `danger` / `neutral` | `primary` |
 | variant | 按钮外观 | `solid` / `plain` / `dashed` / `soft` / `subtle` / `text` | `solid` |
+| effect | 按钮材质效果 | `default` / `glass` | `default` |
 | size | 按钮尺寸 | `mini` / `small` / `medium` / `large` | `medium` |
 | round | 胶囊形圆角 | `boolean` | `false` |
 | disabled | 禁用状态 | `boolean` | `false` |
@@ -250,6 +263,7 @@ import { Button, ConfigProvider } from '@daisu-ui/ui';
 | --cso-ui-button-font-size | `16px` | 默认尺寸的字号 |
 | --cso-ui-button-radius | `4px` | 默认圆角 |
 | --cso-ui-button-pressed-opacity | `0.85` | 实心按钮按压透明度 |
+| --cso-ui-glass-background | 浅色 `rgba(232,236,239,.35)` / 深色 `rgba(58,58,60,.35)` | 玻璃表面的半透明背景，供 Button、Popup 关闭和 Navbar 返回按钮共用 |
 
 语义颜色跟随 `ConfigProvider` 的明暗主题；`mini`、`small`、`large` 会使用各自的高度与内边距。
 

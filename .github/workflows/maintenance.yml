@@ -50,8 +50,3 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run ui:check
       - run: npm run benchmark:signature
-      - uses: actions/upload-artifact@v4
-        with:
-          name: signature-model-node-${{ matrix.node }}
-          path: artifacts/signature-benchmark.json
-          retention-days: 14

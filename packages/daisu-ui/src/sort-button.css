@@ -1,5 +1,5 @@
 .ui-sort-button { position: relative; align-self: flex-start; height: 48px; display: flex; flex-direction: row; align-items: center; justify-content: center; }
-.ui-sort-button-title { font-size: 14px; line-height: 20px; color: var(--cso-ui-text-secondary, var(--cso-ui-text-muted)); }
+.ui-sort-button-title { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: var(--cso-ui-text-secondary, var(--cso-ui-text-muted)); }
 .ui-sort-button-arrows { position: relative; margin-left: 6px; width: 16px; height: 16px; }
 .ui-sort-button-arrow { position: absolute; left: 2px; top: -1px; width: 12px; height: 12px; }
 .ui-sort-button-arrow + .ui-sort-button-arrow { top: 5px; }

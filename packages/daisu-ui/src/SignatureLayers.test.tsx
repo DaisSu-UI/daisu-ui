@@ -6,6 +6,11 @@ import type { SignatureStroke } from './signatureModel.js';
 afterEach(() => { cleanup(); rstest.restoreAllMocks(); });
 
 const sample = (i: number) => ({ x: i % 300, y: i * 7 % 150, width: 2 + i % 4, time: i });
+test('transparent signature backgrounds use SVG none and keep PNG alpha transparent', () => {
+  expect(model.signatureSvg([], 100, 80)).toContain('fill="none"');
+  expect(model.signatureSvg([], 100, 80, '#fff')).toContain('fill="#fff"');
+  expect(model.signatureColor('transparent')).toEqual([0, 0, 0, 0]);
+});
 test('signature partitions preserve every segment and pressure value without extra ink at seams', () => {
   const stroke: SignatureStroke = { color: '#12345680', points: Array.from({ length: 1025 }, (_, i) => sample(i)) };
   const ink = (svg: string) => svg.match(/<g[^>]*>([\s\S]*)<\/g>/)![1];

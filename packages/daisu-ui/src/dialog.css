@@ -1,11 +1,11 @@
 .ui-dialog { width: 280px; background-color: transparent; }
 .ui-dialog-container { width: 100%; border-radius: 8px; overflow: hidden; background-color: var(--cso-ui-surface); }
 .ui-dialog-body { padding: 16px 16px 0; }
-.ui-dialog-heading { width: 100%; min-height: 40px; display: flex; flex-direction: column; justify-content: center; }
+.ui-dialog-heading { width: 100%; min-height: var(--cso-ui-length-40, 40px); display: flex; flex-direction: column; justify-content: center; }
 .ui-dialog-heading-closable { padding-right: 56px; }
-.ui-dialog-title { width: 100%; color: var(--cso-ui-text); font-size: 20px; font-weight: 600; line-height: 28px; text-align: left; }
+.ui-dialog-title { width: 100%; color: var(--cso-ui-text); font-size: var(--cso-ui-font-20, 20px); font-weight: 600; line-height: var(--cso-ui-length-28, 28px); text-align: left; }
 .ui-dialog-body-close-only { padding-top: 72px; }
-.ui-dialog-message { color: var(--cso-ui-text-muted); font-size: 14px; line-height: 20px; text-align: center; }
+.ui-dialog-message { color: var(--cso-ui-text-muted); font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); text-align: center; }
 .ui-dialog-message-titled { margin-top: 8px; }
 .ui-dialog-actions { padding: 20px; display: flex; gap: 12px; }
 .ui-dialog-actions-horizontal { flex-direction: row; }
@@ -16,11 +16,11 @@
 .ui-dialog-theme-text .ui-dialog-actions { padding: 0; gap: 0; border-top: .5px solid var(--cso-ui-line); }
 .ui-dialog-theme-text .ui-dialog-action + .ui-dialog-action { border-left: .5px solid var(--cso-ui-line); }
 .ui-dialog-theme-text .ui-dialog-actions-vertical .ui-dialog-action + .ui-dialog-action { border-left: 0; border-top: .5px solid var(--cso-ui-line); }
-.ui-dialog-theme-text .ui-button { height: 48px; border-radius: 0; }
+.ui-dialog-theme-text .ui-button { height: var(--cso-ui-length-48, 48px); border-radius: 0; }
 .ui-dialog-input-wrap { margin-top: 16px; padding: 12px; background-color: var(--cso-ui-canvas); }
-.ui-dialog-input { width: 100%; height: 20px; font-size: 14px; color: var(--cso-ui-text); background-color: transparent; }
-textarea.ui-dialog-input { height: 80px; }
+.ui-dialog-input { width: 100%; height: var(--cso-ui-length-20, 20px); font-size: var(--cso-ui-font-14, 14px); color: var(--cso-ui-text); background-color: transparent; }
+textarea.ui-dialog-input { height: var(--cso-ui-length-80, 80px); }
 .ui-dialog-input-error { border-color: var(--cso-ui-danger); }
-.ui-dialog-error { margin-top: 8px; color: var(--cso-ui-danger); font-size: 12px; line-height: 18px; }
+.ui-dialog-error { margin-top: 8px; color: var(--cso-ui-danger); font-size: var(--cso-ui-font-12, 12px); line-height: var(--cso-ui-length-18, 18px); }
 .ui-dialog-header-image { width: 280px; height: 140px; }
 .ui-dialog-icon { display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }

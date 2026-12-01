@@ -4,6 +4,7 @@
 
 ```tsx
 import { Segmented } from '@daisu-ui/ui';
+import { SegmentedRoot, SegmentedFrame, SegmentedTrack, SegmentedSlider, SegmentedItem, SegmentedLabel, SegmentedOutlineBorder } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -131,6 +132,8 @@ const [value, setValue] = useState<string | number>('点赞');
 
 ## Attributes 属性
 
+### Segmented
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | options | 等宽选项；值须唯一，字符串与数值严格区分 | `readonly SegmentedInput<T>[]` | `[]` |
@@ -142,18 +145,48 @@ const [value, setValue] = useState<string | number>('点赞');
 
 泛型约束：`T = unknown`。
 
+### SegmentedRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| options | 等宽选项；值须唯一，字符串与数值严格区分 | `readonly SegmentedInput<T>[]` | `[]` |
+| value | 对应 v-model:value，受控值 | `SegmentedValue` | — |
+| defaultValue | 非受控初始值 | `SegmentedValue` | — |
+| disabled | 禁用全部选项，保留选中显示，不触发事件 | `boolean` | `false` |
+| theme | 卡片滑块或轮廓分隔样式 | `'card' \| 'outline'` | `'card'` |
+| className | 对应 custom-class | `string` | `''` |
+
+泛型约束：`T = unknown`。
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SegmentedFrame | ViewPartProps |
+| SegmentedTrack | ViewPartProps |
+| SegmentedSlider | ViewPartProps |
+| SegmentedItem | ViewPartProps |
+| SegmentedLabel | TextPartProps |
+| SegmentedOutlineBorder | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 用户选择不同的可用项时触发；参数包含 value、disabled、payload | (option: SegmentedOption<T>) => void |
-| onClick | 每次点击可用项触发，包括重复点击当前项；先change后click | (option: SegmentedOption<T>) => void |
+| Segmented.onChange | 用户选择不同的可用项时触发；参数包含 value、disabled、payload | (option: SegmentedOption<T>) => void |
+| Segmented.onClick | 每次点击可用项触发，包括重复点击当前项；先change后click | (option: SegmentedOption<T>) => void |
+| SegmentedRoot.onChange | 用户选择不同的可用项时触发；参数包含 value、disabled、payload | (option: SegmentedOption<T>) => void |
+| SegmentedRoot.onClick | 每次点击可用项触发，包括重复点击当前项；先change后click | (option: SegmentedOption<T>) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| renderLabel | 对应 label 插槽，可渲染头像等内容 | (state: { option: SegmentedOption<T>; active: boolean; disabled: boolean }) => ReactNode |
+| Segmented.renderLabel | 对应 label 插槽，可渲染头像等内容 | (state: { option: SegmentedOption<T>; active: boolean; disabled: boolean; }) => ReactNode |
+| SegmentedRoot.renderLabel | 对应 label 插槽，可渲染头像等内容 | (state: { option: SegmentedOption<T>; active: boolean; disabled: boolean; }) => ReactNode |
+| SegmentedRoot.render | 自定义区域内容 | (state: SegmentedRootState<T>) => ReactNode |
 
 ## 数据类型
 
@@ -167,6 +200,10 @@ export type SegmentedOption<T = unknown> = {
   disabled?: boolean;
   payload?: T;
 };
+
+export type SegmentedRootState<T = unknown> = NonNullable<
+  ReturnType<typeof useSegmentedController<T>>
+>;
 ```
 
 ## 主题定制
@@ -187,6 +224,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
@@ -195,4 +234,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Segmented 组件源码](./sources/segmented/Segmented.tsx.txt) · [示例源码](./sources/segmented/demo.tsx.txt) · [文档源码](./sources/segmented/docs.md.txt)
+[Segmented 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedRoot 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedFrame 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedTrack 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedSlider 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedItem 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedLabel 组件源码](./sources/segmented/Segmented.tsx.txt) · [SegmentedOutlineBorder 组件源码](./sources/segmented/Segmented.tsx.txt) · [示例源码](./sources/segmented/demo.tsx.txt) · [文档源码](./sources/segmented/docs.md.txt)

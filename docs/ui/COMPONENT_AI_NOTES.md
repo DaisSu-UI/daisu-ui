@@ -2,6 +2,12 @@
 
 逐组件的状态、事件、主题与平台约束。请结合公开类型与实际示例使用。
 
+## 窗口与系统字号
+
+字体家族由宿主先注册，再通过 environment.fontFamily/initData/GlobalProps 下发，ConfigProvider 输出 --cso-ui-font-family，嵌套配置和原生 Portal 携带该变量。日历、选择器与 Toast 默认字体栈跟随该变量，显式专用字体/图标字体不强制覆盖。空 fontFamily 恢复平台默认；UI 库不读取 Flutter 业务桥、不提取系统字体文件，也不重复注册已有字体。Android 厂商未向应用暴露的字体、iOS 安装但未被应用选择的字体不保证跟随。
+
+页面根部使用 ConfigProvider；默认从 initData、GlobalProps 和 daisu.environment.changed 事件读取宿主环境。environment 支持 screenWidth/screenHeight、viewportWidth/viewportHeight、fontScale、fontSizes，所有尺寸是逻辑像素；fontSizes 可保留非线性系统字号。Provider 的 fontScale={1} 固定局部设计字号，省略则继承；Portal 携带来源字体变量，不能重新应用缩放。不要同时开启原生引擎字体缩放而重复放大。宿主必须单独更新原生 viewport；仅发环境事件不等于完成引擎尺寸更新，rpx 还依赖 screen metrics。默认排版使用可伸缩宽度，业务固定宽高和自定义绘图另行适配。详见 Flutter 完整接入。
+
 ## Form示例生成
 
 使用公共Form/FormItem与受控model，以FormSchema或zodAdapter校验，不使用公开类型以外的校验参数。动态表单每行使用稳定key、索引prop，reset仅清除校验；复杂表单复用已导出的公共选择器、Checkbox/Radio、Upload和SlideVerify。参考 `docs/ui/components/form.md` 与实际独立路由 `form-dynamic`、`form-complex`、`form-errors`、`form-trigger`、`form-disabled`。复选框文字内的彩色协议需使用足够明确的局部选择器，检查真实计算颜色和浅深主题，不只核对class名。
@@ -32,6 +38,12 @@ Circle 使用原生SVG，不需要Canvas或DOM。value为目标，speed控制动
 
 Notify 使用 `useNotify()` 与 `<Notify {...notify.props} />` 配对；默认值和计时按实例隔离，没有 selector 或全局注册。受控模式必须回写 visible/onChange，连续调用由 requestKey 续期；rootPortal 依赖 RootPortalHost，safeHeight/safeAreaBottom 由宿主传入。普通通知采用浅色填充并自带类型前缀，参数与14例详情见 `components/notify.md`。
 
+Popover 嵌入 Search 的 prefix/suffix 等存在层叠边界的插槽时，显式开启 rootPortal，并在页面根部配置 RootPortalHost，使菜单显示在后续输入框之上。菜单选择通过 onMenuClick 回填受控状态，外部点击关闭通过 PopoverRef.close() 实现；详见 `components/popover.md` 的“嵌入输入组件”示例。
+
+Tour 的全屏层固定于视口，高亮和说明框使用该层内的 absolute 定位；不要把内部 Part 改成嵌套 fixed，Android Lynx 4.0 上曾出现测量与动画状态正常但内容不可见。滚动先通过 scrollToTarget 完成，再测量目标；自定义内容的 Icon 名称必须来自本库图标目录。详见 `components/tour.md`。
+
+DropMenu 弹层外壳的 event-through 会在原生继承，交互内容必须显式 event-through={false}；CSS pointer-events:auto 不能代替这项原生事件设置。组件返回菜单框和遮罩等多个节点，组合横向布局时使用外部 flex 容器分配空间，避免只把 flex 传给内部菜单框而得到0宽度。图标示例应提供真实选项或自定义内容，不能打开空白遮罩。详见 `components/drop-menu.md`。
+
 Signature 已有独立七画板、弹窗和横屏子页。通过Ref或renderFooter操作，onConfirm成功返回PNG dataUrl，不能当作宿主tempFilePath；无Canvas/DOM依赖，仅导出PNG，不提供无效quality/fileType。默认高度为150px，笔锋为速度模拟，见 `components/signature.md`。
 
 Grid/GridItem已实现，可用于CountDown/CountTo等控制区。默认不传column为单行，iconSize默认32；clickable门控点击和导航，url通过onNavigate显式接业务路由。完整Badge参数与ReactNode插槽可用，见 `components/grid.md`。
@@ -39,6 +51,8 @@ Grid/GridItem已实现，可用于CountDown/CountTo等控制区。默认不传co
 CountDown使用毫秒time，autoStart默认true；useCountDown本身不自动开始。Ref的pause保留剩余时间、reset按autoStart恢复；children(current)定制展示，TimeData.hours为分解值而格式HH可累计天数。参见 `components/count-down.md`。
 
 CountTo默认主数字18px、前后缀12px，自动播放用autoStart，不是旧skill的autoplay。复用useCountDown，暂停保存剩余时间；起止值或duration更新会重置，children(value,formatted)可定制数字。十例与API见 `components/count-to.md`。
+
+CountDown 的毫秒模式与 CountTo 复用共享背景时钟，同时运行的实例不应各自创建逐帧定时器。时钟仅合并计时回调，不保证 ReactLynx 将多个组件的原生 patch 合并；性能结论须以对应 Bundle 的真机 Trace 为准。
 
 Img 图片：49图独立详情、14种原生模式/裁剪、加载失败插槽、等比自适应及显式宿主预览；参数和平台边界见 components/img.md。
 
@@ -52,7 +66,7 @@ Skeleton 骨架屏：四预设、真实行列配置、原生扫光/闪烁、load
 
 Steps 步骤条：横向/竖向、点状、显式状态和自定义内容；十组独立详情，见 components/steps.md。
 
-Sticky 粘性布局：原生观察/测量、可接入 scrollTop 校正遗漏回调、顶部偏移、容器末尾约束、动态插入与五组详情，见 components/sticky.md。
+Sticky 粘性布局：原生观察/测量、顶部偏移、容器末尾约束、动态插入与五组详情。所属 scroll-view 的 bindscroll 可调用 StickyRef.refresh()，只进入既有16ms合并测量队列，无需把每帧 scrollTop 写入整页状态；已有状态模型也可传 scrollTop。StickyRoot 使用同一 ref 契约，卸载取消待执行请求，见 components/sticky.md。
 
 Curtain 幕帘：原生等比图片、七关闭位置、公共缩放过渡与九入口详情，见 components/curtain.md。
 
@@ -64,9 +78,17 @@ Swiper 卡片使用 neighborHeight（示例 168px）启用主线程进度动画�
 
 ImagePreview 图片预览：原生等比图片、主线程分页、独立hook/受控/ref、事件与11入口详情，见 components/image-preview.md。
 
+ImagePreview 的自定义内容和指示器允许交互，必须显式使用 event-through={false}，避免原生事件穿透的继承使插槽按钮失效；全屏插槽容器使用 pointer-events:none、实际内容使用 auto，保留图片区域的滑动。自定义按钮可调用 renderContent 提供的 close，不能依赖图片点击关闭间接触发。
+
 SwiperNav 轮播指示器：公共三指示器/八位置/导航按钮；Swiper与ImagePreview复用，见 components/swiper.md 中的 SwiperNav API。
 
 Table 表格：14组独立详情、排序/固定列/合并单元格/分页和虚拟窗口；columns配置替代wd-table-column，排序与编辑由调用方保存，见 components/table.md。
+
+Table 原生单元格测量在主线程按 requestAnimationFrame 聚合，一帧只向背景线程提交一批变化；RAF 未调度状态必须用 null，卸载取消回调。不能把每个 layoutchange 都发送到背景线程后才合并。原生 layoutchange 总数与跨线程 SendPageEvent 数须分别评估。
+
+Swiper 默认翻页只更新控制状态和指示器，保持原生滑块层与回调身份稳定；仅配置 customPrevClass/customNextClass 时因邻项样式变化重新计算该层。Demo 的 Table / Swiper 按接近视口逐段挂载且保留已挂载内容；Swiper 离屏暂停 autoplay，返回恢复。Calendar 的观察器缺失兜底仍须保留，不把纯展示页的延迟策略当作组件本身的加载协议。
+
+Presence 动画终态与样式更新：entered / leaving 阶段的内联样式必须保持 enter 终态，不能每次重渲染重新写入 initial（例如 opacity:0）。内容、尺寸或主题更新不能让已打开的浮层变透明；关闭动画与卸载仍由 Presence 生命周期管理。气泡测量层必须保留内容的自然高度，不能用上一轮高度压缩换行文本后再据此测量。
 
 BarCode 条形码：18种真实编码、原生SVG条纹与text排版、完整详情；仅导入JsBarcode纯编码模块，exportImage返回SVG data URL而非PNG临时路径，见 components/bar-code.md。
 
@@ -74,15 +96,19 @@ QrCode 二维码：UTF-8真实编码、四纠错级别、四码点/渐变、原�
 
 RichText 富文本：packages/daisu-ui 中的原生 HTML 解析、图文/链接、公共Table合并布局与ImagePreview、编辑器样例和长文目录；不执行HTML；浏览器通过 daisu-ui/web 注册播放器并设置 mediaMode="browser"，支持音视频、播放/暂停/seek；Flutter 音视频与 lazyLoad 尚未接入。见 components/rich-text.md。
 
-VideoPreview / useVideoPreview 与 ImgCropper 已提供浏览器后端：宿主入口调用 daisu-ui/web 的 registerDaisuWebComponents；组件分别设置 mediaMode="browser"、mode="browser"。视频预览默认248px或全屏，hook按实例隔离；裁剪为真实Canvas PNG/JPEG，tempFilePath是Blob URL，须按生命周期回收。Flutter仍缺对应后端。见 components/video-preview.md、components/img-cropper.md。
+RichText 的 onScrollToAnchor 适配器应把目标限制在 0 到“内容高度减去视口高度”的范围内。Android scrollTo 在超出范围时会实际滚动到边界，同时返回 code=4；不能把最后章节无法顶齐误报成锚点失效，也不能吞掉其它真实滚动错误。Demo 对成功跳转不重复写入相同状态，避免整页无效重渲染。
+
+MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInfo.platform 和 initData.nativeElements；原生未声明扩展时显示提示或拒绝预览，不直接创建未知标签。浏览器入口仍须注册 daisu-ui/web。VideoPreview 内部复用 Video，旧 mediaMode 为兼容别名，hook 按实例隔离；真实原生播放待设备验收。ImgCropper 仍须 mode="browser"，输出真实 Canvas PNG/JPEG，Blob URL 须按生命周期回收，Flutter 裁剪后端未实现。见 components/video-preview.md、components/img-cropper.md。
 
 浏览器自定义元素通过 NodesRef.invoke 暴露的方法必须同步返回可结构化克隆的值，不能直接返回 Promise。异步操作在方法内部启动，再通过携带请求标识的自定义事件发送结果；QrCode 的浏览器导出采用此方式，组件 ref 层仍可提供 Promise API。
 
 ## 补充封装与工具
 
-公开辅助 API 也必须关联使用文档，见 components/form-rows.md、synced-input.md、paged-list.md、compact-controls.md、utilities.md、web-registration.md 与 router.md。Form 行不自动注册 Form 校验；内置输入行及 NumberStepper 的 disabled 原生禁用并拦截回写、清空和失焦归一化。自定义 FormFieldRow.children 的交互由调用方管理。新页面优先使用标准 Input / FormItem / InputNumber / Empty。Synced 输入的 onInput 是字符串回调，外部 value 由 setValue 同步。PagedList 必须有明确高度、唯一 listId 和 FeedListRef，默认刷新头使用本地 Loading，可用 refreshHeader 定制；调用方管理 refreshing 与加载防重，不替换滚动后端。路由 Hook 在正确 Provider / 场景内使用，路由实例保持稳定；usePressState 的 start/end 是后台事件函数。浏览器注册仅在宿主入口运行，不能放进 Lynx Bundle。Hook / 工具函数使用真实调用签名，不把首参展开成组件 Props。
+公开辅助 API 也必须关联使用文档，见 components/paged-list.md、compact-controls.md、utilities.md、web-registration.md 与 router.md。表单使用标准 Input / FormItem / InputNumber / Empty。PagedList 必须有明确高度、唯一 listId 和 FeedListRef，默认刷新头使用本地 Loading，可用 refreshHeader 定制；调用方管理 refreshing 与加载防重，不替换滚动后端。路由 Hook 在正确 Provider / 场景内使用，路由实例保持稳定；usePressState 的 start/end 是后台事件函数。浏览器注册仅在宿主入口运行，不能放进 Lynx Bundle。Hook / 工具函数使用真实调用签名，不把首参展开成组件 Props。
 
 弹层标题与关闭：Popup 的 title 为可选左对齐标题栏；Popup、Dialog、ActionSheet、ImagePreview、VideoPreview 和 Curtain 复用 40px 圆形关闭按钮（24px图标、上/侧边距16px）；标题左边距16px，单行标题栏高72px，长标题为按钮预留空间。VideoPreview 默认右上角，显式位置参数保持可用。关闭走原有受控回调，背景采用主题变量，原生交互仍需设备验证。
+
+Liquid Glass：Button 通过 effect="glass" 显式开启，普通按钮默认 default；Popup 内置关闭按钮 closeButtonEffect 与 Navbar 内置返回箭头 backButtonEffect 默认 glass，设为 default 关闭。Navbar 的自定义 left/capsule 优先，leftArrow=false 不显示箭头。共用内部 GlassSurface 和 --cso-ui-glass-background，禁用/加载时关闭玻璃交互。iOS26+且宿主支持时显示原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。不改变弹层尺寸、标题间距、关闭协议或滚动定位。
 
 
 ## 国际化
@@ -95,8 +121,14 @@ ConfigProvider.locale 接受 zh-CN / en-US / zh-TW、内置 zhCN / enUS / zhTW �
 @lynx-js/react-use 0.2.2 为直接依赖。库内 useDragEvents 通过 useTouchEmulation 统一拖动开始、移动、释放/取消，按手势期间启用全局鼠标监听，原生 touch 使用原目标，不为每个实例常驻全局 touchmove；保留 bind/catch 语义与兼容鼠标去重。Slider、Signature、Fab、SlideVerify、SwipeAction、FloatingPanel、IndexBar 复用此内部 Hook，不在 Demo 重复绑定全局移动事件。
 useFrameTask 合并后台渲染工作并在卸载时取消，Slider 释放时提交精确末值；禁用时不消费滑动，读屏每个手柄可按步长增减。Signature 保留全部采样点，使用最多256点的独立SVG层，封闭层不重复序列化。Button、Cell、Grid、LayerCloseButton 和 Icon Demo 使用已有 usePressState，回调稳定，只有按下期间启用必要的释放监听。InputNumber 长按只为当前方向启用鼠标释放监听。Dialog校验函数引用变化不得清空草稿；输入编辑立即使旧异步确认失效，需要重新确认。业务值、日期草稿、滚动锚点与异步确认状态仍由组件负责，不能改为全局状态。
 
-原生日历/Sticky/Slider/Popup回归：CalendarView Demo 不得无限依赖可视回调，缺失时延迟逐个补齐九个示例；保留首屏单面板及每64ms一项的队列。Sticky 仅使用1px观察节点，单个测量请求与16ms合并，内容/容器独立探针，固定宽度和亚像素容差，禁止用百万像素观察区域或后代布局通知触发容器重测。Slider 使用视口触摸坐标，手柄显式索引与抓取偏移，禁止以局部x/y与视口矩形比较。Popup共享Host内按打开顺序提升层级，zIndex为最低值；嵌套遮罩必须高于父面板且低于子面板，离场完成再释放层级，保留主题和语言Context。
+原生日历/Sticky/Slider/Popup回归：CalendarView Demo 不得无限依赖可视回调，缺失时延迟逐个补齐九个示例；保留首屏单面板及每64ms一项的队列。Sticky 仅使用1px观察节点，单个测量请求与16ms合并，内容/容器独立探针，非relative时显式锁定已测量宽高、relative时恢复auto和亚像素容差，避免Android绝对定位auto高度在40px/1px之间触发fixed/absolute反馈循环；内容层保持固有高度测量以支持真实动态resize。禁止用百万像素观察区域或后代布局通知触发容器重测。Slider 使用视口触摸坐标，手柄显式索引与抓取偏移，禁止以局部x/y与视口矩形比较。Popup共享Host内按打开顺序提升层级，zIndex为最低值；嵌套遮罩必须高于父面板且低于子面板，离场完成再释放层级，保留主题和语言Context。
 
 Swiper 卡片动画：邻卡高度必须通过独立裁剪窗口表现；保持原生 SwiperItem、ui-swiper-item 与图片自身高度固定，不对整张图片使用 scaleY。首帧内联样式和主线程更新使用同一 swiperCardFrame 曲线，视口圆角保留，文字标题位于裁剪窗口内且不随图片居中偏移。窗口的主线程 ref 按物理 realIndex 注册及清理，覆盖首尾循环复制项；不要通过重建图片或背景线程逐帧 setState 恢复动画。
 
-Form 对齐与校验展示：FormItem标题与描述使用Cell内容左边缘，上下布局的标题区域占满整行，titleWidth只约束左右布局，输入与展示内容沿用同一左边缘；before星号绝对定位在Cell已有左侧内边距中，不额外缩进文字，且复用Cell字号/行高。可选、必填、hideAsterisk、asteriskPosition=end均保持标题文字起点；旧FormFieldRow继续保留独立标记列。errorType可传readonly('message'|'toast')[]，组合模式展示全部字段message，但仅本次校验第一条错误toast；一个Form只保留一个toast实例，替换、不排队。校验通过/reset/切换到无toast模式立即移除错误toast，避免与成功提示重叠；异步过期结果仍不得更新提示。Demo form-errors新增message+toast选项。
+Form 对齐与校验展示：FormItem标题与描述使用Cell内容左边缘，上下布局的标题区域占满整行，titleWidth只约束左右布局，输入与展示内容沿用同一左边缘；before星号绝对定位在Cell已有左侧内边距中，不额外缩进文字，且复用Cell字号/行高。可选、必填、hideAsterisk、asteriskPosition=end均保持标题文字起点。errorType可传readonly('message'|'toast')[]，组合模式展示全部字段message，但仅本次校验第一条错误toast；一个Form只保留一个toast实例，替换、不排队。校验通过/reset/切换到无toast模式立即移除错误toast，避免与成功提示重叠；异步过期结果仍不得更新提示。Demo form-errors新增message+toast选项。
+
+QR Demo 与 Table / Swiper 一样按可见区域挂载，保留已挂载实例。原生 exportMode=svg 返回 SVG data URL，预览应解码到 svg.content，不传给位图 Img；浏览器 exportMode=browser 的 PNG 返回值仍由 Img 预览。原生 SVG 预览不意味着 PNG 合成或相册保存已经接通。
+
+Tabs 的 mapNum 可小于 slidableNum；显示导航地图时标题栏必须按内容宽度滚动，避免扣除地图按钮宽度后把文本压到不可见。swipeable 内容区需 catchtouchstart 阻止启动祖先路由返回；非 swipeable 不应拦截该触摸，普通页面返回仍保留。
+
+Sidebar 页面切换示例只挂载当前分类的原生 List，使用300ms淡入；不要把多份原生虚拟列表放在百分比 translateY 堆栈中，真机会在后续分类出现空白。锚点模式继续使用单份 List 双向联动。需要跨分类保存列表位置的业务应单独管理位置。

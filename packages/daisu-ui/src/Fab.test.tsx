@@ -17,23 +17,21 @@ test('Fab anchors all four menu directions to the measured trigger after opening
   const root = screen.container.querySelector('.ui-fab')!;
   expect(root.getAttribute('style')).toContain('visibility: hidden');
   measure(screen.container);
-  fireEvent.layoutchange(screen.container.querySelector('.ui-fab-action-measure')!, { detail: { width: 40, height: 160 } });
   fireEvent.tap(screen.container.querySelector('.ui-fab-trigger')!);
   expect(root.getAttribute('style')).toContain('width: 60px');
   expect(root.getAttribute('style')).toContain('height: 60px');
   expect(root.getAttribute('style')).toContain('top: 768px');
   expect(root.getAttribute('style')).toContain('visibility: visible');
-  for (const [direction, left, top, width, height] of [
-    ['top', 0, -200, 60, 200], ['bottom', 0, 60, 60, 200],
-    ['left', -200, 0, 200, 60], ['right', 60, 0, 200, 60],
+  for (const [direction, left, top, right, bottom, width, height] of [
+    ['top', '0px', 'auto', 'auto', '60px', '60px', 'max-content'],
+    ['bottom', '0px', '60px', 'auto', 'auto', '60px', 'max-content'],
+    ['left', 'auto', '0px', '60px', 'auto', 'max-content', '60px'],
+    ['right', '60px', '0px', 'auto', 'auto', 'max-content', '60px'],
   ] as const) {
     screen.rerender(<Fab position="left-bottom" direction={direction}><Button label="操作" /></Fab>);
-    fireEvent.layoutchange(screen.container.querySelector('.ui-fab-action-measure')!, { detail: direction === 'top' || direction === 'bottom' ? { width: 40, height: 160 } : { width: 160, height: 40 } });
     const menu = screen.container.querySelector('.ui-fab-actions')!;
     expect(menu.className).toContain(`ui-fab-actions-${direction}`);
-    for (const [key, value] of Object.entries({ left, top, width, height })) expect(menu.getAttribute('style')).toContain(`${key}: ${value}px`);
-    expect(menu.getAttribute('style')).toContain('bottom: auto');
-    expect(menu.getAttribute('style')).toContain('right: auto');
+    for (const [key, value] of Object.entries({ left, top, right, bottom, width, height })) expect(menu.getAttribute('style')).toContain(`${key}: ${value}`);
   }
 });
 
@@ -44,8 +42,7 @@ test('Fab measures a custom trigger without letting descendant layouts resize it
   expect(root.getAttribute('style')).toContain('left: 214px');
   expect(root.getAttribute('style')).toContain('top: 784px');
   expect(root.getAttribute('style')).toContain('width: 160px');
-  fireEvent.layoutchange(screen.container.querySelector('.ui-fab-action-measure')!, { detail: { width: 120, height: 40 } });
-  expect(screen.container.querySelector('.ui-fab-actions')!.getAttribute('style')).toContain('left: -160px');
+  expect(screen.container.querySelector('.ui-fab-actions')!.getAttribute('style')).toContain('right: 160px');
   fireEvent.layoutchange(screen.container.querySelector('.ui-button')!, { detail: { width: 22, height: 22 } });
   fireEvent.layoutchange(screen.container.querySelector('.ui-fab-trigger-measure')!, { detail: { width: 0, height: 0 } });
   expect(root.getAttribute('style')).toContain('width: 160px');
@@ -67,16 +64,17 @@ test('Fab keeps its menu attached after a drag snaps the trigger to the opposite
   expect(menu.getAttribute('style')).toContain('height: 60px');
 });
 
-test('Fab repositions an open upward menu when action content grows', () => {
-  const screen = render(<Fab defaultActive><Button label="操作" /></Fab>);
+test('Fab opens from its actual default button without synthetic menu measurements', () => {
+  const changes: boolean[] = [];
+  const screen = render(<Fab onActiveChange={value => changes.push(value)}><Button label="操作" /></Fab>);
   measure(screen.container);
-  const probe = screen.container.querySelector('.ui-fab-action-measure')!;
+  const button = screen.container.querySelector('.ui-fab-default-trigger')!;
+  fireEvent.tap(button);
+  expect(changes).toEqual([true]);
   const menu = screen.container.querySelector('.ui-fab-actions')!;
-  expect(menu.getAttribute('style')).toContain('visibility: hidden');
-  fireEvent.layoutchange(probe, { detail: { width: 40, height: 80 } });
-  expect(menu.getAttribute('style')).toContain('top: -120px');
-  expect(menu.getAttribute('style')).toContain('visibility: visible');
-  fireEvent.layoutchange(probe, { detail: { width: 40, height: 160 } });
-  expect(menu.getAttribute('style')).toContain('top: -200px');
-  expect(menu.getAttribute('style')).toContain('height: 200px');
+  expect(menu.getAttribute('style')).toContain('bottom: 60px');
+  expect(menu.getAttribute('style')).toContain('height: max-content');
+  expect(menu.getAttribute('style')).not.toContain('visibility: hidden');
+  fireEvent.tap(button);
+  expect(changes).toEqual([true, false]);
 });

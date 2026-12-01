@@ -4,6 +4,7 @@
 
 ```tsx
 import { RootPortal, RootPortalHost } from '@daisu-ui/ui';
+import { RootPortalHostRoot, RootPortalRoot, PortalTargetPart, PortalScope } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -53,12 +54,53 @@ import { ConfigProvider, Button } from '@daisu-ui/ui';
 | --- | --- | --- | --- |
 | children | 自定义内容 | `ReactNode` | — |
 
+### RootPortalHostRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| children | 自定义内容 | `ReactNode` | — |
+
+### RootPortalRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| children | 自定义内容 | `ReactNode` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| PortalTargetPart | ViewPartProps |
+| PortalScope | ViewPartProps |
+
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
 | RootPortal.children | 自定义内容 | ReactNode |
 | RootPortalHost.children | 自定义内容 | ReactNode |
+| RootPortalHostRoot.children | 自定义内容 | ReactNode |
+| RootPortalHostRoot.render | 自定义区域内容 | (state: { children?: ReactNode; attach: (node: NodesRef \| null) => void }) => ReactNode |
+| RootPortalRoot.children | 自定义内容 | ReactNode |
+| RootPortalRoot.render | 自定义区域内容 | (state: { config: ConfigProviderValue \| undefined; children?: ReactNode }) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type ConfigProviderValue = {
+  environment: UiEnvironment;
+  locale: UiLocale;
+  theme: ConfigProviderTheme;
+  themeVars: Record<string, string>;
+  button: ConfigButtonDefaults;
+  tag: ConfigTagDefaults;
+  /** Effective explicit tokens captured at the source of a native portal. */
+  tokens: Record<string, string>;
+  motion: MotionConfig;
+};
+```
 
 ## 主题定制
 
@@ -74,4 +116,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[RootPortal 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [RootPortalHost 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [示例源码](./sources/root-portal/demo.tsx.txt) · [文档源码](./sources/root-portal/docs.md.txt)
+[RootPortal 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [RootPortalHost 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [RootPortalHostRoot 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [RootPortalRoot 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [PortalTargetPart 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [PortalScope 组件源码](./sources/root-portal/RootPortal.tsx.txt) · [示例源码](./sources/root-portal/demo.tsx.txt) · [文档源码](./sources/root-portal/docs.md.txt)

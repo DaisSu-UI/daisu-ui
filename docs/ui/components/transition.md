@@ -66,33 +66,31 @@ const [show, setShow] = useState(true);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| show | 是否显示 | `boolean` | 必填 |
-| name | 名称或标识 | `TransitionName \| readonly TransitionName[]` | `'fade'` |
-| duration | 动画或显示时长，单位 ms | `number \| boolean \| { enter: number; leave: number }` | `300` |
-| lazyRender | 首次展示时再挂载内容 | `boolean` | `false` |
-| destroy | 离开后是否卸载内容 | `boolean` | `true` |
-| className | 根节点自定义类名 | `string` | `''` |
-| style | 根节点样式 | `CSSProperties` | — |
-| interactiveDuringLeave | Keep a modal's hit target until its leave animation has finished. | `boolean` | `false` |
-| enterClassName | 进入起始状态类名 | `string` | `''` |
-| enterActiveClassName | 进入过程类名 | `string` | `''` |
-| enterToClassName | 进入结束状态类名 | `string` | `''` |
-| leaveClassName | 离开起始状态类名 | `string` | `''` |
-| leaveActiveClassName | 离开过程类名 | `string` | `''` |
-| leaveToClassName | 离开结束状态类名 | `string` | `''` |
 | children | 自定义内容 | `ReactNode` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| show | 是否显示 | `boolean` | 必填 |
+| duration | 动画或显示时长，单位 ms | `number \| { enter: number; leave: number }` | — |
+| initial | initial 配置 | `Record<string, string \| number>` | — |
+| enter | enter 配置 | `PresenceTarget` | — |
+| exit | exit 配置 | `PresenceTarget` | — |
+| lazyRender | 首次展示时再挂载内容 | `boolean` | — |
+| destroy | 离开后是否卸载内容 | `boolean` | — |
+| interactiveDuringLeave | interactiveDuringLeave 配置 | `boolean` | — |
+| tapMode | tapMode 配置 | `'bind' \| 'catch'` | — |
+| name | 名称或标识 | `TransitionName \| readonly TransitionName[]` | `'fade'` |
+| className | 根节点自定义类名 | `string` | `''` |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
+| onTap | 点击时触发 | () => void |
 | onBeforeEnter | 进入动画开始前触发 | () => void |
 | onEnter | 进入动画开始时触发 | () => void |
 | onAfterEnter | 进入动画完成时触发 | () => void |
 | onBeforeLeave | 离开动画开始前触发 | () => void |
 | onLeave | 离开动画开始时触发 | () => void |
 | onAfterLeave | 离开动画完成时触发 | () => void |
-| onTap | 点击时触发 | () => void |
 
 ## 内容插槽
 
@@ -103,6 +101,11 @@ const [show, setShow] = useState(true);
 ## 数据类型
 
 ```tsx
+export type PresenceTarget = Record<
+  string,
+  string | number | (string | number)[]
+>;
+
 export type TransitionName =
   | 'fade'
   | 'fade-up'

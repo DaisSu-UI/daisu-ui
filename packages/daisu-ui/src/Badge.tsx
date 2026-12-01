@@ -1,6 +1,8 @@
+import { BadgeFrame, BadgeContent, BadgeLabel } from './primitives/Badge.js';
+import { BadgeRoot } from './primitives/Badge.js';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
-import { badgeLabel, badgeOffset } from './badgeModel.js';
+import { badgeOffset } from './badgeModel.js';
 
 export type BadgeProps = {
   value?: string | number;
@@ -19,13 +21,41 @@ export type BadgeProps = {
   style?: CSSProperties;
 };
 
-export function Badge({ value, max, top, right, isDot = false, hidden = false, type = 'danger', bgColor, showZero = false, shape = 'circle', border = false, children, className = '', style }: BadgeProps) {
-  const label = badgeLabel(value, max, showZero);
-  const fixed = children !== undefined && children !== null && children !== false;
-  return <view className={`ui-badge ${className}`} style={style}>
-    {typeof children === 'string' || typeof children === 'number' ? <text>{children}</text> : children}
-    {!hidden && (isDot || label !== null) ? <view className={`ui-badge-content ui-badge-${type} ui-badge-${shape} ${fixed ? 'ui-badge-fixed' : ''} ${isDot ? 'ui-badge-dot' : ''} ${border ? 'ui-badge-bordered' : ''}`} style={{ top: badgeOffset(top), right: badgeOffset(right), backgroundColor: bgColor }}>
-      {isDot ? null : <text className="ui-badge-label">{label}</text>}
-    </view> : null}
-  </view>;
+export function Badge(props: BadgeProps) {
+  return (
+    <BadgeRoot
+      {...props}
+      render={({
+        className,
+        style,
+        children,
+        hidden,
+        isDot,
+        label,
+        type,
+        shape,
+        fixed,
+        border,
+        top,
+        right,
+        bgColor,
+      }) => (
+        <BadgeFrame className={`ui-badge ${className}`} style={style}>
+          {typeof children === 'string' || typeof children === 'number' ? (
+            <text>{children}</text>
+          ) : (
+            children
+          )}
+          {!hidden && (isDot || label !== null) ? (
+            <BadgeContent
+              className={`ui-badge-content ui-badge-${type} ui-badge-${shape} ${fixed ? 'ui-badge-fixed' : ''} ${isDot ? 'ui-badge-dot' : ''} ${border ? 'ui-badge-bordered' : ''}`}
+              style={{ top: badgeOffset(top), right: badgeOffset(right), backgroundColor: bgColor }}
+            >
+              {isDot ? null : <BadgeLabel className="ui-badge-label">{label}</BadgeLabel>}
+            </BadgeContent>
+          ) : null}
+        </BadgeFrame>
+      )}
+    />
+  );
 }

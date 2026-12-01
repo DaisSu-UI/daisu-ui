@@ -4,6 +4,7 @@
 
 ```tsx
 import { Overlay } from '@daisu-ui/ui';
+import { OverlayRoot, OverlayContent } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -51,6 +52,8 @@ const [show, setShow] = useState(false);
 
 ## Attributes 属性
 
+### Overlay
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | show | 受控显示，onTap 不自行改变 show | `boolean` | `false` |
@@ -62,23 +65,61 @@ const [show, setShow] = useState(false);
 | className | 自定义类、CSSProperties、嵌入内容 | `string` | `''` |
 | style | 自定义类、CSSProperties、嵌入内容 | `CSSProperties` | — |
 
+### OverlayRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| show | 受控显示，onTap 不自行改变 show | `boolean` | `false` |
+| duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | `300` |
+| lockScroll | 原生 consume-slide-event 拦截全方向滑动，catchtouchmove 阻止事件冒泡 | `boolean` | `true` |
+| zIndex | 层级 | `number` | `10` |
+| rootPortal | 使用原生 createPortal，须在应用根提供 RootPortalHost | `boolean` | `false` |
+| children | 自定义类、CSSProperties、嵌入内容 | `ReactNode` | — |
+| className | 自定义类、CSSProperties、嵌入内容 | `string` | `''` |
+| style | 自定义类、CSSProperties、嵌入内容 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| OverlayContent | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onBeforeEnter | 进入生命周期 | () => void |
-| onEnter | 进入生命周期 | () => void |
-| onAfterEnter | 进入生命周期 | () => void |
-| onBeforeLeave | 离开生命周期 | () => void |
-| onLeave | 离开生命周期 | () => void |
-| onAfterLeave | 离开生命周期 | () => void |
-| onTap | 点击遮罩；内容用 catchtap 阻止冒泡 | () => void |
+| Overlay.onBeforeEnter | 进入生命周期 | () => void |
+| Overlay.onEnter | 进入生命周期 | () => void |
+| Overlay.onAfterEnter | 进入生命周期 | () => void |
+| Overlay.onBeforeLeave | 离开生命周期 | () => void |
+| Overlay.onLeave | 离开生命周期 | () => void |
+| Overlay.onAfterLeave | 离开生命周期 | () => void |
+| Overlay.onTap | 点击遮罩；内容用 catchtap 阻止冒泡 | () => void |
+| OverlayRoot.onBeforeEnter | 进入生命周期 | () => void |
+| OverlayRoot.onEnter | 进入生命周期 | () => void |
+| OverlayRoot.onAfterEnter | 进入生命周期 | () => void |
+| OverlayRoot.onBeforeLeave | 离开生命周期 | () => void |
+| OverlayRoot.onLeave | 离开生命周期 | () => void |
+| OverlayRoot.onAfterLeave | 离开生命周期 | () => void |
+| OverlayRoot.onTap | 点击遮罩；内容用 catchtap 阻止冒泡 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 自定义类、CSSProperties、嵌入内容 | ReactNode |
+| Overlay.children | 自定义类、CSSProperties、嵌入内容 | ReactNode |
+| OverlayRoot.children | 自定义类、CSSProperties、嵌入内容 | ReactNode |
+| OverlayRoot.render | 自定义区域内容 | (state: OverlayRootState) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type OverlayRootState = NonNullable<
+  ReturnType<typeof useOverlayController>
+>;
+```
 
 ## 主题定制
 
@@ -92,6 +133,14 @@ import { ConfigProvider } from '@daisu-ui/ui';
 </ConfigProvider>
 ```
 
+### CSS 变量
+
+以下变量可通过 ConfigProvider 的 themeVars 覆盖，未设置时使用当前主题与组件的默认样式。
+
+| 变量 | 作用范围 |
+| --- | --- |
+| `--cso-ui-backdrop` | 共享主题 |
+
 ## 源代码
 
-[Overlay 组件源码](./sources/overlay/Overlay.tsx.txt) · [示例源码](./sources/overlay/demo.tsx.txt) · [文档源码](./sources/overlay/docs.md.txt)
+[Overlay 组件源码](./sources/overlay/Overlay.tsx.txt) · [OverlayRoot 组件源码](./sources/overlay/Overlay.tsx.txt) · [OverlayContent 组件源码](./sources/overlay/Overlay.tsx.txt) · [示例源码](./sources/overlay/demo.tsx.txt) · [文档源码](./sources/overlay/docs.md.txt)

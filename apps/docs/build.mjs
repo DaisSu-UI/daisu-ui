@@ -108,6 +108,7 @@ await writeFile(resolve(output, 'search-index.json'), JSON.stringify(buildSearch
 const versions = changelogVersions(changelog, packageInfo.version);
 await writeFile(resolve(output, 'content.json'), JSON.stringify({ version: packageInfo.version, versions, groups: docsGroups, pages, aliases: aliasesByName }));
 for (const [source, name] of [['llms.txt', 'llms.txt'], ['llms-full.txt', 'llms-full.txt'], ['COMPONENT_AI_NOTES.md', 'component-ai-notes.txt']]) await cp(resolve(root, 'docs/ui', source), resolve(output, name));
+await cp(resolve(root, 'docs/architecture/component-migration.json'), resolve(output, 'component-migration.json'));
 await cp(resolve(root, 'apps/demo/h5-dist'), resolve(output, 'demo'), { recursive: true });
 await prepareDemoEntryRecovery(resolve(output, 'demo'));
 await mkdir(resolve(output, 'downloads'), { recursive: true });

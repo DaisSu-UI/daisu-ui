@@ -21,9 +21,9 @@ test('Radio preserves strict values, allows clearing, and honors item overrides'
   expect(changes).toEqual([null, 1]);
 });
 
-test('Radio keeps the legacy options API and Form disabled state', () => {
-  const screen = render(<RadioGroup options={[{label:'旧选项',value:'old'}]} value="old" onChange={() => {}} />);
-  expect(screen.getByText('旧选项')).toBeTruthy();
+test('Radio inherits Form disabled state', () => {
+  const screen = render(<RadioGroup value="old"><Radio value="old">选项</Radio></RadioGroup>);
+  expect(screen.getByText('选项')).toBeTruthy();
   screen.rerender(<FormFieldContext.Provider value={{disabled:true,compact:true,error:false,onBlur:()=>{}}}><RadioGroup disabled={false}><Radio value={1} disabled={false}>禁用</Radio></RadioGroup></FormFieldContext.Provider>);
   expect(screen.container.querySelector('.ui-choice-disabled')).toBeTruthy();
 });

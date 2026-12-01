@@ -4,6 +4,7 @@
 
 ```tsx
 import { Empty } from '@daisu-ui/ui';
+import { EmptyRoot, EmptyFrame, EmptyIcon, EmptyTip, EmptyTipView } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -44,6 +45,8 @@ import { Icon, Button } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Empty
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | icon | 公共Icon名称，也可传位图URL、本地构建资源或SVG URL | `string` | `'empty'` |
@@ -55,13 +58,47 @@ import { Icon, Button } from '@daisu-ui/ui';
 | className | 根节点样式 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### EmptyRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| icon | 公共Icon名称，也可传位图URL、本地构建资源或SVG URL | `string` | `'empty'` |
+| iconSize | number或CSS长度字符串，数字按px，宽高相同 | `number \| string` | `98` |
+| iconColor | 内置图标颜色；图片资源自身颜色保持原样 | `string` | — |
+| tip | string/ReactNode，默认16px/24px、字重600，距图标12px；未提供时不留文字间距 | `ReactNode` | — |
+| image | 自定义图片区域ReactNode，提供时替代icon，false可显式隐藏图标 | `ReactNode` | — |
+| bottom | 底部内容ReactNode，间距由调用者控制 | `ReactNode` | — |
+| className | 根节点样式 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| EmptyFrame | ViewPartProps |
+| EmptyIcon | ViewPartProps |
+| EmptyTip | TextPartProps |
+| EmptyTipView | ViewPartProps |
+
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| tip | string/ReactNode，默认16px/24px、字重600，距图标12px；未提供时不留文字间距 | ReactNode |
-| image | 自定义图片区域ReactNode，提供时替代icon，false可显式隐藏图标 | ReactNode |
-| bottom | 底部内容ReactNode，间距由调用者控制 | ReactNode |
+| Empty.tip | string/ReactNode，默认16px/24px、字重600，距图标12px；未提供时不留文字间距 | ReactNode |
+| Empty.image | 自定义图片区域ReactNode，提供时替代icon，false可显式隐藏图标 | ReactNode |
+| Empty.bottom | 底部内容ReactNode，间距由调用者控制 | ReactNode |
+| EmptyRoot.tip | string/ReactNode，默认16px/24px、字重600，距图标12px；未提供时不留文字间距 | ReactNode |
+| EmptyRoot.image | 自定义图片区域ReactNode，提供时替代icon，false可显式隐藏图标 | ReactNode |
+| EmptyRoot.bottom | 底部内容ReactNode，间距由调用者控制 | ReactNode |
+| EmptyRoot.render | 自定义区域内容 | (state: EmptyRootState) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type EmptyRootState = NonNullable<ReturnType<typeof useEmptyController>>;
+```
 
 ## 主题定制
 
@@ -82,8 +119,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-empty-padding-bottom` | 当前组件 |
+| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 
 ## 源代码
 
-[Empty 组件源码](./sources/empty/Empty.tsx.txt) · [示例源码](./sources/empty/demo.tsx.txt) · [文档源码](./sources/empty/docs.md.txt)
+[Empty 组件源码](./sources/empty/Empty.tsx.txt) · [EmptyRoot 组件源码](./sources/empty/Empty.tsx.txt) · [EmptyFrame 组件源码](./sources/empty/Empty.tsx.txt) · [EmptyIcon 组件源码](./sources/empty/Empty.tsx.txt) · [EmptyTip 组件源码](./sources/empty/Empty.tsx.txt) · [EmptyTipView 组件源码](./sources/empty/Empty.tsx.txt) · [示例源码](./sources/empty/demo.tsx.txt) · [文档源码](./sources/empty/docs.md.txt)

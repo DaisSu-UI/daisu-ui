@@ -1,7 +1,7 @@
 .ui-sidebar { width: 114px; flex-shrink: 0; display: flex; flex-direction: column; background-color: var(--cso-ui-surface); }
 .ui-sidebar-item { position: relative; min-height: 52px; padding: 6px 16px; display: flex; flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; box-sizing: border-box; background-color: var(--cso-ui-canvas); }
 .ui-sidebar-label-wrap { position: relative; min-width: 0; }
-.ui-sidebar-label { font-size: 14px; line-height: 20px; color: var(--cso-ui-text); }
+.ui-sidebar-label { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: var(--cso-ui-text); }
 .ui-sidebar-active { background-color: var(--cso-ui-surface); }
 .ui-sidebar-active .ui-sidebar-label { color: var(--cso-ui-primary); font-weight: 700; }
 .ui-sidebar-disabled .ui-sidebar-label { color: var(--cso-ui-disabled-text, #c0c4cc); }

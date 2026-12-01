@@ -1,6 +1,9 @@
 import { labelForDemoPage as labelFor } from './demoPageTitle.js';
 import { DemoAboutPage } from './DemoAboutPage.js';
 import {VideoPreviewExample} from './examples/video-preview.js';
+import { MapExample } from './examples/map.js';
+import { MapScenarioPage } from './examples/map-scenarios.js';
+import { VideoExample } from './examples/video.js';
 import {ImgCropperExample} from './examples/img-cropper.js';
 import { RichTextExample } from './examples/rich-text.js';
 import { QrCodeExample } from './examples/qr-code.js';
@@ -99,6 +102,8 @@ import { AiGuideExample } from './examples/ai-guide.js';
 
 
 function CurrentExample({ component, onOpen, onBack, theme, host }: { host?: HostClient | null; component: UiDemoComponent; onOpen: (page: Exclude<UiDemoPageName, 'overview'>) => void; onBack: () => void; theme: 'light' | 'dark' }) {
+  if (component === 'map') return <MapExample theme={theme} onOpen={onOpen} />;
+  if (component === 'video') return <VideoExample />;
   if (component === 'video-preview') return <VideoPreviewExample />;
   if (component === 'img-cropper') return <ImgCropperExample />;
   if (component === 'image-preview') return <ImagePreviewExample />;
@@ -189,6 +194,7 @@ function CurrentExample({ component, onOpen, onBack, theme, host }: { host?: Hos
 }
 
 export function UiDemoPage({ page, onOpen, onBack, statusBarHeight = 0, theme = 'light', host, onThemeChange = () => {}, onHome = onBack }: { onHome?: () => void; host?: HostClient | null; page: UiDemoPageName; onOpen: (page: Exclude<UiDemoPageName, 'overview'>) => void; onBack: () => void; statusBarHeight?: number; theme?: 'light' | 'dark'; onThemeChange?: (theme: 'light' | 'dark') => void }) {
+  if (page === 'map-picker' || page === 'map-location') return <MapScenarioPage kind={page === 'map-picker' ? 'picker' : 'location'} onBack={onBack} theme={theme} statusBarHeight={statusBarHeight} />;
   if (page === 'about') return <DemoAboutPage onBack={onBack} onHome={onHome} statusBarHeight={statusBarHeight} theme={theme} onThemeChange={onThemeChange} />;
   if (page === 'overview') return <view className="page ui-demo-page"><DemoHomePage onOpen={onOpen} statusBarHeight={statusBarHeight} /></view>;
   if (isUiDemoCategory(page)) return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><DemoCategoryPage category={page as UiDemoCategory} onOpen={onOpen} /></view>;

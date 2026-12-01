@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/npm/@daisu-ui/ui@beta/dist/brand/logo.svg" width="120" height="120" alt="Daisu UI 袋鼠 UI Logo" />
+  <img src="https://cdn.jsdelivr.net/npm/@daisu-ui/ui@0.2.0/dist/brand/logo.svg" width="120" height="120" alt="Daisu UI 袋鼠 UI Logo" />
 </p>
 
 <h1 align="center">Daisu UI · 袋鼠 UI</h1>
@@ -8,13 +8,15 @@
 <p align="center">原生元素 · TypeScript · 主题定制 · 深色模式</p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@daisu-ui/ui"><img src="https://img.shields.io/npm/v/@daisu-ui/ui/beta?style=flat-square&amp;logo=npm&amp;color=FF6A00" alt="npm beta version" /></a>
+  <a href="https://www.npmjs.com/package/@daisu-ui/ui"><img src="https://img.shields.io/npm/v/@daisu-ui/ui?style=flat-square&amp;logo=npm&amp;color=FF6A00" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/@daisu-ui/ui"><img src="https://img.shields.io/npm/dm/@daisu-ui/ui?style=flat-square&amp;logo=npm&amp;color=FF6A00" alt="npm downloads" /></a>
   <a href="https://opensource.org/license/mit"><img src="https://img.shields.io/badge/license-MIT-FF6A00?style=flat-square" alt="MIT license" /></a>
   <a href="https://lynxjs.org/"><img src="https://img.shields.io/badge/Lynx-%E2%89%A5%204.0-FF6A00?style=flat-square" alt="Lynx 4.0 or later" /></a>
 </p>
 
 文档与交互示例：[Daisu UI 首页](https://daissu-ui.github.io/)。
+
+> 当前正式版本为 `0.2.0`，提供全组件 Primitive / Parts 分层、Daisu 语义主题和完整 Motion。此版本包含破坏性 API 变更；从 beta 版本升级前请阅读[组件架构与迁移说明](https://daissu-ui.github.io/#/component-architecture)。
 
 ## ✨ 特性
 
@@ -28,23 +30,23 @@
 
 ## 📦 安装
 
-当前为 beta 版本，建议显式安装 `beta` 渠道：
+正式版本使用 npm 默认的 `latest` 渠道：
 
 ```bash
 # npm
-npm install @daisu-ui/ui@beta
+npm install @daisu-ui/ui@latest
 
 # pnpm
-pnpm add @daisu-ui/ui@beta
+pnpm add @daisu-ui/ui@latest
 
 # yarn
-yarn add @daisu-ui/ui@beta
+yarn add @daisu-ui/ui@latest
 ```
 
 需要锁定版本时：
 
 ```bash
-npm install @daisu-ui/ui@0.1.0-beta.7
+npm install --save-exact @daisu-ui/ui@0.2.0
 ```
 
 本包包含 UI 库的 ESM、保留 JSX 的组件、类型声明、CSS 和许可证。Demo、文档应用和 CLI 不随组件包发布。
@@ -87,7 +89,7 @@ root.render(<App />);
 | `@lynx-js/types` | `^4.0.0`；开发固定为 `4.0.0` |
 | `@types/react` | `^18.3.0` |
 
-使用 Rspeedy 的 `pluginReactLynx` 构建，设置 `engineVersion: '4.0'`、`enableCSSInheritance: true`，并通过 `@lynx-js/config-rsbuild-plugin` 的 `pluginLynxConfig({ enableCSSInlineVariables: true })` 启用行内主题变量。建议限制继承属性为文字相关属性，完整配置与全库检查见 [原生主题说明](docs/NATIVE_THEME_AUDIT.md)。组件包保留 JSX，由消费项目的 ReactLynx 编译器完成转换。
+使用 Rspeedy 的 `pluginReactLynx` 构建，设置 `engineVersion: '4.0'`、`enableCSSInheritance: true`，并通过 `@lynx-js/config-rsbuild-plugin` 的 `pluginLynxConfig({ enableCSSInlineVariables: true })` 启用行内主题变量。建议限制继承属性为文字相关属性，完整配置与全库检查见 [平台兼容性与接入说明](https://daissu-ui.github.io/#/compatibility)。组件包保留 JSX，由消费项目的 ReactLynx 编译器完成转换。
 
 本仓库使用以下编译器 override，消费项目可保持相同工具链并重新安装依赖：
 
@@ -169,7 +171,7 @@ import { RouterView, createRouter } from '@daisu-ui/ui/router';
 
 ## 📱 平台与宿主
 
-Daisu UI 的原生引擎编译目标为 Lynx 4.0，浏览器使用 Lynx Web。布局、手势、性能和原生能力需要在目标设备验收，当前 beta 尚未完成 Android / iOS 全部组件的完整真机回归。
+Daisu UI 的原生引擎编译目标为 Lynx 4.0，浏览器使用 Lynx Web。布局、手势、性能和原生能力需要在目标设备验收，当前尚未完成 Android / iOS 全部组件的统一性能基线与完整真机回归。
 
 上传通过 `UploadAdapter` 接入选图、上传和预览；路由通过 `RouterHistoryAdapter` 接入页面历史。网络请求、鉴权与业务会话由使用方应用负责。
 
@@ -188,3 +190,8 @@ GitHub 的 main / developer 更新会自动同步到 GitLab 同名分支；部�
 ## 📄 开源协议
 
 [MIT](https://opensource.org/license/mit)。第三方版权与改编说明见包内 `THIRD_PARTY_NOTICES.md`，Tabler 图标许可见 `dist/icons/LICENSE.tabler`。
+### 跟随宿主字体
+
+宿主先用 Lynx 原生字体管理器注册系统字体或随包字体，再通过 `ConfigProvider environment={{ fontFamily: '已注册的字体别名' }}`、initData 或 GlobalProps 下发。组件库以 `--cso-ui-font-family` 统一默认字体，嵌套配置和原生 Portal 同步继承；空字符串恢复平台默认。字体选择与 `fontScale/fontSizes` 独立，不叠加字号缩放。显式专用字体与图标字体保留自身设置。
+
+系统字体能否获取取决于平台：Android 仅保证使用当前应用可见的默认 Typeface；iOS 安装字体不等于修改全局默认字体。需要特定字体时由宿主提供资源。UI 库不依赖 Flutter 业务桥，不宣称能提取任意用户安装字体文件。

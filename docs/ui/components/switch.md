@@ -57,27 +57,27 @@ const [value, setValue] = useState(true);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| style | 根节点样式 | `PartStyle` | — |
+| disabled | 是否禁用 | `boolean` | — |
 | value | 当前值；传入后由调用方更新 | `SwitchValue` | — |
-| defaultValue | 非受控模式的初始值 | `SwitchValue` | `false` |
-| activeValue | 开启状态对应的值 | `SwitchValue` | `true` |
-| inactiveValue | 关闭状态对应的值 | `SwitchValue` | `false` |
+| defaultValue | 非受控模式的初始值 | `SwitchValue` | — |
+| loading | 加载状态或自定义加载内容 | `boolean` | — |
+| activeValue | 开启状态对应的值 | `SwitchValue` | — |
+| inactiveValue | 关闭状态对应的值 | `SwitchValue` | — |
+| beforeChange | 变化前校验；返回 false 或拒绝 Promise 可阻止变化 | `(value: SwitchValue) => boolean \| Promise<boolean>` | — |
+| accessibilityLabel | 读屏工具使用的操作说明 | `string` | — |
 | activeColor | 选中状态颜色 | `string` | — |
 | inactiveColor | 未选中状态颜色 | `string` | — |
 | size | 尺寸 | `number \| string` | `26` |
 | shape | 形状 | `'round' \| 'square'` | `'round'` |
-| disabled | 是否禁用 | `boolean` | — |
-| loading | 加载状态或自定义加载内容 | `boolean` | `false` |
 | loadingProps | 加载指示器属性 | `Partial<LoadingProps>` | — |
-| activeText | 开启状态文字 | `string` | `''` |
-| inactiveText | 关闭状态文案 | `string` | `''` |
+| activeText | 开启状态文字 | `string` | — |
+| inactiveText | 关闭状态文案 | `string` | — |
 | activeIcon | 激活状态图标 | `string \| ReactNode` | — |
 | inactiveIcon | 未激活状态图标 | `string \| ReactNode` | — |
 | activeActionIcon | activeActionIcon 配置 | `string \| ReactNode` | — |
 | inactiveActionIcon | inactiveActionIcon 配置 | `string \| ReactNode` | — |
-| beforeChange | 变化前校验；返回 false 或拒绝 Promise 可阻止变化 | `(value: SwitchValue) => boolean \| Promise<boolean>` | — |
 | className | 根节点自定义类名 | `string` | `''` |
-| style | 根节点样式 | `CSSProperties` | — |
-| accessibilityLabel | 读屏工具使用的操作说明 | `string` | — |
 
 ## Events 事件
 
@@ -97,6 +97,10 @@ const [value, setValue] = useState(true);
 ## 数据类型
 
 ```tsx
+export type PartStyle = CSSProperties & {
+  [key: `--${string}`]: string | number | undefined;
+};
+
 export type SwitchValue = boolean | string | number;
 ```
 
@@ -118,6 +122,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-line-strong` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 

@@ -32,7 +32,10 @@ function strokeSvg(stroke: SignatureStroke, start = 0, end = stroke.points.lengt
   return `<g fill="${svgColor(stroke.color)}">${content}</g>`;
 }
 export function signatureSvg(strokes: readonly SignatureStroke[], width: number, height: number, background = 'transparent') {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${svgColor(background)}"/>${strokes.map(stroke => strokeSvg(stroke)).join('')}</svg>`;
+  // SVG 1.1 renderers on Android may treat the CSS color keyword
+  // "transparent" as an unknown color. "none" is the portable SVG fill.
+  const fill = background.trim().toLowerCase() === 'transparent' ? 'none' : background;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}"><rect width="100%" height="100%" fill="${svgColor(fill)}"/>${strokes.map(stroke => strokeSvg(stroke)).join('')}</svg>`;
 }
 /** Each slice continues from its previous point without duplicating that point's ink. */
 export function signatureSvgRange(stroke: SignatureStroke, start: number, end: number, width: number, height: number) {

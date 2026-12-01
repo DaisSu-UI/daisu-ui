@@ -1,11 +1,11 @@
 .ui-input-number{--ui-number-action-bg:var(--cso-ui-canvas);--ui-number-action-color:var(--cso-ui-text-muted);--ui-number-inner-bg:var(--cso-ui-canvas);display:flex;flex-direction:row;align-items:center;}
-.ui-input-number-action{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:28px;flex-shrink:0;background-color:var(--ui-number-action-bg);}
+.ui-input-number-action{position:relative;display:flex;align-items:center;justify-content:center;width:28px;height:var(--cso-ui-length-28, 28px);flex-shrink:0;background-color:var(--ui-number-action-bg);}
 .ui-input-number-minus{border-radius:4px 0 0 4px;}
 .ui-input-number-plus{border-radius:0 4px 4px 0;}
 .ui-input-number-horizontal{width:12px;height:1.5px;background-color:var(--ui-number-action-color);}
 .ui-input-number-vertical{position:absolute;width:1.5px;height:12px;background-color:var(--ui-number-action-color);}
 .ui-input-number-action-disabled{--ui-number-action-color:var(--cso-ui-line-strong,#c9cbd4);}
-.ui-input-number-inner{height:28px;padding:0 8px;background-color:var(--ui-number-inner-bg);display:flex;flex-direction:row;align-items:center;}
+.ui-input-number-inner{height:var(--cso-ui-length-28, 28px);padding:0 8px;background-color:var(--ui-number-inner-bg);display:flex;flex-direction:row;align-items:center;}
 .ui-input-number-editor{height:100%;}
 .ui-input-number-editor .ui-textfield-body{height:100%;}
 .ui-input-number-editor .ui-textfield-native{height:100%;font-weight:600;}

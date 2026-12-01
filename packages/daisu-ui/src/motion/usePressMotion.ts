@@ -1,0 +1,71 @@
+import { runOnMainThread, useEffect, useMainThreadRef } from '@lynx-js/react';
+import type { MainThread } from '@lynx-js/types';
+import { animateStyles } from './animateStyles.js';
+import type { MotionStyleSnapshot } from './animateStyles.js';
+import { useConfigProvider } from '../configContext.js';
+
+/** Full Motion press feedback. Business events remain on the background thread. */
+export function usePressMotion(enabled = true) {
+  const { motion } = useConfigProvider();
+  const active = enabled && motion.enabled;
+  const reduced = motion.reducedMotion;
+  const element = useMainThreadRef<MainThread.Element | null>(null);
+  const animation = useMainThreadRef<ReturnType<typeof animateStyles> | null>(null);
+  const snapshot = useMainThreadRef<MotionStyleSnapshot>({ scale: 1, opacity: 1 });
+  const pressed = useMainThreadRef(false);
+  function start() {
+    'main thread';
+    if (!active || pressed.current || !element.current) return;
+    pressed.current = true;
+    animation.current?.stop();
+    animation.current = animateStyles(
+      element.current,
+      reduced ? { opacity: 0.8 } : { scale: 0.96 },
+      reduced ? { duration: 0.1, ease: 'easeOut' } : { type: 'spring', stiffness: 600, damping: 35 },
+      snapshot.current,
+    );
+  }
+  function end() {
+    'main thread';
+    if (!pressed.current || !element.current) return;
+    pressed.current = false;
+    animation.current?.stop();
+    animation.current = active
+      ? animateStyles(
+          element.current,
+          reduced ? { opacity: 1 } : { scale: 1 },
+          reduced ? { duration: 0.1, ease: 'easeOut' } : { type: 'spring', stiffness: 420, damping: 25 },
+          snapshot.current,
+        )
+      : null;
+    if (!active) element.current.setStyleProperties({ transform: 'none', opacity: '' });
+  }
+  useEffect(() => {
+    if (!active)
+      runOnMainThread(() => {
+        'main thread';
+        pressed.current = false;
+        snapshot.current = { scale: 1, opacity: 1 };
+        animation.current?.stop();
+        animation.current = null;
+        element.current?.setStyleProperties({ transform: 'none', opacity: '' });
+      })();
+    return () => {
+      runOnMainThread(() => {
+        'main thread';
+        animation.current?.stop();
+        animation.current = null;
+        pressed.current = false;
+        snapshot.current = { scale: 1, opacity: 1 };
+        element.current?.setStyleProperties({ transform: 'none', opacity: '' });
+      })();
+    };
+  }, [active, reduced]);
+  return {
+    'main-thread:ref': element,
+    'main-thread:bindtouchstart': start,
+    'main-thread:bindtouchend': end,
+    'main-thread:bindtouchcancel': end,
+    'main-thread:bindtouchmove': end,
+  };
+}

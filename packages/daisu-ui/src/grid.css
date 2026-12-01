@@ -6,7 +6,7 @@
 .ui-grid-reverse{flex-direction:column-reverse;}
 .ui-grid-horizontal.ui-grid-reverse{flex-direction:row-reverse;}
 .ui-grid-item-icon{display:flex;flex-shrink:0;}
-.ui-grid-item-text{width:100%;min-width:0;font-size:16px;line-height:24px;color:var(--cso-ui-text);}
+.ui-grid-item-text{width:100%;min-width:0;font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);color:var(--cso-ui-text);}
 .ui-grid-item-label{width:100%;font-size:inherit;line-height:inherit;color:inherit;}
 .ui-grid-item-text-spaced{margin-top:4px;}
 .ui-grid-horizontal .ui-grid-item-text-spaced{margin-top:0;margin-left:4px;}

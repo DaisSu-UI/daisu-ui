@@ -7,7 +7,7 @@
 .ui-toast-horizontal { flex-direction: row; }
 .ui-toast-vertical { flex-direction: column; }
 .ui-toast-icon { display: flex; flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; }
-.ui-toast-icon .ui-loading { align-self: center; }
-.ui-toast-msg { color: #fff; font-size: 16px; line-height: 24px; text-align: left; word-break: break-all; flex-shrink: 1; font-family: Arial, sans-serif; }
+.ui-toast-icon .ui-loading-root { align-self: center; }
+.ui-toast-msg { color: #fff; font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); text-align: left; word-break: break-all; flex-shrink: 1; font-family:var(--cso-ui-font-family,  Arial, sans-serif); }
 .ui-toast-horizontal .ui-toast-icon + .ui-toast-msg { margin-left: 8px; }
 .ui-toast-vertical .ui-toast-icon + .ui-toast-msg { margin-top: 6px; }

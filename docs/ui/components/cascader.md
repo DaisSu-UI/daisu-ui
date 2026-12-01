@@ -4,6 +4,7 @@
 
 ```tsx
 import { Cascader } from '@daisu-ui/ui';
+import { CascaderRoot, CascaderConfirm, CascaderContent, CascaderScroll, CascaderOptionPart, CascaderOptionContent, CascaderOptionLabel, CascaderTip, CascaderLoading } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -55,6 +56,8 @@ const [visible, setVisible] = useState(false);
 
 ## Attributes 属性
 
+### Cascader
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | valueKey | 选项值字段名 | `string` | — |
@@ -85,17 +88,77 @@ const [visible, setVisible] = useState(false);
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### CascaderRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| valueKey | 选项值字段名 | `string` | — |
+| textKey | 文字字段名 | `string` | — |
+| childrenKey | 子节点字段名 | `string` | — |
+| tipKey | 选项说明字段名 | `string` | — |
+| isLeafKey | 叶子节点字段名 | `string` | — |
+| value | 当前值；传入后由调用方更新 | `CascaderValue` | — |
+| options | 选项配置 | `readonly CascaderInput[]` | — |
+| visible | 是否显示选择面板 | `boolean` | — |
+| title | 标题内容 | `string` | — |
+| placeholder | 占位内容或输入提示 | `string` | — |
+| checkStrictly | 是否允许选择中间层级 | `boolean` | `false` |
+| confirmText | 确认文案 | `string` | — |
+| lazyLoad | 异步加载下一级数据 | `CascaderLazyLoad` | — |
+| beforeConfirm | 确认前校验 | `(value: CascaderScalar, options: CascaderOption[]) => boolean \| Promise<boolean>` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| loading | 加载状态或自定义加载内容 | `boolean` | `false` |
+| loadingColor | 加载指示器颜色 | `string` | `'#4D80F0'` |
+| lineTheme | 标签指示线外观 | `TabsLineTheme` | — |
+| lineWidth | 指示线宽度 | `number \| string` | — |
+| lineHeight | 行高或指示线高度 | `number \| string` | — |
+| closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
+| safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
+| safeAreaBottom | 底部安全区高度 | `number` | `0` |
+| zIndex | 浮层层级 | `number` | `100` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| CascaderConfirm | ViewPartProps |
+| CascaderContent | ViewPartProps |
+| CascaderScroll | ScrollPartProps |
+| CascaderOptionPart | ViewPartProps |
+| CascaderOptionContent | ViewPartProps |
+| CascaderOptionLabel | TextPartProps |
+| CascaderTip | TextPartProps |
+| CascaderLoading | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
-| onChange | 值发生变化时触发 | (event: CascaderSelection) => void |
-| onConfirm | 确认选择时触发 | (event: CascaderSelection) => void |
-| onClose | 关闭时触发 | () => void |
-| onCancel | 取消操作时触发 | () => void |
-| onOpen | 打开时触发 | () => void |
-| onLoadError | 对应操作发生时触发 | (error: unknown) => void |
+| Cascader.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| Cascader.onChange | 值发生变化时触发 | (event: CascaderSelection) => void |
+| Cascader.onConfirm | 确认选择时触发 | (event: CascaderSelection) => void |
+| Cascader.onClose | 关闭时触发 | () => void |
+| Cascader.onCancel | 取消操作时触发 | () => void |
+| Cascader.onOpen | 打开时触发 | () => void |
+| Cascader.onLoadError | 对应操作发生时触发 | (error: unknown) => void |
+| CascaderRoot.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| CascaderRoot.onChange | 值发生变化时触发 | (event: CascaderSelection) => void |
+| CascaderRoot.onConfirm | 确认选择时触发 | (event: CascaderSelection) => void |
+| CascaderRoot.onClose | 关闭时触发 | () => void |
+| CascaderRoot.onCancel | 取消操作时触发 | () => void |
+| CascaderRoot.onOpen | 打开时触发 | () => void |
+| CascaderRoot.onLoadError | 对应操作发生时触发 | (error: unknown) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| CascaderRoot.render | 自定义区域内容 | (state: CascaderRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -133,6 +196,10 @@ export type CascaderSelection = {
 };
 
 export type TabsLineTheme = 'normal' | 'text' | 'underline' | 'dot';
+
+export type CascaderRootState = NonNullable<
+  ReturnType<typeof useCascaderController>
+>;
 ```
 
 ## 主题定制
@@ -154,10 +221,16 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-disabled-text` | 共享主题 |
+| `--cso-ui-font-12` | 共享主题 |
+| `--cso-ui-font-15` | 共享主题 |
+| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-length-18` | 共享主题 |
+| `--cso-ui-length-22` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
 
 ## 源代码
 
-[Cascader 组件源码](./sources/cascader/Cascader.tsx.txt) · [示例源码](./sources/cascader/demo.tsx.txt) · [文档源码](./sources/cascader/docs.md.txt)
+[Cascader 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderRoot 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderConfirm 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderContent 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderScroll 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderOptionPart 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderOptionContent 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderOptionLabel 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderTip 组件源码](./sources/cascader/Cascader.tsx.txt) · [CascaderLoading 组件源码](./sources/cascader/Cascader.tsx.txt) · [示例源码](./sources/cascader/demo.tsx.txt) · [文档源码](./sources/cascader/docs.md.txt)

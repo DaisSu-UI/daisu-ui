@@ -4,6 +4,7 @@
 
 ```tsx
 import { Icon } from '@daisu-ui/ui';
+import { IconRoot, IconFrame, IconSvg, IconSvgImage } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -47,6 +48,8 @@ import { Icon } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Icon
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | name | 名称或标识 | `IconName \| (string & {})` | 必填 |
@@ -55,16 +58,45 @@ import { Icon } from '@daisu-ui/ui';
 | className | 根节点自定义类名 | `string` | `''` |
 | accessibilityLabel | 读屏工具使用的操作说明 | `string` | — |
 
+### IconRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| name | 名称或标识 | `IconName \| (string & {})` | 必填 |
+| color | 内容颜色 | `string` | — |
+| size | 尺寸 | `number` | `16` |
+| className | 根节点自定义类名 | `string` | `''` |
+| accessibilityLabel | 读屏工具使用的操作说明 | `string` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| IconFrame | ViewPartProps |
+| IconSvg | SvgPartProps |
+| IconSvgImage | ImagePartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onTap | 点击时触发 | () => void |
+| Icon.onTap | 点击时触发 | () => void |
+| IconRoot.onTap | 点击时触发 | () => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| IconRoot.render | 自定义区域内容 | (state: IconRootState) => ReactNode |
 
 ## 数据类型
 
 ```tsx
 export type IconName = keyof typeof iconPaths;
+
+export type IconRootState = NonNullable<ReturnType<typeof useIconController>>;
 ```
 
 ## 主题定制
@@ -81,4 +113,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Icon 组件源码](./sources/icon/Icon.tsx.txt) · [示例源码](./sources/icon/demo.tsx.txt) · [文档源码](./sources/icon/docs.md.txt)
+[Icon 组件源码](./sources/icon/Icon.tsx.txt) · [IconRoot 组件源码](./sources/icon/Icon.tsx.txt) · [IconFrame 组件源码](./sources/icon/Icon.tsx.txt) · [IconSvg 组件源码](./sources/icon/Icon.tsx.txt) · [IconSvgImage 组件源码](./sources/icon/Icon.tsx.txt) · [示例源码](./sources/icon/demo.tsx.txt) · [文档源码](./sources/icon/docs.md.txt)

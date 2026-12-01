@@ -4,6 +4,7 @@
 
 ```tsx
 import { Img } from '@daisu-ui/ui';
+import { ImgRoot, ImgFrame, ImgImage, ImgPlaceholder } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -46,41 +47,82 @@ import { Img } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Img
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| src | 位图来源/预览替换来源；支持原生可读取URL、本地构建资源、位图data URL | `string` | — |
+| src | 位图来源/预览替换来源；支持原生可读取URL、本地构建资源、位图data URL | `string` | `''` |
 | previewSrc | 位图来源/预览替换来源；支持原生可读取URL、本地构建资源、位图data URL | `string` | — |
 | width | number或CSS长度字符串，数字按px；传百分比时依赖父容器实际尺寸 | `number \| string` | — |
 | height | number或CSS长度字符串，数字按px；传百分比时依赖父容器实际尺寸 | `number \| string` | — |
-| mode | scaleToFill/aspectFit/aspectFill、widthFix/heightFix、center/top/bottom/left/right及四角 | `ImgMode` | — |
-| round | 圆形或圆角裁剪；radius支持数字与长度字符串 | `boolean` | — |
+| mode | scaleToFill/aspectFit/aspectFill、widthFix/heightFix、center/top/bottom/left/right及四角 | `ImgMode` | `'scaleToFill'` |
+| round | 圆形或圆角裁剪；radius支持数字与长度字符串 | `boolean` | `false` |
 | radius | 圆形或圆角裁剪；radius支持数字与长度字符串 | `number \| string` | — |
-| showLoading | 是否展示对应占位 | `boolean` | — |
-| showError | 是否展示对应占位 | `boolean` | — |
+| showLoading | 是否展示对应占位 | `boolean` | `true` |
+| showError | 是否展示对应占位 | `boolean` | `true` |
 | loading | ReactNode插槽，默认32px image/image-failloading图标 | `ReactNode` | — |
 | error | ReactNode插槽，默认32px image/image-failloading图标 | `ReactNode` | — |
-| enablePreview | 仅成功加载且有src时触发预览 | `boolean` | — |
-| alt | 外层原生无障碍标签，并非传给image的HTML alt | `string` | — |
-| customImage | 内部image类名、根节点类名及样式 | `string` | — |
-| className | 内部image类名、根节点类名及样式 | `string` | — |
+| enablePreview | 仅成功加载且有src时触发预览 | `boolean` | `false` |
+| alt | 外层原生无障碍标签，并非传给image的HTML alt | `string` | `''` |
+| customImage | 内部image类名、根节点类名及样式 | `string` | `''` |
+| className | 内部image类名、根节点类名及样式 | `string` | `''` |
 | style | 内部image类名、根节点类名及样式 | `CSSProperties` | — |
+
+### ImgRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| src | 位图来源/预览替换来源；支持原生可读取URL、本地构建资源、位图data URL | `string` | `''` |
+| previewSrc | 位图来源/预览替换来源；支持原生可读取URL、本地构建资源、位图data URL | `string` | — |
+| width | number或CSS长度字符串，数字按px；传百分比时依赖父容器实际尺寸 | `number \| string` | — |
+| height | number或CSS长度字符串，数字按px；传百分比时依赖父容器实际尺寸 | `number \| string` | — |
+| mode | scaleToFill/aspectFit/aspectFill、widthFix/heightFix、center/top/bottom/left/right及四角 | `ImgMode` | `'scaleToFill'` |
+| round | 圆形或圆角裁剪；radius支持数字与长度字符串 | `boolean` | `false` |
+| radius | 圆形或圆角裁剪；radius支持数字与长度字符串 | `number \| string` | — |
+| showLoading | 是否展示对应占位 | `boolean` | `true` |
+| showError | 是否展示对应占位 | `boolean` | `true` |
+| loading | ReactNode插槽，默认32px image/image-failloading图标 | `ReactNode` | — |
+| error | ReactNode插槽，默认32px image/image-failloading图标 | `ReactNode` | — |
+| enablePreview | 仅成功加载且有src时触发预览 | `boolean` | `false` |
+| alt | 外层原生无障碍标签，并非传给image的HTML alt | `string` | `''` |
+| customImage | 内部image类名、根节点类名及样式 | `string` | `''` |
+| className | 内部image类名、根节点类名及样式 | `string` | `''` |
+| style | 内部image类名、根节点类名及样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| ImgFrame | ViewPartProps |
+| ImgImage | ImagePartProps |
+| ImgPlaceholder | ViewPartProps |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onPreview | 显式预览适配器 `(url:string)=>void\|Promise<void>`；同一实例防止并发重复调用 | ImgPreview |
-| onPreviewError | 适配器缺失或拒绝时的Error通知 | (error: Error) => void |
-| onClick | 任意加载状态下均可点击通知 | () => void |
-| onLoad | 原生完整事件，load.detail包含图片width/height | (event: BaseEvent<'load', ImageLoadEvent>) => void |
-| onError | 原生完整事件，load.detail包含图片width/height | (event: BaseEvent<'error', ImageErrorEvent>) => void |
+| Img.onPreview | 显式预览适配器 `(url:string)=>void\|Promise<void>`；同一实例防止并发重复调用 | ImgPreview |
+| Img.onPreviewError | 适配器缺失或拒绝时的Error通知 | (error: Error) => void |
+| Img.onClick | 任意加载状态下均可点击通知 | () => void |
+| Img.onLoad | 原生完整事件，load.detail包含图片width/height | (event: BaseEvent<'load', ImageLoadEvent>) => void |
+| Img.onError | 原生完整事件，load.detail包含图片width/height | (event: BaseEvent<'error', ImageErrorEvent>) => void |
+| ImgRoot.onPreview | 显式预览适配器 `(url:string)=>void\|Promise<void>`；同一实例防止并发重复调用 | ImgPreview |
+| ImgRoot.onPreviewError | 适配器缺失或拒绝时的Error通知 | (error: Error) => void |
+| ImgRoot.onClick | 任意加载状态下均可点击通知 | () => void |
+| ImgRoot.onLoad | 原生完整事件，load.detail包含图片width/height | (event: BaseEvent<'load', ImageLoadEvent>) => void |
+| ImgRoot.onError | 原生完整事件，load.detail包含图片width/height | (event: BaseEvent<'error', ImageErrorEvent>) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| loading | ReactNode插槽，默认32px image/image-failloading图标 | ReactNode |
-| error | ReactNode插槽，默认32px image/image-failloading图标 | ReactNode |
+| Img.loading | ReactNode插槽，默认32px image/image-failloading图标 | ReactNode |
+| Img.error | ReactNode插槽，默认32px image/image-failloading图标 | ReactNode |
+| ImgRoot.loading | ReactNode插槽，默认32px image/image-failloading图标 | ReactNode |
+| ImgRoot.error | ReactNode插槽，默认32px image/image-failloading图标 | ReactNode |
+| ImgRoot.render | 自定义区域内容 | (state: ImgRootState) => ReactNode |
 
 ## 数据类型
 
@@ -102,6 +144,8 @@ export type ImgMode =
   | 'bottom right';
 
 export type ImgPreview = (url: string) => void | Promise<void>;
+
+export type ImgRootState = NonNullable<ReturnType<typeof useImgController>>;
 ```
 
 ## 主题定制
@@ -122,9 +166,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-img-loading-bg` | 当前组件 |
 | `--cso-ui-text-muted` | 共享主题 |
 
 ## 源代码
 
-[Img 组件源码](./sources/img/Img.tsx.txt) · [示例源码](./sources/img/demo.tsx.txt) · [文档源码](./sources/img/docs.md.txt)
+[Img 组件源码](./sources/img/Img.tsx.txt) · [ImgRoot 组件源码](./sources/img/Img.tsx.txt) · [ImgFrame 组件源码](./sources/img/Img.tsx.txt) · [ImgImage 组件源码](./sources/img/Img.tsx.txt) · [ImgPlaceholder 组件源码](./sources/img/Img.tsx.txt) · [示例源码](./sources/img/demo.tsx.txt) · [文档源码](./sources/img/docs.md.txt)

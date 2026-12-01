@@ -4,4 +4,4 @@
 .ui-empty-glyph-dark{display:none;}
 .theme-dark .ui-empty-glyph-light{display:none;}
 .theme-dark .ui-empty-glyph-dark{display:flex;}
-.ui-empty-tip{margin-top:12px;font-size:16px;line-height:24px;font-weight:600;color:var(--cso-ui-text);text-align:center;word-break:break-all;}
+.ui-empty-tip{margin-top:12px;font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);font-weight:600;color:var(--cso-ui-text);text-align:center;word-break:break-all;}

@@ -8,8 +8,8 @@
   --ui-button-pressed-outline: var(--ui-button-pressed);
   --ui-button-pressed-soft: var(--cso-ui-primary-soft-pressed, var(--ui-button-soft));
   --ui-button-foreground: var(--cso-ui-button-primary-color, var(--cso-ui-on-primary));
-  --ui-button-height: var(--cso-ui-button-height, 40px);
-  --ui-button-font-size: var(--cso-ui-button-font-size, 16px);
+  --ui-button-height: var(--cso-ui-button-height, var(--cso-ui-length-40, 40px));
+  --ui-button-font-size: var(--cso-ui-button-font-size, var(--cso-ui-font-16, 16px));
   position: relative;
   min-width: 0;
   height: var(--ui-button-height);
@@ -22,14 +22,14 @@
   flex-shrink: 0;
   background-color: var(--ui-button-bg);
 }
-.ui-button-success { --ui-button-color: var(--cso-ui-success); --ui-button-bg: var(--cso-ui-success); --ui-button-soft: var(--cso-ui-success-soft, #f3fbf9); --ui-button-pressed: var(--cso-ui-success-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-success-soft-pressed, var(--ui-button-soft)); }
+.ui-button-success { --ui-button-foreground: var(--cso-ui-on-success); --ui-button-color: var(--cso-ui-success); --ui-button-bg: var(--cso-ui-success); --ui-button-soft: var(--cso-ui-success-soft, #f3fbf9); --ui-button-pressed: var(--cso-ui-success-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-success-soft-pressed, var(--ui-button-soft)); }
 .ui-button-info { --ui-button-color: var(--cso-ui-text); --ui-button-bg: var(--cso-ui-surface-muted); --ui-button-soft: var(--cso-ui-canvas); --ui-button-outline: var(--cso-ui-line); --ui-button-foreground: var(--cso-ui-text); --ui-button-pressed: var(--cso-ui-text-muted); --ui-button-pressed-bg: var(--cso-ui-line); --ui-button-pressed-outline: var(--cso-ui-line-strong, var(--cso-ui-line)); --ui-button-pressed-soft: var(--cso-ui-surface-muted); }
-.ui-button-warning { --ui-button-color: var(--cso-ui-warning); --ui-button-bg: var(--cso-ui-warning); --ui-button-soft: var(--cso-ui-warning-soft, #fff6eb); --ui-button-pressed: var(--cso-ui-warning-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-warning-soft-pressed, var(--ui-button-soft)); }
-.ui-button-danger { --ui-button-color: var(--cso-ui-danger); --ui-button-bg: var(--cso-ui-danger); --ui-button-soft: var(--cso-ui-danger-soft, #fff5f5); --ui-button-pressed: var(--cso-ui-danger-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-danger-soft-pressed, var(--ui-button-soft)); }
+.ui-button-warning { --ui-button-foreground: var(--cso-ui-on-warning); --ui-button-color: var(--cso-ui-warning); --ui-button-bg: var(--cso-ui-warning); --ui-button-soft: var(--cso-ui-warning-soft, #fff6eb); --ui-button-pressed: var(--cso-ui-warning-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-warning-soft-pressed, var(--ui-button-soft)); }
+.ui-button-danger { --ui-button-foreground: var(--cso-ui-on-danger); --ui-button-color: var(--cso-ui-danger); --ui-button-bg: var(--cso-ui-danger); --ui-button-soft: var(--cso-ui-danger-soft, #fff5f5); --ui-button-pressed: var(--cso-ui-danger-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-danger-soft-pressed, var(--ui-button-soft)); }
 .ui-button-neutral { --ui-button-color: var(--cso-ui-text-muted); --ui-button-bg: var(--cso-ui-text-muted); --ui-button-soft: var(--cso-ui-surface-muted); --ui-button-pressed: var(--ui-button-color); --ui-button-pressed-soft: var(--ui-button-soft); }
-.ui-button-mini { --ui-button-height: 28px; --ui-button-font-size: 14px; padding: 0 12px; }
-.ui-button-small { --ui-button-height: 32px; --ui-button-font-size: 14px; padding: 0 12px; }
-.ui-button-large { --ui-button-height: 44px; padding: 0 20px; }
+.ui-button-mini { --ui-button-height: var(--cso-ui-length-28, 28px); --ui-button-font-size: var(--cso-ui-font-14, 14px); padding: 0 12px; }
+.ui-button-small { --ui-button-height: var(--cso-ui-length-32, 32px); --ui-button-font-size: var(--cso-ui-font-14, 14px); padding: 0 12px; }
+.ui-button-large { --ui-button-height: var(--cso-ui-length-44, 44px); padding: 0 20px; }
 .ui-button-block { width: 100%; }
 .ui-button-round { border-radius: 9999px; }
 .ui-button-label, .ui-button-icon text { color: var(--ui-button-foreground); font-size: var(--ui-button-font-size); line-height: var(--ui-button-height); font-weight: 400; }
@@ -51,6 +51,8 @@
 .ui-button-large .ui-button-icon { width: 22px; height: 22px; }
 .ui-button-icon-only { width: var(--ui-button-height); padding: 0; }
 .ui-button-icon-only .ui-button-icon { margin-right: 0; }
-.ui-button-spinner { width: 20px; height: 20px; padding: 2px; margin-right: 6px; box-sizing: border-box; flex-shrink: 0; animation: ui-button-spin 800ms linear infinite; }
-.ui-button-spinner-ring { width: 16px; height: 16px; border-radius: 50%; background-image: conic-gradient(transparent 0deg, transparent 90deg, var(--ui-button-foreground) 330deg, var(--ui-button-foreground) 360deg); mask-image: radial-gradient(closest-side, transparent 85%, #fff 85%, #fff 100%); }
-@keyframes ui-button-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ui-button-glass, .ui-button-glass.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-color); background-color: transparent; }
+.ui-button-glass .ui-glass-surface { border-radius: var(--cso-ui-button-radius, 4px); }
+.ui-button-glass.ui-button-round .ui-glass-surface { border-radius: 9999px; }
+.ui-button-glass .ui-button-label, .ui-button-glass .ui-button-icon, .ui-button-glass .ui-button-spinner { position: relative; }
+.ui-button-spinner { width: 20px; height: 20px; margin-right: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }

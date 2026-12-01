@@ -1,5 +1,5 @@
 import { useDemoLocale } from '../demoLocale.js';
-import { useState } from '@lynx-js/react';
+import { useCallback, useMemo, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import { Button, Cell, Dialog, Rate, useDialog } from '@daisu-ui/ui';
 import type { DialogOptions, ButtonTone } from '@daisu-ui/ui';
@@ -40,12 +40,14 @@ export function DialogExample() {
   const [current, setCurrent] = useState<Sample | null>(null);
   const [rating, setRating] = useState(3);
   const [result, setResult] = useState('');
-  const open = (entry: Sample) => {
+  const open = useCallback((entry: Sample) => {
     'background only'; setCurrent(entry); setResult('');
     void dialog.show(entry.options).then(value => setResult(value.value ? `输入内容：${value.value}` : '点击了确认')).catch(() => {});
-  };
+  }, [dialog.show]);
   const title: ReactNode = current?.customTitle ? <view className="demo-dialog-title"><text>{demoText("自定义标题")}</text><text>{demoText("温馨提示")}</text></view> : dialog.props.title;
-  return <view>{groups.map(group => <DemoGroup key={group.title} title={group.title}>{group.blocks.map(block => <ExampleBlock key={block.title} title={block.title}><view className="demo-dialog-buttons">{block.samples.map(entry => <Button key={entry.label} block label={demoText(entry.label)} tone={entry.tone} onTap={() => open(entry)} />)}</view></ExampleBlock>)}</DemoGroup>)}
+  // The fixed sample list must not rebind every button when the active dialog changes.
+  const sampleGroups = useMemo(() => groups.map(group => <DemoGroup key={group.title} title={group.title}>{group.blocks.map(block => <ExampleBlock key={block.title} title={block.title}><view className="demo-dialog-buttons">{block.samples.map(entry => <Button key={entry.label} block label={demoText(entry.label)} tone={entry.tone} onTap={() => { 'background only'; open(entry); }} />)}</view></ExampleBlock>)}</DemoGroup>), [demoText, open]);
+  return <view>{sampleGroups}
     <Dialog {...demoCopy(dialog.props)} title={demoText(title)} rootPortal className="ui-demo-page" header={current?.header ? <image className="ui-dialog-header-image" src={banner} mode="aspectFill" /> : undefined} renderActions={current?.customActions ? ({ confirm, cancel }) => <view className="demo-dialog-custom-actions"><Button label={demoText("微信支付")} tone="success" block onTap={confirm} /><Button label={demoText("支付宝")} block onTap={confirm} /><Button label={demoText("取消")} tone="neutral" variant="plain" block onTap={cancel} /></view> : undefined}>
       {current?.content === 'rating' ? <view className="demo-dialog-rating"><Rate value={rating} onChange={({ value }) => setRating(value)} /><text>{demoText(rating)} {demoText("分")}</text></view> : undefined}
     </Dialog>

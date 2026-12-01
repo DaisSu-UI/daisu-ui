@@ -4,6 +4,7 @@
 
 ```tsx
 import { Form, FormItem, zodAdapter } from '@daisu-ui/ui';
+import { FormRoot, FormItemRoot, FormFrame, FormItemFrame, FormItemContent, FormItemPlaceholder, FormItemError } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -182,6 +183,71 @@ const schema: FormSchema = {
 zodAdapter(schema: { safeParseAsync: (model: unknown) => Promise<{ success: boolean; error?: { issues: readonly { path: readonly PropertyKey[]; message: string; }[]; }; }>; }, options?: FormSchema["isRequired"] | { isRequired?: FormSchema["isRequired"]; }): FormSchema
 ```
 
+### FormRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| disabled | 是否禁用 | `boolean` | — |
+| border | 是否显示边框 | `boolean` | — |
+| center | 标题与内容是否垂直居中 | `boolean` | — |
+| size | 尺寸 | `'medium' \| 'large'` | — |
+| titleWidth | 标题区域宽度 | `number \| string` | — |
+| layout | 排列方式 | `'horizontal' \| 'vertical'` | — |
+| valueAlign | 值区域对齐方式 | `'left' \| 'center' \| 'right'` | — |
+| asteriskPosition | 必填标记位置 | `'start' \| 'end'` | — |
+| hideAsterisk | 是否隐藏必填标记 | `boolean` | — |
+| ellipsis | 是否截断超出范围的文字 | `boolean` | — |
+| model | 受控表单数据对象 | `FormModel` | 必填 |
+| schema | 表单校验适配器 | `FormSchema` | — |
+| validateTrigger | 触发校验的时机 | `FormValidateTrigger \| readonly FormValidateTrigger[]` | — |
+| resetOnChange | 数据变化时是否清除对应校验结果 | `boolean` | — |
+| errorType | 校验错误展示方式 | `'message' \| 'toast' \| 'none' \| readonly ('message' \| 'toast')[]` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| children | 自定义内容 | `ReactNode` | — |
+
+### FormItemRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| disabled | 是否禁用 | `boolean` | — |
+| border | 是否显示边框 | `boolean` | — |
+| center | 标题与内容是否垂直居中 | `boolean` | — |
+| size | 尺寸 | `'medium' \| 'large'` | — |
+| titleWidth | 标题区域宽度 | `number \| string` | — |
+| layout | 排列方式 | `'horizontal' \| 'vertical'` | — |
+| valueAlign | 值区域对齐方式 | `'left' \| 'center' \| 'right'` | — |
+| asteriskPosition | 必填标记位置 | `'start' \| 'end'` | — |
+| hideAsterisk | 是否隐藏必填标记 | `boolean` | — |
+| ellipsis | 是否截断超出范围的文字 | `boolean` | — |
+| prop | 字段路径 | `string` | — |
+| title | 标题内容 | `ReactNode` | — |
+| value | 当前值；传入后由调用方更新 | `string \| number` | — |
+| placeholder | 占位内容或输入提示 | `string` | — |
+| prefixIcon | 前置图标名称 | `string` | — |
+| iconSize | 图标尺寸 | `number` | `16` |
+| icon | 图标内容 | `ReactNode` | — |
+| label | 显示文案 | `string` | — |
+| required | 是否显示必填标记 | `boolean` | — |
+| validateTrigger | 触发校验的时机 | `FormProps['validateTrigger']` | — |
+| clickable | 是否显示可点击状态 | `boolean` | — |
+| isLink | 是否展示链接入口 | `boolean` | — |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+| children | 自定义内容 | `ReactNode` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| FormFrame | ViewPartProps |
+| FormItemFrame | ViewPartProps |
+| FormItemContent | ViewPartProps |
+| FormItemPlaceholder | TextPartProps |
+| FormItemError | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
@@ -189,6 +255,9 @@ zodAdapter(schema: { safeParseAsync: (model: unknown) => Promise<{ success: bool
 | Form.onValidate | 对应操作发生时触发 | (result: FormValidateResult) => void |
 | Form.onValidateError | 对应操作发生时触发 | (error: unknown) => void |
 | FormItem.onTap | 点击时触发 | () => void |
+| FormRoot.onValidate | 对应操作发生时触发 | (result: FormValidateResult) => void |
+| FormRoot.onValidateError | 对应操作发生时触发 | (error: unknown) => void |
+| FormItemRoot.onTap | 点击时触发 | () => void |
 
 ## 内容插槽
 
@@ -198,6 +267,12 @@ zodAdapter(schema: { safeParseAsync: (model: unknown) => Promise<{ success: bool
 | FormItem.title | 标题内容 | ReactNode |
 | FormItem.icon | 图标内容 | ReactNode |
 | FormItem.children | 自定义内容 | ReactNode |
+| FormRoot.children | 自定义内容 | ReactNode |
+| FormRoot.render | 自定义区域内容 | (state: FormRootState) => ReactNode |
+| FormItemRoot.title | 标题内容 | ReactNode |
+| FormItemRoot.icon | 图标内容 | ReactNode |
+| FormItemRoot.children | 自定义内容 | ReactNode |
+| FormItemRoot.render | 自定义区域内容 | (state: FormItemRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -227,6 +302,12 @@ export type FormValidateResult = {
   errors: FormError[];
   outOfDate?: boolean;
 };
+
+export type FormRootState = NonNullable<ReturnType<typeof useFormController>>;
+
+export type FormItemRootState = NonNullable<
+  ReturnType<typeof useFormItemController>
+>;
 ```
 
 ## 主题定制
@@ -249,6 +330,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-danger` | 共享主题 |
 | `--cso-ui-disabled-text` | 共享主题 |
+| `--cso-ui-font-12` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-16` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-disabled` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
@@ -256,4 +341,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Form 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItem 组件源码](./sources/form-detail/Form.tsx.txt) · [zodAdapter 组件源码](./sources/form-detail/formModel.ts.txt) · [示例源码](./sources/form-detail/demo.tsx.txt) · [文档源码](./sources/form-detail/docs.md.txt)
+[Form 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItem 组件源码](./sources/form-detail/Form.tsx.txt) · [zodAdapter 组件源码](./sources/form-detail/formModel.ts.txt) · [FormRoot 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItemRoot 组件源码](./sources/form-detail/Form.tsx.txt) · [FormFrame 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItemFrame 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItemContent 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItemPlaceholder 组件源码](./sources/form-detail/Form.tsx.txt) · [FormItemError 组件源码](./sources/form-detail/Form.tsx.txt) · [示例源码](./sources/form-detail/demo.tsx.txt) · [文档源码](./sources/form-detail/docs.md.txt)

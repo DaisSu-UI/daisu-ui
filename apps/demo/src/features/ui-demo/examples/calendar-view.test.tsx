@@ -72,7 +72,7 @@ test('all nine calendar examples eventually render when the native observer sile
   expect(screen.container.querySelectorAll('.ui-calendar-view')).toHaveLength(2);
   await rstest.advanceTimersByTimeAsync(600);
   expect(screen.container.querySelectorAll('.ui-calendar-view')).toHaveLength(9);
-  for (const example of screen.container.querySelectorAll('.demo-calendar-deferred')) {
+  for (const example of screen.container.querySelectorAll('.demo-deferred-panel')) {
     expect(example.querySelectorAll('.ui-calendar-day').length).toBeGreaterThan(0);
   }
   screen.unmount();
@@ -90,7 +90,7 @@ test('calendar observation uses assigned IDs and reattaches after native layout'
   });
   const screen = render(<CalendarViewExample />);
   await waitFor(() => expect(listeners).toHaveLength(8));
-  const panel = screen.container.querySelectorAll('.demo-calendar-deferred')[1]!;
+  const panel = screen.container.querySelectorAll('.demo-deferred-panel')[1]!;
   expect(panel.id).toBeTruthy();
   const original = listeners.find(listener => listener.selector === `#${panel.id}`);
   expect(original).toBeTruthy();

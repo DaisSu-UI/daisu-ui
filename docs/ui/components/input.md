@@ -4,6 +4,7 @@
 
 ```tsx
 import { Input } from '@daisu-ui/ui';
+import { TextFieldRoot, TextFieldFrame, TextFieldBody, TextFieldPrefix, TextFieldEditor, TextFieldTextarea, TextFieldInput, TextFieldMirror, TextFieldMirrorLine, TextFieldClear, TextFieldEye, TextFieldSuffix, TextFieldCount } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -154,65 +155,147 @@ import { CellGroup, Cell } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Input
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | 当前值；传入后由调用方更新 | `string \| number` | — |
-| defaultValue | 非受控模式的初始值 | `string \| number` | — |
+| defaultValue | 非受控模式的初始值 | `string \| number` | `''` |
 | placeholder | 占位内容或输入提示 | `string` | — |
-| maxlength | 最大输入长度，-1 表示不限制 | `number` | — |
+| maxlength | 最大输入长度，-1 表示不限制 | `number` | `-1` |
 | disabled | 是否禁用 | `boolean` | — |
-| readonly | 是否只读 | `boolean` | — |
-| clearable | 是否显示清空入口 | `boolean` | — |
-| clearTrigger | 清空入口显示条件 | `'always' \| 'focus'` | — |
-| focusWhenClear | 清空后是否自动聚焦 | `boolean` | — |
+| readonly | 是否只读 | `boolean` | `false` |
+| clearable | 是否显示清空入口 | `boolean` | `false` |
+| clearTrigger | 清空入口显示条件 | `'always' \| 'focus'` | `'always'` |
+| focusWhenClear | 清空后是否自动聚焦 | `boolean` | `true` |
 | error | 是否展示错误状态 | `boolean` | — |
 | compact | 紧凑布局 | `boolean` | — |
-| alignRight | 是否右对齐 | `boolean` | — |
+| alignRight | 是否右对齐 | `boolean` | `false` |
 | prefixIcon | 前置图标名称 | `string` | — |
 | suffixIcon | 后置图标名称 | `string` | — |
 | prefix | 前置内容 | `ReactNode` | — |
 | suffix | 后置内容 | `ReactNode` | — |
-| showWordLimit | 是否显示字数统计 | `boolean` | — |
+| showWordLimit | 是否显示字数统计 | `boolean` | `false` |
 | focus | 是否获取输入焦点 | `boolean` | — |
-| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | — |
-| confirmHold | 确认后是否保持键盘 | `boolean` | — |
-| avoidKeyboard | 是否避让键盘 | `boolean` | — |
-| cursorSpacing | 光标与键盘之间的距离 | `number` | — |
-| softInputMode | 软键盘避让模式 | `'unspecified' \| 'nothing' \| 'pan' \| 'resize'` | — |
-| holdKeyboard | 是否保持键盘显示 | `boolean` | — |
+| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | `'done'` |
+| confirmHold | 确认后是否保持键盘 | `boolean` | `false` |
+| avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
+| cursorSpacing | 光标与键盘之间的距离 | `number` | `0` |
+| softInputMode | 软键盘避让模式 | `'unspecified' \| 'nothing' \| 'pan' \| 'resize'` | `'nothing'` |
+| holdKeyboard | 是否保持键盘显示 | `boolean` | `false` |
 | selectionStart | 文本选择开始位置 | `number` | — |
 | selectionEnd | 文本选择结束位置 | `number` | — |
 | placeholderColor | 占位文字颜色 | `string` | — |
 | inputFilter | 原生输入过滤表达式 | `string` | — |
-| showSoftInputOnFocus | 聚焦时是否打开系统键盘 | `boolean` | — |
-| ignoreCompositionEvent | 是否在输入法合成结束后统一更新值 | `boolean` | — |
-| className | 根节点自定义类名 | `string` | — |
-| inputClassName | 输入区域类名 | `string` | — |
+| showSoftInputOnFocus | 聚焦时是否打开系统键盘 | `boolean` | `true` |
+| ignoreCompositionEvent | 是否在输入法合成结束后统一更新值 | `boolean` | `true` |
+| className | 根节点自定义类名 | `string` | `''` |
+| inputClassName | 输入区域类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
-| type | 类型 | `'text' \| 'number' \| 'digit' \| 'password' \| 'tel' \| 'email'` | — |
-| showPassword | 是否显示密码切换入口 | `boolean` | — |
+| type | 类型 | `'text' \| 'number' \| 'digit' \| 'password' \| 'tel' \| 'email'` | `'text'` |
+| showPassword | 是否显示密码切换入口 | `boolean` | `false` |
+
+### TextFieldRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `string \| number` | — |
+| defaultValue | 非受控模式的初始值 | `string \| number` | `''` |
+| placeholder | 占位内容或输入提示 | `string` | — |
+| maxlength | 最大输入长度，-1 表示不限制 | `number` | `-1` |
+| disabled | 是否禁用 | `boolean` | — |
+| readonly | 是否只读 | `boolean` | `false` |
+| clearable | 是否显示清空入口 | `boolean` | `false` |
+| clearTrigger | 清空入口显示条件 | `'always' \| 'focus'` | `'always'` |
+| focusWhenClear | 清空后是否自动聚焦 | `boolean` | `true` |
+| error | 是否展示错误状态 | `boolean` | — |
+| compact | 紧凑布局 | `boolean` | — |
+| alignRight | 是否右对齐 | `boolean` | `false` |
+| prefixIcon | 前置图标名称 | `string` | — |
+| suffixIcon | 后置图标名称 | `string` | — |
+| prefix | 前置内容 | `ReactNode` | — |
+| suffix | 后置内容 | `ReactNode` | — |
+| showWordLimit | 是否显示字数统计 | `boolean` | `false` |
+| focus | 是否获取输入焦点 | `boolean` | — |
+| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | `'done'` |
+| confirmHold | 确认后是否保持键盘 | `boolean` | `false` |
+| avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
+| cursorSpacing | 光标与键盘之间的距离 | `number` | `0` |
+| softInputMode | 软键盘避让模式 | `'unspecified' \| 'nothing' \| 'pan' \| 'resize'` | `'nothing'` |
+| holdKeyboard | 是否保持键盘显示 | `boolean` | `false` |
+| selectionStart | 文本选择开始位置 | `number` | — |
+| selectionEnd | 文本选择结束位置 | `number` | — |
+| placeholderColor | 占位文字颜色 | `string` | — |
+| inputFilter | 原生输入过滤表达式 | `string` | — |
+| showSoftInputOnFocus | 聚焦时是否打开系统键盘 | `boolean` | `true` |
+| ignoreCompositionEvent | 是否在输入法合成结束后统一更新值 | `boolean` | `true` |
+| className | 根节点自定义类名 | `string` | `''` |
+| inputClassName | 输入区域类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+| multiline | multiline 配置 | `boolean` | `false` |
+| type | 类型 | `'text' \| 'number' \| 'digit' \| 'password' \| 'tel' \| 'email'` | `'text'` |
+| showPassword | 是否显示密码切换入口 | `boolean` | `false` |
+| textAlign | textAlign 配置 | `'left' \| 'center' \| 'right'` | — |
+| autoHeight | 是否随内容自动增高 | `boolean` | `false` |
+| height | 高度 | `number` | `150` |
+| minHeight | 最小高度 | `number` | `20` |
+| maxHeight | 最大高度 | `number` | — |
+| maxlines | 最大显示行数 | `number` | `2147483647` |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| TextFieldFrame | ViewPartProps |
+| TextFieldBody | ViewPartProps |
+| TextFieldPrefix | ViewPartProps |
+| TextFieldEditor | ViewPartProps |
+| TextFieldTextarea | TextareaPartProps |
+| TextFieldInput | InputPartProps |
+| TextFieldMirror | ViewPartProps |
+| TextFieldMirrorLine | TextPartProps |
+| TextFieldClear | ViewPartProps |
+| TextFieldEye | ViewPartProps |
+| TextFieldSuffix | ViewPartProps |
+| TextFieldCount | TextPartProps |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (value: string) => void |
-| onInput | 原生输入事件 | (event: TextFieldEvent) => void |
-| onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
-| onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
-| onConfirm | 确认选择时触发 | (event: TextFieldEvent) => void |
-| onClear | 清空内容时触发 | () => void |
-| onClickPrefixIcon | 对应操作发生时触发 | () => void |
-| onClickSuffixIcon | 对应操作发生时触发 | () => void |
-| onTap | 点击时触发 | () => void |
-| onKeyboardHeightChange | 对应操作发生时触发 | (event: { height: number }) => void |
+| Input.onChange | 值发生变化时触发 | (value: string) => void |
+| Input.onInput | 原生输入事件 | (event: TextFieldEvent) => void |
+| Input.onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
+| Input.onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+| Input.onConfirm | 确认选择时触发 | (event: TextFieldEvent) => void |
+| Input.onClear | 清空内容时触发 | () => void |
+| Input.onClickPrefixIcon | 对应操作发生时触发 | () => void |
+| Input.onClickSuffixIcon | 对应操作发生时触发 | () => void |
+| Input.onTap | 点击时触发 | () => void |
+| Input.onKeyboardHeightChange | 对应操作发生时触发 | (event: { height: number }) => void |
+| TextFieldRoot.onChange | 值发生变化时触发 | (value: string) => void |
+| TextFieldRoot.onInput | 原生输入事件 | (event: TextFieldEvent) => void |
+| TextFieldRoot.onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
+| TextFieldRoot.onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+| TextFieldRoot.onConfirm | 确认选择时触发 | (event: TextFieldEvent) => void |
+| TextFieldRoot.onClear | 清空内容时触发 | () => void |
+| TextFieldRoot.onClickPrefixIcon | 对应操作发生时触发 | () => void |
+| TextFieldRoot.onClickSuffixIcon | 对应操作发生时触发 | () => void |
+| TextFieldRoot.onTap | 点击时触发 | () => void |
+| TextFieldRoot.onKeyboardHeightChange | 对应操作发生时触发 | (event: { height: number }) => void |
+| TextFieldRoot.onLineChange | 对应操作发生时触发 | (event: { lineCount: number }) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| prefix | 前置内容 | ReactNode |
-| suffix | 后置内容 | ReactNode |
+| Input.prefix | 前置内容 | ReactNode |
+| Input.suffix | 后置内容 | ReactNode |
+| TextFieldRoot.prefix | 前置内容 | ReactNode |
+| TextFieldRoot.suffix | 后置内容 | ReactNode |
+| TextFieldRoot.render | 自定义区域内容 | (state: TextFieldRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -233,6 +316,10 @@ export type TextFieldEvent = {
   selectionEnd?: number;
   isComposing?: boolean;
 };
+
+export type TextFieldRootState = NonNullable<
+  ReturnType<typeof useTextFieldController>
+>;
 ```
 
 ## 主题定制
@@ -247,6 +334,23 @@ import { ConfigProvider } from '@daisu-ui/ui';
 </ConfigProvider>
 ```
 
+### CSS 变量
+
+以下变量可通过 ConfigProvider 的 themeVars 覆盖，未设置时使用当前主题与组件的默认样式。
+
+| 变量 | 作用范围 |
+| --- | --- |
+| `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-disabled-text` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-line-strong` | 共享主题 |
+| `--cso-ui-surface` | 共享主题 |
+| `--cso-ui-text` | 共享主题 |
+| `--cso-ui-text-auxiliary` | 共享主题 |
+| `--cso-ui-text-muted` | 共享主题 |
+| `--cso-ui-text-placeholder` | 共享主题 |
+
 ## 源代码
 
-[Input 组件源码](./sources/input/Input.tsx.txt) · [示例源码](./sources/input/demo.tsx.txt) · [文档源码](./sources/input/docs.md.txt)
+[Input 组件源码](./sources/input/Input.tsx.txt) · [TextFieldRoot 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldFrame 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldBody 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldPrefix 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldEditor 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldTextarea 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldInput 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldMirror 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldMirrorLine 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldClear 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldEye 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldSuffix 组件源码](./sources/input/TextField.tsx.txt) · [TextFieldCount 组件源码](./sources/input/TextField.tsx.txt) · [示例源码](./sources/input/demo.tsx.txt) · [文档源码](./sources/input/docs.md.txt)

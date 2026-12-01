@@ -4,6 +4,7 @@
 
 ```tsx
 import { Tabbar } from '@daisu-ui/ui';
+import { TabbarRoot, TabbarFrame, TabbarItemPart, TabbarItemBody, TabbarItemTitle, TabbarPlaceholder } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -50,6 +51,8 @@ const [value, setValue] = useState<string | number>(0);
 
 ## Attributes 属性
 
+### Tabbar
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | items | 子项数据，等宽排列 | `readonly TabbarItem[]` | 必填 |
@@ -67,11 +70,49 @@ const [value, setValue] = useState<string | number>(0);
 | zIndex | 固定定位层级 | `number` | `10` |
 | className | 根节点类名 | `string` | `''` |
 
+### TabbarRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| items | 子项数据，等宽排列 | `readonly TabbarItem[]` | 必填 |
+| value | 对应 v-model，受控或非受控；严格匹配名称，否则使用索引 | `TabbarValue` | — |
+| defaultValue | 对应 v-model，受控或非受控；严格匹配名称，否则使用索引 | `TabbarValue` | `0` |
+| beforeChange | false、异常或拒绝均阻止切换；旧确认结果不会覆盖新点击 | `TabbarBeforeChange` | — |
+| fixed | 固定底部，按需在原位置保留等高占位 | `boolean` | `false` |
+| placeholder | 固定底部，按需在原位置保留等高占位 | `boolean` | `false` |
+| bordered | 默认形状的顶部细边框；round 忽略此项 | `boolean` | `false` |
+| safeAreaInsetBottom | 启用宿主传入的底部安全区 | `boolean` | `false` |
+| bottomSafeAreaHeight | 宿主安全距离，px；负数、非有限值按0处理 | `number` | `0` |
+| shape | round 水平外边距16px、圆角、阴影 | `'default' \| 'round'` | `'default'` |
+| activeColor | 文字与内置图标颜色；SVG 图标请传实际颜色值，如 #1c64fd | `string` | — |
+| inactiveColor | 文字与内置图标颜色；SVG 图标请传实际颜色值，如 #1c64fd | `string` | — |
+| zIndex | 固定定位层级 | `number` | `10` |
+| className | 根节点类名 | `string` | `''` |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| TabbarFrame | ViewPartProps |
+| TabbarItemPart | ViewPartProps |
+| TabbarItemBody | ViewPartProps |
+| TabbarItemTitle | TextPartProps |
+| TabbarPlaceholder | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 成功切换后触发；重复点击当前项不触发 | (event: { value: TabbarValue }) => void |
+| Tabbar.onChange | 成功切换后触发；重复点击当前项不触发 | (event: { value: TabbarValue }) => void |
+| TabbarRoot.onChange | 成功切换后触发；重复点击当前项不触发 | (event: { value: TabbarValue }) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| TabbarRoot.render | 自定义区域内容 | (state: TabbarRootState) => ReactNode |
 
 ## 数据类型
 
@@ -94,6 +135,10 @@ export type TabbarValue = string | number;
 export type TabbarBeforeChange = (
   value: TabbarValue,
 ) => boolean | Promise<boolean>;
+
+export type TabbarRootState = NonNullable<
+  ReturnType<typeof useTabbarController>
+>;
 ```
 
 ## 主题定制
@@ -115,6 +160,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-dark-display` | 共享主题 |
+| `--cso-ui-font-10` | 共享主题 |
+| `--cso-ui-length-16` | 共享主题 |
+| `--cso-ui-length-50` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
@@ -123,4 +171,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Tabbar 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [示例源码](./sources/tabbar/demo.tsx.txt) · [文档源码](./sources/tabbar/docs.md.txt)
+[Tabbar 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [TabbarRoot 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [TabbarFrame 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [TabbarItemPart 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [TabbarItemBody 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [TabbarItemTitle 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [TabbarPlaceholder 组件源码](./sources/tabbar/Tabbar.tsx.txt) · [示例源码](./sources/tabbar/demo.tsx.txt) · [文档源码](./sources/tabbar/docs.md.txt)

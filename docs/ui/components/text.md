@@ -4,6 +4,7 @@
 
 ```tsx
 import { Text } from '@daisu-ui/ui';
+import { TextRoot } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -47,6 +48,8 @@ import { Text } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Text
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | text | 文本内容 | `string \| number` | 必填 |
@@ -63,18 +66,26 @@ import { Text } from '@daisu-ui/ui';
 | suffix | 前后内容，节点须适用于 Lynx 内联 text | `ReactNode` | — |
 | className | 点击回调或自定义样式类名 | `string` | `''` |
 
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| TextRoot | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onTap | 点击回调或自定义样式类名 | () => void |
+| Text.onTap | 点击回调或自定义样式类名 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| prefix | 前后内容，节点须适用于 Lynx 内联 text | ReactNode |
-| suffix | 前后内容，节点须适用于 Lynx 内联 text | ReactNode |
+| Text.prefix | 前后内容，节点须适用于 Lynx 内联 text | ReactNode |
+| Text.suffix | 前后内容，节点须适用于 Lynx 内联 text | ReactNode |
 
 ## 数据类型
 
@@ -101,6 +112,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
 | `--cso-ui-text-auxiliary` | 当前组件 |
@@ -109,4 +122,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Text 组件源码](./sources/text/Text.tsx.txt) · [示例源码](./sources/text/demo.tsx.txt) · [文档源码](./sources/text/docs.md.txt)
+[Text 组件源码](./sources/text/Text.tsx.txt) · [TextRoot 组件源码](./sources/text/structure.ts.txt) · [示例源码](./sources/text/demo.tsx.txt) · [文档源码](./sources/text/docs.md.txt)

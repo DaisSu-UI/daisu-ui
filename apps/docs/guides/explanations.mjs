@@ -307,7 +307,7 @@ export default {
   },
   popup: {
     基础弹层:
-      "通过 `show` 和 `onChange` 控制显示状态；`title` 显示左对齐标题，`closable` 显示右上角 40px 圆形关闭按钮，标题会为按钮预留空间。同一 RootPortalHost 内按打开顺序分配弹层层级，zIndex 是最低层级；嵌套层自动高于父层，遮罩位于父面板与子面板之间。",
+      "通过 `show` 和 `onChange` 控制显示状态；`title` 显示左对齐标题，`closable` 显示右上角 40px 圆形关闭按钮，默认使用 Liquid Glass，可通过 `closeButtonEffect=\"default\"` 关闭材质；标题会为按钮预留空间。同一 RootPortalHost 内按打开顺序分配弹层层级，zIndex 是最低层级；嵌套层自动高于父层，遮罩位于父面板与子面板之间。",
     底部弹出:
       '设置 `position="bottom"` 从底部弹出，配合 `round` 和 `safeAreaInsetBottom` 使用圆角及底部安全区。',
   },
@@ -403,7 +403,7 @@ export default {
       "通过 `closePosition` 设置关闭按钮位置，例如 `top-right` 表示右上方。",
   },
   sticky: {
-    吸顶内容: "使用 `StickyBox` 包裹内容区域，`Sticky` 中放置需要吸顶的内容。容器默认占满父级宽度；空内容可随后动态插入，滚回后恢复自然布局。将所属滚动容器的 `scrollTop` 传入，可校正原生观察回调遗漏造成的位置残留。测量按帧合并，容器使用独立尺寸探针，吸顶时锁定内容宽度，避免后代布局和底部边界引起反复更新。",
+    吸顶内容: "使用 `StickyBox` 包裹内容区域，`Sticky` 中放置需要吸顶的内容。容器默认占满父级宽度；空内容可随后动态插入，滚回后恢复自然布局。在所属滚动容器的 `bindscroll` 中调用 `StickyRef.refresh()`，可校正观察回调遗漏，并避免为同步滚动而更新整页状态；已有状态模型也可传入 `scrollTop`。测量按16ms合并，容器使用独立尺寸探针，吸顶时锁定内容宽度，避免后代布局和底部边界引起反复更新。",
     顶部偏移:
       "通过 `offsetTop` 设置吸顶时与顶部的距离，为导航栏等内容保留空间。",
   },

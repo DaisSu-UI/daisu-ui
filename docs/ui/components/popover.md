@@ -4,6 +4,7 @@
 
 ```tsx
 import { Popover } from '@daisu-ui/ui';
+import { PopoverRoot, PopoverMenu, PopoverMenuItemPart, PopoverMenuLine, PopoverMenuIcon, PopoverMenuText, PopoverText } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -44,23 +45,73 @@ import { Button } from '@daisu-ui/ui';
 </Popover>
 ```
 
+## 组合用法
+
+### 嵌入输入组件
+
+在 Search 等有层叠边界的组件插槽中使用时，开启 rootPortal 并配置 RootPortalHost，让菜单显示在后续输入框之上。
+
+```tsx
+import { RootPortalHost, Search } from '@daisu-ui/ui';
+
+<RootPortalHost>
+  <Search
+    prefix={
+      <Popover
+        rootPortal
+        mode="menu"
+        content={[{ content: '全部' }, { content: '订单号' }]}
+      >
+        <text>类型</text>
+      </Popover>
+    }
+  />
+</RootPortalHost>
+```
+
 ## Attributes 属性
+
+### Popover
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| zIndex | 浮层层级 | `number` | — |
-| offset | 相对目标元素的偏移 | `BubbleOffset` | — |
-| disabled | 是否禁用 | `boolean` | — |
-| className | 根节点自定义类名 | `string` | — |
 | children | 自定义内容 | `ReactNode` | — |
-| show | 是否显示 | `boolean` | — |
-| duration | 动画或显示时长，单位 ms | `number` | — |
-| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | — |
 | style | 根节点样式 | `CSSProperties` | — |
-| placement | 浮层相对触发元素的位置 | `BubblePlacement` | — |
+| className | 根节点自定义类名 | `string` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| zIndex | 浮层层级 | `number` | — |
+| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | — |
+| offset | 相对目标元素的偏移 | `BubbleOffset` | — |
+| show | 是否显示 | `boolean` | — |
 | defaultShow | 非受控模式的初始显示状态 | `boolean` | — |
+| placement | 浮层相对触发元素的位置 | `BubblePlacement` | — |
 | visibleArrow | 是否显示气泡箭头 | `boolean` | — |
 | showClose | 是否显示关闭按钮 | `boolean` | — |
+| duration | 动画或显示时长，单位 ms | `number` | — |
+| arrowClassName | 气泡箭头类名 | `string` | — |
+| popClassName | 气泡面板类名 | `string` | — |
+| popStyle | 气泡面板样式 | `CSSProperties` | — |
+| contentNode | contentNode 配置 | `ReactNode` | — |
+| content | 内容 | `string \| readonly PopoverMenuItem[]` | — |
+| mode | 展示或格式化模式 | `'normal' \| 'menu'` | — |
+
+### PopoverRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| children | 自定义内容 | `ReactNode` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| className | 根节点自定义类名 | `string` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| zIndex | 浮层层级 | `number` | — |
+| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | — |
+| offset | 相对目标元素的偏移 | `BubbleOffset` | — |
+| show | 是否显示 | `boolean` | — |
+| defaultShow | 非受控模式的初始显示状态 | `boolean` | — |
+| placement | 浮层相对触发元素的位置 | `BubblePlacement` | — |
+| visibleArrow | 是否显示气泡箭头 | `boolean` | — |
+| showClose | 是否显示关闭按钮 | `boolean` | — |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | arrowClassName | 气泡箭头类名 | `string` | — |
 | popClassName | 气泡面板类名 | `string` | — |
 | popStyle | 气泡面板样式 | `CSSProperties` | — |
@@ -68,22 +119,43 @@ import { Button } from '@daisu-ui/ui';
 | content | 内容 | `string \| readonly PopoverMenuItem[]` | `''` |
 | mode | 展示或格式化模式 | `'normal' \| 'menu'` | `'normal'` |
 
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| PopoverMenu | ViewPartProps |
+| PopoverMenuItemPart | ViewPartProps |
+| PopoverMenuLine | ViewPartProps |
+| PopoverMenuIcon | ViewPartProps |
+| PopoverMenuText | TextPartProps |
+| PopoverText | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onShowChange | 显示状态变化时触发 | (show: boolean) => void |
-| onChange | 值发生变化时触发 | (event: { show: boolean }) => void |
-| onClose | 关闭时触发 | () => void |
-| onOpen | 打开时触发 | () => void |
-| onMenuClick | 对应操作发生时触发 | (event: { item: PopoverMenuItem; index: number }) => void |
+| Popover.onChange | 值发生变化时触发 | (event: { show: boolean }) => void |
+| Popover.onOpen | 打开时触发 | () => void |
+| Popover.onClose | 关闭时触发 | () => void |
+| Popover.onShowChange | 显示状态变化时触发 | (show: boolean) => void |
+| Popover.onMenuClick | 对应操作发生时触发 | (event: { item: PopoverMenuItem; index: number }) => void |
+| PopoverRoot.onChange | 值发生变化时触发 | (event: { show: boolean }) => void |
+| PopoverRoot.onOpen | 打开时触发 | () => void |
+| PopoverRoot.onClose | 关闭时触发 | () => void |
+| PopoverRoot.onShowChange | 显示状态变化时触发 | (show: boolean) => void |
+| PopoverRoot.onMenuClick | 对应操作发生时触发 | (event: { item: PopoverMenuItem; index: number }) => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 自定义内容 | ReactNode |
-| contentNode | 自定义区域内容 | ReactNode |
+| Popover.children | 自定义内容 | ReactNode |
+| Popover.contentNode | 自定义区域内容 | ReactNode |
+| PopoverRoot.children | 自定义内容 | ReactNode |
+| PopoverRoot.contentNode | 自定义区域内容 | ReactNode |
+| PopoverRoot.render | 自定义区域内容 | (state: PopoverRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -122,6 +194,13 @@ export type PopoverMenuItem = {
   iconClass?: string;
   [key: string]: unknown;
 };
+
+export type PopoverRootState = ReturnType<typeof useBubbleController> & {
+  mode: 'normal' | 'menu';
+  items: readonly PopoverMenuItem[];
+  content: PopoverProps['content'];
+  choose: (item: PopoverMenuItem, index: number) => void;
+};
 ```
 
 ## 主题定制
@@ -142,10 +221,12 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-22` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 
 ## 源代码
 
-[Popover 组件源码](./sources/popover/Popover.tsx.txt) · [示例源码](./sources/popover/demo.tsx.txt) · [文档源码](./sources/popover/docs.md.txt)
+[Popover 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverRoot 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverMenu 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverMenuItemPart 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverMenuLine 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverMenuIcon 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverMenuText 组件源码](./sources/popover/Popover.tsx.txt) · [PopoverText 组件源码](./sources/popover/Popover.tsx.txt) · [示例源码](./sources/popover/demo.tsx.txt) · [文档源码](./sources/popover/docs.md.txt)

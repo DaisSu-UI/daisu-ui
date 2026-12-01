@@ -1,7 +1,8 @@
 import { beforeEach, afterEach, expect, rstest, test } from '@rstest/core';
 import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-library';
 import { createRef } from '@lynx-js/react';
-import { DatetimePicker, datetimeDraft } from './DatetimePicker.js';
+import { DatetimePicker } from './DatetimePicker.js';
+import { datetimeDraft } from './primitives/DatetimePicker.js';
 import type { DatetimePickerRef } from './DatetimePicker.js';
 beforeEach(() => { const original = lynx.createSelectorQuery.bind(lynx); rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => { const query = original(), select = query.select.bind(query); query.select = selector => selector.startsWith('[react-ref-') ? { invoke: () => ({ exec() {} }) } as unknown as import('@lynx-js/types').NodesRef : select(selector); return query; }); });
 afterEach(() => { cleanup(); rstest.restoreAllMocks(); });

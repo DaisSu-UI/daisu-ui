@@ -8,6 +8,16 @@ node_modules/
 artifacts/
 *.tsbuildinfo
 .env*
+!apps/demo/web/.env.example
+.ssh/
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ed25519*
 .DS_Store
 
 **/.dart_tool/

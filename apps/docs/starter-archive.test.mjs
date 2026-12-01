@@ -24,3 +24,19 @@ test("starter downloads contain maintained sources and exclude local dependency/
   ]);
   assert.equal(strFromU8(files["lib/main.dart"]), "void main() {}");
 });
+
+test("starter downloads exclude local credentials and retain an empty environment template", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "daisu-starter-credentials-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await writeFile(join(root, "package.json"), '{"private":true}');
+  await writeFile(join(root, ".env.example"), "PUBLIC_AMAP_JS_KEY=\n");
+  for (const name of [".env", ".env.local", ".env.production", ".npmrc", "private.pem", "signing.key", "id_ed25519"]) {
+    await writeFile(join(root, name), "fixture-credential-do-not-publish");
+  }
+  await mkdir(join(root, ".ssh"));
+  await writeFile(join(root, ".ssh/config"), "fixture-local-config");
+  const archive = await starterArchive(root);
+  const files = unzipSync(archive);
+  assert.deepEqual(Object.keys(files).sort(), [".env.example", "package.json"]);
+  for (const value of Object.values(files)) assert(!strFromU8(value).includes("fixture-credential"));
+});

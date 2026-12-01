@@ -4,6 +4,7 @@
 
 ```tsx
 import { Divider } from '@daisu-ui/ui';
+import { DividerRoot, DividerLine, DividerContent, DividerLabel } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -48,6 +49,8 @@ import { Divider } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Divider
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | children | 中间内容，字符串/数值自动包入text；数值0保留 | `ReactNode` | — |
@@ -61,11 +64,22 @@ import { Divider } from '@daisu-ui/ui';
 | className | 根节点样式 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| DividerRoot | ViewPartProps |
+| DividerLine | ViewPartProps |
+| DividerContent | ViewPartProps |
+| DividerLabel | TextPartProps |
+
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 中间内容，字符串/数值自动包入text；数值0保留 | ReactNode |
+| Divider.children | 中间内容，字符串/数值自动包入text；数值0保留 | ReactNode |
 
 ## 数据类型
 
@@ -93,10 +107,12 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-divider-line-color` | 当前组件 |
 | `--cso-ui-divider-line-width` | 当前组件 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-text-auxiliary` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
 
 ## 源代码
 
-[Divider 组件源码](./sources/divider/Divider.tsx.txt) · [示例源码](./sources/divider/demo.tsx.txt) · [文档源码](./sources/divider/docs.md.txt)
+[Divider 组件源码](./sources/divider/Divider.tsx.txt) · [DividerRoot 组件源码](./sources/divider/structure.ts.txt) · [DividerLine 组件源码](./sources/divider/structure.ts.txt) · [DividerContent 组件源码](./sources/divider/structure.ts.txt) · [DividerLabel 组件源码](./sources/divider/structure.ts.txt) · [示例源码](./sources/divider/demo.tsx.txt) · [文档源码](./sources/divider/docs.md.txt)

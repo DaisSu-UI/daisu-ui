@@ -51,42 +51,42 @@ const [value, setValue] = useState('');
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| error | 是否展示错误状态 | `boolean` | — |
-| disabled | 是否禁用 | `boolean` | — |
-| className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
-| value | 当前值；传入后由调用方更新 | `string \| number` | — |
-| defaultValue | 非受控模式的初始值 | `string \| number` | — |
+| className | 根节点自定义类名 | `string` | `''` |
 | placeholder | 占位内容或输入提示 | `string` | — |
-| maxlength | 最大输入长度，-1 表示不限制 | `number` | — |
-| readonly | 是否只读 | `boolean` | — |
-| clearable | 是否显示清空入口 | `boolean` | — |
-| clearTrigger | 清空入口显示条件 | `'always' \| 'focus'` | — |
-| focusWhenClear | 清空后是否自动聚焦 | `boolean` | — |
-| compact | 紧凑布局 | `boolean` | — |
-| alignRight | 是否右对齐 | `boolean` | — |
-| prefixIcon | 前置图标名称 | `string` | — |
-| prefix | 前置内容 | `ReactNode` | — |
-| showWordLimit | 是否显示字数统计 | `boolean` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| error | 是否展示错误状态 | `boolean` | — |
+| value | 当前值；传入后由调用方更新 | `string \| number` | — |
+| defaultValue | 非受控模式的初始值 | `string \| number` | `''` |
+| maxlength | 最大输入长度，-1 表示不限制 | `number` | `-1` |
 | focus | 是否获取输入焦点 | `boolean` | — |
-| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | — |
-| confirmHold | 确认后是否保持键盘 | `boolean` | — |
-| avoidKeyboard | 是否避让键盘 | `boolean` | — |
-| cursorSpacing | 光标与键盘之间的距离 | `number` | — |
-| softInputMode | 软键盘避让模式 | `'unspecified' \| 'nothing' \| 'pan' \| 'resize'` | — |
-| holdKeyboard | 是否保持键盘显示 | `boolean` | — |
+| focusWhenClear | 清空后是否自动聚焦 | `boolean` | `true` |
+| placeholderColor | 占位文字颜色 | `string` | — |
+| prefix | 前置内容 | `ReactNode` | — |
+| inputClassName | 输入区域类名 | `string` | `''` |
+| readonly | 是否只读 | `boolean` | `false` |
+| clearable | 是否显示清空入口 | `boolean` | `false` |
+| clearTrigger | 清空入口显示条件 | `'always' \| 'focus'` | `'always'` |
+| compact | 紧凑布局 | `boolean` | — |
+| alignRight | 是否右对齐 | `boolean` | `false` |
+| prefixIcon | 前置图标名称 | `string` | — |
+| showWordLimit | 是否显示字数统计 | `boolean` | `false` |
+| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | `'done'` |
+| confirmHold | 确认后是否保持键盘 | `boolean` | `false` |
+| avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
+| cursorSpacing | 光标与键盘之间的距离 | `number` | `0` |
+| softInputMode | 软键盘避让模式 | `'unspecified' \| 'nothing' \| 'pan' \| 'resize'` | `'nothing'` |
+| holdKeyboard | 是否保持键盘显示 | `boolean` | `false` |
 | selectionStart | 文本选择开始位置 | `number` | — |
 | selectionEnd | 文本选择结束位置 | `number` | — |
-| placeholderColor | 占位文字颜色 | `string` | — |
 | inputFilter | 原生输入过滤表达式 | `string` | — |
-| showSoftInputOnFocus | 聚焦时是否打开系统键盘 | `boolean` | — |
-| ignoreCompositionEvent | 是否在输入法合成结束后统一更新值 | `boolean` | — |
-| inputClassName | 输入区域类名 | `string` | — |
-| autoHeight | 是否随内容自动增高 | `boolean` | — |
-| height | 高度 | `number` | — |
-| minHeight | 最小高度 | `number` | — |
+| showSoftInputOnFocus | 聚焦时是否打开系统键盘 | `boolean` | `true` |
+| ignoreCompositionEvent | 是否在输入法合成结束后统一更新值 | `boolean` | `true` |
+| autoHeight | 是否随内容自动增高 | `boolean` | `false` |
+| height | 高度 | `number` | `150` |
+| minHeight | 最小高度 | `number` | `20` |
 | maxHeight | 最大高度 | `number` | — |
-| maxlines | 最大显示行数 | `number` | — |
+| maxlines | 最大显示行数 | `number` | `2147483647` |
 
 ## Events 事件
 
@@ -94,11 +94,11 @@ const [value, setValue] = useState('');
 | --- | --- | --- |
 | onTap | 点击时触发 | () => void |
 | onChange | 值发生变化时触发 | (value: string) => void |
-| onInput | 原生输入事件 | (event: TextFieldEvent) => void |
+| onClear | 清空内容时触发 | () => void |
 | onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
 | onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
 | onConfirm | 确认选择时触发 | (event: TextFieldEvent) => void |
-| onClear | 清空内容时触发 | () => void |
+| onInput | 原生输入事件 | (event: TextFieldEvent) => void |
 | onClickPrefixIcon | 对应操作发生时触发 | () => void |
 | onClickSuffixIcon | 对应操作发生时触发 | () => void |
 | onKeyboardHeightChange | 对应操作发生时触发 | (event: { height: number }) => void |

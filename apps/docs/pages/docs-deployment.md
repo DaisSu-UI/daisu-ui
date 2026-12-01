@@ -64,7 +64,7 @@ Flutter CI 固定本次验证的 Flutter 3.41.6，只运行 Dart 分析与 Manif
 
 ## GitLab 兼容任务与分支预览
 
-verify 任务构建并保存 artifacts/docs-site；docs:browser 下载该产物，在真实浏览器中测试正文搜索、章节定位、示例联动、超时/失败重试、移动布局、主题和 Markdown 下载。失败时保留 Playwright 报告、截图及追踪。
+verify 任务构建并保存 artifacts/docs-site；docs:browser 下载该产物，在真实浏览器中测试正文搜索、章节定位、示例联动、超时/失败重试、移动布局、主题和 Markdown 下载。失败时输出作业日志；Playwright 报告、截图和追踪不作为发布产物上传。
 
 无需配置服务器即可从流水线下载完整站点产物用于预览。在有部署服务器时，developer 分支提供手动 docs:preview 任务，发布到独立 previews/developer 目录，避免替换 production。其他分支可下载产物或由维护者增加相应预览任务。
 

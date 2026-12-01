@@ -6,7 +6,7 @@
 .ui-pagination-arrow view { width: 7px; height: 7px; border-left: 1.5px solid var(--cso-ui-text); border-bottom: 1.5px solid var(--cso-ui-text); transform: rotate(45deg); }
 .ui-pagination-arrow-right view { border-color: var(--cso-ui-primary); transform: rotate(225deg); }
 .ui-pagination-size { flex: 1; display: flex; flex-direction: row; align-items: center; justify-content: center; }
-.ui-pagination-size text { font-size: 18px; line-height: 26px; color: var(--cso-ui-text); }
+.ui-pagination-size text { font-size: var(--cso-ui-font-18, 18px); line-height: var(--cso-ui-length-26, 26px); color: var(--cso-ui-text); }
 .ui-pagination-size .ui-pagination-current { color: var(--cso-ui-primary); }
 .ui-pagination-separator { margin: 0 4px; }
-.ui-pagination-message { margin-top: 4px; font-size: 14px; line-height: 20px; color: var(--cso-ui-text-muted); text-align: center; }
+.ui-pagination-message { margin-top: 4px; font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: var(--cso-ui-text-muted); text-align: center; }

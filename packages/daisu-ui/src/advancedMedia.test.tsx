@@ -7,9 +7,18 @@ import type {VideoPreviewRef} from './VideoPreview.js';
 import {useVideoPreview} from './useVideoPreview.js';
 import {ImgCropper} from './ImgCropper.js';
 import type {ImgCropperRef} from './ImgCropper.js';
+import { registerVideoElement } from './web/videoElement.js';
 const calls:{method:string;params?:unknown}[]=[];
-beforeEach(()=>{calls.length=0;const original=lynx.createSelectorQuery.bind(lynx);rstest.spyOn(lynx,'createSelectorQuery').mockImplementation(()=>{const query=original(),select=query.select.bind(query);query.select=selector=>selector.startsWith('[react-ref-')?{invoke:(o:Parameters<NodesRef['invoke']>[0])=>({exec(){calls.push({method:o.method,params:o.params});}})} as unknown as NodesRef:select(selector);return query;});});
-afterEach(()=>{cleanup();rstest.restoreAllMocks();});
+const paused=rstest.fn<() => void>();
+beforeEach(()=>{
+ paused.mockReset();
+ rstest.stubGlobal('IntersectionObserver',class {observe(){} disconnect(){}});
+ rstest.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(paused);
+ rstest.spyOn(HTMLMediaElement.prototype,'load').mockImplementation(()=>{});
+ registerVideoElement();
+ calls.length=0;const original=lynx.createSelectorQuery.bind(lynx);rstest.spyOn(lynx,'createSelectorQuery').mockImplementation(()=>{const query=original(),select=query.select.bind(query);query.select=selector=>selector.startsWith('[react-ref-')?{invoke:(o:Parameters<NodesRef['invoke']>[0])=>({exec(){calls.push({method:o.method,params:o.params});}})} as unknown as NodesRef:select(selector);return query;});
+});
+afterEach(async()=>{cleanup();await Promise.resolve();rstest.restoreAllMocks();rstest.unstubAllGlobals();});
 const event=(detail:object)=>Object.assign(new Event('bindEvent:cropperevent'),{eventType:'bindEvent',eventName:'cropperevent',detail});
 test('VideoPreview validates unsupported/unsafe opens, applies options and closes exactly once',async()=>{
  const ref=createRef<VideoPreviewRef>(),opened=rstest.fn(),closed=rstest.fn(),error=rstest.fn();
@@ -17,11 +26,30 @@ test('VideoPreview validates unsupported/unsafe opens, applies options and close
  screen.rerender(<VideoPreview ref={ref} mediaMode="browser" duration={0} onError={error}/>);expect(ref.current!.open({url:'javascript:bad'})).toBe(false);
  expect(ref.current!.open({url:'movie.mp4',fullScreen:true,closePosition:'right-top',onOpen:opened,onClose:closed})).toBe(true);
  await waitFor(()=>expect(screen.container.querySelector('.ui-video-preview-fullscreen')).toBeTruthy());expect(opened).toHaveBeenCalledTimes(1);
- ref.current!.close();ref.current!.close();await waitFor(()=>expect(closed).toHaveBeenCalledTimes(1));expect(calls.some(c=>c.method==='pauseMedia')).toBe(true);
+ const surface=screen.container.querySelector('daisu-video')!;
+ expect(JSON.parse(surface.getAttribute('video-config')!).paused).toBe(true);
+ const player=surface.shadowRoot!.querySelector('video')!;
+ paused.mockClear();
+ ref.current!.close();ref.current!.close();
+ await waitFor(()=>expect(screen.container.querySelector('daisu-video')).toBeNull());
+ await waitFor(()=>expect(paused).toHaveBeenCalledTimes(1));
+ expect(player.hasAttribute('src')).toBe(false);
+ expect(closed).toHaveBeenCalledTimes(1);
 });
 test('useVideoPreview keeps two instances isolated and replaces full-screen call options on reopen',async()=>{
- function Example(){const main=useVideoPreview(),sub=useVideoPreview();return <view><text bindtap={()=>main.previewVideo({url:'first.mp4',fullScreen:true})}>Main</text><text bindtap={main.closeVideoPreview}>Close</text><text bindtap={()=>main.previewVideo({url:'second.mp4'})}>Reopen</text><VideoPreview {...main.props} mediaMode="browser" duration={0}/><VideoPreview {...sub.props} mediaMode="browser" duration={0}/></view>;}
- const screen=render(<Example/>);fireEvent.tap(screen.getByText('Main'));await waitFor(()=>expect(screen.container.querySelectorAll('daisu-rich-media')).toHaveLength(1));expect(screen.container.querySelector('.ui-video-preview-fullscreen')).toBeTruthy();fireEvent.tap(screen.getByText('Close'));fireEvent.tap(screen.getByText('Reopen'));await waitFor(()=>expect(screen.container.querySelector('.ui-video-preview-fullscreen')).toBeNull());expect(screen.container.querySelector('daisu-rich-media')!.getAttribute('media-config')).toContain('second.mp4');
+ function Example(){const main=useVideoPreview(),sub=useVideoPreview();return <view><text bindtap={()=>main.previewVideo({url:'first.mp4',poster:'first.jpg',fullScreen:true})}>Main</text><text bindtap={()=>sub.previewVideo({url:'sub.mp4'})}>Sub</text><text bindtap={main.closeVideoPreview}>Close</text><text bindtap={()=>main.previewVideo({url:'second.mp4'})}>Reopen</text><VideoPreview {...main.props} mediaMode="browser" duration={0}/><VideoPreview {...sub.props} mediaMode="browser" duration={0}/></view>;}
+ const screen=render(<Example/>);fireEvent.tap(screen.getByText('Main'));await waitFor(()=>expect(screen.container.querySelectorAll('daisu-video')).toHaveLength(1));expect(screen.container.querySelector('.ui-video-preview-fullscreen')).toBeTruthy();
+ fireEvent.tap(screen.getByText('Sub'));await waitFor(()=>expect(screen.container.querySelectorAll('daisu-video')).toHaveLength(2));
+ const sub=screen.container.querySelectorAll('daisu-video')[1]!;
+ expect(JSON.parse(sub.getAttribute('video-config')!).src).toBe('sub.mp4');
+ fireEvent.tap(screen.getByText('Close'));await waitFor(()=>expect(screen.container.querySelectorAll('daisu-video')).toHaveLength(1));
+ expect(screen.container.querySelector('daisu-video')).toBe(sub);
+ fireEvent.tap(screen.getByText('Reopen'));await waitFor(()=>expect(screen.container.querySelectorAll('daisu-video')).toHaveLength(2));
+ expect(screen.container.querySelector('.ui-video-preview-fullscreen')).toBeNull();
+ const reopened=screen.container.querySelector('daisu-video')!;
+ expect(JSON.parse(reopened.getAttribute('video-config')!)).toMatchObject({src:'second.mp4',poster:''});
+ expect(screen.container.querySelectorAll('daisu-video')[1]).toBe(sub);
+ expect(JSON.parse(sub.getAttribute('video-config')!).src).toBe('sub.mp4');
 });
 test('ImgCropper confirmation closes once, reports dimensions and gates browser-only methods',async()=>{
  const ref=createRef<ImgCropperRef>(),confirm=rstest.fn(),change=rstest.fn();

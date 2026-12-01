@@ -15,6 +15,7 @@ test('Input buffers composition, synchronizes externally controlled values and r
   const { calls, mock } = nativeMethods(), changes: string[] = [];
   try {
     const screen = render(<Input value="初始" onChange={v => changes.push(v)} />);
+    expect(screen.container.querySelector('input')?.getAttribute('value')).toBe('初始');
     expect(screen.container.querySelector('input')?.getAttribute('default-value')).toBe('初始');
     expect(calls).not.toContainEqual(['setValue', { value: '初始' }]);
     emit('input', { value: '拼', isComposing: true }); expect(changes).toEqual([]);
@@ -41,7 +42,7 @@ test('Input uses a native-compatible unlimited length and never echoes accepted 
     const typed = '真机输入';
     emit('input', { value: typed.slice(0, Math.max(0, limit)) });
     await waitFor(() => expect(screen.container.querySelector('.accepted-input')?.textContent).toBe(typed));
-    expect(editor.getAttribute('default-value')).toBe('');
+    expect(editor.getAttribute('value')).toBe('');
     expect(calls.filter(call => (call as unknown[])[0] === 'setValue')).toEqual([]);
     expect(screen.container.querySelector('.ui-textfield-count')).toBeNull();
   } finally { cleanup(); mock.mockRestore(); }

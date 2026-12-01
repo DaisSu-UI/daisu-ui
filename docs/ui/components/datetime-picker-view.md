@@ -4,6 +4,7 @@
 
 ```tsx
 import { DatetimePickerView } from '@daisu-ui/ui';
+import { DatetimePickerViewRoot } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -35,6 +36,36 @@ import { DatetimePickerView } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### DatetimePickerView
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `DatetimePickerValue` | — |
+| type | 类型 | `DatetimePickerType` | — |
+| minDate | 最小可选择日期 | `number` | — |
+| maxDate | 最大可选择日期 | `number` | — |
+| minHour | 最小时 | `number` | — |
+| maxHour | 最大小时 | `number` | — |
+| minMinute | 最小分钟 | `number` | — |
+| maxMinute | 最大分钟 | `number` | — |
+| useSecond | 是否包含秒 | `boolean` | — |
+| minSecond | 最小秒数 | `number` | — |
+| maxSecond | 最大秒数 | `number` | — |
+| boundaryMinDate | 可浏览的最小日期 | `number` | — |
+| boundaryMaxDate | 可浏览的最大日期 | `number` | — |
+| formatter | 内容格式化函数 | `(type: DatetimeColumnType, value: number) => string` | — |
+| filter | 选项过滤函数 | `DatetimeFilter` | — |
+| columnFormatter | 选项列格式化函数 | `(columns: PickerOption[][]) => PickerOption[][]` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| loading | 加载状态或自定义加载内容 | `boolean` | — |
+| itemHeight | 数据项高度 | `number` | — |
+| visibleItemCount | 滚轮可见行数 | `number` | — |
+| immediateChange | 输入时是否立即触发变化 | `boolean` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+
+### DatetimePickerViewRoot
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | 当前值；传入后由调用方更新 | `DatetimePickerValue` | — |
@@ -65,9 +96,18 @@ import { DatetimePickerView } from '@daisu-ui/ui';
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: DatetimePickerChange) => void |
-| onPickStart | 对应操作发生时触发 | () => void |
-| onPickEnd | 对应操作发生时触发 | () => void |
+| DatetimePickerView.onChange | 值发生变化时触发 | (event: DatetimePickerChange) => void |
+| DatetimePickerView.onPickStart | 对应操作发生时触发 | () => void |
+| DatetimePickerView.onPickEnd | 对应操作发生时触发 | () => void |
+| DatetimePickerViewRoot.onChange | 值发生变化时触发 | (event: DatetimePickerChange) => void |
+| DatetimePickerViewRoot.onPickStart | 对应操作发生时触发 | () => void |
+| DatetimePickerViewRoot.onPickEnd | 对应操作发生时触发 | () => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| DatetimePickerViewRoot.render | 自定义区域内容 | (state: DatetimePickerViewRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -112,6 +152,10 @@ export type DatetimePickerChange = {
   columns: DatetimeColumn[];
   selectedOptions: PickerOption[];
 };
+
+export type DatetimePickerViewRootState = NonNullable<
+  ReturnType<typeof useDatetimePickerViewController>
+>;
 ```
 
 ## 主题定制
@@ -128,4 +172,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[DatetimePickerView 组件源码](./sources/datetime-picker-view/DatetimePickerView.tsx.txt) · [示例源码](./sources/datetime-picker-view/demo.tsx.txt) · [文档源码](./sources/datetime-picker-view/docs.md.txt)
+[DatetimePickerView 组件源码](./sources/datetime-picker-view/DatetimePickerView.tsx.txt) · [DatetimePickerViewRoot 组件源码](./sources/datetime-picker-view/DatetimePickerView.tsx.txt) · [示例源码](./sources/datetime-picker-view/demo.tsx.txt) · [文档源码](./sources/datetime-picker-view/docs.md.txt)

@@ -3,4 +3,4 @@
 .ui-backtop-circle { border-radius: 50%; }
 .ui-backtop-square { border-radius: 4px; }
 .ui-backtop-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.ui-backtop-text { margin-top: 2px; font-size: 10px; line-height: 14px; color: var(--cso-ui-text); }
+.ui-backtop-text { margin-top: 2px; font-size: var(--cso-ui-font-10, 10px); line-height: var(--cso-ui-length-14, 14px); color: var(--cso-ui-text); }

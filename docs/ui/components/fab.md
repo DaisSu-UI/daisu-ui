@@ -4,6 +4,7 @@
 
 ```tsx
 import { Fab } from '@daisu-ui/ui';
+import { FabRoot, FabViewport, FabFrame, FabTrigger, FabTriggerMeasure, FabActionContent } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -49,6 +50,8 @@ import { Button } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Fab
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | active | 当前步骤或激活状态 | `boolean` | — |
@@ -67,19 +70,56 @@ import { Button } from '@daisu-ui/ui';
 | children | 自定义内容 | `ReactNode` | — |
 | trigger | trigger 配置 | `ReactNode \| ((state: { active: boolean; disabled: boolean }) => ReactNode)` | — |
 
+### FabRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| active | 当前步骤或激活状态 | `boolean` | — |
+| defaultActive | 非受控模式的初始展开状态 | `boolean` | `false` |
+| type | 类型 | `ButtonTone \| 'default' \| 'error'` | `'primary'` |
+| position | 显示位置 | `FabPosition` | `'right-bottom'` |
+| direction | 布局或展开方向 | `FabDirection` | `'top'` |
+| disabled | 是否禁用 | `boolean` | `false` |
+| draggable | 是否允许拖动 | `boolean` | `false` |
+| expandable | 是否允许展开子操作 | `boolean` | `true` |
+| inactiveIcon | 未激活状态图标 | `string` | `'add'` |
+| activeIcon | 激活状态图标 | `string` | `'close'` |
+| zIndex | 浮层层级 | `number` | `99` |
+| gap | 相邻操作项间距 | `FabGap` | — |
+| className | 根节点自定义类名 | `string` | `''` |
+| children | 自定义内容 | `ReactNode` | — |
+| trigger | trigger 配置 | `ReactNode \| ((state: { active: boolean; disabled: boolean }) => ReactNode)` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| FabViewport | ViewPartProps |
+| FabFrame | ViewPartProps |
+| FabTrigger | ViewPartProps |
+| FabTriggerMeasure | ViewPartProps |
+| FabActionContent | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onActiveChange | 对应操作发生时触发 | (active: boolean) => void |
-| onTap | 点击时触发 | () => void |
+| Fab.onActiveChange | 对应操作发生时触发 | (active: boolean) => void |
+| Fab.onTap | 点击时触发 | () => void |
+| FabRoot.onActiveChange | 对应操作发生时触发 | (active: boolean) => void |
+| FabRoot.onTap | 点击时触发 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| children | 自定义内容 | ReactNode |
-| trigger | 自定义区域内容 | ReactNode \| ((state: { active: boolean; disabled: boolean }) => ReactNode) |
+| Fab.children | 自定义内容 | ReactNode |
+| Fab.trigger | 自定义区域内容 | ReactNode \| ((state: { active: boolean; disabled: boolean }) => ReactNode) |
+| FabRoot.children | 自定义内容 | ReactNode |
+| FabRoot.trigger | 自定义区域内容 | ReactNode \| ((state: { active: boolean; disabled: boolean }) => ReactNode) |
+| FabRoot.render | 自定义区域内容 | (state: FabRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -119,6 +159,8 @@ export type FabGap = {
   right?: number;
   bottom?: number;
 };
+
+export type FabRootState = NonNullable<ReturnType<typeof useFabController>>;
 ```
 
 ## 主题定制
@@ -135,4 +177,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Fab 组件源码](./sources/fab/Fab.tsx.txt) · [示例源码](./sources/fab/demo.tsx.txt) · [文档源码](./sources/fab/docs.md.txt)
+[Fab 组件源码](./sources/fab/Fab.tsx.txt) · [FabRoot 组件源码](./sources/fab/Fab.tsx.txt) · [FabViewport 组件源码](./sources/fab/Fab.tsx.txt) · [FabFrame 组件源码](./sources/fab/Fab.tsx.txt) · [FabTrigger 组件源码](./sources/fab/Fab.tsx.txt) · [FabTriggerMeasure 组件源码](./sources/fab/Fab.tsx.txt) · [FabActionContent 组件源码](./sources/fab/Fab.tsx.txt) · [示例源码](./sources/fab/demo.tsx.txt) · [文档源码](./sources/fab/docs.md.txt)

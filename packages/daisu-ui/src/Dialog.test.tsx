@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-libr
 import { Dialog } from './Dialog.js';
 import type { DialogResult } from './Dialog.js';
 import { useDialog } from './useDialog.js';
+import { useEffect } from '@lynx-js/react';
+import { DialogRoot, useDialogState } from './primitives/Dialog.js';
 
 for (const multiline of [false, true]) {
   test(`Dialog ${multiline ? 'textarea' : 'input'} uses a valid native length limit without replaying typed values`, async () => {
@@ -15,7 +17,7 @@ for (const multiline of [false, true]) {
       expect(editor.getAttribute('avoid-keyboard')).toBe('true');
       const target = lynx.createSelectorQuery().select('.ui-dialog-input') as unknown as Element;
       fireEvent(target, Object.assign(new Event('bindEvent:input'), { eventName: 'input', eventType: 'bindEvent', detail: { value: '原生输入' } }));
-      expect(editor.getAttribute('default-value')).toBe('');
+      expect(editor.getAttribute('value')).toBe('');
       fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
       await waitFor(() => expect(results[0]?.value).toBe('原生输入'));
     } finally { cleanup(); }
@@ -65,7 +67,7 @@ test('useDialog binds an explicit instance, resolves confirm and rejects cancell
     fireEvent.tap(screen.container.querySelectorAll('.ui-button')[1]!);
     expect((await result)?.action).toBe('confirm');
     fireEvent.tap(screen.container.querySelector('.open')!);
-    await waitFor(() => expect(screen.container.querySelector('.ui-transition-zoom-in-enter-from')).toBeTruthy());
+    await waitFor(() => expect(screen.container.querySelector('.ui-dialog.ui-open')).toBeTruthy());
     fireEvent.tap(screen.container.querySelector('.ui-button')!);
     try { await result; throw new Error('expected cancellation'); } catch (error) { expect((error as DialogResult).action).toBe('cancel'); }
   } finally { cleanup(); }
@@ -123,5 +125,34 @@ test('Dialog invalidates pending approval when validators change without losing 
     expect(results).toEqual([]);
     fireEvent.tap(screen.container.querySelectorAll('.ui-dialog-action .ui-button')[1]!);
     await waitFor(() => expect(results[0]?.value).toBe('draft'));
+  } finally { cleanup(); }
+});
+
+
+function ConfirmBeforeDialogRootEffect() {
+  const state = useDialogState();
+  useEffect(() => { void state.confirm(); }, []);
+  return <view className="initial-dialog-confirm" bindtap={() => { void state.confirm(); }} />;
+}
+
+test('Dialog accepts a synchronous confirmation before its initial passive effects', async () => {
+  const results: DialogResult[] = [];
+  try {
+    render(<DialogRoot show inputValue="initial" onResult={result => results.push(result)}><ConfirmBeforeDialogRootEffect /></DialogRoot>);
+    await waitFor(() => expect(results).toEqual([{ action: 'confirm', value: 'initial' }]));
+  } finally { cleanup(); }
+});
+
+test('Dialog preserves an initial pending confirmation and duplicate protection across mount effects', async () => {
+  const results: DialogResult[] = []; let calls = 0;
+  let accept: (value: boolean) => void = () => {};
+  const beforeConfirm = () => { calls++; return new Promise<boolean>(resolve => { accept = resolve; }); };
+  try {
+    const screen = render(<DialogRoot show beforeConfirm={beforeConfirm} onResult={result => results.push(result)}><ConfirmBeforeDialogRootEffect /></DialogRoot>);
+    expect(calls).toBe(1);
+    fireEvent.tap(screen.container.querySelector('.initial-dialog-confirm')!);
+    expect(calls).toBe(1);
+    accept(true);
+    await waitFor(() => expect(results).toEqual([{ action: 'confirm', value: '' }]));
   } finally { cleanup(); }
 });

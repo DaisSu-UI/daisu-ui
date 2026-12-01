@@ -1,9 +1,10 @@
 # 轻量控件
 
-EmptyState 和 NumberStepper 是保留给轻量业务界面的封装。新页面需要更多外观和交互配置时，优先使用 [Empty](empty.md) 和 [InputNumber](input-number.md)。
+EmptyState 提供简洁的空状态组合；图片与插槽场景使用 [Empty](empty.md)。
 
 ```tsx
-import { EmptyState, NumberStepper } from '@daisu-ui/ui';
+import { EmptyState } from '@daisu-ui/ui';
+import { EmptyStateRoot, EmptyStateFrame, EmptyMark, EmptyMarkLine, EmptyTitle, EmptyDescription, EmptyAction } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -24,27 +25,6 @@ import { EmptyState, NumberStepper } from '@daisu-ui/ui';
 />
 ```
 
-### 字符串数字步进
-
-value / onChange 均为字符串；启用时初始空值会回填 min，按钮和失焦时使用与 InputNumber 相同的数值规则做范围归一化。默认 min=0、max=Number.MAX_SAFE_INTEGER、step=1；支持负数草稿及小数、科学计数法步长。disabled 会禁用原生编辑器，拦截按钮、输入与失焦归一化。NumberStepper 保留旧外观和字符串回调；新页面迁移到 InputNumber 时将 onChange(next) 改为 onChange(({value}) => ...)，并保留业务要求的 min/max/step。
-
-```tsx
-import { useState } from '@lynx-js/react';
-
-const [value, setValue] = useState('1');
-
-<NumberStepper
-  value={value}
-  min={0}
-  max={10}
-  step={1}
-  onChange={(next) => {
-    'background only';
-    setValue(next);
-  }}
-/>
-```
-
 ## Attributes 属性
 
 ### EmptyState
@@ -55,23 +35,47 @@ const [value, setValue] = useState('1');
 | description | 补充描述 | `string` | — |
 | actionLabel | 空状态操作按钮文案，非空时显示按钮 | `string` | — |
 
-### NumberStepper
+### EmptyStateRoot
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| value | 受控字符串数字值 | `string` | 必填 |
-| min | 最小值 | `number` | `0` |
-| max | 最大值或数量上限 | `number` | — |
-| step | 每次增加或减少的步长 | `number` | `1` |
-| disabled | 禁用原生编辑器，拦截按钮、输入及失焦归一化 | `boolean` | `false` |
+| title | 标题内容 | `string` | — |
+| description | 补充描述 | `string` | — |
+| actionLabel | 空状态操作按钮文案，非空时显示按钮 | `string` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| EmptyStateFrame | ViewPartProps |
+| EmptyMark | ViewPartProps |
+| EmptyMarkLine | ViewPartProps |
+| EmptyTitle | TextPartProps |
+| EmptyDescription | TextPartProps |
+| EmptyAction | ViewPartProps |
 
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | EmptyState.onAction | 点击空状态按钮时触发，不自动请求数据 | () => void |
-| NumberStepper.onChange | 变化后的字符串数字回调 | (value: string) => void |
-| NumberStepper.onBlur | 失焦归一化后通知，无事件参数 | () => void |
+| EmptyStateRoot.onAction | 点击空状态按钮时触发，不自动请求数据 | () => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| EmptyStateRoot.render | 自定义区域内容 | (state: EmptyStateRootState) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type EmptyStateRootState = NonNullable<
+  ReturnType<typeof useEmptyStateController>
+>;
+```
 
 ## 主题定制
 
@@ -87,4 +91,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[EmptyState 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [NumberStepper 组件源码](./sources/compact-controls/NumberStepper.tsx.txt) · [文档源码](./sources/compact-controls/docs.md.txt)
+[EmptyState 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyStateRoot 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyStateFrame 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyMark 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyMarkLine 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyTitle 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyDescription 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [EmptyAction 组件源码](./sources/compact-controls/EmptyState.tsx.txt) · [文档源码](./sources/compact-controls/docs.md.txt)

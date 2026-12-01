@@ -4,6 +4,7 @@
 
 ```tsx
 import { Row, Col } from '@daisu-ui/ui';
+import { RowRoot, ColRoot, RowFrame, ColFrame } from '@daisu-ui/ui/primitives';
 ```
 
 ## 布局能力
@@ -74,12 +75,52 @@ import { Row, Col } from '@daisu-ui/ui';
 | className | 根节点自定义类名 | `string` | `''` |
 | children | 自定义内容 | `ReactNode` | — |
 
+### RowRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| gutter | 栅格列间隔，单位 px | `number` | `0` |
+| justify | 水平方向排列方式 | `keyof typeof justifyValues` | `'start'` |
+| align | 对齐方式 | `keyof typeof alignValues` | `'top'` |
+| className | 根节点自定义类名 | `string` | `''` |
+| children | 自定义内容 | `ReactNode` | — |
+
+### ColRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| span | 占用的栅格份数 | `number` | `24` |
+| offset | 相对目标元素的偏移 | `number` | `0` |
+| className | 根节点自定义类名 | `string` | `''` |
+| children | 自定义内容 | `ReactNode` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| RowFrame | ViewPartProps |
+| ColFrame | ViewPartProps |
+
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
 | Row.children | 自定义内容 | ReactNode |
 | Col.children | 自定义内容 | ReactNode |
+| RowRoot.children | 自定义内容 | ReactNode |
+| RowRoot.render | 自定义区域内容 | (state: RowRootState) => ReactNode |
+| ColRoot.children | 自定义内容 | ReactNode |
+| ColRoot.render | 自定义区域内容 | (state: ColRootState) => ReactNode |
+
+## 数据类型
+
+```tsx
+export type RowRootState = NonNullable<ReturnType<typeof useRowController>>;
+
+export type ColRootState = NonNullable<ReturnType<typeof useColController>>;
+```
 
 ## 主题定制
 
@@ -95,4 +136,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Row 组件源码](./sources/layout/Layout.tsx.txt) · [Col 组件源码](./sources/layout/Layout.tsx.txt) · [示例源码](./sources/layout/demo.tsx.txt) · [文档源码](./sources/layout/docs.md.txt)
+[Row 组件源码](./sources/layout/Layout.tsx.txt) · [Col 组件源码](./sources/layout/Layout.tsx.txt) · [RowRoot 组件源码](./sources/layout/Layout.tsx.txt) · [ColRoot 组件源码](./sources/layout/Layout.tsx.txt) · [RowFrame 组件源码](./sources/layout/Layout.tsx.txt) · [ColFrame 组件源码](./sources/layout/Layout.tsx.txt) · [示例源码](./sources/layout/demo.tsx.txt) · [文档源码](./sources/layout/docs.md.txt)

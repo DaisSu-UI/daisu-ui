@@ -4,6 +4,7 @@
 
 ```tsx
 import { Signature } from '@daisu-ui/ui';
+import { SignatureRoot, SignatureFrame, SignatureContent, SignatureBoard, SignatureFooterPart } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -33,9 +34,11 @@ import { Signature } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### Signature
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| width | 宽度为 px数字或有效Lynx长度；高度为有限正 px，宽度随容器变化，export按原生实际尺寸 | `number\|string` | `'100%'` |
+| width | 宽度为 px数字或有效Lynx长度；高度为有限正 px，宽度随容器变化，export按原生实际尺寸 | `number \| string` | `'100%'` |
 | height | 宽度为 px数字或有效Lynx长度；高度为有限正 px，宽度随容器变化，export按原生实际尺寸 | `number` | `150` |
 | penColor | 后续笔画颜色、普通线宽；旧笔画保留创建时样式 | `string` | `'#000'` |
 | lineWidth | 后续笔画颜色、普通线宽；旧笔画保留创建时样式 | `number` | `3` |
@@ -56,21 +59,64 @@ import { Signature } from '@daisu-ui/ui';
 | className | 根节点类名、样式 | `string` | `''` |
 | style | 根节点类名、样式 | `CSSProperties` | — |
 
+### SignatureRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| width | 宽度为 px数字或有效Lynx长度；高度为有限正 px，宽度随容器变化，export按原生实际尺寸 | `number \| string` | `'100%'` |
+| height | 宽度为 px数字或有效Lynx长度；高度为有限正 px，宽度随容器变化，export按原生实际尺寸 | `number` | `150` |
+| penColor | 后续笔画颜色、普通线宽；旧笔画保留创建时样式 | `string` | `'#000'` |
+| lineWidth | 后续笔画颜色、普通线宽；旧笔画保留创建时样式 | `number` | `3` |
+| backgroundColor | 画板及导出背景；透明画板在白色纸面上显示以保证默认黑色笔迹可见，纸面可用 `--cso-ui-signature-background` 定制 | `string` | `'transparent'` |
+| exportScale | PNG尺寸倍率，不依赖设备 DPR；每边≤4096px且总像素≤400万，超限返回失败 | `number` | `1` |
+| disabled | 禁止书写并取消进行中的笔画；不会清空已有签名，操作按钮仍可用 | `boolean` | `false` |
+| disableScroll | 画板原生手势消费，避免书写拖动外层滚动；不全局锁定页面 | `boolean` | `true` |
+| enableHistory | 启用撤销恢复及每次操作的笔画数，step裁剪为≥1整数 | `boolean` | `false` |
+| step | 启用撤销恢复及每次操作的笔画数，step裁剪为≥1整数 | `number` | `1` |
+| pressure | 模拟速度笔锋，不是设备真实压感；慢写粗、快写细，以20%变化限制平滑线宽 | `boolean` | `false` |
+| minWidth | 笔锋宽度范围及速度阈值(px/ms)，非法值使用有效默认值 | `number` | `2` |
+| maxWidth | 笔锋宽度范围及速度阈值(px/ms)，非法值使用有效默认值 | `number` | `6` |
+| minSpeed | 笔锋宽度范围及速度阈值(px/ms)，非法值使用有效默认值 | `number` | `1.5` |
+| clearText | 默认按钮文案 | `string` | — |
+| confirmText | 默认按钮文案 | `string` | — |
+| revokeText | 历史按钮文案 | `string` | — |
+| restoreText | 历史按钮文案 | `string` | — |
+| className | 根节点类名、样式 | `string` | `''` |
+| style | 根节点类名、样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SignatureFrame | ViewPartProps |
+| SignatureContent | ViewPartProps |
+| SignatureBoard | ViewPartProps |
+| SignatureFooterPart | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onStart | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event:TouchEvent\|MouseEvent)=>void |
-| onSigning | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event:TouchEvent\|MouseEvent)=>void |
-| onEnd | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event:TouchEvent\|MouseEvent)=>void |
-| onConfirm | `(result: SignatureResult) => void`，成功或失败均回调 | (result:SignatureResult)=>void |
-| onClear | 主动清空时触发 | ()=>void |
+| Signature.onStart | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event: TouchEvent \| MouseEvent) => void |
+| Signature.onSigning | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event: TouchEvent \| MouseEvent) => void |
+| Signature.onEnd | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event: TouchEvent \| MouseEvent) => void |
+| Signature.onConfirm | `(result: SignatureResult) => void`，成功或失败均回调 | (result: SignatureResult) => void |
+| Signature.onClear | 主动清空时触发 | () => void |
+| SignatureRoot.onStart | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event: TouchEvent \| MouseEvent) => void |
+| SignatureRoot.onSigning | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event: TouchEvent \| MouseEvent) => void |
+| SignatureRoot.onEnd | 输入开始、移动、正常结束；参数为原始Lynx TouchEvent或MouseEvent；取消不提交、不发onEnd | (event: TouchEvent \| MouseEvent) => void |
+| SignatureRoot.onConfirm | `(result: SignatureResult) => void`，成功或失败均回调 | (result: SignatureResult) => void |
+| SignatureRoot.onClear | 主动清空时触发 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| renderFooter | `(actions: SignatureFooter) => ReactNode` 自定义底部操作；传返回null的函数隐藏 | (actions:SignatureFooter)=>ReactNode |
+| Signature.renderFooter | `(actions: SignatureFooter) => ReactNode` 自定义底部操作；传返回null的函数隐藏 | (actions: SignatureFooter) => ReactNode |
+| SignatureRoot.renderFooter | `(actions: SignatureFooter) => ReactNode` 自定义底部操作；传返回null的函数隐藏 | (actions: SignatureFooter) => ReactNode |
+| SignatureRoot.render | 自定义区域内容 | (state: SignatureRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -78,11 +124,11 @@ import { Signature } from '@daisu-ui/ui';
 
 | 方法 | 说明 | 类型 |
 | --- | --- | --- |
-| init | 调用实例方法 | (forceUpdate?:boolean) => Promise<void> |
-| clear | 调用实例方法 | ()=>void |
-| confirm | 调用实例方法 | ()=>SignatureResult |
-| revoke | 调用实例方法 | ()=>void |
-| restore | 调用实例方法 | ()=>void |
+| init | 调用实例方法 | (forceUpdate?: boolean) => Promise<void> |
+| clear | 调用实例方法 | () => void |
+| confirm | 调用实例方法 | () => SignatureResult |
+| revoke | 调用实例方法 | () => void |
+| restore | 调用实例方法 | () => void |
 
 ## 数据类型
 
@@ -101,6 +147,10 @@ export type SignatureResult = {
   height: number;
   error?: string;
 };
+
+export type SignatureRootState = NonNullable<
+  ReturnType<typeof useSignatureController>
+>;
 ```
 
 ## 主题定制
@@ -126,4 +176,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Signature 组件源码](./sources/signature/Signature.tsx.txt) · [示例源码](./sources/signature/demo.tsx.txt) · [文档源码](./sources/signature/docs.md.txt)
+[Signature 组件源码](./sources/signature/Signature.tsx.txt) · [SignatureRoot 组件源码](./sources/signature/Signature.tsx.txt) · [SignatureFrame 组件源码](./sources/signature/Signature.tsx.txt) · [SignatureContent 组件源码](./sources/signature/Signature.tsx.txt) · [SignatureBoard 组件源码](./sources/signature/Signature.tsx.txt) · [SignatureFooterPart 组件源码](./sources/signature/Signature.tsx.txt) · [示例源码](./sources/signature/demo.tsx.txt) · [文档源码](./sources/signature/docs.md.txt)

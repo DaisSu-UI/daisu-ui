@@ -4,6 +4,7 @@
 
 ```tsx
 import { Search } from '@daisu-ui/ui';
+import { SearchRoot, SearchGlyph, SearchFrame, SearchBlock, SearchOutline, SearchPrefix, SearchField, SearchEditArea, SearchCover, SearchPlaceholder, SearchClear, SearchInputSuffix, SearchSuffix, SearchCancel } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -49,6 +50,8 @@ const [value, setValue] = useState('');
 
 ## Attributes 属性
 
+### Search
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | value | 当前值；传入后由调用方更新 | `string` | — |
@@ -71,25 +74,80 @@ const [value, setValue] = useState('');
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### SearchRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `string` | — |
+| defaultValue | 非受控模式的初始值 | `string` | `''` |
+| type | 类型 | `InputProps['type']` | `'text'` |
+| placeholder | 占位内容或输入提示 | `string` | — |
+| cancelTxt | 取消文案 | `string` | — |
+| variant | 外观变体 | `'plain' \| 'filled' \| 'light'` | `'plain'` |
+| hideCancel | 是否隐藏取消按钮 | `boolean` | `false` |
+| disabled | 是否禁用 | `boolean` | `false` |
+| maxlength | 最大输入长度，-1 表示不限制 | `number \| string` | `-1` |
+| placeholderLeft | 占位区左侧内容 | `boolean` | `false` |
+| focus | 是否获取输入焦点 | `boolean` | — |
+| focusWhenClear | 清空后是否自动聚焦 | `boolean` | `false` |
+| placeholderColor | 占位文字颜色 | `string` | — |
+| prefix | 前置内容 | `ReactNode` | — |
+| inputSuffix | inputSuffix 配置 | `ReactNode` | — |
+| suffix | 后置内容 | `ReactNode` | — |
+| inputClassName | 输入区域类名 | `string` | `''` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SearchGlyph | ViewPartProps |
+| SearchFrame | ViewPartProps |
+| SearchBlock | ViewPartProps |
+| SearchOutline | ViewPartProps |
+| SearchPrefix | ViewPartProps |
+| SearchField | ViewPartProps |
+| SearchEditArea | ViewPartProps |
+| SearchCover | ViewPartProps |
+| SearchPlaceholder | TextPartProps |
+| SearchClear | ViewPartProps |
+| SearchInputSuffix | ViewPartProps |
+| SearchSuffix | ViewPartProps |
+| SearchCancel | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: { value: string }) => void |
-| onSearch | 对应操作发生时触发 | (event: { value: string }) => void |
-| onCancel | 取消操作时触发 | (event: { value: string }) => void |
-| onClear | 清空内容时触发 | () => void |
-| onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
-| onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
-| onTap | 点击时触发 | () => void |
+| Search.onChange | 值发生变化时触发 | (event: { value: string }) => void |
+| Search.onSearch | 对应操作发生时触发 | (event: { value: string }) => void |
+| Search.onCancel | 取消操作时触发 | (event: { value: string }) => void |
+| Search.onClear | 清空内容时触发 | () => void |
+| Search.onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
+| Search.onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+| Search.onTap | 点击时触发 | () => void |
+| SearchRoot.onChange | 值发生变化时触发 | (event: { value: string }) => void |
+| SearchRoot.onSearch | 对应操作发生时触发 | (event: { value: string }) => void |
+| SearchRoot.onCancel | 取消操作时触发 | (event: { value: string }) => void |
+| SearchRoot.onClear | 清空内容时触发 | () => void |
+| SearchRoot.onFocus | 获得焦点时触发 | (event: TextFieldEvent) => void |
+| SearchRoot.onBlur | 失去焦点时触发 | (event: TextFieldEvent) => void |
+| SearchRoot.onTap | 点击时触发 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| prefix | 前置内容 | ReactNode |
-| inputSuffix | 自定义区域内容 | ReactNode |
-| suffix | 后置内容 | ReactNode |
+| Search.prefix | 前置内容 | ReactNode |
+| Search.inputSuffix | 自定义区域内容 | ReactNode |
+| Search.suffix | 后置内容 | ReactNode |
+| SearchRoot.prefix | 前置内容 | ReactNode |
+| SearchRoot.inputSuffix | 自定义区域内容 | ReactNode |
+| SearchRoot.suffix | 后置内容 | ReactNode |
+| SearchRoot.render | 自定义区域内容 | (state: SearchRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -110,6 +168,10 @@ export type TextFieldEvent = {
   selectionEnd?: number;
   isComposing?: boolean;
 };
+
+export type SearchRootState = NonNullable<
+  ReturnType<typeof useSearchController>
+>;
 ```
 
 ## 主题定制
@@ -132,6 +194,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-canvas` | 共享主题 |
 | `--cso-ui-dark-display` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-36` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
@@ -140,4 +205,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Search 组件源码](./sources/search/Search.tsx.txt) · [示例源码](./sources/search/demo.tsx.txt) · [文档源码](./sources/search/docs.md.txt)
+[Search 组件源码](./sources/search/Search.tsx.txt) · [SearchRoot 组件源码](./sources/search/Search.tsx.txt) · [SearchGlyph 组件源码](./sources/search/Search.tsx.txt) · [SearchFrame 组件源码](./sources/search/Search.tsx.txt) · [SearchBlock 组件源码](./sources/search/Search.tsx.txt) · [SearchOutline 组件源码](./sources/search/Search.tsx.txt) · [SearchPrefix 组件源码](./sources/search/Search.tsx.txt) · [SearchField 组件源码](./sources/search/Search.tsx.txt) · [SearchEditArea 组件源码](./sources/search/Search.tsx.txt) · [SearchCover 组件源码](./sources/search/Search.tsx.txt) · [SearchPlaceholder 组件源码](./sources/search/Search.tsx.txt) · [SearchClear 组件源码](./sources/search/Search.tsx.txt) · [SearchInputSuffix 组件源码](./sources/search/Search.tsx.txt) · [SearchSuffix 组件源码](./sources/search/Search.tsx.txt) · [SearchCancel 组件源码](./sources/search/Search.tsx.txt) · [示例源码](./sources/search/demo.tsx.txt) · [文档源码](./sources/search/docs.md.txt)

@@ -4,6 +4,7 @@
 
 ```tsx
 import { Sidebar } from '@daisu-ui/ui';
+import { SidebarRoot, SidebarFrame, SidebarItemPart, SidebarIndicator, SidebarIcon, SidebarLabel } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -52,6 +53,8 @@ const [value, setValue] = useState<string | number>('hot');
 
 ## Attributes 属性
 
+### Sidebar
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | items | 对应 SidebarItem 子项，value 必须唯一 | `readonly SidebarItem[]` | 必填 |
@@ -61,11 +64,41 @@ const [value, setValue] = useState<string | number>('hot');
 | className | 对应 custom-class / custom-style | `string` | `''` |
 | style | 对应 custom-class / custom-style | `CSSProperties` | — |
 
+### SidebarRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| items | 对应 SidebarItem 子项，value 必须唯一 | `readonly SidebarItem[]` | 必填 |
+| value | 对应 model-value，严格区分数字与字符串 | `SidebarValue` | — |
+| defaultValue | 非受控初始值，未匹配项时无选中态 | `SidebarValue` | `0` |
+| beforeChange | 当前官网签名；不是旧版 {value, resolve} 回调 | `SidebarBeforeChange` | — |
+| className | 对应 custom-class / custom-style | `string` | `''` |
+| style | 对应 custom-class / custom-style | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SidebarFrame | ViewPartProps |
+| SidebarItemPart | ViewPartProps |
+| SidebarIndicator | ViewPartProps |
+| SidebarIcon | ViewPartProps |
+| SidebarLabel | TextPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 切换到另一可用项且钩子允许后触发 | (event: { value: SidebarValue; label: string }) => void |
+| Sidebar.onChange | 切换到另一可用项且钩子允许后触发 | (event: { value: SidebarValue; label: string }) => void |
+| SidebarRoot.onChange | 切换到另一可用项且钩子允许后触发 | (event: { value: SidebarValue; label: string }) => void |
+
+## 内容插槽
+
+| 名称 | 说明 | 类型 |
+| --- | --- | --- |
+| SidebarRoot.render | 自定义区域内容 | (state: SidebarRootState) => ReactNode |
 
 ## 数据类型
 
@@ -89,6 +122,10 @@ export type SidebarValue = string | number;
 export type SidebarBeforeChange = (
   value: SidebarValue,
 ) => boolean | Promise<boolean>;
+
+export type SidebarRootState = NonNullable<
+  ReturnType<typeof useSidebarController>
+>;
 ```
 
 ## 主题定制
@@ -112,6 +149,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-canvas` | 共享主题 |
 | `--cso-ui-dark-display` | 共享主题 |
 | `--cso-ui-disabled-text` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
@@ -119,4 +158,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Sidebar 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [示例源码](./sources/sidebar/demo.tsx.txt) · [文档源码](./sources/sidebar/docs.md.txt)
+[Sidebar 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [SidebarRoot 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [SidebarFrame 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [SidebarItemPart 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [SidebarIndicator 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [SidebarIcon 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [SidebarLabel 组件源码](./sources/sidebar/Sidebar.tsx.txt) · [示例源码](./sources/sidebar/demo.tsx.txt) · [文档源码](./sources/sidebar/docs.md.txt)

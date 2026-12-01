@@ -1,12 +1,14 @@
 import '@daisu-ui/ui/router/runtime';
 import { root } from '@lynx-js/react';
 import * as UI from '@daisu-ui/ui';
+import * as Primitives from '@daisu-ui/ui/primitives';
+import * as Motion from '@daisu-ui/ui/motion';
 import * as Router from '@daisu-ui/ui/router';
 import { parseRoutePath } from '@daisu-ui/ui/router/location';
 import { datetimePad } from '@daisu-ui/ui/utils';
 
 // Keep all public values reachable so the consumer compiler checks every export.
-const exports = [...Object.keys(UI), ...Object.keys(Router)].join(', ');
+const exports = [...Object.keys(UI), ...Object.keys(Primitives), ...Object.keys(Motion), ...Object.keys(Router)].join(', ');
 const button: UI.ButtonProps = { label: 'Packed package', onTap: () => { 'background only'; } };
 const upload: UI.UploadAdapter = { chooseAndUpload: async () => { 'background only'; return null; } };
 

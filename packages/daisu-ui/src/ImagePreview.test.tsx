@@ -31,3 +31,19 @@ test('useImagePreview keeps callers isolated and resets per-call options on reop
 test('ImagePreview releases the native pager after leave and cancels stale leave work when reopened',async()=>{
  rstest.useFakeTimers();const screen=render(<ImagePreview show images={images} duration={0}/>);await rstest.advanceTimersByTimeAsync(40);expect(screen.container.querySelector('.preview-test-swiper')).toBeTruthy();screen.rerender(<ImagePreview show={false} images={images} duration={0}/>);await rstest.advanceTimersByTimeAsync(40);expect(screen.container.querySelector('.preview-test-swiper')).toBeNull();screen.rerender(<ImagePreview show images={images} duration={0}/>);await rstest.advanceTimersByTimeAsync(40);expect(screen.container.querySelector('.preview-test-swiper')).toBeTruthy();
 });
+
+test('ImagePreview custom content and indicators opt into native input and content can close without image-click dismissal', async () => {
+ const close=rstest.fn(),indicator=rstest.fn();
+ const screen=render(<ImagePreview show images={images} closeOnClick={false}
+   onShowChange={close}
+   renderIndicator={()=><text bindtap={indicator}>indicator action</text>}
+   renderContent={({close})=><text bindtap={close}>content close</text>}/>);
+ await waitFor(()=>expect(screen.getByText('content close')).toBeTruthy());
+ for(const selector of ['.ui-image-preview-content','.ui-image-preview-custom-indicator'])
+   expect(screen.container.querySelector(selector)!.getAttribute('event-through')).toBe('false');
+ fireEvent.tap(screen.getByText('indicator action'));
+ expect(indicator).toHaveBeenCalledTimes(1);
+ expect(close).not.toHaveBeenCalled();
+ fireEvent.tap(screen.getByText('content close'));
+ expect(close).toHaveBeenCalledWith(false);
+});

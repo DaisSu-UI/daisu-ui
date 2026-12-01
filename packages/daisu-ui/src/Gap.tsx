@@ -1,3 +1,4 @@
+import { GapRoot } from './primitives/structure.js';
 import type { CSSProperties } from '@lynx-js/types';
 
 export type GapProps = {
@@ -18,7 +19,24 @@ function heightValue(value: number | string) {
   return rpx ? `${Math.max(0, Number(rpx[1])) / 7.5}vw` : input || '14px';
 }
 
-export function Gap({ height = 14, bgColor, safeAreaBottom = false, bottomSafeAreaHeight = 0, className = '', style }: GapProps) {
+export function Gap({
+  height = 14,
+  bgColor,
+  safeAreaBottom = false,
+  bottomSafeAreaHeight = 0,
+  className = '',
+  style,
+}: GapProps) {
   const safe = Number.isFinite(bottomSafeAreaHeight) ? Math.max(0, bottomSafeAreaHeight) : 0;
-  return <view className={`ui-gap ${safeAreaBottom ? 'ui-gap-safe' : ''} ${className}`} style={{ height: heightValue(height), backgroundColor: bgColor, ...(safeAreaBottom ? { paddingBottom: `${safe}px` } : {}), ...style }} />;
+  return (
+    <GapRoot
+      className={`ui-gap ${safeAreaBottom ? 'ui-gap-safe' : ''} ${className}`}
+      style={{
+        height: heightValue(height),
+        backgroundColor: bgColor,
+        ...(safeAreaBottom ? { paddingBottom: `${safe}px` } : {}),
+        ...style,
+      }}
+    />
+  );
 }

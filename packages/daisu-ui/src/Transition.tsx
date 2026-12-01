@@ -1,71 +1,74 @@
-import { useEffect, useRef, useState } from '@lynx-js/react';
-import type { ReactNode } from '@lynx-js/react';
-import type { CSSProperties } from '@lynx-js/types';
+import { Presence } from './primitives/Presence.js';
+import type { PresenceProps } from './primitives/Presence.js';
 
-export type TransitionName = 'fade' | 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'slide-up' | 'slide-down' | 'slide-left' | 'slide-right' | 'zoom-in' | 'zoom-out';
-export type TransitionProps = {
-  show: boolean;
+export type TransitionName =
+  | 'fade'
+  | 'fade-up'
+  | 'fade-down'
+  | 'fade-left'
+  | 'fade-right'
+  | 'slide-up'
+  | 'slide-down'
+  | 'slide-left'
+  | 'slide-right'
+  | 'zoom-in'
+  | 'zoom-out';
+export type TransitionProps = Omit<PresenceProps, 'className'> & {
   name?: TransitionName | readonly TransitionName[];
-  duration?: number | boolean | { enter: number; leave: number };
-  lazyRender?: boolean;
-  destroy?: boolean;
   className?: string;
-  style?: CSSProperties;
-  /** Keep a modal's hit target until its leave animation has finished. */
-  interactiveDuringLeave?: boolean;
-  enterClassName?: string;
-  enterActiveClassName?: string;
-  enterToClassName?: string;
-  leaveClassName?: string;
-  leaveActiveClassName?: string;
-  leaveToClassName?: string;
-  children?: ReactNode;
-  onBeforeEnter?: () => void;
-  onEnter?: () => void;
-  onAfterEnter?: () => void;
-  onBeforeLeave?: () => void;
-  onLeave?: () => void;
-  onAfterLeave?: () => void;
-  onTap?: () => void;
 };
 
-type Phase = 'hidden' | 'enter-from' | 'enter-to' | 'entered' | 'leave-from' | 'leave-to';
-
-export function Transition({ show, name = 'fade', duration = 300, lazyRender = false, destroy = true, className = '', style, interactiveDuringLeave = false, enterClassName = '', enterActiveClassName = '', enterToClassName = '', leaveClassName = '', leaveActiveClassName = '', leaveToClassName = '', children, onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLeave, onTap }: TransitionProps) {
-  const [state, setState] = useState<{ rendered: boolean; phase: Phase }>({ rendered: !lazyRender || show, phase: 'hidden' });
-  const shown = useRef(false);
-  const callbacks = useRef({ onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLeave });
-  useEffect(() => { callbacks.current = { onBeforeEnter, onEnter, onAfterEnter, onBeforeLeave, onLeave, onAfterLeave }; });
-  const milliseconds = (enter: boolean) => {
-    const value = typeof duration === 'object' ? duration[enter ? 'enter' : 'leave'] : typeof duration === 'boolean' ? duration ? 300 : 0 : duration;
-    return Number.isFinite(value) ? Math.max(0, value) : 300;
-  };
-  useEffect(() => {
-    if (!show && !shown.current) return;
-    shown.current = show;
-    let cancelled = false;
-    let completion: ReturnType<typeof setTimeout> | undefined;
-    const events = callbacks.current;
-    (show ? events.onBeforeEnter : events.onBeforeLeave)?.();
-    setState({ rendered: true, phase: show ? 'enter-from' : 'leave-from' });
-    const frame = setTimeout(() => {
-      if (cancelled) return;
-      setState({ rendered: true, phase: show ? 'enter-to' : 'leave-to' });
-      (show ? callbacks.current.onEnter : callbacks.current.onLeave)?.();
-      completion = setTimeout(() => {
-        if (cancelled) return;
-        setState({ rendered: show || !destroy, phase: show ? 'entered' : 'hidden' });
-        (show ? callbacks.current.onAfterEnter : callbacks.current.onAfterLeave)?.();
-      }, milliseconds(show));
-    }, 32);
-    return () => { cancelled = true; clearTimeout(frame); clearTimeout(completion); };
-  }, [show]);
-  if (!state.rendered) return null;
+/** Visual presets over the full-Motion Presence lifecycle. Custom motion uses initial/enter/exit. */
+export function transitionTargets(name: TransitionName | readonly TransitionName[]) {
   const names = typeof name === 'string' ? [name] : name;
-  const entering = state.phase.startsWith('enter-');
-  const leaving = state.phase.startsWith('leave-');
-  const from = state.phase.endsWith('-from');
-  const custom = entering ? `${from ? enterClassName : enterToClassName} ${enterActiveClassName}` : leaving ? `${from ? leaveClassName : leaveToClassName} ${leaveActiveClassName}` : '';
-  const classes = names.map(item => `ui-transition-${item}-${state.phase}`).join(' ');
-  return <view className={`ui-transition ${classes} ${custom} ${className}`} style={{ ...style, display: state.phase === 'hidden' ? 'none' : 'flex', transitionDuration: `${from ? 0 : milliseconds(entering)}ms` }} user-interaction-enabled={(!leaving || interactiveDuringLeave) && state.phase !== 'hidden'} bindtap={onTap}>{children}</view>;
+  const transforms: string[] = [],
+    resting: string[] = [];
+  let fade = false;
+  for (const item of names) {
+    if (item.startsWith('fade') || item.startsWith('zoom')) fade = true;
+    const side = item.slice(item.lastIndexOf('-') + 1);
+    if (side === 'up' || side === 'down') {
+      transforms.push(`translateY(${side === 'up' ? '' : '-'}100%)`);
+      resting.push('translateY(0%)');
+    } else if (side === 'left' || side === 'right') {
+      transforms.push(`translateX(${side === 'left' ? '-100%' : '100%'})`);
+      resting.push('translateX(0%)');
+    } else if (item === 'zoom-in' || item === 'zoom-out') {
+      transforms.push(`scale(${item === 'zoom-in' ? '.8' : '1.2'})`);
+      resting.push('scale(1)');
+    }
+  }
+  const hidden = {
+    ...(fade ? { opacity: 0 } : {}),
+    ...(transforms.length ? { transform: transforms.join(' ') } : {}),
+  };
+  const shown = {
+    ...(fade ? { opacity: 1 } : {}),
+    ...(resting.length ? { transform: resting.join(' ') } : {}),
+  };
+  return { initial: hidden, enter: shown, exit: hidden };
+}
+export function Transition({
+  name = 'fade',
+  className = '',
+  style,
+  initial,
+  enter,
+  exit,
+  ...props
+}: TransitionProps) {
+  const targets = transitionTargets(name),
+    names = typeof name === 'string' ? [name] : name;
+  return (
+    <Presence
+      {...props}
+      initial={initial ?? targets.initial}
+      enter={enter ?? targets.enter}
+      exit={exit ?? targets.exit}
+      className={(phase) =>
+        `ui-transition ${names.map((item) => `ui-transition-${item}-${phase}`).join(' ')} ${className}`
+      }
+      style={{ display: 'flex', ...style }}
+    />
+  );
 }

@@ -4,6 +4,7 @@
 
 ```tsx
 import { Picker } from '@daisu-ui/ui';
+import { PickerRoot, PickerToolbar, PickerCancel, PickerTitle, PickerConfirm } from '@daisu-ui/ui/primitives';
 ```
 
 ## 组件类型
@@ -57,6 +58,8 @@ const [visible, setVisible] = useState(false);
 
 ## Attributes 属性
 
+### Picker
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | valueKey | 选项值字段名 | `string` | — |
@@ -84,24 +87,74 @@ const [visible, setVisible] = useState(false);
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaBottom | 底部安全区高度 | `number` | `0` |
 
+### PickerRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| valueKey | 选项值字段名 | `string` | — |
+| labelKey | 显示文案字段名 | `string` | — |
+| childrenKey | 子节点字段名 | `string` | — |
+| value | 当前值；传入后由调用方更新 | `readonly PickerValue[]` | — |
+| columns | 列或选项配置 | `PickerColumns` | 必填 |
+| cascade | 是否联动后续选项列 | `boolean` | — |
+| itemHeight | 数据项高度 | `number` | — |
+| visibleItemCount | 滚轮可见行数 | `number` | — |
+| immediateChange | 输入时是否立即触发变化 | `boolean` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| loading | 加载状态或自定义加载内容 | `boolean` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+| visible | 是否显示选择面板 | `boolean` | — |
+| title | 标题内容 | `ReactNode` | `''` |
+| confirmButtonText | 确认按钮文案 | `string` | — |
+| cancelButtonText | 取消按钮文案 | `string` | — |
+| beforeConfirm | 确认前校验 | `(value: PickerValue[]) => boolean \| Promise<boolean>` | — |
+| closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
+| viewClassName | 选择面板类名 | `string` | — |
+| zIndex | 浮层层级 | `number` | `100` |
+| rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
+| safeAreaBottom | 底部安全区高度 | `number` | `0` |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| PickerToolbar | ViewPartProps |
+| PickerCancel | TextPartProps |
+| PickerTitle | ViewPartProps |
+| PickerConfirm | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onChange | 值发生变化时触发 | (event: PickerChange) => void |
-| onPickStart | 对应操作发生时触发 | () => void |
-| onPickEnd | 对应操作发生时触发 | () => void |
-| onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
-| onConfirm | 确认选择时触发 | (event: PickerChange) => void |
-| onCancel | 取消操作时触发 | () => void |
-| onClose | 关闭时触发 | () => void |
-| onOpen | 打开时触发 | () => void |
+| Picker.onChange | 值发生变化时触发 | (event: PickerChange) => void |
+| Picker.onPickStart | 对应操作发生时触发 | () => void |
+| Picker.onPickEnd | 对应操作发生时触发 | () => void |
+| Picker.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| Picker.onConfirm | 确认选择时触发 | (event: PickerChange) => void |
+| Picker.onCancel | 取消操作时触发 | () => void |
+| Picker.onClose | 关闭时触发 | () => void |
+| Picker.onOpen | 打开时触发 | () => void |
+| PickerRoot.onChange | 值发生变化时触发 | (event: PickerChange) => void |
+| PickerRoot.onPickStart | 对应操作发生时触发 | () => void |
+| PickerRoot.onPickEnd | 对应操作发生时触发 | () => void |
+| PickerRoot.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| PickerRoot.onConfirm | 确认选择时触发 | (event: PickerChange) => void |
+| PickerRoot.onCancel | 取消操作时触发 | () => void |
+| PickerRoot.onClose | 关闭时触发 | () => void |
+| PickerRoot.onOpen | 打开时触发 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| title | 标题内容 | ReactNode |
+| Picker.title | 标题内容 | ReactNode |
+| PickerRoot.title | 标题内容 | ReactNode |
+| PickerRoot.render | 自定义区域内容 | (state: PickerRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -130,6 +183,10 @@ export type PickerChange = {
   selectedIndexes: number[];
   columnIndex: number;
 };
+
+export type PickerRootState = NonNullable<
+  ReturnType<typeof usePickerController>
+>;
 ```
 
 ## 主题定制
@@ -152,6 +209,15 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-canvas` | 共享主题 |
 | `--cso-ui-disabled-text` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-font-18` | 共享主题 |
+| `--cso-ui-font-family` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-22` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
+| `--cso-ui-length-26` | 共享主题 |
+| `--cso-ui-length-44` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-picker-fade-bottom` | 当前组件 |
 | `--cso-ui-picker-fade-top` | 当前组件 |
@@ -162,4 +228,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[Picker 组件源码](./sources/picker/Picker.tsx.txt) · [示例源码](./sources/picker/demo.tsx.txt) · [文档源码](./sources/picker/docs.md.txt)
+[Picker 组件源码](./sources/picker/Picker.tsx.txt) · [PickerRoot 组件源码](./sources/picker/Picker.tsx.txt) · [PickerToolbar 组件源码](./sources/picker/Picker.tsx.txt) · [PickerCancel 组件源码](./sources/picker/Picker.tsx.txt) · [PickerTitle 组件源码](./sources/picker/Picker.tsx.txt) · [PickerConfirm 组件源码](./sources/picker/Picker.tsx.txt) · [示例源码](./sources/picker/demo.tsx.txt) · [文档源码](./sources/picker/docs.md.txt)

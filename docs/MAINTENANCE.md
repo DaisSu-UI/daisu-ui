@@ -6,6 +6,7 @@
 
 | 内容 | 唯一维护位置 |
 | --- | --- |
+| 主题变量 | `packages/daisu-ui/src/configTheme.ts`；构建生成 `styles.css` 的默认主题区块 |
 | 组件、样式、公开类型与测试 | `packages/daisu-ui/src/` |
 | Demo 与示例 | `apps/demo/src/`、`apps/demo/web/`；生成媒体见下表 |
 | 演示媒体生成规则 | `scripts/generate-demo-assets.mjs` |

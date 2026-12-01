@@ -177,8 +177,8 @@ export default {
     ),
   ),
   "config-provider": g(
-    "全局配置用于统一组件的主题、语言、颜色变量和默认属性，也可以在局部嵌套覆盖。",
-    "ConfigProvider useLocale",
+    "全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。",
+    "ConfigProvider useLocale useUiEnvironment",
     e(
       "主题模式",
       "明暗切换",
@@ -194,6 +194,12 @@ export default {
       "语言配置",
       'return <ConfigProvider locale="en-US"><Search /><Loadmore state="finished" /></ConfigProvider>;',
       "locale 支持 zh-CN、en-US、zh-TW 或语言包对象，默认简体中文。useLocale() 返回当前语言与类型安全的 t(key, params)；Provider 动态切换会更新默认文案，显式传入的业务内容优先。",
+    ),
+    e(
+      "设备适配",
+      "系统字号与窗口变化",
+      'return <ConfigProvider environment={{ viewportWidth: 800, viewportHeight: 600, fontScale: 1.5 }}><Button label="跟随系统字号" /><ConfigProvider fontScale={1}><Button label="局部固定字号" /></ConfigProvider></ConfigProvider>;',
+      "省略 environment 时从宿主 initData、GlobalProps 与 daisu.environment.changed 事件读取。fontScale 未设置时自动继承，设为 1 固定设计字号。字体、行高和主要文本控件高度同步调整；Portal 保留来源配置。宿主仍需更新原生 viewport；Flutter 模板自动同步真实容器尺寸和 TextScaler 非线性字号。详见 Flutter 完整接入。",
     ),
   ),
   "root-portal": g(

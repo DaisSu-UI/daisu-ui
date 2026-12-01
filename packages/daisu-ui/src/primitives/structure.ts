@@ -1,0 +1,18 @@
+import { createTextPart, createViewPart } from './parts.js';
+export const CardRoot = createViewPart('CardRoot');
+export const CardHeader = createViewPart('CardHeader');
+export const CardTitle = createTextPart('CardTitle');
+export const CardDescription = createTextPart('CardDescription');
+export const CardContent = createViewPart('CardContent');
+export const CardFooter = createViewPart('CardFooter');
+export const CardSeparator = createViewPart('CardSeparator');
+export const SectionTitleRoot = createViewPart('SectionTitleRoot');
+export const SectionTitleEyebrow = createTextPart('SectionTitleEyebrow');
+export const SectionTitleHeading = createTextPart('SectionTitleHeading');
+export const SectionTitleDescription = createTextPart('SectionTitleDescription');
+export const DividerRoot = createViewPart('DividerRoot');
+export const DividerLine = createViewPart('DividerLine');
+export const DividerContent = createViewPart('DividerContent');
+export const DividerLabel = createTextPart('DividerLabel');
+export const TextRoot = createTextPart('TextRoot');
+export const GapRoot = createViewPart('GapRoot');

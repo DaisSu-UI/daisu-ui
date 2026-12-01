@@ -2,7 +2,7 @@ import { useDemoLocale } from '../demoLocale.js';
 import { useEffect, useRef, useState } from '@lynx-js/react';
 import { List } from '@lynx-js/lynx-ui';
 import type { ListRef } from '@lynx-js/lynx-ui';
-import { Button, Cell, Icon, Loading, RootPortal, Sidebar } from '@daisu-ui/ui';
+import { Button, Cell, Icon, Loading, RootPortal, Sidebar, Transition } from '@daisu-ui/ui';
 import type { SidebarItem } from '@daisu-ui/ui';
 import { DemoGroup, ExampleBlock } from './shared.js';
 import { sidebarCategories, sidebarHeaderIndexes, sidebarRowCounts, sidebarSectionAtOffset } from './sidebarModel.js';
@@ -56,7 +56,6 @@ function SidebarPageList({ section, mode, theme }: { section: number; mode: stri
 export function SidebarLinkedExample({ page, theme }: { page: SidebarExamplePage; theme: 'light' | 'dark' }) {
   const { copy: demoCopy } = useDemoLocale();
   const [active, setActive] = useState(1);
-  const [visited, setVisited] = useState<readonly number[]>([1]);
   const list = useRef<ListRef>(null);
   const initialized = useRef(false);
   const pages = page === 'sidebar-page';
@@ -69,11 +68,10 @@ export function SidebarLinkedExample({ page, theme }: { page: SidebarExamplePage
       'background only';
       const section = Number(value);
       setActive(section);
-      if (pages) setVisited(current => [...new Set([...current, ...sidebarCategories.map((_, index) => index).filter(index => index >= Math.min(active, section) && index <= Math.max(active, section))])]);
-      else list.current?.scrollTo(false, 'top', sidebarHeaderIndexes[section], 0);
+      if (!pages) list.current?.scrollTo(false, 'top', sidebarHeaderIndexes[section], 0);
     }} />
     <view className="demo-sidebar-content">
-      {pages ? <view className="demo-sidebar-page-stack" style={{ transform: `translateY(-${active * 100}%)` }}>{sidebarCategories.map((_, section) => <view key={section} className="demo-sidebar-panel">{visited.includes(section) ? <SidebarPageList key={active === section ? 'active' : 'inactive'} section={section} mode={page} theme={theme} /> : null}</view>)}</view> : <List style={{ zIndex: 0 }} ref={list} listId={`sidebar-${page}`} listType="single" spanCount={1} scrollOrientation="vertical" className="demo-sidebar-list" initialScrollIndex={sidebarHeaderIndexes[1]} scrollEventThrottle={16} onLayoutComplete={() => {
+      {pages ? <Transition key={active} show name="fade" duration={300} style={{width:"100%",height:"100%"}}><SidebarPageList section={active} mode={page} theme={theme} /></Transition> : <List style={{ zIndex: 0 }} ref={list} listId={`sidebar-${page}`} listType="single" spanCount={1} scrollOrientation="vertical" className="demo-sidebar-list" initialScrollIndex={sidebarHeaderIndexes[1]} scrollEventThrottle={16} onLayoutComplete={() => {
         'background only';
         if (initialized.current) return;
         initialized.current = true;

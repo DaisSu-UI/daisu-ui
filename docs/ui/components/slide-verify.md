@@ -4,6 +4,7 @@
 
 ```tsx
 import { SlideVerify } from '@daisu-ui/ui';
+import { SlideVerifyRoot, SlideVerifyFrame, SlideVerifyCopy, SlideVerifyTrack, SlideVerifySuccessCopy, SlideVerifyButton } from '@daisu-ui/ui/primitives';
 ```
 
 ## 基础用法
@@ -34,6 +35,8 @@ import { SlideVerify } from '@daisu-ui/ui';
 
 ## Attributes 属性
 
+### SlideVerify
+
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | width | 宽度 | `number \| string` | `'100%'` |
@@ -51,21 +54,59 @@ import { SlideVerify } from '@daisu-ui/ui';
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### SlideVerifyRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| width | 宽度 | `number \| string` | `'100%'` |
+| height | 高度 | `number \| string` | `40` |
+| tolerance | 滑动确认的允许误差 | `number` | `10` |
+| text | 显示文字 | `ReactNode` | — |
+| successText | successText 配置 | `ReactNode` | — |
+| disabled | 是否禁用 | `boolean` | — |
+| backgroundColor | 背景颜色 | `string` | — |
+| activeBackgroundColor | 激活状态背景色 | `string` | — |
+| icon | 图标内容 | `string` | `'double-right'` |
+| successIcon | 成功状态图标 | `string` | `'check-circle-fill'` |
+| iconSize | 图标尺寸 | `number` | `20` |
+| successIconSize | 成功状态图标尺寸 | `number` | `20` |
+| className | 根节点自定义类名 | `string` | `''` |
+| style | 根节点样式 | `CSSProperties` | — |
+
+## Parts 结构
+
+从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
+
+| 名称 | 参数契约 |
+| --- | --- |
+| SlideVerifyFrame | ViewPartProps |
+| SlideVerifyCopy | ViewPartProps |
+| SlideVerifyTrack | ViewPartProps |
+| SlideVerifySuccessCopy | ViewPartProps |
+| SlideVerifyButton | ViewPartProps |
+
 ## Events 事件
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
-| onSuccess | 对应操作发生时触发 | () => void |
-| onFail | 对应操作发生时触发 | () => void |
+| SlideVerify.onSuccess | 对应操作发生时触发 | () => void |
+| SlideVerify.onFail | 对应操作发生时触发 | () => void |
+| SlideVerifyRoot.onSuccess | 对应操作发生时触发 | () => void |
+| SlideVerifyRoot.onFail | 对应操作发生时触发 | () => void |
 
 ## 内容插槽
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| text | 显示文字 | ReactNode |
-| successText | 自定义区域内容 | ReactNode |
-| renderIcon | 自定义图标 | ReactNode |
-| renderSuccessIcon | 自定义区域内容 | ReactNode |
+| SlideVerify.text | 显示文字 | ReactNode |
+| SlideVerify.successText | 自定义区域内容 | ReactNode |
+| SlideVerify.renderIcon | 自定义图标 | ReactNode |
+| SlideVerify.renderSuccessIcon | 自定义区域内容 | ReactNode |
+| SlideVerifyRoot.text | 显示文字 | ReactNode |
+| SlideVerifyRoot.successText | 自定义区域内容 | ReactNode |
+| SlideVerifyRoot.renderIcon | 自定义图标 | ReactNode |
+| SlideVerifyRoot.renderSuccessIcon | 自定义区域内容 | ReactNode |
+| SlideVerifyRoot.render | 自定义区域内容 | (state: SlideVerifyRootState) => ReactNode |
 
 ## Methods 方法
 
@@ -75,6 +116,14 @@ import { SlideVerify } from '@daisu-ui/ui';
 | --- | --- | --- |
 | init | 调用实例方法 | () => Promise<void> |
 | reset | 重置状态 | () => void |
+
+## 数据类型
+
+```tsx
+export type SlideVerifyRootState = NonNullable<
+  ReturnType<typeof useSlideVerifyController>
+>;
+```
 
 ## 主题定制
 
@@ -95,6 +144,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-canvas` | 共享主题 |
+| `--cso-ui-font-12` | 共享主题 |
+| `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
@@ -102,4 +153,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[SlideVerify 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [示例源码](./sources/slide-verify/demo.tsx.txt) · [文档源码](./sources/slide-verify/docs.md.txt)
+[SlideVerify 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [SlideVerifyRoot 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [SlideVerifyFrame 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [SlideVerifyCopy 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [SlideVerifyTrack 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [SlideVerifySuccessCopy 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [SlideVerifyButton 组件源码](./sources/slide-verify/SlideVerify.tsx.txt) · [示例源码](./sources/slide-verify/demo.tsx.txt) · [文档源码](./sources/slide-verify/docs.md.txt)

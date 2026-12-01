@@ -1,26 +1,53 @@
-import { createContext, createPortal, useCallback, useContext, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
-import { ConfigContext } from './configContext.js';
-import type { NodesRef } from '@lynx-js/types';
-import { PopupStackProvider } from './popupLayer.js';
-
-const PortalTarget = createContext<NodesRef | null | undefined>(undefined);
-
+import {
+  RootPortalHostRoot,
+  RootPortalRoot,
+  PortalTargetPart,
+  PortalScope,
+} from './primitives/RootPortal.js';
+export { useHasRootPortal } from './primitives/RootPortal.js';
 export type RootPortalHostProps = { children?: ReactNode };
 export type RootPortalProps = { children?: ReactNode };
-
-/** Place once inside the page root, above transformed/clipped layout containers. */
-export function RootPortalHost({ children }: RootPortalHostProps) {
-  const [target, setTarget] = useState<NodesRef | null>(null);
-  const attach = useCallback((node: NodesRef | null) => { 'background only'; setTarget(node); }, []);
-  return <PopupStackProvider><PortalTarget.Provider value={target}>{children}<view className="ui-root-portal-target" flatten={false} ref={attach} /></PortalTarget.Provider></PopupStackProvider>;
+/** Place once inside the page root, above transformed/clipped containers. */
+export function RootPortalHost(props: RootPortalHostProps) {
+  return (
+    <RootPortalHostRoot
+      {...props}
+      render={({ children, attach }) => (
+        <>
+          {children}
+          <PortalTargetPart
+            className="ui-root-portal-target"
+            style={{
+              position: 'absolute',
+              top: '0px',
+              left: '0px',
+              width: '0px',
+              height: '0px',
+              overflow: 'visible',
+            }}
+            flatten={false}
+            ref={attach}
+          />
+        </>
+      )}
+    />
+  );
 }
-
-export function useHasRootPortal() { return useContext(PortalTarget) !== undefined; }
-
-/** Uses ReactLynx's native portal; no DOM or fixed-position fallback. */
-export function RootPortal({ children }: RootPortalProps) {
-  const target = useContext(PortalTarget), config = useContext(ConfigContext);
-  if (target === undefined) throw new Error('RootPortal requires a RootPortalHost at the page root.');
-  return target ? createPortal(config ? <ConfigContext.Provider value={config}><view className={`ui-config-portal theme-${config.theme}`} style={config.tokens}>{children}</view></ConfigContext.Provider> : children, target) : null;
+/** Native portal preserving the source theme and scoped configuration. */
+export function RootPortal(props: RootPortalProps) {
+  return (
+    <RootPortalRoot
+      {...props}
+      render={({ config, children }) =>
+        config ? (
+          <PortalScope className={`ui-config-portal theme-${config.theme}`} style={config.tokens}>
+            {children}
+          </PortalScope>
+        ) : (
+          children
+        )
+      }
+    />
+  );
 }

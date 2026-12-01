@@ -56,6 +56,8 @@ test('Tag dynamic confirms once, clears the next edit and cancels on blur withou
     fireEvent.tap(screen.container.querySelector('.ui-tag')!);
     const input = screen.container.querySelector('input')!;
     expect(input).toBeTruthy();
+    // Android LengthFilter rejects every edit for a negative limit.
+    expect(input.getAttribute('maxlength')).toBe('2147483647');
     confirm('新增');
     expect(values).toEqual(['新增']);
     expect(screen.container.querySelector('input')).toBeNull();

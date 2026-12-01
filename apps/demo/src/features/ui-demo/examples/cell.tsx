@@ -2,6 +2,7 @@ import { useDemoLocale } from '../demoLocale.js';
 import { useEffect, useState } from '@lynx-js/react';
 import { Switch, SwitchThumb, SwitchTrack } from '@lynx-js/lynx-ui';
 import { Button, Cell, CellGroup, Slider } from '@daisu-ui/ui';
+import { usePressState } from '@daisu-ui/ui/utils';
 import { DemoGroup, ExampleBlock } from './shared.js';
 
 const poem = '黄鹤断矶头，故人今在否？旧江山浑是新愁。欲买桂花同载酒，终不似，少年游。';
@@ -14,10 +15,14 @@ function SettingsIcon() {
   return <view className="demo-cell-settings"><svg className="ui-demo-icon-light" content={demoText(markup('#4e5369'))} /><svg className="ui-demo-icon-dark" content={demoText(markup('#e5e6eb'))} /></view>;
 }
 
+function DemoRatingStar({ label, score, selected, onSelect }: { label: string; score: number; selected: boolean; onSelect: (score: number) => void }) {
+  const press = usePressState(true);
+  return <view className={`demo-cell-star ${selected ? 'demo-cell-star-selected' : ''} ${press.pressed ? 'demo-cell-star-pressed' : ''}`} accessibility-element accessibility-traits="button" accessibility-label={`${label}：${score} 星`} {...press.events} bindtap={() => { 'background only'; onSelect(score); }}><svg content={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${starPath}" fill="${selected ? '#1c64fd' : '#c9cbd4'}" stroke="${selected ? '#1c64fd' : '#c9cbd4'}" stroke-linejoin="round"/></svg>`} /></view>;
+}
 function DemoRating({ label }: { label: string }) {
   const { text: demoText } = useDemoLocale();
   const [value, setValue] = useState(0);
-  return <view className="demo-cell-rating">{[1, 2, 3, 4, 5].map(score => <view key={score} className={`demo-cell-star ${score <= value ? 'demo-cell-star-selected' : ''}`} accessibility-element accessibility-traits="button" accessibility-label={demoText(`${label}：${score} 星`)} bindtap={() => { 'background only'; setValue(score); }}><svg content={demoText(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${starPath}" fill="${score <= value ? '#1c64fd' : '#c9cbd4'}" stroke="${score <= value ? '#1c64fd' : '#c9cbd4'}" stroke-linejoin="round"/></svg>`)} /></view>)}</view>;
+  return <view className="demo-cell-rating">{[1, 2, 3, 4, 5].map(score => <DemoRatingStar key={score} label={demoText(label)} score={score} selected={score <= value} onSelect={setValue} />)}</view>;
 }
 
 function DemoSwitch() {

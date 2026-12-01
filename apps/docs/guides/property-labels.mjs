@@ -1,4 +1,7 @@
 export default {
+  effect: "材质效果，glass 启用 Liquid Glass",
+  backButtonEffect: "内置返回按钮材质，默认 glass；default 关闭效果",
+  closeButtonEffect: "关闭按钮材质，默认 glass；default 关闭效果",
   arrowClassName: "气泡箭头类名",
   buttonVariant: "翻页按钮外观",
   contentClassName: "内容区域类名",
@@ -277,6 +280,8 @@ export default {
   tag: "标签默认属性",
   textKey: "文字字段名",
   themeVars: "主题变量覆盖值",
+  environment: "宿主窗口与系统字体环境",
+  fontScale: "局部字体缩放覆盖值，1 固定设计字号",
   time: "剩余时长，单位 ms",
   timeFilter: "时间选项过滤函数",
   timeItemHeight: "时间滚轮行高",
