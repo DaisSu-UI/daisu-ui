@@ -1,0 +1,104 @@
+{
+  "scope": "four-reviewed-native-states-not-entire-library",
+  "device": {
+    "serial": "46H0219123025760",
+    "model": "PCT-AL10",
+    "android": "10",
+    "width": 1080,
+    "height": 2310,
+    "dpi": 480,
+    "fontScale": 1,
+    "engine": "Lynx 4.0",
+    "host": "com.lynx.explorer"
+  },
+  "baselines": [
+    {
+      "id": "sidebar-page-category4-light",
+      "file": "sidebar-page-category4-light.png",
+      "locale": "zh-CN",
+      "theme": "light",
+      "route": "/ui-demo/sidebar-page",
+      "state": "select categories 4,6,2,1,4; category 7 is disabled",
+      "bundleVariant": "AC",
+      "bundleSha256": "c6e2f4940de56b0424b250c10aa92cd419c7b8de862b36b476852c01f3cb9463",
+      "imageSha256": "673cedc2fa819b82cf689f24eace85584efa0d08573e8b30521ab62da16cc307",
+      "review": "Content/header visible; no notification or transition; repeated selection matches exactly",
+      "repeatComparison": {
+        "candidate": "artifacts/native-acceptance/android-pct-al10/round2-2026-11-30/sidebar-page-AC-category4-disabled7.png",
+        "command": "compare -metric AE BASELINE CANDIDATE DIFF.png",
+        "absoluteErrorPixels": 0,
+        "result": "passed"
+      },
+      "limitations": [
+        "Only this device and state",
+        "No motion-frame or iOS/Flutter acceptance inferred"
+      ]
+    },
+    {
+      "id": "tour-step1-light",
+      "file": "tour-step1-light.png",
+      "locale": "zh-CN",
+      "theme": "light",
+      "route": "/ui-demo/tour",
+      "state": "Open page; tap 开始引导; wait for stable step 1",
+      "bundleVariant": "AK",
+      "bundleSha256": "ce5d0e408d02aa755e958104802640beee3384384ef55b544a119911d6b33519",
+      "imageSha256": "5d08d8261b52e6404ed2264ff329add8038f8598c42c308858abbc3a768fa162",
+      "review": "Full screenshot reviewed: content visible, no notification, no transition; repeated capture matches exactly",
+      "repeatComparison": {
+        "candidate": "artifacts/native-acceptance/android-pct-al10/round2-2026-11-30/tour-AK-light-repeat.png",
+        "command": "compare -metric AE BASELINE CANDIDATE DIFF.png",
+        "absoluteErrorPixels": 0,
+        "result": "passed"
+      },
+      "limitations": [
+        "Only this device and state",
+        "No motion-frame or iOS/Flutter acceptance inferred"
+      ]
+    },
+    {
+      "id": "tour-step1-dark",
+      "file": "tour-step1-dark.png",
+      "locale": "zh-CN",
+      "theme": "dark",
+      "route": "/ui-demo/tour",
+      "state": "Open page; tap 开始引导; wait for stable step 1",
+      "bundleVariant": "AK",
+      "bundleSha256": "ce5d0e408d02aa755e958104802640beee3384384ef55b544a119911d6b33519",
+      "imageSha256": "b966766aa28597683cc87eb191171a443e92651cc0c8ea0676a2392fe7339940",
+      "review": "Full screenshot reviewed: content visible, no notification, no transition; repeated capture matches exactly",
+      "repeatComparison": {
+        "candidate": "artifacts/native-acceptance/android-pct-al10/round2-2026-11-30/tour-AK-dark-repeat.png",
+        "command": "compare -metric AE BASELINE CANDIDATE DIFF.png",
+        "absoluteErrorPixels": 0,
+        "result": "passed"
+      },
+      "limitations": [
+        "Only this device and state",
+        "No motion-frame or iOS/Flutter acceptance inferred"
+      ]
+    },
+    {
+      "id": "floating-panel-custom-dark",
+      "file": "floating-panel-custom-dark.png",
+      "locale": "zh-CN",
+      "theme": "dark",
+      "route": "/ui-demo/floating-panel",
+      "state": "Select 自定义锚点; initial height 290px",
+      "bundleVariant": "AK",
+      "bundleSha256": "ce5d0e408d02aa755e958104802640beee3384384ef55b544a119911d6b33519",
+      "imageSha256": "9ff943c317e444c1f603a3317b38c6285b4b9d0d045446f719a6705f62ecd541",
+      "review": "Full screenshot reviewed: content visible, no notification, no transition; repeated capture matches exactly",
+      "repeatComparison": {
+        "candidate": "artifacts/native-acceptance/android-pct-al10/round2-2026-11-30/floating-AK-dark-label-repeat.png",
+        "command": "compare -metric AE BASELINE CANDIDATE DIFF.png",
+        "absoluteErrorPixels": 0,
+        "result": "passed"
+      },
+      "limitations": [
+        "Only this device and state",
+        "No motion-frame or iOS/Flutter acceptance inferred"
+      ]
+    }
+  ]
+}

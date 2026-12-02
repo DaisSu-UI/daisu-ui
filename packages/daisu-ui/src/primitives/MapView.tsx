@@ -11,11 +11,12 @@ declare module '@lynx-js/types' { interface IntrinsicElements { 'daisu-map': Nat
 declare global { namespace JSX { interface IntrinsicElements { 'daisu-map': NativeMapProps } } }
 export function MapViewRoot({ render, ...props }: MapViewProps & { render: (state: { mode: ElementBackend; config: string; handleEvent: (event: { detail: MapSignal }) => void }) => import('@lynx-js/react').ReactNode }) {
   const mode = useElementBackend('daisu-map', props.mode);
-  const config = useMemo(() => JSON.stringify(normalizeMapConfig(props)), [props.center?.latitude, props.center?.longitude, props.zoom, props.markers, props.selectable, props.gestures, props.dark, props.pitch, props.bearing, props.query]);
+  const config = useMemo(() => JSON.stringify(normalizeMapConfig(props)), [props.center?.latitude, props.center?.longitude, props.userLocation?.latitude, props.userLocation?.longitude, props.zoom, props.markers, props.selectable, props.gestures, props.dark, props.pitch, props.bearing, props.maxSearchRadius, props.query, props.reverseQuery]);
   const handleEvent = ({ detail }: { detail: MapSignal }) => {
     'background only';
     if (!detail || typeof detail !== 'object') return;
     if (detail.type === 'error') { props.onError?.(detail); return; }
+    if (detail.type === 'address') { props.onAddress?.(detail); return; }
     if (detail.type === 'places') { props.onPlaces?.(detail); return; }
     if (!validCoordinate(detail) || !Number.isFinite(detail.zoom)) return;
     if (detail.type === 'ready') props.onReady?.(detail);

@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.2.0；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.0；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -105,7 +105,7 @@
 - [BarCode 条形码](./bar-code.md): BarCode、BarCodeRoot、BarCodeFrame、BarCodeSvg、BarCodeLabel、BarCodeMeasure
 - [Table 表格](./table.md): Table、TableRoot、TableValue、TableBorders、TableHeaderCell、TableLastRow、TableContent、TableHeader、TableFixed、TableFrame、TableMeasures、TableMeasure、TableHorizontal、TableVertical、TableBody
 - [ImagePreview 图片预览](./image-preview.md): ImagePreview、ImagePreviewRoot、ImagePreviewItem、ImagePreviewCustomIndicator、ImagePreviewIndex、ImagePreviewCustomClose、ImagePreviewContent
-- [MapView 原生地图](./map.md): MapView、MapViewRoot、MapViewSurface、MapViewFrame、MapViewFallback
+- [MapView 原生地图](./map.md): MapView、MapPicker、MapViewRoot、MapViewSurface、MapViewFrame、MapViewFallback、MapPickerRoot
 - [Video 原生视频](./video.md): Video、VideoRoot、VideoSurface、VideoFrame、VideoFallback
 - [VideoPreview 视频预览](./video-preview.md): VideoPreview、VideoPreviewRoot、VideoPreviewStage
 - [Swiper 轮播图](./swiper.md): Swiper、SwiperNav、SwiperIndicator、SwiperNavRoot、SwiperFraction、SwiperDot、SwiperControl、SwiperRoot、SwiperCardViewportPart、SwiperCardContent、SwiperClip、SwiperNative、SwiperTitle、SwiperItemPart、SwiperFrame、SwiperMeasure

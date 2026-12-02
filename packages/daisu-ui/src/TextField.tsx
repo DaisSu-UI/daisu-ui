@@ -210,7 +210,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                   accessibility-traits="button"
                   accessibility-label={localeText('input.clear')}
                 >
-                  <Icon name="close-circle" size={18} />
+                  <Icon name="close-circle-fill" size={18} color="var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted))" />
                 </TextFieldClear>
               ) : null}
               {!multiline && showPassword && !disabled ? (

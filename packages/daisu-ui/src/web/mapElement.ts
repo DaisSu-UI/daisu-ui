@@ -1,5 +1,7 @@
 import { normalizeMapConfig, validCoordinate } from '../nativeElementModel.js';
-import type { MapConfig, MapCoordinate, MapPlace, MapQuery, MapSignal } from '../nativeElementModel.js';
+import type { MapConfig, MapCoordinate, MapPlace, MapQuery, MapSignal, MapAddressComponents, MapReverseQuery } from '../nativeElementModel.js';
+import { matchMapLocation } from '../mapLocationMatch.js';
+import type { MapLocationCandidate, MapLocationGeocoding } from '../mapLocationMatch.js';
 
 /** 仅在浏览器宿主入口配置，不传入 ReactLynx Bundle。 */
 export type BrowserMapOptions = { key?: string; securityJsCode?: string; serviceHost?: string };
@@ -22,9 +24,26 @@ interface WebMarker {
   getPosition(): LngLat;
   setMap(map: WebMap | null): void;
 }
-type POI = { id: string; name: string; address?: string; pname?: string; cityname?: string; adname?: string; distance?: number; location?: LngLat };
-type SearchResult = { info?: string; poiList?: { pois?: POI[] } };
+type POI = { id: string; name: string; address?: string; pname?: string; cityname?: string; adname?: string; adcode?: string; distance?: number; location?: LngLat };
+type SearchResult = { info?: string; poiList?: { pois?: POI[]; count?: number } };
+type ReversePoint = LngLat | MapCoordinate | {lat:number;lng:number} | string;
+type ReversePOI = {id?:string;name:string;distance?:number|string;typecode?:string;type?:string;parent?:string;location?:ReversePoint;children?:ReversePOI[]};
+type ReverseAddress = { formattedAddress?: string; aois?: (ReversePOI & {area?:number|string})[]; pois?:ReversePOI[]; addressComponent?: Omit<MapAddressComponents, 'streetNumber'> & {building?:string|{name?:string};street?:string;streetNumber?:string|{street?:string;number?:string}} };
+type BrowserLocationDetail = {addressComponents?:MapAddressComponents;name?:string;address?:string;poiId?:string;geocoding?:MapLocationGeocoding};
+const reverseNumber = (value?: number|string) => value !== undefined && String(value).trim() !== '' && Number.isFinite(Number(value)) ? Number(value) : undefined;
+function reversePoint(value?: ReversePoint): Partial<MapCoordinate> {
+  if(typeof value==='string') {const [lng,lat]=value.split(',');return {latitude:reverseNumber(lat),longitude:reverseNumber(lng)};}
+  if(!value) return {};
+  if('getLat' in value) return {latitude:value.getLat(),longitude:value.getLng()};
+  return 'latitude' in value ? value : {latitude:value.lat,longitude:value.lng};
+}
+function reverseCandidate(value: ReversePOI, parentId?:string): MapLocationCandidate {
+  return {id:value.id,name:value.name,...reversePoint(value.location),distance:reverseNumber(value.distance),typeCode:value.typecode || value.type,parentId:parentId || value.parent};
+}
 interface MapSDK {
+  Geocoder?: new (options: Record<string, unknown>) => {
+    getAddress(point: number[], callback: (status: string, result: { regeocode?: ReverseAddress } | string) => void): void;
+  };
   Map: new (container: HTMLElement, options: Record<string, unknown>) => WebMap;
   Marker: new (options: Record<string, unknown>) => WebMarker;
   PlaceSearch: new (options: Record<string, unknown>) => {
@@ -32,6 +51,42 @@ interface MapSDK {
   };
 }
 let options: BrowserMapOptions = {};
+const activeSDKs = new Map<object, MapSDK>();
+/** 使用已就绪地图的 SDK 和安全配置解析 GCJ-02 地址；失败保留坐标，由宿主决定提示。 */
+export function resolveBrowserMapAddress(point: MapCoordinate): Promise<string | undefined> {
+  return resolveBrowserMapLocation(point).then(result => result?.address);
+}
+/** 使用逆地理地点名称与对应 POI 标识，不使用定位 SDK 的附近描述。 */
+export function resolveBrowserMapLocation(point: MapCoordinate & {accuracy?:number}): Promise<BrowserLocationDetail | undefined> {
+  return resolveWithSDK(point, [...activeSDKs.values()].at(-1));
+}
+function resolveWithSDK(point: MapCoordinate & {accuracy?:number}, sdk?:MapSDK, match = true): Promise<BrowserLocationDetail | undefined> {
+  if (!validCoordinate(point) || !sdk?.Geocoder) return Promise.resolve(undefined);
+  return new Promise(resolve => {
+    let settled = false;
+    const finish = (value?: BrowserLocationDetail) => {
+      if (settled) return;
+      settled = true; clearTimeout(timeout); resolve(value);
+    };
+    const timeout = setTimeout(() => finish(), 8000);
+    try {
+      new sdk.Geocoder!({extensions:'all'}).getAddress([point.longitude,point.latitude], (status,result) => {
+        const value=status==='complete' && typeof result!=='string' ? result.regeocode : undefined;
+        if(!value){finish();return;}
+        const component=value.addressComponent,street=component?.streetNumber,building=component?.building;
+        const buildingName=(typeof building==='string'?building:building?.name)?.trim();
+        const streetName=typeof street==='string'?[component?.street,street]:[street?.street,street?.number];
+        const geocoding:MapLocationGeocoding={buildingName,
+          pois:(value.pois??[]).flatMap(poi=>[reverseCandidate(poi),...(poi.children??[]).map(child=>reverseCandidate(child,poi.id))]),
+          areas:(value.aois??[]).map(area=>({...reverseCandidate(area),area:reverseNumber(area.area)}))};
+        const name=buildingName || streetName.filter(Boolean).join('').trim() || undefined;
+        finish({...(match ? matchMapLocation({...point,name,geocoding}) : {name}),address:value.formattedAddress?.trim() || undefined,geocoding,
+          addressComponents:{province:component?.province,city:component?.city,district:component?.district,adcode:component?.adcode,township:component?.township,
+            street:typeof street==='object'?street?.street:component?.street,streetNumber:typeof street==='object'?street?.number:street}});
+      });
+    } catch { finish(); }
+  });
+}
 function loadSDK(doc: Document, frameWindow: Window): Promise<MapSDK> {
   if (!options.key?.trim()) return Promise.reject(Error('尚未配置高德 Web Key，请在 H5 的 .env.local 中配置 PUBLIC_AMAP_JS_KEY'));
   if (!options.securityJsCode?.trim() && !options.serviceHost?.trim()) return Promise.reject(Error('尚未配置高德 JSAPI 安全密钥或安全代理'));
@@ -40,7 +95,7 @@ function loadSDK(doc: Document, frameWindow: Window): Promise<MapSDK> {
   return new Promise<MapSDK>((resolve, reject) => {
     host._AMapSecurityConfig = options.serviceHost ? { serviceHost: options.serviceHost } : { securityJsCode: options.securityJsCode };
     const script = doc.createElement('script');
-    const params = new URLSearchParams({ v: '2.0', key: options.key!, plugin: 'AMap.PlaceSearch' });
+    const params = new URLSearchParams({ v: '2.0', key: options.key!, plugin: 'AMap.PlaceSearch,AMap.Geocoder' });
     script.src = `https://webapi.amap.com/maps?${params}`;
     script.async = true;
     const fail = (message: string) => { clearTimeout(timeout); script.remove(); reject(Error(message)); };
@@ -54,7 +109,10 @@ function loadSDK(doc: Document, frameWindow: Window): Promise<MapSDK> {
     doc.head.append(script);
   });
 }
-const pin = '<svg viewBox="0 0 32 44" width="32" height="44"><path fill="#ff6a00" stroke="#fff" stroke-width="2" d="M16 42L3 21C-8-7 40-7 29 21Z"/><circle cx="16" cy="14" r="5" fill="#fff"/></svg>';
+const pin = '<svg viewBox="0 0 32 52" width="32" height="52"><path d="M16 28V50" stroke="#ff6a00" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="14" fill="#ff6a00"/><circle cx="16" cy="16" r="7" fill="#fff"/></svg>';
+const markerPin = '<svg viewBox="0 0 32 44" width="32" height="44"><path fill="#ff6a00" stroke="#fff" stroke-width="2" d="M16 42L3 21C-8-7 40-7 29 21Z"/><circle cx="16" cy="14" r="5" fill="#fff"/></svg>';
+// 箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。
+const locationDot = '<svg viewBox="0 0 32 40" width="32" height="40" aria-label="我的位置"><circle cx="16" cy="20" r="14" fill="#1677ff" fill-opacity=".16"/><path d="M16 1L22 10L16 7L10 10Z" fill="#1677ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="20" r="8" fill="#1677ff" stroke="#fff" stroke-width="3"/></svg>';
 const point = (value: LngLat): MapCoordinate => ({ latitude: value.getLat(), longitude: value.getLng() });
 
 export function registerMapElement(config: BrowserMapOptions = {}) {
@@ -68,11 +126,14 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
     private failed = false;
     private sdk?: MapSDK;
     private markers: WebMarker[] = [];
+    private userMarker?: WebMarker;
+    private encodedUserLocation = '';
     private camera = '';
     private angle = '';
     private appearance?: boolean;
     private encodedMarkers = '';
     private queryId?: number;
+    private reverseId?: number;
     private queryTimer?: ReturnType<typeof setTimeout>;
     private observer?: ResizeObserver;
     private frameGeneration = 0;
@@ -83,7 +144,7 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
     constructor() {
       super();
       this.attachShadow({ mode: 'open' });
-      this.shadowRoot!.innerHTML = `<style>[hidden]{display:none!important}:host{display:block;position:relative;overflow:hidden;background:#edf0ec}.stage{position:absolute;inset:0;border:0;width:100%;height:100%;display:block}.pin{position:absolute;left:50%;top:50%;width:32px;height:44px;transform:translate(-50%,-100%);pointer-events:none;z-index:180;filter:drop-shadow(0 2px 3px #0003)}.status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:12px/20px sans-serif;color:#59636b;pointer-events:none;z-index:190}.stage .amap-logo,.stage .amap-copyright{visibility:visible!important}</style><iframe class="stage" title="高德地图"></iframe><div class="pin" hidden>${pin}</div><div class="status">正在加载高德地图…</div>`;
+      this.shadowRoot!.innerHTML = `<style>[hidden]{display:none!important}:host{display:block;position:relative;overflow:hidden;background:#edf0ec}.stage{position:absolute;inset:0;border:0;width:100%;height:100%;display:block}.pin{position:absolute;left:50%;top:50%;width:32px;height:52px;transform:translate(-50%,-100%);pointer-events:none;z-index:180;filter:drop-shadow(0 2px 3px #0003)}.status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font:12px/20px sans-serif;color:#59636b;pointer-events:none;z-index:190}.stage .amap-logo,.stage .amap-copyright{visibility:visible!important}</style><iframe class="stage" title="高德地图"></iframe><div class="pin" hidden>${pin}</div><div class="status">正在加载高德地图…</div>`;
 
     }
     connectedCallback() {
@@ -145,6 +206,7 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
         });
         this.readyTimer = setTimeout(() => { if (!this.loaded && this.isConnected) { const message = '高德地图初始化超时，请检查网络或 Key 权限'; this.status(message); this.emit({ type: 'error', message }); } }, 20000);
         this.map.on('complete', () => {
+          if (this.sdk && this.isConnected) activeSDKs.set(this, this.sdk);
           if (!this.isConnected || !this.map) return;
           clearTimeout(this.readyTimer);
           this.loaded = true;
@@ -180,6 +242,10 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
         this.observer?.disconnect();
         this.markers.forEach(marker => marker.setMap(null));
         this.markers = [];
+        this.userMarker?.setMap(null);
+        this.userMarker = undefined;
+        this.encodedUserLocation = '';
+        activeSDKs.delete(this);
         this.map?.destroy();
         this.map = undefined;
         this.loaded = this.failed = this.announced = false;
@@ -189,6 +255,7 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
         this.camera = this.angle = this.encodedMarkers = '';
         this.appearance = undefined;
         this.queryId = undefined;
+        this.reverseId = undefined;
       });
     }
     attributeChangedCallback() { this.configure(); }
@@ -222,36 +289,58 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
         this.encodedMarkers = encoded;
         this.markers.forEach(marker => marker.setMap(null));
         this.markers = config.markers.map(item => {
-          const marker = new sdk.Marker({ position: [item.longitude, item.latitude], title: item.title, draggable: item.draggable, anchor: 'bottom-center', content: pin });
+          const marker = new sdk.Marker({ position: [item.longitude, item.latitude], title: item.title, draggable: item.draggable, anchor: 'bottom-center', content: markerPin });
           marker.setMap(map);
           marker.on('click', () => this.emitPosition('markertap', marker.getPosition(), 'marker', item.id));
           marker.on('dragend', () => { this.emitPosition('markerdragend', marker.getPosition(), 'marker', item.id); if (this.config?.selectable) this.emitPosition('select', marker.getPosition(), 'marker', item.id); });
           return marker;
         });
       }
+      const userLocation = JSON.stringify(config.userLocation ?? null);
+      if (userLocation !== this.encodedUserLocation) {
+        this.encodedUserLocation = userLocation;
+        this.userMarker?.setMap(null);
+        this.userMarker = config.userLocation ? new sdk.Marker({
+          position: [config.userLocation.longitude, config.userLocation.latitude],
+          anchor: 'center', content: locationDot, clickable: false, bubble: false, zIndex: 200,
+        }) : undefined;
+        this.userMarker?.setMap(map);
+      }
       if (config.query && config.query.id !== this.queryId) this.search(config.query);
+      if (!config.query) { this.queryId = undefined; clearTimeout(this.queryTimer); }
+      if (config.reverseQuery && config.reverseQuery.id !== this.reverseId) this.reverse(config.reverseQuery);
+      if (!config.reverseQuery) this.reverseId = undefined;
+    }
+    private reverse(query:MapReverseQuery) {
+      this.reverseId = query.id;
+      const generation = this.generation;
+      void resolveWithSDK(query.center, this.sdk, false).then(result => {
+        if (!this.isConnected || generation !== this.generation || this.reverseId !== query.id) return;
+        this.emit({type:'address',requestId:query.id,center:query.center,
+          ...(result ? {result} : {message:'地点名称解析失败，请重试'})});
+      });
     }
     private search(query: MapQuery) {
       this.queryId = query.id;
       clearTimeout(this.queryTimer);
       const generation = this.generation;
       let settled = false;
-      const finish = (places: MapPlace[], message?: string) => {
+      const finish = (places: MapPlace[], message?: string, total?:number) => {
         if (settled || !this.isConnected || generation !== this.generation || query.id !== this.queryId) return;
         settled = true; clearTimeout(this.queryTimer);
-        this.emit({ type: 'places', requestId: query.id, places, message });
+        this.emit({ type: 'places', requestId: query.id, places, message, page:query.page ?? 1, total, hasMore: total === undefined ? places.length >= (query.pageSize ?? 20) : (query.page ?? 1)*(query.pageSize ?? 20)<total });
       };
       this.queryTimer = setTimeout(() => finish([], '高德地点查询超时，请重试'), 20000);
-      const search = new this.sdk!.PlaceSearch({ pageSize: 20, pageIndex: 1, extensions: 'all', autoFitView: false });
+      const search = new this.sdk!.PlaceSearch({ pageSize: query.pageSize ?? 20, pageIndex: query.page ?? 1, extensions: 'all', autoFitView: false });
       search.searchNearBy(query.keyword ?? '', [query.center.longitude, query.center.latitude], query.radius ?? 1500, (status, result) => {
-        if (status === 'no_data') { finish([]); return; }
+        if (status === 'no_data') { finish([],undefined,0); return; }
         if (status !== 'complete' || typeof result === 'string') { finish([], `高德地点查询失败：${typeof result === 'string' ? result : result?.info ?? status}`); return; }
         finish((result.poiList?.pois ?? []).flatMap(item => {
           if (!item.location) return [];
           const location = point(item.location), distance = Number(item.distance);
           if (!Number.isFinite(location.latitude) || !Number.isFinite(location.longitude)) return [];
-          return [{ ...location, id: item.id, name: item.name, address: [item.pname, item.cityname === item.pname ? '' : item.cityname, item.adname, item.address].filter(Boolean).join(''), ...(Number.isFinite(distance) ? { distance } : {}) }];
-        }));
+          return [{ ...location, id: item.id, name: item.name, addressComponents:{province:item.pname,city:item.cityname,district:item.adname,adcode:item.adcode}, address: [item.pname, item.cityname === item.pname ? '' : item.cityname, item.adname, item.address].filter(Boolean).join(''), ...(Number.isFinite(distance) ? { distance } : {}) }];
+        }), undefined, result.poiList?.count);
       });
     }
     private emitPosition(type: 'ready' | 'regionchange' | 'select' | 'markertap' | 'markerdragend', location?: LngLat, source = 'programmatic', markerId?: string) {

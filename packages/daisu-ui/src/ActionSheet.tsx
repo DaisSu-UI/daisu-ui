@@ -204,6 +204,7 @@ export function ActionSheet(props: ActionSheetProps) {
             ))}
           {cancelText ? (
             <ActionSheetCancelWrap className="ui-action-sheet-cancel-wrap">
+              <ActionSheetLine className="ui-action-sheet-line" />
               <ActionSheetCancel
                 className="ui-action-sheet-cancel"
                 bindtap={handleActionSheetCancelTap}

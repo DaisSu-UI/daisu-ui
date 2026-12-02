@@ -29,6 +29,25 @@ import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFoot
 </Card>
 ```
 
+## 交互反馈
+
+### 整卡按压动效
+
+pressable 为整张卡片启用与 Button 相同的主线程按压动效，包含标题、正文、底部和留白；底部按钮保留自己的点击操作。默认关闭，演示页全部卡片已开启。按下缩放至 0.96，松开弹簧回弹；移动和取消时恢复。遵循 ConfigProvider.motion：reducedMotion 使用短暂透明度反馈，enabled=false 关闭动效。按压会控制根节点的 transform / opacity，业务变换应放在外层容器。
+
+```tsx
+import { Button } from '@daisu-ui/ui';
+
+<Card
+  pressable
+  variant="standard"
+  title="生活记录"
+  footer={<Button label="点赞" size="small" />}
+>
+  <text>按住卡片任意位置查看反馈。</text>
+</Card>
+```
+
 ## 内容形态
 
 ### 自定义标题与操作
@@ -36,8 +55,6 @@ import { CardRoot, CardHeader, CardTitle, CardDescription, CardContent, CardFoot
 通过 `title` 自定义标题节点，通过 `footer` 设置底部操作，子节点作为正文内容。
 
 ```tsx
-import { Button } from '@daisu-ui/ui';
-
 <Card
   variant="standard"
   title={<text>订单详情</text>}
@@ -59,6 +76,7 @@ import { Button } from '@daisu-ui/ui';
 | footer | 底部ReactNode；未提供/false不渲染，0有效 | `ReactNode` | — |
 | variant | business保留既有样式；standard使用标准样式 | `'business' \| 'standard'` | — |
 | type | rectangle：矩形、无横边距和阴影；未传variant时自动选standard | `'rectangle'` | — |
+| pressable | Enable Button's shared press feedback across the entire card, including whitespace. | `boolean` | `false` |
 | customTitleClass | 三个区域的类名 | `string` | `''` |
 | customContentClass | 三个区域的类名 | `string` | `''` |
 | customFooterClass | 三个区域的类名 | `string` | `''` |

@@ -78,6 +78,12 @@ export default {
       'return <Card type="rectangle" title="项目动态"><text>项目已更新。</text></Card>;',
     ),
     e(
+      "交互反馈",
+      "整卡按压动效",
+      'return <Card pressable variant="standard" title="生活记录" footer={<Button label="点赞" size="small" />}><text>按住卡片任意位置查看反馈。</text></Card>;',
+      "pressable 为整张卡片启用与 Button 相同的主线程按压动效，包含标题、正文、底部和留白；底部按钮保留自己的点击操作。默认关闭，演示页全部卡片已开启。按下缩放至 0.96，松开弹簧回弹；移动和取消时恢复。遵循 ConfigProvider.motion：reducedMotion 使用短暂透明度反馈，enabled=false 关闭动效。按压会控制根节点的 transform / opacity，业务变换应放在外层容器。",
+    ),
+    e(
       "内容形态",
       "自定义标题与操作",
       'return <Card variant="standard" title={<text>订单详情</text>} footer={<Button label="查看" size="small" />}><text>订单编号：20260001</text></Card>;',

@@ -98,7 +98,7 @@ RichText 富文本：packages/daisu-ui 中的原生 HTML 解析、图文/链接�
 
 RichText 的 onScrollToAnchor 适配器应把目标限制在 0 到“内容高度减去视口高度”的范围内。Android scrollTo 在超出范围时会实际滚动到边界，同时返回 code=4；不能把最后章节无法顶齐误报成锚点失效，也不能吞掉其它真实滚动错误。Demo 对成功跳转不重复写入相同状态，避免整页无效重渲染。
 
-MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInfo.platform 和 initData.nativeElements；原生未声明扩展时显示提示或拒绝预览，不直接创建未知标签。浏览器入口仍须注册 daisu-ui/web。VideoPreview 内部复用 Video，旧 mediaMode 为兼容别名，hook 按实例隔离；真实原生播放待设备验收。ImgCropper 仍须 mode="browser"，输出真实 Canvas PNG/JPEG，Blob URL 须按生命周期回收，Flutter 裁剪后端未实现。见 components/video-preview.md、components/img-cropper.md。
+MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInfo.platform 和 initData.nativeElements；原生未声明扩展时显示提示或拒绝预览，不直接创建未知标签。浏览器入口仍须注册 daisu-ui/web。VideoPreview 内部复用 Video，旧 mediaMode 为兼容别名，hook 按实例隔离；真实原生播放待设备验收。ImgCropper 仍须 mode="browser"，输出真实 Canvas PNG/JPEG，Blob URL 须按生命周期回收，Flutter 裁剪后端未实现。见 components/video-preview.md、components/img-cropper.md。MapView.userLocation 接收宿主提供的 GCJ-02 坐标，仅绘制独立当前位置蓝点；center 控制选址相机，手选或拖动不能覆盖 userLocation，组件自身不申请定位权限。
 
 浏览器自定义元素通过 NodesRef.invoke 暴露的方法必须同步返回可结构化克隆的值，不能直接返回 Promise。异步操作在方法内部启动，再通过携带请求标识的自定义事件发送结果；QrCode 的浏览器导出采用此方式，组件 ref 层仍可提供 Promise API。
 
@@ -132,3 +132,9 @@ QR Demo 与 Table / Swiper 一样按可见区域挂载，保留已挂载实例�
 Tabs 的 mapNum 可小于 slidableNum；显示导航地图时标题栏必须按内容宽度滚动，避免扣除地图按钮宽度后把文本压到不可见。swipeable 内容区需 catchtouchstart 阻止启动祖先路由返回；非 swipeable 不应拦截该触摸，普通页面返回仍保留。
 
 Sidebar 页面切换示例只挂载当前分类的原生 List，使用300ms淡入；不要把多份原生虚拟列表放在百分比 translateY 堆栈中，真机会在后续分类出现空白。锚点模式继续使用单份 List 双向联动。需要跨分类保存列表位置的业务应单独管理位置。
+
+MapPicker 复用 MapView 与 FloatingPanel；通过 requestLocation 注入真实 GCJ-02 定位和取消函数，组件包不得引用 Demo/Flutter 业务桥。hideSearch 只隐藏搜索入口，附近地点与拖动选址继续可用。maxSearchRadius（100–10000 米）同时限制关键词和附近查询；MapView 直接查询也执行此上限。定位成功后以真实坐标创建定位地点，在附近列表置顶并默认选中，不用最近 POI 冒充当前位置，不承诺识别所在楼栋。geocoding 传 buildingName、带坐标/距离/分类/父级的 pois、带边界距离/面积的 areas，原生与 H5 由同一纯函数匹配：建筑级 AOI distance 明确为 0 → 非园区的明确 buildingName → 唯一明确且边界距离落在已知定位误差范围内的建筑区域 → 距离明显更近且符合精度范围的楼栋 → 园区级回退；AOI 中心点近不代表包含，A/B 座距离差小于定位精度阈值时不强选，AOI ID 不冒充 POI ID。已有楼栋匹配仅在同楼栋、边界超差不超过 5 米、位移不超过精度约束且无冲突证据时保留，新的明确建筑证据优先，不更改真实坐标和精度。name 必须是逆地理的地点名称，不得传定位描述；标题优先 name，再 address，最后坐标，不固定显示“当前位置”。poiId 必须是对应 POI ID，不能传 AOI ID；无 ID 时仅同名同址且 10 米内合并，同名不同楼栋不删。回显项不按 source 限制去重；即使业务/逆地理/搜索 ID 不同，名称、完整地址一致且 10 米内也合并，保留回显坐标；不影响关键词结果。搜索结果不插入当前位置；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。手动选择 POI 不重排结果，重新定位则重选真实坐标并刷新附近列表。状态提示统一居中。
+
+MapPicker.value/defaultValue 是 MapPlace 或 null：受控值只通过 onChange 提出有效候选，父组件决定是否接收；外部回填需取消旧定位/查询，已有值不得被附近 POI 自动覆盖。定位元数据 accuracy 为米、timestamp 为 Unix 毫秒、address 为真实坐标地址；缺失元数据须提示未知，不补造精度与时间。默认 100 米精度上限、60 秒最大年龄、最多 1 次质量重试；locationTimeout 默认 20 秒覆盖全部重试与解析，取消后忽略迟到回包。定位失败不清空已有选址，地址解析失败不丢弃有效坐标。
+
+MapPicker 补充：定位失败后关键词搜索不依赖 located，可通过 searchCenter 指定搜索中心；不伪造 userLocation。queryTimeout 统一配置查询与地址超时（各自截止），迟到/重复回包作废，失败可分别重试。pageSize 1–30（默认20），分页仅追加去重并保留选中项。业务结果附 source/coordinateSystem/poiId/poiCoordinate/addressComponents/matchBasis；手选中心与 POI 原始坐标不得混用。宿主 location.cancel 按 requestId 取消，最后调用方退出才停止共享 SDK；地图 iOS 定位请求 Best，其他业务维持原策略。

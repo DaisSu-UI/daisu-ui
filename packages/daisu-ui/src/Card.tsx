@@ -13,6 +13,8 @@ import {
 } from './primitives/structure.js';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
+import { usePressMotion } from './motion/usePressMotion.js';
+import { useTouchEmulation } from '@lynx-js/react-use';
 export type CardProps = {
   title?: ReactNode;
   description?: string;
@@ -20,6 +22,8 @@ export type CardProps = {
   footer?: ReactNode;
   variant?: 'business' | 'standard';
   type?: 'rectangle';
+  /** Enable Button's shared press feedback across the entire card, including whitespace. */
+  pressable?: boolean;
   customTitleClass?: string;
   customContentClass?: string;
   customFooterClass?: string;
@@ -40,18 +44,29 @@ export function Card({
   footer,
   variant,
   type,
+  pressable = false,
   customTitleClass = '',
   customContentClass = '',
   customFooterClass = '',
   className = '',
   style,
 }: CardProps) {
+  const motion = usePressMotion(pressable);
+  const pressEvents = useTouchEmulation({
+    onTouchStartMT: motion['main-thread:bindtouchstart'],
+    onTouchEndMT: motion['main-thread:bindtouchend'],
+    onTouchCancelMT: motion['main-thread:bindtouchcancel'],
+    onTouchMoveMT: motion['main-thread:bindtouchmove'],
+  });
   const standard = (variant ?? (type ? 'standard' : 'business')) === 'standard';
   const hasTitle = title !== undefined && title !== null && title !== false && title !== '';
   const hasFooter = footer !== undefined && footer !== null && footer !== false;
   return (
     <CardRoot
-      className={`ui-card ${standard ? 'ui-card-standard' : 'ui-card-business'} ${standard && type === 'rectangle' ? 'ui-card-rectangle' : ''} ${className}`}
+      {...(pressable ? pressEvents : {})}
+      main-thread:ref={motion['main-thread:ref']}
+      flatten={pressable ? false : undefined}
+      className={`ui-card ${standard ? 'ui-card-standard' : 'ui-card-business'} ${standard && type === 'rectangle' ? 'ui-card-rectangle' : ''} ${pressable ? 'ui-card-pressable' : ''} ${className}`}
       style={style}
     >
       {hasTitle || description ? (

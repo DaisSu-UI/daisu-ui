@@ -188,13 +188,13 @@ export function Upload(props: UploadProps) {
                   <>
                     <Icon
                       name={uploadIcon}
-                      size={32}
-                      color={disabled ? 'var(--cso-ui-disabled-text)' : 'var(--cso-ui-text-muted)'}
+                      size={24}
+                      color={disabled ? 'var(--cso-ui-disabled-text)' : 'var(--cso-ui-text-placeholder)'}
                     />
                     {uploadText ? <text>{uploadText}</text> : null}
                     {limit > 0 && showLimitNum ? (
                       <UploadCount className="ui-upload-count">
-                        （{fileList.length}/{limit}）
+                        {fileList.length}/{limit}
                       </UploadCount>
                     ) : null}
                   </>

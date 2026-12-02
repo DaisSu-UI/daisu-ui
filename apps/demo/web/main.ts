@@ -1,5 +1,5 @@
 import { connectDocsPreview } from './docsPreview';
-import { registerDaisuWebComponents } from '@daisu-ui/ui/web';
+import { registerDaisuWebComponents, resolveBrowserMapLocation } from '@daisu-ui/ui/web';
 import '@lynx-js/web-core/plugins/scroll-view-mouse-drag';
 import '@lynx-js/web-core/client';
 import type { LynxViewElement } from '@lynx-js/web-core/client';
@@ -9,6 +9,7 @@ import { createBrowserRouterHistory } from './routerHistory';
 import { applyDemoPresentation, readDemoLocale } from './presentation';
 import { demoProjectLinks } from '../src/features/ui-demo/demoProject';
 import './style.css';
+import { locateInBrowser } from './mapLocation';
 
 registerDaisuWebComponents({ map: {
   key: import.meta.env.PUBLIC_AMAP_JS_KEY,
@@ -57,9 +58,19 @@ async function mount() {
   if (!entry) throw new Error('Demo entry script was not found');
   const base = new URL('../../', entry.src);
   view.nativeModulesMap = { DemoBridge: new URL('native-modules/demo-bridge.js', base).href };
+  const locationRequests = new Map<string, () => void>();
   view.onNativeModulesCall = (name, data, moduleName) => {
     if (moduleName !== 'DemoBridge' || name !== 'postMessage' || typeof data !== 'string') throw new Error('Invalid Demo navigation request');
     const message = JSON.parse(data);
+    if(message.type === 'map-location-cancel' && typeof message.requestId === 'string') {
+      locationRequests.get(message.requestId)?.(); locationRequests.delete(message.requestId); return true;
+    }
+    if (message.type === 'map-location' && typeof message.requestId === 'string') {
+      let completed=false;
+      const cancel=locateInBrowser(result=>{completed=true;locationRequests.delete(message.requestId);view.sendGlobalEvent('demo.location',[{requestId:message.requestId,...result}]);},resolveBrowserMapLocation);
+      if(!completed) locationRequests.set(message.requestId,cancel);
+      return true;
+    }
     if (applyDemoPresentation(document, window, message)) return true;
     if (message.type === 'open-link') {
       if (!demoProjectLinks.some(link => link.url === message.url)) throw new Error('Invalid Demo project link');
@@ -73,6 +84,7 @@ async function mount() {
   };
   const preview = connectDocsPreview(view, query.get('docsToken'), query.get('component') || 'index');
   window.addEventListener('pagehide', () => {
+    for(const cancel of locationRequests.values()) cancel(); locationRequests.clear();
     navigation.dispose(); preview.dispose(); observer.disconnect(); fontProbe.remove();
     window.removeEventListener('resize', publishEnvironment);
   }, { once: true });

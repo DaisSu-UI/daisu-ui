@@ -2668,6 +2668,10 @@
         "path": "packages/daisu-ui/src/MapView.tsx"
       },
       {
+        "name": "MapPicker",
+        "path": "packages/daisu-ui/src/MapPicker.tsx"
+      },
+      {
         "name": "MapViewRoot",
         "path": "packages/daisu-ui/src/primitives/MapView.tsx"
       },
@@ -2682,6 +2686,10 @@
       {
         "name": "MapViewFallback",
         "path": "packages/daisu-ui/src/primitives/MapView.tsx"
+      },
+      {
+        "name": "MapPickerRoot",
+        "path": "packages/daisu-ui/src/primitives/MapPicker.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/map.tsx",

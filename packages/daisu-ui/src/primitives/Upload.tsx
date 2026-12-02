@@ -23,7 +23,7 @@ function useUploadController({
   reupload = false,
   previewFullImage = true,
   imageMode = 'aspectFill',
-  uploadIcon = 'camera-fill',
+  uploadIcon = 'plus',
   uploadText,
   loadingType = 'circular',
   loadingSize = 24,

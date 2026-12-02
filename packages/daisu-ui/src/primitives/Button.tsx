@@ -77,16 +77,20 @@ export function ButtonRoot({
           'main-thread:bindtouchmove': undefined,
         }
       : viewProps;
-  const mainTap = platform?.['main-thread:bindtap'];
+  const {
+    'main-thread:ref': mainThreadRef,
+    'main-thread:bindtap': mainTap,
+    'main-thread:bindtouchstart': mainStart,
+    'main-thread:bindtouchend': mainEnd,
+    'main-thread:bindtouchcancel': mainCancel,
+    'main-thread:bindtouchmove': mainMove,
+    ...platformProps
+  } = platform ?? {};
   function handleMainTap(event: MainThread.TouchEvent) {
     'main thread';
     mainTap?.(event);
     runOnBackground(tap)();
   }
-  const mainStart = platform?.['main-thread:bindtouchstart'],
-    mainEnd = platform?.['main-thread:bindtouchend'],
-    mainCancel = platform?.['main-thread:bindtouchcancel'],
-    mainMove = platform?.['main-thread:bindtouchmove'];
   const startPress = press.start,
     endPress = press.end;
   function handleMainStart(event: MainThread.TouchEvent) {
@@ -119,23 +123,26 @@ export function ButtonRoot({
     : tapMode === 'bind'
       ? { bindtap: tap }
       : { catchtap: tap };
+  // Background and main-thread handlers share the native event slot. Even an
+  // undefined background attribute can clear its main-thread counterpart.
+  const { bindtouchstart, bindtouchend, bindtouchcancel, ...otherPressEvents } = press.events;
+  const touchEvents = {
+    ...otherPressEvents,
+    ...(mainStart ? { 'main-thread:bindtouchstart': handleMainStart } : { bindtouchstart }),
+    ...(mainEnd ? { 'main-thread:bindtouchend': handleMainEnd } : { bindtouchend }),
+    ...(mainCancel ? { 'main-thread:bindtouchcancel': handleMainCancel } : { bindtouchcancel }),
+    ...(mainMove ? { 'main-thread:bindtouchmove': handleMainMove } : { bindtouchmove: press.end }),
+  };
   return (
     <ButtonContext.Provider value={state}>
       <PartStateProvider state={state}>
         <view
-          {...platform}
+          {...platformProps}
+          main-thread:ref={mainThreadRef}
           className={`${typeof className === 'function' ? className(state) : className} ${stateClasses(state)}`}
           style={style}
           {...tapEvents}
-          {...press.events}
-          bindtouchstart={mainStart ? undefined : press.events.bindtouchstart}
-          bindtouchend={mainEnd ? undefined : press.events.bindtouchend}
-          bindtouchcancel={mainCancel ? undefined : press.events.bindtouchcancel}
-          bindtouchmove={mainMove ? undefined : press.end}
-          main-thread:bindtouchstart={mainStart ? handleMainStart : undefined}
-          main-thread:bindtouchend={mainEnd ? handleMainEnd : undefined}
-          main-thread:bindtouchcancel={mainCancel ? handleMainCancel : undefined}
-          main-thread:bindtouchmove={mainMove ? handleMainMove : undefined}
+          {...touchEvents}
           accessibility-element
           accessibility-traits="button"
           accessibility-label={accessibilityLabel}

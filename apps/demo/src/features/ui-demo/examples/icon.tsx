@@ -3,7 +3,7 @@ import { memo, useEffect, useMemo, useRef, useState } from '@lynx-js/react';
 import type { RefObject } from '@lynx-js/react';
 import { List } from '@lynx-js/lynx-ui';
 import type { ListRef } from '@lynx-js/lynx-ui';
-import { Icon, Input } from '@daisu-ui/ui';
+import { Icon, Search } from '@daisu-ui/ui';
 import { iconCategories } from './iconCatalog.js';
 import { usePressState } from '@daisu-ui/ui/utils';
 import type { IconName } from '@daisu-ui/ui';
@@ -110,22 +110,16 @@ export function IconExample() {
       if (Number.isFinite(width) && width > 0)
         setColumns(width >= 1024 ? 8 : width >= 600 ? 6 : 4);
     }}>
-      <view className="demo-icon-search">
-        <view className="demo-icon-search-field">
-          <Icon name="search-line" size={16} color="#4e5369" />
-          <Input
-            compact
-            clearable
-            avoidKeyboard={false}
-            softInputMode="nothing"
-            className={`demo-icon-search-input ${keyword ? '' : 'demo-icon-search-input-empty'}`}
-            value={keyword}
-            placeholder={demoText('搜你所想')}
-            onChange={setKeyword}
-          />
-
-        </view>
-      </view>
+      <Search
+        className="demo-icon-search"
+        hideCancel
+        value={keyword}
+        placeholder={demoText('搜你所想')}
+        onChange={({ value }) => {
+          'background only';
+          setKeyword(value);
+        }}
+      />
       <view className="demo-icon-scroll">
         {/* Keep the complete background tree mounted as well as virtualizing
             native cells: clearing a search must not remount every SVG. */}

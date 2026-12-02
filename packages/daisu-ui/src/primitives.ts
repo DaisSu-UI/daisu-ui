@@ -272,3 +272,6 @@ export { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback } from './pr
 export type { NativeMapProps } from './primitives/MapView.js';
 export { VideoRoot, VideoSurface, VideoFrame, VideoFallback } from './primitives/Video.js';
 export type { NativeVideoProps } from './primitives/Video.js';
+
+export { MapPickerRoot } from './primitives/MapPicker.js';
+export type { MapPickerRootProps, MapPickerRootState } from './primitives/MapPicker.js';

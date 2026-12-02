@@ -354,7 +354,7 @@ const [files, setFiles] = useState<UploadFile[]>([]);
   onFail={error => toast.error(error.message)} />
 ```
 
-业务适配器为 `src/lib/uiUpload.ts` 的 `createHostUploadAdapter(host, { source?, maxSizeKB? })`。它复用 `media.image.pickAndUpload`，按 uploadId 过滤进度并在成功、取消、失败时取消监听；预览复用 `media.image.preview`。不得在 UI 组件中选择 DOM 文件、内置凭据或直传业务 API。
+业务适配器为 `src/lib/uiUpload.ts` 的 `createHostUploadAdapter(host, { source?, maxSizeKB? })`。`source: 'camera'` 仅拍摄，`source: 'gallery'` 仅从相册选择；来源限制由适配器与宿主执行，不是 `Upload` 的网络参数。它复用 `media.image.pickAndUpload`，按 uploadId 过滤进度并在成功、取消、失败时取消监听；预览复用 `media.image.preview`。不得在 UI 组件中选择 DOM 文件、内置凭据或直传业务 API。
 
 ## 实际参数
 
@@ -363,14 +363,14 @@ const [files, setFiles] = useState<UploadFile[]>([]);
 | fileList / onChange | [] | 受控列表，回调 `{ fileList }` 后由调用方回填 |
 | adapter | — | `chooseAndUpload(onProgress): Promise<UploadFile \| null>`，null 表示用户取消；可选 `preview(files, index)` |
 | disabled / readonly | false | 禁止增删；readonly 隐藏上传入口。普通图片仍可预览，disabled 时覆盖上传不可操作 |
-| limit / showLimitNum | 0 / true | 0 不限；到达上限隐藏入口，入口显示全角 `（当前数/上限）` |
+| limit / showLimitNum | 0 / true | 0 不限；到达上限隐藏入口，入口显示 `当前数/上限` |
 | reupload | false | 点击已有图片时重新选择并替换这一项，其余项保留；仍允许在上限内追加 |
 | size / imageMode | 88 / aspectFill | 图片和默认入口边长；imageMode 支持 aspectFit / aspectFill / scaleToFill / center |
 | deletable | true | 非 loading、非禁用、非只读时显示删除按钮 |
 | previewFullImage | true | false 时只触发预览事件，不调用适配器 |
 | beforeChoose | — | `({ fileList, reuploadIndex? }) => boolean \| Promise<boolean>`；选择前拦截 |
 | beforePreview / beforeRemove | — | `(file, index) => boolean \| Promise<boolean>`；false 阻止操作，异常通过 onFail 报告 |
-| uploadIcon / uploadText | camera-fill / — | 默认入口图标和可选文字 |
+| uploadIcon / uploadText | plus / — | 默认入口图标和可选文字 |
 | loadingType / loadingSize / loadingColor | circular / 24 / #fff | 图片 loading 遮罩参数；选择上传期间入口显示进度 |
 | onSuccess / onFail / onProgress | — | 参数分别为 UploadFile / Error / 0–100 的有限数字；保持原有事件签名 |
 | onPreview / onRemove | — | `{ file, index }`；移除成功后触发 onRemove |

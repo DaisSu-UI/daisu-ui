@@ -40,14 +40,14 @@ import { UploadRoot, UploadFrame, UploadPreview, UploadPicture, UploadImage, Upl
 | adapter | `chooseAndUpload(onProgress): Promise<UploadFile \| null>`，null 表示用户取消；可选 `preview(files, index)` | `UploadAdapter` | — |
 | disabled | 禁止增删；readonly 隐藏上传入口。普通图片仍可预览，disabled 时覆盖上传不可操作 | `boolean` | — |
 | readonly | 禁止增删；readonly 隐藏上传入口。普通图片仍可预览，disabled 时覆盖上传不可操作 | `boolean` | `false` |
-| limit | 0 不限；到达上限隐藏入口，入口显示全角 `（当前数/上限）` | `number` | `0` |
+| limit | 0 不限；到达上限隐藏入口，入口显示 `当前数/上限` | `number` | `0` |
 | size | 图片和默认入口边长；imageMode 支持 aspectFit / aspectFill / scaleToFill / center | `number` | `88` |
 | deletable | 非 loading、非禁用、非只读时显示删除按钮 | `boolean` | `true` |
-| showLimitNum | 0 不限；到达上限隐藏入口，入口显示全角 `（当前数/上限）` | `boolean` | `true` |
+| showLimitNum | 0 不限；到达上限隐藏入口，入口显示 `当前数/上限` | `boolean` | `true` |
 | reupload | 点击已有图片时重新选择并替换这一项，其余项保留；仍允许在上限内追加 | `boolean` | `false` |
 | previewFullImage | false 时只触发预览事件，不调用适配器 | `boolean` | `true` |
 | imageMode | 图片和默认入口边长；imageMode 支持 aspectFit / aspectFill / scaleToFill / center | `'aspectFit' \| 'aspectFill' \| 'scaleToFill' \| 'center'` | `'aspectFill'` |
-| uploadIcon | 默认入口图标和可选文字 | `string` | `'camera-fill'` |
+| uploadIcon | 默认入口图标和可选文字 | `string` | `'plus'` |
 | uploadText | 默认入口图标和可选文字 | `string` | — |
 | loadingType | 图片 loading 遮罩参数；选择上传期间入口显示进度 | `LoadingProps['type']` | `'circular'` |
 | loadingSize | 图片 loading 遮罩参数；选择上传期间入口显示进度 | `number` | `24` |
@@ -69,14 +69,14 @@ import { UploadRoot, UploadFrame, UploadPreview, UploadPicture, UploadImage, Upl
 | adapter | `chooseAndUpload(onProgress): Promise<UploadFile \| null>`，null 表示用户取消；可选 `preview(files, index)` | `UploadAdapter` | — |
 | disabled | 禁止增删；readonly 隐藏上传入口。普通图片仍可预览，disabled 时覆盖上传不可操作 | `boolean` | — |
 | readonly | 禁止增删；readonly 隐藏上传入口。普通图片仍可预览，disabled 时覆盖上传不可操作 | `boolean` | `false` |
-| limit | 0 不限；到达上限隐藏入口，入口显示全角 `（当前数/上限）` | `number` | `0` |
+| limit | 0 不限；到达上限隐藏入口，入口显示 `当前数/上限` | `number` | `0` |
 | size | 图片和默认入口边长；imageMode 支持 aspectFit / aspectFill / scaleToFill / center | `number` | `88` |
 | deletable | 非 loading、非禁用、非只读时显示删除按钮 | `boolean` | `true` |
-| showLimitNum | 0 不限；到达上限隐藏入口，入口显示全角 `（当前数/上限）` | `boolean` | `true` |
+| showLimitNum | 0 不限；到达上限隐藏入口，入口显示 `当前数/上限` | `boolean` | `true` |
 | reupload | 点击已有图片时重新选择并替换这一项，其余项保留；仍允许在上限内追加 | `boolean` | `false` |
 | previewFullImage | false 时只触发预览事件，不调用适配器 | `boolean` | `true` |
 | imageMode | 图片和默认入口边长；imageMode 支持 aspectFit / aspectFill / scaleToFill / center | `'aspectFit' \| 'aspectFill' \| 'scaleToFill' \| 'center'` | `'aspectFill'` |
-| uploadIcon | 默认入口图标和可选文字 | `string` | `'camera-fill'` |
+| uploadIcon | 默认入口图标和可选文字 | `string` | `'plus'` |
 | uploadText | 默认入口图标和可选文字 | `string` | — |
 | loadingType | 图片 loading 遮罩参数；选择上传期间入口显示进度 | `LoadingProps['type']` | `'circular'` |
 | loadingSize | 图片 loading 遮罩参数；选择上传期间入口显示进度 | `number` | `24` |
@@ -178,11 +178,13 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
-| `--cso-ui-canvas` | 共享主题 |
+| `--cso-ui-font-12` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
-| `--cso-ui-text-muted` | 共享主题 |
+| `--cso-ui-surface` | 共享主题 |
+| `--cso-ui-text-placeholder` | 共享主题 |
 
 ## 源代码
 

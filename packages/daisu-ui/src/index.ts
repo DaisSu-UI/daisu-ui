@@ -1,6 +1,9 @@
 import './styles.css';
+export { MapPicker } from './MapPicker.js';
+export type { MapPickerProps, MapPickerLocation, MapPickerLocationReply } from './MapPicker.js';
+export type { MapLocationCandidate, MapLocationArea, MapLocationGeocoding } from './mapLocationMatch.js';
 export { MapView } from './MapView.js';
-export type { MapViewProps, MapCoordinate, MapMarker, MapSignal, MapPositionSignal, MapErrorSignal, MapPlace, MapQuery, MapPlacesSignal } from './MapView.js';
+export type { MapViewProps, MapCoordinate, MapMarker, MapSignal, MapPositionSignal, MapErrorSignal, MapPlace, MapQuery, MapPlacesSignal, MapAddressSignal, MapReverseQuery, MapAddressResult, MapAddressComponents, MapSelectionSource } from './MapView.js';
 export { Video } from './Video.js';
 export type { VideoProps, VideoSignal } from './Video.js';
 
