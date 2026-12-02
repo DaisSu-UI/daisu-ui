@@ -1,6 +1,6 @@
 {
   "name": "@daisu-ui/ui",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Daisu UI · 袋鼠 UI，面向 ReactLynx 的组件库",
   "license": "MIT",
   "type": "module",

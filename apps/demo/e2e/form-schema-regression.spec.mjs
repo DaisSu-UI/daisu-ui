@@ -11,7 +11,7 @@ for (const theme of ['light', 'dark']) {
       const row = (title) => form.locator('.ui-form-item').filter({
         has: page.locator('.ui-cell-title').filter({ hasText: new RegExp(`^${title}$`) }),
       });
-      const submit = () => page.locator('.demo-form-complex-footer .ui-button').click();
+      const submit = () => page.locator('.demo-form-complex-submit').click();
       const name = row('优惠券名称');
       const engineSwitch = row('校验引擎').locator('.ui-switch');
       await expect(engineSwitch).toHaveClass(/ui-switch-active/);

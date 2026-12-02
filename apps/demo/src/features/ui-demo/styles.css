@@ -532,7 +532,9 @@
 .demo-form-amount-vertical .demo-form-amount-first text:last-child{margin-left:10px;margin-right:10px;}
 .demo-form-agreement{margin:8px 0;}
 .demo-form-agreement .demo-form-agreement-link{color:#4480ff;}
-.demo-form-complex-footer{padding:0 20px 10px;}
+.demo-form-complex-footer{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;display:flex;flex-direction:row;gap:12px;padding:12px;border-radius:16px;background-color:var(--cso-ui-surface);box-shadow:0 4px 20px rgba(0,0,0,.12);}
+.demo-form-complex-action{flex:1;min-width:0;}
+.demo-form-complex-actions-space{height:calc(var(--cso-ui-length-48, 48px) + 48px);}
 .demo-form-complex .ui-choice-group-horizontal{min-height:22.375px;}
 
 .demo-form-config-group:not(:first-child),.demo-form-config .ui-form>.ui-cell-group{margin-top:8px;}
