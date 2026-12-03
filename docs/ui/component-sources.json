@@ -3657,15 +3657,15 @@
       },
       {
         "name": "stagger",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "motionValue",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "spring",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "springValue",
@@ -3673,23 +3673,23 @@
       },
       {
         "name": "mix",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "progress",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "mapValue",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "clamp",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "transformValue",
-        "path": "n/dist/animation/index.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
       },
       {
         "name": "styleEffect",
@@ -3697,11 +3697,11 @@
       },
       {
         "name": "useMotionValueRef",
-        "path": "n/dist/hooks/useMotionValueRef.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/hooks/useMotionValueRef.d.ts"
       },
       {
         "name": "useMotionValueRefEvent",
-        "path": "n/dist/hooks/useMotionEvent.d.ts"
+        "path": "node_modules/@lynx-js/motion/dist/hooks/useMotionEvent.d.ts"
       }
     ],
     "demo": null,
