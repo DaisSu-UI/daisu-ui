@@ -1,7 +1,7 @@
 {
   "name": "daisu-ui-workspace",
   "private": true,
-  "version": "0.3.3",
+  "version": "0.3.4",
   "type": "module",
   "workspaces": [
     "packages/*",
@@ -20,7 +20,7 @@
     "ui:docs:dev": "npm run ui:docs:build && npm run dev --workspace @daisu-ui/docs",
     "build": "npm run ui:docs:build",
     "test": "rstest run && node --test scripts/lynx-runtime.test.mjs scripts/environment.test.mjs scripts/native-css.test.mjs scripts/component-architecture.test.mjs scripts/native-map-web.test.mjs scripts/map-picker-state.test.mjs scripts/map-location-browser.test.mjs scripts/map-location-match.test.mjs scripts/native-media.test.mjs && npm run test:ai-docs",
-    "pretest": "npm run ui:build",
+    "pretest": "npm run check:install && npm run ui:build",
     "test:types": "npm run ui:build && npm run typecheck --workspace @daisu-ui/demo",
     "benchmark:area": "node scripts/benchmark-demo-area.mjs",
     "benchmark:signature": "node scripts/benchmark-signature.mjs",
@@ -33,11 +33,12 @@
     "ui:npm:prepare": "npm run ui:build && node scripts/prepare-npm-package.mjs",
     "ui:npm:publish": "node scripts/publish-npm-package.mjs",
     "ui:npm:release": "node scripts/check-release-source.mjs --require-main && npm test && npm run test:git-release && npm run test:npm-release && npm run test:types && npm run build && npm run ui:check && npm run ui:pack && node scripts/prepare-npm-package.mjs && node scripts/publish-npm-package.mjs",
-    "test:ai-docs": "node --test apps/docs/check-ai-docs.test.mjs apps/docs/documentation.test.mjs apps/docs/starter-archive.test.mjs scripts/cli-sync.test.mjs",
+    "test:ai-docs": "node --test apps/docs/source-path.test.mjs apps/docs/check-ai-docs.test.mjs apps/docs/documentation.test.mjs apps/docs/starter-archive.test.mjs scripts/cli-sync.test.mjs",
     "test:docs:browser": "playwright test",
     "test:docs:release": "node --test scripts/docs-release.test.mjs scripts/root-pages.test.mjs",
     "docs:pack": "node scripts/docs-release.mjs pack",
-    "test:demo:browser": "playwright test --config apps/demo/playwright.config.mjs"
+    "test:demo:browser": "playwright test --config apps/demo/playwright.config.mjs",
+    "check:install": "npm ci --ignore-scripts --dry-run --no-audit --no-fund"
   },
   "devDependencies": {
     "@lynx-js/config-rsbuild-plugin": "0.2.4",

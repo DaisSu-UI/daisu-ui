@@ -1,3 +1,4 @@
+import { componentSourcePath } from './source-path.mjs';
 import { compatibilityRows, renderCompatibility } from './platforms.mjs';
 import { renderLlmIndex } from "./documentation.mjs";
 import { articlePages, supportingPages } from "./public/navigation.js";
@@ -493,7 +494,7 @@ for (const item of catalog) {
     if (!declaration) throw Error(`Unknown public component: ${name}`);
     return {
       name,
-      path: declaration.getSourceFile().fileName.slice(root.length + 1),
+      path: componentSourcePath(declaration.getSourceFile().fileName, root),
     };
   });
   const exampleId =
@@ -747,7 +748,7 @@ for (const [name, entry] of exports) {
       .getCallSignatures().length
   )
     continue;
-  const path = declaration.getSourceFile().fileName.slice(root.length + 1);
+  const path = componentSourcePath(declaration.getSourceFile().fileName, root);
   if (
     !owned.has(name) &&
     ![...owned.values()].includes(path) &&

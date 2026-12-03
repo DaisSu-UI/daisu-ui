@@ -8,7 +8,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@daisu-ui/ui": "0.3.2",
+    "@daisu-ui/ui": "*",
     "@lynx-js/lynx-core": "^0.1.4",
     "@lynx-js/lynx-ui": "^3.141.0",
     "@lynx-js/react": "^0.126.2",

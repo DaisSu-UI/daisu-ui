@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "generator": {
     "package": "@daisu-ui/cli",
-    "version": "0.3.3"
+    "version": "0.3.4"
   },
   "files": {
-    "overview.md": "375f372e7257a2fbb5e5448b85d0a8664999893f766adb95fb88ea1cd2415a30",
-    "cli.md": "eec007622e4f6a4887004527f734f3fdc037ce18b2797c3612ba63d56da1e1f4",
-    "mcp.md": "f88a7d416fafa79d46897642eac7c7841aa3460a0dea244e754e9d74e74b6a1e",
-    "skills.md": "95831c4e8d8db679a8eecbc22cea7686b87e518bbde859fb9def1b93ebfe562b"
+    "overview.md": "bcc497fcd136852d649edcd365589e013c41fd80546d9e6c43bb92a65a0bd1e9",
+    "cli.md": "839b9522e8f42fe61af7937104348f772dbfc6c15c0dae4e5e2cc15a0bdf22c0",
+    "mcp.md": "f38e9d1aa0aef2c12ef86c9f5c7a26248784b8f2720ca526a12dc854e7e0e784",
+    "skills.md": "85cfe5e0760ca9176388cd665d2ce1eddc808b34d0abf672d4aaa44257319c23"
   }
 }

@@ -23,3 +23,7 @@ Git 提交信息的标题和正文统一使用中文；技术名称、版本号�
 文件维护来源见 `docs/MAINTENANCE.md`。根目录 README.md / LICENSE 为唯一源文件，包内副本由组件构建同步。`docs/ui/llms.txt` 由 UI 文档生成器按真实组件与导航清单生成，不手工编辑；完整说明和逐组件约束分别维护在 llms-full.txt 与 COMPONENT_AI_NOTES.md。文档构建须通过页面、资源与章节链接校验，Markdown 导出应能被 AI 直接读取。
 
 GitHub → GitLab 同步只推送 main / developer 同名分支，不强推、不同步发布标签；使用 UI 项目专用 Deploy Key Secret 和已核对的主机公钥，临时私钥在作业结束后清理。
+
+## 工作流与版本升级
+
+私有 apps/demo 通过 @daisu-ui/ui: "*" 使用本地 workspace，不固定为上一个发布版本。升级 UI 时同步根 package.json、组件 package.json 和锁文件的版本元数据；先运行 npm run check:install（npm ci 的无安装预检），再完成现有测试、构建和独立包门禁。已有 node_modules 下构建通过不能代替锁文件验证。UI 与 CLI 仅向已合入 main 的对应版本标签发布，已推送标签不覆盖。GitLab 镜像独立执行，不作为 npm 或 Pages 的前置任务。工作流与排错入口见 docs/ci/github-workflows.md。
