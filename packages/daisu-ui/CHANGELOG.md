@@ -1,5 +1,14 @@
 # 更新日志
 
+## 0.3.2
+
+2026-12-03 · 键盘避让委托与地图选址提示配置
+
+- MapPicker 新增 showLocationInfo 与 showSearchCenterHint，可独立隐藏定位精度说明和按地图中心搜索提示，默认保留展示。
+- 提示开关不改变定位质量校验、坐标、地点匹配、搜索结果或错误恢复逻辑。
+- ConfigProvider 新增 keyboardAvoidance，可将 Input、Textarea 和 InputNumber 的焦点及键盘高度交给滚动容器统一处理，避免同时平移整个 LynxView。
+- Textarea 默认保留原生换行键，避免默认设置 done 导致回车直接收起键盘；显式 confirmType 仍可设置确认动作。
+
 ## 0.3.1
 
 2026-12-02 · 复杂表单键盘演示与构建依赖修复

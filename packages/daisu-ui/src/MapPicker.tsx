@@ -51,6 +51,10 @@ export type MapPickerProps = {
   locationRetryCount?: number;
   /** 隐藏搜索框，不占位；仍可拖动选址、查询附近地点。默认 false。 */
   hideSearch?: boolean;
+  /** 显示定位精度及质量说明，默认 true；不影响定位质量校验。 */
+  showLocationInfo?: boolean;
+  /** 无设备定位、按地图中心搜索时显示说明，默认 true。 */
+  showSearchCenterHint?: boolean;
   /** 关键词搜索半径，单位米，默认 10000，受 maxSearchRadius 限制。 */
   searchRadius?: number;
   /** 附近地点半径，单位米，默认 1500，受 maxSearchRadius 限制。 */
@@ -374,7 +378,8 @@ function MapPickerContent(state: MapPickerRootState) {
             </text>
           </view>
         ) : null}
-        {kind === "picker" &&
+        {props.showLocationInfo !== false &&
+        kind === "picker" &&
         locationInfo &&
         !resultKeyword &&
         !locating &&
@@ -419,7 +424,7 @@ function MapPickerContent(state: MapPickerRootState) {
             {text(locationError)}
           </text>
         ) : null}
-        {resultKeyword && !userLocation && !loading ? (
+        {props.showSearchCenterHint !== false && resultKeyword && !userLocation && !loading ? (
           <text className="ui-map-picker-query-error">
             {text("按地图中心搜索")}
           </text>

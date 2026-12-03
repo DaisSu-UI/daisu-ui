@@ -71,7 +71,7 @@ const [value, setValue] = useState('');
 | alignRight | 是否右对齐 | `boolean` | `false` |
 | prefixIcon | 前置图标名称 | `string` | — |
 | showWordLimit | 是否显示字数统计 | `boolean` | `false` |
-| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | `'done'` |
+| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | — |
 | confirmHold | 确认后是否保持键盘 | `boolean` | `false` |
 | avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
 | cursorSpacing | 光标与键盘之间的距离 | `number` | `0` |

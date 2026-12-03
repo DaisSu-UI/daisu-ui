@@ -99,6 +99,7 @@ export type ConfigProviderValue = {
   /** Effective explicit tokens captured at the source of a native portal. */
   tokens: Record<string, string>;
   motion: MotionConfig;
+  keyboardAvoidance?: InputKeyboardAvoidance | null;
 };
 ```
 

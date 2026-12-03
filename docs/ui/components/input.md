@@ -177,7 +177,7 @@ import { CellGroup, Cell } from '@daisu-ui/ui';
 | suffix | 后置内容 | `ReactNode` | — |
 | showWordLimit | 是否显示字数统计 | `boolean` | `false` |
 | focus | 是否获取输入焦点 | `boolean` | — |
-| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | `'done'` |
+| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | — |
 | confirmHold | 确认后是否保持键盘 | `boolean` | `false` |
 | avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
 | cursorSpacing | 光标与键盘之间的距离 | `number` | `0` |
@@ -217,7 +217,7 @@ import { CellGroup, Cell } from '@daisu-ui/ui';
 | suffix | 后置内容 | `ReactNode` | — |
 | showWordLimit | 是否显示字数统计 | `boolean` | `false` |
 | focus | 是否获取输入焦点 | `boolean` | — |
-| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | `'done'` |
+| confirmType | 键盘确认按钮类型 | `'done' \| 'go' \| 'next' \| 'search' \| 'send'` | — |
 | confirmHold | 确认后是否保持键盘 | `boolean` | `false` |
 | avoidKeyboard | 是否避让键盘 | `boolean` | `true` |
 | cursorSpacing | 光标与键盘之间的距离 | `number` | `0` |

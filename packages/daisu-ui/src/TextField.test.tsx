@@ -4,6 +4,8 @@ import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-libr
 import type { NodesRef } from '@lynx-js/types';
 import { Input } from './Input.js';
 import { Textarea } from './Textarea.js';
+import { InputNumber } from './InputNumber.js';
+import { ConfigProvider } from './ConfigProvider.js';
 
 function nativeEditor() {
   let value = '';
@@ -26,6 +28,25 @@ function nativeEditor() {
   // Native mount value is applied before mount effects without a setValue call.
   const mount = (container: ParentNode) => { value = container.querySelector('.ui-textfield-native')?.getAttribute('value') ?? ''; };
   return { mock, input, writes, mount, value: () => value };
+}
+
+for (const [name, Editor] of [['Input', Input], ['Textarea', Textarea], ['InputNumber', InputNumber]] as const) {
+  test(`${name} delegates focus and keyboard geometry to its scroll scope while preserving native editing`, () => {
+    const native = nativeEditor(), onFocus = rstest.fn(), onBlur = rstest.fn(), onInput = rstest.fn(), onKeyboardHeightChange = rstest.fn();
+    try {
+      const screen = render(<ConfigProvider keyboardAvoidance={{ onFocus, onBlur, onInput, onKeyboardHeightChange }}><ConfigProvider><Editor defaultValue="1" avoidKeyboard /></ConfigProvider></ConfigProvider>);
+      const editor = screen.container.querySelector('.ui-textfield-native')!;
+      expect(editor.getAttribute('avoid-keyboard')).toBe('false');
+      expect(editor.getAttribute('set-soft-input-mode')).toBe('nothing');
+      expect(editor.getAttribute('confirm-type')).toBe(name === 'Textarea' ? null : 'done');
+      const emit = (name: string, detail: unknown) => fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element,
+        Object.assign(new Event(`bindEvent:${name}`), { eventName: name, eventType: 'bindEvent', detail }));
+      emit('focus', { value: '1' }); expect(onFocus).toHaveBeenCalledTimes(1);
+      emit('keyboardheightchange', { height: 300 }); expect(onKeyboardHeightChange).toHaveBeenLastCalledWith({ height: 300 });
+      native.input('2'); expect(onInput).toHaveBeenCalledTimes(1);
+      emit('blur', { value: '2' }); expect(onBlur).toHaveBeenCalledTimes(1);
+    } finally { cleanup(); native.mock.mockRestore(); }
+  });
 }
 
 for (const [name, Editor] of [['Input', Input], ['Textarea', Textarea]] as const) {

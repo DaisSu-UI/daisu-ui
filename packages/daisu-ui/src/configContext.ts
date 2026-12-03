@@ -5,6 +5,15 @@ import type { ButtonProps } from './Button.js';
 import type { TagProps } from './Tag.js';
 import { defaultUiEnvironment } from './environmentModel.js';
 import type { UiEnvironment } from './environmentModel.js';
+import type { NodesRef } from '@lynx-js/types';
+
+/** Delegates keyboard avoidance to a containing scroll viewport; callbacks run on the background thread. */
+export type InputKeyboardAvoidance = {
+  onFocus?: (input: NodesRef) => void;
+  onBlur?: (input: NodesRef) => void;
+  onInput?: (input: NodesRef) => void;
+  onKeyboardHeightChange?: (event: { height: number }) => void;
+};
 
 export type ConfigProviderTheme = 'light' | 'dark';
 export type MotionConfig = { enabled: boolean; reducedMotion: boolean };
@@ -65,6 +74,7 @@ export type ConfigProviderValue = {
   /** Effective explicit tokens captured at the source of a native portal. */
   tokens: Record<string, string>;
   motion: MotionConfig;
+  keyboardAvoidance?: InputKeyboardAvoidance | null;
 };
 export const ConfigContext = createContext<ConfigProviderValue | undefined>(undefined);
 const defaults: ConfigProviderValue = {

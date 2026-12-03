@@ -11,6 +11,7 @@ import {
 import type { ReactNode } from '@lynx-js/react';
 import type { NodesRef } from '@lynx-js/types';
 import { FormFieldContext } from '../formContext.js';
+import { useConfigProvider } from '../configContext.js';
 
 import { nativeTextMaxLength } from '../nativeTextInput.js';
 
@@ -43,7 +44,7 @@ function useTextFieldController(
     suffix,
     showWordLimit = false,
     focus,
-    confirmType = 'done',
+    confirmType,
     confirmHold = false,
     avoidKeyboard = true,
     cursorSpacing = 0,
@@ -80,6 +81,7 @@ function useTextFieldController(
   ref: Ref<TextFieldRef>,
 ) {
   const { t: localeText } = useLocale();
+  const { keyboardAvoidance } = useConfigProvider();
   placeholder ??= localeText('common.inputPlaceholder');
   const field = useContext(FormFieldContext),
     disabled = disabledProp ?? field?.disabled ?? false,
@@ -147,6 +149,7 @@ function useTextFieldController(
     setInner(detail.value);
     setEditVersion((version) => version + 1);
     setComposing(!!detail.isComposing);
+    if (native.current) keyboardAvoidance?.onInput?.(native.current);
     if (ignoreCompositionEvent && detail.isComposing) return;
     onInput?.(detail);
     onChange?.(detail.value);
@@ -159,6 +162,7 @@ function useTextFieldController(
     setInner('');
     setEditVersion((version) => version + 1);
     writeNative('');
+    if (native.current) keyboardAvoidance?.onInput?.(native.current);
     onInput?.({ value: '' });
     onChange?.('');
     onClear?.();
@@ -184,18 +188,19 @@ function useTextFieldController(
     disabled,
     readonly,
     'input-filter': inputFilter,
-    'confirm-type': confirmType,
+    'confirm-type': confirmType ?? (multiline ? undefined : 'done'),
     'confirm-enter': confirmHold,
     'hold-keyboard': holdKeyboard,
     'show-soft-input-on-focus': showSoftInputOnFocus,
-    'set-soft-input-mode': softInputMode,
-    'avoid-keyboard': avoidKeyboard,
+    'set-soft-input-mode': keyboardAvoidance ? 'nothing' : softInputMode,
+    'avoid-keyboard': keyboardAvoidance ? false : avoidKeyboard,
     'avoid-keyboard-spacing': `${nonnegative(cursorSpacing, 0)}px`,
     bindinput: change,
     bindfocus: (event: { detail: TextFieldEvent }) => {
       'background only';
       clearTimeout(blurTimer.current);
       setFocused(true);
+      if (native.current) keyboardAvoidance?.onFocus?.(native.current);
       onFocus?.(event.detail);
     },
     bindblur: (event: { detail: TextFieldEvent }) => {
@@ -204,6 +209,7 @@ function useTextFieldController(
       if (clearTrigger === 'focus' && clearable)
         blurTimer.current = setTimeout(() => setFocused(false), 120);
       else setFocused(false);
+      if (native.current) keyboardAvoidance?.onBlur?.(native.current);
       onBlur?.(event.detail);
       field?.onBlur();
     },
@@ -211,10 +217,11 @@ function useTextFieldController(
       'background only';
       if (!blocked) onConfirm?.(event.detail);
     },
-    bindkeyboardheightchange: onKeyboardHeightChange
+    bindkeyboardheightchange: onKeyboardHeightChange || keyboardAvoidance
       ? (event: { detail: { height: number } }) => {
           'background only';
-          onKeyboardHeightChange(event.detail);
+          keyboardAvoidance?.onKeyboardHeightChange?.(event.detail);
+          onKeyboardHeightChange?.(event.detail);
         }
       : undefined,
     className: inputClassName,

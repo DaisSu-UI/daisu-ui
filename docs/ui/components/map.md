@@ -146,6 +146,8 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | maxLocationAge | 可接受的定位结果最大年龄，单位毫秒，默认 60000。 | `number` | — |
 | locationRetryCount | 定位结果过期或精度不达标时的重试次数，0–3，默认 1。 | `number` | — |
 | hideSearch | 隐藏搜索框，不占位；仍可拖动选址、查询附近地点。默认 false。 | `boolean` | — |
+| showLocationInfo | 显示定位精度及质量说明，默认 true；不影响定位质量校验。 | `boolean` | — |
+| showSearchCenterHint | 无设备定位、按地图中心搜索时显示说明，默认 true。 | `boolean` | — |
 | searchRadius | 关键词搜索半径，单位米，默认 10000，受 maxSearchRadius 限制。 | `number` | — |
 | nearbyRadius | 附近地点半径，单位米，默认 1500，受 maxSearchRadius 限制。 | `number` | — |
 | maxSearchRadius | 所有地点查询的半径上限，单位米，100–10000，默认 10000。 | `number` | — |
@@ -601,6 +603,8 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | maxLocationAge | 可接受的定位结果最大年龄，单位毫秒，默认 60000。 | `number` | — |
 | locationRetryCount | 定位结果过期或精度不达标时的重试次数，0–3，默认 1。 | `number` | — |
 | hideSearch | 隐藏搜索框，不占位；仍可拖动选址、查询附近地点。默认 false。 | `boolean` | — |
+| showLocationInfo | 显示定位精度及质量说明，默认 true；不影响定位质量校验。 | `boolean` | — |
+| showSearchCenterHint | 无设备定位、按地图中心搜索时显示说明，默认 true。 | `boolean` | — |
 | searchRadius | 关键词搜索半径，单位米，默认 10000，受 maxSearchRadius 限制。 | `number` | — |
 | nearbyRadius | 附近地点半径，单位米，默认 1500，受 maxSearchRadius 限制。 | `number` | — |
 | maxSearchRadius | 所有地点查询的半径上限，单位米，100–10000，默认 10000。 | `number` | — |

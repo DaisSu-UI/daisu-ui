@@ -92,6 +92,7 @@ import { Search, Loadmore } from '@daisu-ui/ui';
 | button | 按钮默认属性 | `ConfigButtonDefaults` | — |
 | tag | 标签默认属性 | `ConfigTagDefaults` | — |
 | motion | motion 配置 | `Partial<MotionConfig>` | — |
+| keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -120,6 +121,7 @@ useUiEnvironment(override?: UiEnvironmentInput, enabled?: boolean): import("./en
 | button | 按钮默认属性 | `ConfigButtonDefaults` | — |
 | tag | 标签默认属性 | `ConfigTagDefaults` | — |
 | motion | motion 配置 | `Partial<MotionConfig>` | — |
+| keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -201,6 +203,13 @@ export type ConfigTagDefaults = Pick<TagProps, 'size' | 'variant' | 'round'>;
 
 export type MotionConfig = { enabled: boolean; reducedMotion: boolean };
 
+export type InputKeyboardAvoidance = {
+  onFocus?: (input: NodesRef) => void;
+  onBlur?: (input: NodesRef) => void;
+  onInput?: (input: NodesRef) => void;
+  onKeyboardHeightChange?: (event: { height: number }) => void;
+};
+
 export type ConfigRootState = {
   config: ConfigProviderValue;
   scope: Record<string, string>;
@@ -213,11 +222,6 @@ export type UiLocale = {
   readonly name: string;
   readonly messages: UiLocaleMessages;
 };
-
-export type UiTranslate = (
-  key: UiMessageKey,
-  params?: UiLocaleParams,
-) => string;
 ```
 
 ## 主题定制

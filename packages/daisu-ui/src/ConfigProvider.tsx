@@ -13,6 +13,7 @@ import type {
   ConfigProviderValue,
   ConfigTagDefaults,
   MotionConfig,
+  InputKeyboardAvoidance,
 } from './configContext.js';
 
 export { useConfigProvider } from './configContext.js';
@@ -23,6 +24,7 @@ export type {
   ConfigProviderValue,
   ConfigTagDefaults,
   MotionConfig,
+  InputKeyboardAvoidance,
 } from './configContext.js';
 
 export type ConfigProviderProps = {
@@ -36,6 +38,8 @@ export type ConfigProviderProps = {
   button?: ConfigButtonDefaults;
   tag?: ConfigTagDefaults;
   motion?: Partial<MotionConfig>;
+  /** 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 */
+  keyboardAvoidance?: InputKeyboardAvoidance | null;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;

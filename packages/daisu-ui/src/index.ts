@@ -276,6 +276,7 @@ export type {
   ConfigProviderTheme,
   ConfigProviderThemeVars,
   ConfigProviderValue,
+  InputKeyboardAvoidance,
   ConfigButtonDefaults,
   ConfigTagDefaults,
   MotionConfig,

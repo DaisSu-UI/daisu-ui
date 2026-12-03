@@ -45,6 +45,7 @@ export function ConfigRoot({
   button,
   tag,
   motion,
+  keyboardAvoidance,
   children,
   className = '',
   style,
@@ -97,9 +98,10 @@ export function ConfigRoot({
         reducedMotion: motion?.reducedMotion ?? parent?.motion.reducedMotion ?? false,
       },
       tokens: { ...parent?.tokens, ...scope },
+      keyboardAvoidance: keyboardAvoidance === undefined ? parent?.keyboardAvoidance : keyboardAvoidance,
     };
     return { config, scope };
-  }, [parent, locale, theme, themeVars, button, tag, motion, style, environment]);
+  }, [parent, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, style, environment]);
   return (
     <ConfigContext.Provider value={config}>
       {render({ config, scope, className, style, children })}
