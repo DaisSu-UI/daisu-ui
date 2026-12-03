@@ -22,7 +22,7 @@ Git 提交信息的标题和正文统一使用中文；技术名称、版本号�
 
 文件维护来源见 `docs/MAINTENANCE.md`。根目录 README.md / LICENSE 为唯一源文件，包内副本由组件构建同步。`docs/ui/llms.txt` 由 UI 文档生成器按真实组件与导航清单生成，不手工编辑；完整说明和逐组件约束分别维护在 llms-full.txt 与 COMPONENT_AI_NOTES.md。文档构建须通过页面、资源与章节链接校验，Markdown 导出应能被 AI 直接读取。
 
-GitHub → GitLab 同步只推送 main / developer 同名分支，不强推、不同步发布标签；使用 UI 项目专用 Deploy Key Secret 和已核对的主机公钥，临时私钥在作业结束后清理。
+GitLab 分支镜像仅由本地 `.githooks/pre-push` 执行，首次克隆后运行 npm run git:setup 配置 GitHub / GitLab remote；不覆盖已有 hook。只镜像 main / developer，不强推、不删除分支、不镜像发布标签；镜像失败不阻断 GitHub 推送。使用本机 SSH 配置与 Agent，GitHub Actions 不再存取 GitLab 密钥或连接 GitLab。
 
 ## 工作流与版本升级
 

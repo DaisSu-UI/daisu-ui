@@ -32,7 +32,7 @@ Demo 支持组件独立路径与深色模式，文档站可从 iframe 独立打�
 
 仅发布 `@daisu-ui/ui` workspace；Demo 和文档均为 private；CLI/MCP 在独立仓库维护。消费项目使用 npm 版本、Git 安装 Tag 或 tarball，通过公开 API 使用组件。
 
-主仓库为 `git@github.com:DaisSu-UI/daisu-ui.git`。本机使用 `github` 远程；直接从 GitHub 克隆时通常为 `origin`。日常代码和版本标签推送 GitHub，main / developer 由文末的同步工作流镜像到 GitLab。
+主仓库为 `git@github.com:DaisSu-UI/daisu-ui.git`。本机使用 `github` 远程；直接从 GitHub 克隆时通常为 `origin`。日常代码和版本标签推送 GitHub，main / developer 由文末的本地 pre-push hook 镜像到 GitLab。
 
 文件的唯一维护来源、生成命令与本地产物清单见 [文件维护清单](MAINTENANCE.md)。
 
@@ -77,12 +77,18 @@ AI 工具由独立的 `@daisu-ui/cli` 提供（[CLI 源码](https://github.com/D
 
 推荐将 UI 与 CLI 按 `<workspace>/{daisu-ui,cli}` 并列检出；工具和构建不依赖固定的本机路径。CLI 推荐通过 npm install -g @daisu-ui/cli@latest 安装，也支持 Git 源码或 tarball；接入、版本选择、客户端配置及验证步骤以 AI 页面为准。
 
-## GitHub → GitLab 自动同步
+## 本地推送时同步 GitLab
 
-GitHub `DaisSu-UI/daisu-ui` 为主仓库，推送 main / developer 后，[同步工作流](../.github/workflows/sync-gitlab.yml) 自动将本次提交推送到 `git@git.zilueit.com:daisu-ui/daisu-ui.git` 的同名分支。可在 GitHub Actions 的 **Sync branches to GitLab** 中选择对应分支手动运行。
+GitHub 是发布源，GitHub Actions 不再连接 GitLab。首次克隆后在源码仓库执行一次：
 
-GitLab 项目使用专用的 `github-actions-ui-sync` Deploy Key，并允许写入；对应私钥存入本 GitHub 仓库的 Actions Repository secret `GITLAB_SSH_PRIVATE_KEY`。密钥仅供同步作业使用，临时文件权限为 0600，结束时清理。GitLab SSH 必须可从 GitHub Runner 访问。
+```sh
+npm run git:setup -- --github github --gitlab origin
+```
 
-主机公钥固定于 `.github/gitlab_known_hosts`，启用严格主机校验。服务端更换主机密钥时，先核对新指纹再更新该文件。同步采用普通分支推送；GitLab 出现独立提交导致分叉时，需要协调合并历史后重试。
+脚本安装仓库内的 `.githooks/pre-push`，将 remote 名称写入本仓库的 Git 配置；发现已有自定义 hook 时停止，不覆盖。CI 和 npm 包使用者不安装该 hook。
 
-同步不同步发布标签、不删除分支。npm 与文档发布继续使用 GitHub 中的现有工作流。
+以后向配置的 GitHub remote 推送 main / developer 时，hook 会先尝试将相同提交普通推送到 GitLab 同名分支，再继续 GitHub 推送。不同步标签、不删除分支、不强推；其他分支不镜像。镜像最多等待 20 秒，网络不可达或分支分叉只会提示失败，不阻断 GitHub 推送及后续 npm 发布。GitHub 推送随后失败时，GitLab 可能已收到提交；修复后重新推送 GitHub 即可。
+
+本地镜像使用开发者现有的 SSH 配置、SSH Agent 和 known_hosts，不读取 GitHub Secrets。新机器需先确认 GitLab SSH 权限和主机指纹；不关闭主机校验，也不将私钥写入仓库。原 GitHub 同步专用的 Secret / Deploy Key 已不再使用，可在确认未被其他工具使用后移除。
+
+GitLab 分支分叉需先协调合并再重试。可用 `DAISU_SKIP_GITLAB_MIRROR=1 git push <GitHub remote> ...` 临时只推 GitHub。npm 发布仍由 GitHub 版本标签触发，验证与文档部署保留现有流程。

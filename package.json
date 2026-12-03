@@ -19,7 +19,7 @@
     "ui:docs:build": "npm run build --workspace @daisu-ui/docs",
     "ui:docs:dev": "npm run ui:docs:build && npm run dev --workspace @daisu-ui/docs",
     "build": "npm run ui:docs:build",
-    "test": "rstest run && node --test scripts/lynx-runtime.test.mjs scripts/environment.test.mjs scripts/native-css.test.mjs scripts/component-architecture.test.mjs scripts/native-map-web.test.mjs scripts/map-picker-state.test.mjs scripts/map-location-browser.test.mjs scripts/map-location-match.test.mjs scripts/native-media.test.mjs && npm run test:ai-docs",
+    "test": "rstest run && node --test scripts/gitlab-mirror.test.mjs scripts/lynx-runtime.test.mjs scripts/environment.test.mjs scripts/native-css.test.mjs scripts/component-architecture.test.mjs scripts/native-map-web.test.mjs scripts/map-picker-state.test.mjs scripts/map-location-browser.test.mjs scripts/map-location-match.test.mjs scripts/native-media.test.mjs && npm run test:ai-docs",
     "pretest": "npm run check:install && npm run ui:build",
     "test:types": "npm run ui:build && npm run typecheck --workspace @daisu-ui/demo",
     "benchmark:area": "node scripts/benchmark-demo-area.mjs",
@@ -38,7 +38,8 @@
     "test:docs:release": "node --test scripts/docs-release.test.mjs scripts/root-pages.test.mjs",
     "docs:pack": "node scripts/docs-release.mjs pack",
     "test:demo:browser": "playwright test --config apps/demo/playwright.config.mjs",
-    "check:install": "npm ci --ignore-scripts --dry-run --no-audit --no-fund"
+    "check:install": "npm ci --ignore-scripts --dry-run --no-audit --no-fund",
+    "git:setup": "node scripts/setup-local-gitlab-mirror.mjs"
   },
   "devDependencies": {
     "@lynx-js/config-rsbuild-plugin": "0.2.4",

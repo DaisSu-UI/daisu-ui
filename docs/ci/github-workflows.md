@@ -10,11 +10,10 @@
 | Publish UI to npm | `v*` 标签；手动 main 只预演 | 标签必须匹配组件版本，源码必须已合入 main；只有对应标签推送才真正发布 |
 | Dependency and minimum Node checks | 依赖及相关源码变更；定时执行 | 安装、依赖安全审计与 Node 22.12.0 消费验证各自显示结果 |
 | Documentation | developer / main 推送和 PR | site 和 flutter-template 均通过后，main 才部署 Pages；上游失败时 Pages 显示 skipped |
-| Sync branches to GitLab | developer / main 推送 | 仅同步同名分支，不同步版本标签；与 npm、Pages 没有 needs 依赖 |
 | Promote UI to npm latest | `npm-latest-v*`；手动 main | 只提升已发布且已进入 main 的版本，不代替首次发包 |
 | CLI CI and npm release | CLI 的 developer / main、PR、`v*` 标签 | verify 完成后复用同一提交的已校验归档；仅对应标签执行 publish |
 
-GitLab 同步失败只能说明镜像同步失败，不能据此判断 npm 发布失败。提交总检查显示红色时，先看工作流名称，再点 Details 查看第一个失败步骤。Pages 的 skipped 应追查 site 或 flutter-template，而不是直接重跑部署任务。
+GitHub → GitLab 工作流已删除，分支镜像改为开发者本地 pre-push hook，配置见 [开发说明](../DEVELOPMENT.md#本地推送时同步-gitlab)。GitLab 不再参与 GitHub 作业，镜像失败只在本地提示。提交总检查显示红色时，先看工作流名称，再点 Details 查看第一个失败步骤。Pages 的 skipped 应追查 site 或 flutter-template，而不是直接重跑部署任务。
 
 ## 防止已有依赖掩盖干净安装错误
 
@@ -48,7 +47,7 @@ npm run check:install
 | Check npm identity and package access | GitHub Repository Secrets 的 NPM_TOKEN 是否有效、有当前包的写权限；不把凭据写进源码或日志 |
 | Verify version and accepted source | 标签、包版本、main 是否包含该提交 |
 | Run component tests / Check types / Build documentation | 该步骤的首个断言或构建错误；构建生成文件是否已提交 |
-| Prepare GitLab deploy key / Push branch to GitLab | GITLAB_SSH_PRIVATE_KEY、专用 Deploy Key 写权限、固定 known_hosts 和远端分支历史；不强推镜像 |
+| 本地 pre-push 提示镜像失败 | 本机 SSH、网络、GitLab 写权限和分支历史；GitHub 推送继续，不强推镜像 |
 | 本地脚本查询 Actions API 得到 403 | 读取返回 message 和 x-ratelimit-*，区分权限与匿名配额耗尽；不把监控不可用等同于发布失败 |
 
 Actions API 不可用时，可继续核对 npm 的精确版本和 dist-tags；文档部署可通过公开 content.json 的版本与 site-manifest.json 的源码提交核验。只有读取到明确的失败状态，或实际产物校验失败，才能判断对应阶段失败；保留超时边界，不能无限等待。
