@@ -47,3 +47,23 @@ test('Tooltip controlled state waits for its owner, imperative controls honor di
     ref.current!.open(); expect(changes).toEqual([true]);
   } finally { cleanup(); mock.mockRestore(); }
 });
+
+test('气泡重开保留有效坐标，不先显示再隐藏；关闭期间布局变化会提前失效缓存', async () => {
+  const mock = geometry();
+  const tree = (show: boolean) => <Tooltip show={show} duration={0} content="重复打开"><text>触发器</text></Tooltip>;
+  try {
+    const screen = render(tree(true));
+    const anchor = () => screen.container.querySelector('.ui-bubble-anchor')!;
+    await waitFor(() => expect(anchor().getAttribute('style')).toContain('visibility: visible'));
+    for (let index = 0; index < 3; index++) {
+      screen.rerender(tree(false));
+      screen.rerender(tree(true));
+      expect(anchor().getAttribute('style')).toContain('visibility: visible');
+    }
+    screen.rerender(tree(false));
+    fireEvent.layoutchange(screen.container.querySelector('.ui-bubble-viewport')!, { detail: { width: 390, height: 844 } });
+    screen.rerender(tree(true));
+    expect(anchor().getAttribute('style')).toContain('visibility: hidden');
+    await waitFor(() => expect(anchor().getAttribute('style')).toContain('visibility: visible'));
+  } finally { cleanup(); mock.mockRestore(); }
+});

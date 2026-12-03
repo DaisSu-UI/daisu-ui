@@ -122,7 +122,13 @@ export function useBubbleController(
   calculateRef.current = calculatePosition;
   const updatePosition = () => {
     'background only';
-    if (!live.current.requested) return;
+    if (!live.current.requested) {
+      // 关闭期间按钮/视口变化时失效缓存，重开前就保持隐藏，不能先露出旧坐标。
+      sequence.current++;
+      setPosition(undefined);
+      setContentSize((previous) => previous.width || previous.height ? { width: 0, height: 0 } : previous);
+      return;
+    }
     // Keep the current bubble visible while releasing its old measurement box.
     // Hiding it during an interactive resize can invalidate native layout reads.
     setContentSize((previous) =>
@@ -135,10 +141,7 @@ export function useBubbleController(
   updateRef.current = updatePosition;
   useEffect(() => {
     if (requested) {
-      setPosition(undefined);
-      setContentSize((previous) =>
-        previous.width || previous.height ? { width: 0, height: 0 } : previous,
-      );
+      // 重用未失效的坐标并后台校正，避免重开后再清空坐标造成可见性闪烁。
       const timer = setTimeout(() => calculateRef.current(), 40);
       if (!previous.current) callbacks.current.onOpen?.();
       previous.current = true;
@@ -153,7 +156,7 @@ export function useBubbleController(
   }, [requested]);
   const offsetKey = JSON.stringify(offset);
   useEffect(() => {
-    if (requested) updatePosition();
+    updatePosition();
   }, [placement, offsetKey, visibleArrow, rootPortal]);
   useEffect(
     () => () => {
