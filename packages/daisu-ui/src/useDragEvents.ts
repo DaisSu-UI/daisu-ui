@@ -21,7 +21,14 @@ export function useDragEvents(options: Options) {
   const [tracking, setTracking] = useState(false);
   const start = useCallback((event: Pointer) => {
     'background only';
-    if (pressed.current || latest.current.disabled) return;
+    if (latest.current.disabled) return;
+    if (pressed.current) {
+      // 系统手势接管时可能缺失 end/cancel；新的单指按下应终止旧手势。
+      if ('touches' in event && event.touches.length > 1) return;
+      pressed.current = false;
+      setTracking(false);
+      latest.current.onCancel(last.current ?? event);
+    }
     last.current = event;
     if (latest.current.onStart(event) === false) return;
     pressed.current = true; setTracking(true);

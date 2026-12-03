@@ -1,5 +1,14 @@
 /** Demo-owned copy. Sample values, code and identifiers remain authored data. */
 export const demoEnglish: Readonly<Record<string, string>> = {
+  'KeyboardScrollView 键盘避让': 'KeyboardScrollView Keyboard avoidance',
+  '键盘避让': 'Keyboard avoidance',
+  '表单内容避让': 'Form content avoidance',
+  '筛选弹层避让': 'Filter sheet avoidance',
+  '点击底部输入框，只有内容滚动': 'Tap a lower field to scroll only the content',
+  '键盘高度': 'Keyboard height',
+  '打开筛选': 'Open filters',
+  '键盘覆盖按钮，不上推弹窗': 'Keyboard covers actions without moving the sheet',
+
   "MapView 原生地图": "MapView Native map",
   "Video 原生视频": "Video Native player",
   "原生地图": "Native map",
@@ -1312,6 +1321,15 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  'KeyboardScrollView 键盘避让': 'KeyboardScrollView 鍵盤避讓',
+  '键盘避让': '鍵盤避讓',
+  '表单内容避让': '表單內容避讓',
+  '筛选弹层避让': '篩選彈層避讓',
+  '点击底部输入框，只有内容滚动': '點擊底部輸入框，只有內容滾動',
+  '键盘高度': '鍵盤高度',
+  '打开筛选': '開啟篩選',
+  '键盘覆盖按钮，不上推弹窗': '鍵盤覆蓋按鈕，不上推彈窗',
+
   选择一个组件查看独立示例: '選擇一個元件查看獨立示例',
   '面向 Flutter 宿主的 ReactLynx 组件库，提供统一的业务控件、主题与 AI 协作规范。':
     '面向 Flutter 宿主的 ReactLynx 元件庫，提供統一的業務控件、主題與 AI 協作規範。',

@@ -1,6 +1,6 @@
 # 平台兼容性总表
 
-本表对应 @daisu-ui/ui@0.3.2，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
+本表对应 @daisu-ui/ui@0.3.3，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
 
 ## 如何理解状态
 
@@ -35,6 +35,7 @@
 | [Pagination 分页](./pagination.md) · Pagination、PaginationRoot、PaginationFrame、PaginationContent、PaginationArrow、PaginationSize、PaginationCurrent、PaginationSeparator、PaginationTotal、PaginationMessage | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Backtop 回到顶部](./backtop.md) · Backtop、BacktopRoot、BacktopPosition、BacktopFrame、BacktopContent、BacktopText | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Tour 漫游](./tour.md) · Tour、TourRoot、TourViewport、TourBlocker、TourHighlight、TourPopover、TourInfo、TourButtons | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
+| [KeyboardScrollView 键盘避让](./keyboard-avoidance.md) · KeyboardProvider、KeyboardScrollView、useKeyboard、useKeyboardAvoidance、KeyboardProviderRoot、KeyboardScrollViewRoot、KeyboardScrollViewport、KeyboardScrollSpace、KeyboardScrollCovered | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Form 表单](./form-detail.md) · Form、FormItem、zodAdapter、FormRoot、FormItemRoot、FormFrame、FormItemFrame、FormItemContent、FormItemPlaceholder、FormItemError | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Rate 评分](./rate.md) · Rate、RateRoot、RateFrame、RateItem、RateEmpty、RateGlyph、RateFill、RateHit | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Switch 开关](./switch.md) · Switch | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |

@@ -1569,3 +1569,7 @@ ReactLynx Use 为 UI 包直接依赖，触摸/鼠标适配收口到内部 useDra
 审计修复约束：Dialog 在父组件重建 beforeConfirm/inputValidate 时保留 prompt 草稿；继续编辑、规则替换或请求关闭会使旧异步确认失效，编辑后须重新确认。Slider 禁用时撤销 consume-slide-event，启用时只消费自身轴向滑动；每个手柄提供本地化读屏增减动作及 accessibility-value，遵守边界、步长和手柄顺序。Signature 使用最多256点的独立SVG层，封闭分段保持稳定，不反复提交全量历史；PNG复用覆盖缓冲并只混合受影响区域，完整采样及撤销/恢复保持不变。原生样式不得使用结构伪类或属性选择器；首尾装饰用显式类，Form首行边线用支持的兄弟组合器。
 辅助输入的 disabled 传给原生 input/textarea，拦截输入和失焦回调；Input / Textarea 统一使用 TextFieldRoot；旧表单行与同步输入封装已删除。PagedList导出PagedListProps，默认刷新头使用本地Loading，可传refreshHeader:ReactElement定制；不改变FeedList滚动后端。fflate固定0.8.3，独立示例在安装已发布旧UI时用同版本override规避旧解压依赖。
 UI构建及浏览器示例要求Node>=22.12.0；最低版本门禁覆盖22.12.0，主流程在24验证。Node20.19.0不能实例化当前Web编译器的WebAssembly模块。独立CLI的Node要求按其自身包配置执行，不把UI构建要求误写成离线CLI查询要求。
+
+
+## KeyboardProvider / KeyboardScrollView（0.3.3）
+通用键盘避让见 components/keyboard-avoidance.md。表单用 mode="content"；固定筛选弹层用 mode="overlay" flexible={false}，按钮放在视口外并允许键盘覆盖。不要同时上移筛选 Popup，不为每个输入手动配置键盘属性。useKeyboard 的 reset 只重置布局状态，宿主键盘隐藏时调用；不关闭系统键盘。根部 KeyboardProvider 共享状态，原生 portal 继承 ConfigProvider 中的作用域。UI 不依赖业务或 Flutter 协议。

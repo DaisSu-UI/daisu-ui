@@ -275,3 +275,6 @@ export type { NativeVideoProps } from './primitives/Video.js';
 
 export { MapPickerRoot } from './primitives/MapPicker.js';
 export type { MapPickerRootProps, MapPickerRootState } from './primitives/MapPicker.js';
+
+export { KeyboardProviderRoot, KeyboardScrollViewRoot, KeyboardScrollViewport, KeyboardScrollSpace, KeyboardScrollCovered } from './primitives/KeyboardAvoidance.js';
+export type { KeyboardProviderRootProps, KeyboardScrollViewRootProps, KeyboardScrollViewRootState } from './primitives/KeyboardAvoidance.js';

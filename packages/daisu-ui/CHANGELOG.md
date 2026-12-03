@@ -1,5 +1,17 @@
 # 更新日志
 
+## 0.3.3
+
+2026-12-03 · 通用键盘避让
+
+- 新增 KeyboardProvider、KeyboardScrollView、useKeyboard 和 useKeyboardAvoidance，统一键盘高度、最小滚动与收起恢复。
+- content 模式用于表单；overlay 模式保持筛选弹层外框与按钮原位，由键盘覆盖底部。
+- 作用域独立，ConfigProvider 与原生 RootPortal 继承来源键盘状态；宿主隐藏通知通过 reset 清理布局。
+- 补充多语言 Demo、API 与 AI 使用说明；不引入业务容器或 Flutter 协议依赖。
+- MapPicker 调整地图/面板收起与展开比例，修复选择地点时列表增删、勾选槽位与地图区域尺寸抖动。
+- FloatingPanel 修复内容滚动与面板拖动的手势交接，避免拖动途中反复切换原生滚动权限；恢复丢失结束事件后的新手势。
+- 主工程位置选点弹窗移除重复底部安全区补白。
+
 ## 0.3.2
 
 2026-12-03 · 键盘避让委托与地图选址提示配置

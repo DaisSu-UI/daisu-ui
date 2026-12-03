@@ -100,6 +100,8 @@ export type ConfigProviderValue = {
   tokens: Record<string, string>;
   motion: MotionConfig;
   keyboardAvoidance?: InputKeyboardAvoidance | null;
+  /** @internal Scope captured with native portal configuration. */
+  keyboardScope?: KeyboardStore;
 };
 ```
 

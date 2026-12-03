@@ -189,7 +189,7 @@ function MapPickerContent(state: MapPickerRootState) {
     >
       <view
         className="ui-map-picker-stage"
-        style={{ height: `${Math.max(160, height - shown)}px` }}
+        style={{ height: `${Math.max(0, height - shown)}px` }}
       >
         <MapView
           mode={props.mode}
@@ -397,7 +397,7 @@ function MapPickerContent(state: MapPickerRootState) {
           </view>
         ) : null}
         {savedSelection && !locating && !loading ? (
-          <view className="ui-map-picker-place-row ui-map-picker-saved-selection">
+          <view className="ui-map-picker-place-row ui-map-picker-saved-selection" bindtap={() => choose(savedSelection)}>
             <view className="ui-map-picker-place-copy">
               <text className="ui-map-picker-place-name" text-maxline="1">
                 {savedSelection.name}
@@ -410,7 +410,9 @@ function MapPickerContent(state: MapPickerRootState) {
             <svg
               className="ui-map-picker-place-check"
               content={selectedGlyph}
-              accessibility-label={text("已选中")}
+              style={{ opacity: selected?.id === savedSelection.id ? 1 : 0 }}
+              accessibility-label={selected?.id === savedSelection.id ? text("已选中") : undefined}
+              accessibility-element={selected?.id === savedSelection.id}
             />
           </view>
         ) : null}
@@ -488,13 +490,13 @@ function MapPickerContent(state: MapPickerRootState) {
                   `${place.latitude.toFixed(5)}, ${place.longitude.toFixed(5)}`}
               </text>
             </view>
-            {selected?.id === place.id ? (
-              <svg
-                className="ui-map-picker-place-check"
-                content={selectedGlyph}
-                accessibility-label={text("已选中")}
-              />
-            ) : null}
+            <svg
+              className="ui-map-picker-place-check"
+              content={selectedGlyph}
+              style={{ opacity: selected?.id === place.id ? 1 : 0 }}
+              accessibility-label={selected?.id === place.id ? text("已选中") : undefined}
+              accessibility-element={selected?.id === place.id}
+            />
           </view>
         ))}
         {!loading && !locating && places.length > 0 ? (

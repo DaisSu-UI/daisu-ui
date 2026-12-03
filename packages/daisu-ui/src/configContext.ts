@@ -1,4 +1,5 @@
 import { createContext, useContext } from '@lynx-js/react';
+import type { KeyboardStore } from './keyboardStore.js';
 import { zhCN } from './locale.js';
 import type { UiLocale } from './locale.js';
 import type { ButtonProps } from './Button.js';
@@ -75,6 +76,8 @@ export type ConfigProviderValue = {
   tokens: Record<string, string>;
   motion: MotionConfig;
   keyboardAvoidance?: InputKeyboardAvoidance | null;
+  /** @internal Scope captured with native portal configuration. */
+  keyboardScope?: KeyboardStore;
 };
 export const ConfigContext = createContext<ConfigProviderValue | undefined>(undefined);
 const defaults: ConfigProviderValue = {

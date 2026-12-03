@@ -843,6 +843,48 @@
     "demo": "apps/demo/src/features/ui-demo/examples/tour.tsx",
     "doc": "docs/ui/components/tour.md"
   },
+  "keyboard-avoidance": {
+    "components": [
+      {
+        "name": "KeyboardProvider",
+        "path": "packages/daisu-ui/src/KeyboardProvider.tsx"
+      },
+      {
+        "name": "KeyboardScrollView",
+        "path": "packages/daisu-ui/src/KeyboardScrollView.tsx"
+      },
+      {
+        "name": "useKeyboard",
+        "path": "packages/daisu-ui/src/useKeyboard.ts"
+      },
+      {
+        "name": "useKeyboardAvoidance",
+        "path": "packages/daisu-ui/src/useKeyboard.ts"
+      },
+      {
+        "name": "KeyboardProviderRoot",
+        "path": "packages/daisu-ui/src/primitives/KeyboardAvoidance.tsx"
+      },
+      {
+        "name": "KeyboardScrollViewRoot",
+        "path": "packages/daisu-ui/src/primitives/KeyboardAvoidance.tsx"
+      },
+      {
+        "name": "KeyboardScrollViewport",
+        "path": "packages/daisu-ui/src/primitives/KeyboardAvoidance.tsx"
+      },
+      {
+        "name": "KeyboardScrollSpace",
+        "path": "packages/daisu-ui/src/primitives/KeyboardAvoidance.tsx"
+      },
+      {
+        "name": "KeyboardScrollCovered",
+        "path": "packages/daisu-ui/src/primitives/KeyboardAvoidance.tsx"
+      }
+    ],
+    "demo": "apps/demo/src/features/ui-demo/examples/keyboard-avoidance.tsx",
+    "doc": "docs/ui/components/keyboard-avoidance.md"
+  },
   "form-detail": {
     "components": [
       {
@@ -3615,15 +3657,15 @@
       },
       {
         "name": "stagger",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "motionValue",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "spring",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "springValue",
@@ -3631,23 +3673,23 @@
       },
       {
         "name": "mix",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "progress",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "mapValue",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "clamp",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "transformValue",
-        "path": "node_modules/@lynx-js/motion/dist/animation/index.d.ts"
+        "path": "n/dist/animation/index.d.ts"
       },
       {
         "name": "styleEffect",
@@ -3655,11 +3697,11 @@
       },
       {
         "name": "useMotionValueRef",
-        "path": "node_modules/@lynx-js/motion/dist/hooks/useMotionValueRef.d.ts"
+        "path": "n/dist/hooks/useMotionValueRef.d.ts"
       },
       {
         "name": "useMotionValueRefEvent",
-        "path": "node_modules/@lynx-js/motion/dist/hooks/useMotionEvent.d.ts"
+        "path": "n/dist/hooks/useMotionEvent.d.ts"
       }
     ],
     "demo": null,

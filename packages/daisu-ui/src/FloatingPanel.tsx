@@ -62,6 +62,8 @@ function FloatingPanelVisual({
   contentDraggable,
   atMax,
   scrollTop,
+  setScrollAtTop,
+  contentSlideAngles,
   contentEvents,
   children,
   rootPortal,
@@ -103,16 +105,17 @@ function FloatingPanelVisual({
           className="ui-floating-panel-scroll"
           scroll-orientation="vertical"
           scroll-bar-enable={showScrollbar}
-          enable-scroll={!contentDraggable || (atMax && !dragging)}
+          enable-scroll={!contentDraggable || atMax}
           bounces={false}
           bindscroll={(event) => {
             'background only';
             scrollTop.current = Math.max(0, event.detail.scrollTop);
+            setScrollAtTop(scrollTop.current <= 0);
           }}
         >
           <FloatingPanelContent
             className="ui-floating-panel-content"
-            consume-slide-event={contentDraggable && !atMax ? [[-180, 180]] : undefined}
+            consume-slide-event={contentSlideAngles}
             {...contentEvents}
           >
             {children}

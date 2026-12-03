@@ -53,6 +53,8 @@ function useMapPickerController(props: MapPickerProps) {
   const supplied = controlled ? props.value : props.defaultValue;
   const initial = validPickerPlace(supplied) ? supplied : null;
   const [innerSelected, setInnerSelected] = useState<MapPlace | null>(initial);
+  // 回显/地图选点是当前查询的固定展示基准，手选只更新勾选，不增删列表行。
+  const [listSelection, setListSelection] = useState<MapPlace | null>(initial);
   const selected = controlled
     ? validPickerPlace(props.value)
       ? props.value
@@ -85,12 +87,12 @@ function useMapPickerController(props: MapPickerProps) {
   const [panelHeight, setPanelHeight] = useState<number>();
   const high = Math.max(
     100,
-    Math.min(kind === "picker" ? height * 0.8 : 420, height * 0.8),
+    Math.min(kind === "picker" ? height * 0.7 : 420, height * 0.8),
   );
   const low = Math.min(
     high,
     kind === "picker"
-      ? Math.min(360, Math.round(height * 0.43))
+      ? Math.round(height * 0.3)
       : Math.max(140, Math.round(height * 0.17)),
   );
   const shown = Math.max(low, Math.min(high, panelHeight ?? low));
@@ -184,6 +186,7 @@ function useMapPickerController(props: MapPickerProps) {
     );
     if (selection.current.controlled)
       pendingSelection.current = { key: placeKey(place), source };
+    if (source !== "choose" && !selection.current.controlled) setListSelection(place);
     setSelected(place);
     latest.current.onChange?.({ place });
   };
@@ -261,6 +264,7 @@ function useMapPickerController(props: MapPickerProps) {
     setAddressError("");
     setHasMore(false);
     setLocated(false);
+    setListSelection(selection.current.value);
     setLocating(true);
     locationPending.current = true;
     search.current?.blur();
@@ -305,6 +309,7 @@ function useMapPickerController(props: MapPickerProps) {
   };
   const restore = (place: MapPlace) => {
     "background only";
+    setListSelection(place);
     setPinCurrentLocation(false);
     setAddressError("");
     cancelLocation.current?.();
@@ -345,9 +350,11 @@ function useMapPickerController(props: MapPickerProps) {
       if (pending?.key === placeKey(selected) && pending.source !== "map") {
         // 接收刚选中的搜索结果只移动标点，保持搜索列表与顺序，不重新搜索。
         preserveSelection.current = true;
+        if (pending.source !== "choose") setListSelection(selected);
         setCamera(coordinate(selected));
       } else restore(selected);
     } else {
+      setListSelection(null);
       pendingSelection.current = undefined;
       cancelLocation.current?.();
       locationPending.current = false;
@@ -394,6 +401,7 @@ function useMapPickerController(props: MapPickerProps) {
   }, [reverseQuery?.id, resolving, queryDeadline]);
   useEffect(() => {
     if (!active) {
+      setListSelection(null);
       invalidate();
       setReady(false);
       setUserLocation(undefined);
@@ -412,7 +420,7 @@ function useMapPickerController(props: MapPickerProps) {
     preserveSelection.current = true;
     updateSelected(place, "choose");
     if (!selection.current.controlled) setCamera(coordinate(place));
-    search.current?.blur();
+    if (focused) search.current?.blur();
     setFocused(false);
     setPanelHeight(low);
   };
@@ -550,10 +558,10 @@ function useMapPickerController(props: MapPickerProps) {
   // 回显和附近搜索可能使用不同 ID；所有来源均去掉与回显相同的地点，保留已选坐标。
   // 搜索列表保持服务顺序，不因已选地址插入、删除或重排。
   const nearbyPlaces =
-    !resultKeyword && selected
+    !resultKeyword && listSelection
       ? places.filter(
           (place) =>
-            place.id === selected.id || !matchesPickerLocation(selected, place),
+            place.id === listSelection.id || !matchesPickerLocation(listSelection, place),
         )
       : places;
   // 仅设备定位后的附近列表置顶定位项；拖动后保留新中心的查询结果与顺序。
@@ -571,10 +579,10 @@ function useMapPickerController(props: MapPickerProps) {
           ]
         : nearbyPlaces;
   const savedSelection =
-    selected &&
+    listSelection &&
     !resultKeyword &&
-    !visiblePlaces.some((place) => place.id === selected.id)
-      ? selected
+    !visiblePlaces.some((place) => place.id === listSelection.id)
+      ? listSelection
       : null;
   return {
     props,

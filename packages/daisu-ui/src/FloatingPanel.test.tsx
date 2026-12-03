@@ -1,5 +1,6 @@
 import { expect, test } from '@rstest/core';
 import { cleanup, fireEvent, render } from '@lynx-js/react/testing-library';
+import { useState } from '@lynx-js/react';
 import { FloatingPanel } from './FloatingPanel.js';
 import { nearestPanelAnchor, panelAnchors, panelHeight } from './floatingPanelModel.js';
 
@@ -44,5 +45,61 @@ test('FloatingPanel controlled height, content disable, and expanded scrolling p
     fireEvent.scroll(scroller, { detail: { scrollTop: 80 } });
     touch(content, 'touchstart', 100, 300); touch(content, 'touchmove', 100, 600); touch(content, 'touchend', 100, 600);
     expect(values).toEqual([400]);
+  } finally { cleanup(); }
+});
+
+test('拖动途中保留原生滚动权限，反复展开收起后仍能继续拖动', () => {
+  const values: number[] = [];
+  function PickerPanel() {
+    const [height, setHeight] = useState(100);
+    return <FloatingPanel anchors={[100, 400]} height={height} onHeightChange={({ height: next }) => {
+      values.push(next); setHeight(next);
+    }} />;
+  }
+  try {
+    const screen = render(<PickerPanel />);
+    const header = screen.container.querySelector('.ui-floating-panel-header')!;
+    const scroll = () => screen.container.querySelector('.ui-floating-panel-scroll')!;
+    for (let index = 0; index < 3; index++) {
+      touch(header, 'touchstart', 100, 700, true);
+      touch(header, 'touchmove', 100, 300, true);
+      expect(scroll().getAttribute('enable-scroll')).toBe('false');
+      touch(header, 'touchend', 100, 300, true);
+      expect(scroll().getAttribute('enable-scroll')).toBe('true');
+      touch(header, 'touchstart', 100, 300, true);
+      touch(header, 'touchmove', 100, 700, true);
+      expect(scroll().getAttribute('enable-scroll')).toBe('true');
+      touch(header, 'touchend', 100, 700, true);
+      expect(scroll().getAttribute('enable-scroll')).toBe('false');
+    }
+    expect(values).toEqual([400, 100, 400, 100, 400, 100]);
+  } finally { cleanup(); }
+});
+
+test('系统接管导致触摸结束丢失时，下一次按下可以恢复面板拖动', () => {
+  const values: number[] = [];
+  try {
+    const screen = render(<FloatingPanel anchors={[100, 400]} onHeightChange={({ height }) => values.push(height)} />);
+    const header = screen.container.querySelector('.ui-floating-panel-header')!;
+    touch(header, 'touchstart', 100, 700, true);
+    touch(header, 'touchmove', 100, 500, true);
+    // 模拟原生手势中断且未向 JS 投递 end/cancel。
+    touch(header, 'touchstart', 100, 700, true);
+    touch(header, 'touchmove', 100, 300, true);
+    touch(header, 'touchend', 100, 300, true);
+    expect(values).toEqual([400]);
+  } finally { cleanup(); }
+});
+
+test('展开列表仅在顶部接管下拉，向上及已滚动内容交给原生滚动', () => {
+  try {
+    const screen = render(<FloatingPanel anchors={[100, 400]} height={400} />);
+    const content = screen.container.querySelector('.ui-floating-panel-content')!;
+    expect(content.getAttribute('consume-slide-event')).toBe('[[45,135]]');
+    const scroll = lynx.createSelectorQuery().select('.ui-floating-panel-scroll') as unknown as Element;
+    fireEvent.scroll(scroll, { detail: { scrollTop: 80 } });
+    expect(content.getAttribute('consume-slide-event')).toBeNull();
+    fireEvent.scroll(scroll, { detail: { scrollTop: 0 } });
+    expect(content.getAttribute('consume-slide-event')).toBe('[[45,135]]');
   } finally { cleanup(); }
 });

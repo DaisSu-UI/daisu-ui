@@ -44,6 +44,32 @@ const reply = (h) => {
   h.render();
 };
 
+test("选址页收起时地图与面板为 7:3，展开时为 3:7，安全区包含在面板内", () => {
+  for (const height of [480, 800, 1200]) {
+    const h = createPickerHarness({ safeAreaBottom: 34 });
+    try {
+      h.render();
+      h.nodes().find((node) => node.props?.className?.startsWith("ui-map-picker ui-map-picker-"))
+        .props.bindlayoutchange({ detail: { height } });
+      h.render();
+      const stage = () => h.nodes().find((node) => node.props?.className === "ui-map-picker-stage");
+      const panel = () => h.nodes().find((node) => node.type === "FloatingPanel");
+      assert.equal(h.current.shown, height * 0.3);
+      assert.equal(Number.parseFloat(stage().props.style.height), height * 0.7);
+      assert.equal(panel().props.safeAreaBottom, 34);
+      panel().props.onHeightChange({ height: h.current.high });
+      h.render();
+      assert.equal(h.current.shown, height * 0.7);
+      assert.equal(Number.parseFloat(stage().props.style.height), height * 0.3);
+      assert.equal(panel().props.safeAreaBottom, 34);
+      panel().props.onHeightChange({ height: h.current.low });
+      h.render();
+      assert.equal(h.current.shown, height * 0.3);
+      assert.equal(Number.parseFloat(stage().props.style.height), height * 0.7);
+    } finally { h.cleanup(); }
+  }
+});
+
 test("defaultValue 首次回显且不定位；附近结果与 defaultValue 后续变化不会覆盖已有地址", () => {
   const h = createPickerHarness({ defaultValue: saved });
   try {
@@ -72,6 +98,36 @@ test("defaultValue 首次回显且不定位；附近结果与 defaultValue 后�
     h.cleanup();
   }
 });
+
+for (const controlled of [false, true]) {
+  test(`${controlled ? "受控" : "非受控"}切换选中项保留回显行与列表顺序，不增删内容行`, () => {
+    const h = createPickerHarness(controlled ? { value: saved } : { defaultValue: saved });
+    try {
+      boot(h);
+      const duplicate = { ...saved, id: "poi-saved" };
+      const third = { ...other, id: "third", name: "第三个地点" };
+      h.map().onPlaces({ requestId: h.map().query.id, places: [duplicate, other, third] });
+      h.render();
+      const rows = () => h.nodes().filter((node) => node.props?.className?.includes("ui-map-picker-place-row"));
+      const checks = () => h.nodes().filter((node) => node.props?.className === "ui-map-picker-place-check");
+      assert.equal(rows().length, 3);
+      assert.equal(checks().length, 3, "每行固定保留勾选槽位，避免选中时增删 SVG");
+      for (const place of [other, third, saved]) {
+        h.current.choose(place);
+        h.render();
+        if (controlled) h.setOptions({ value: h.changes.at(-1) });
+        assert.equal(rows().length, 3, "手选不能移除顶部回显行或重新插入重复 POI");
+        assert.equal(h.current.savedSelection.id, saved.id);
+        assert.deepEqual(Array.from(h.current.places, (value) => value.id), ["other", "third"]);
+        assert.equal(h.current.selected.id, place.id);
+        assert.equal(checks().length, 3);
+        assert.equal(checks().filter((node) => node.props.style.opacity === 1).length, 1);
+        assert.equal(h.map().center.latitude, place.latitude);
+        assert.equal(h.map().query, undefined, "切换选中项不重查附近列表");
+      }
+    } finally { h.cleanup(); }
+  });
+}
 
 test("value 受控：未接收候选值不改变选中地址；回填、同坐标更新与清空均可生效", () => {
   const h = createPickerHarness({ value: saved });
@@ -151,6 +207,7 @@ test("组件自行处理永不回包：超时取消宿主请求、保留已有�
     assert.equal(late.active, false);
     assert.equal(h.current.selected.id, "saved");
     result(h, late);
+    assert.equal(h.current.savedSelection.id, "saved", "定位超时仍展示之前的有效地址");
     assert.equal(h.current.userLocation, undefined);
     h.map().onSelect({ ...other, zoom: 16, source: "tap" });
     h.render();

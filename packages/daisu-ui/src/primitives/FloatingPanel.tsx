@@ -30,6 +30,7 @@ function useFloatingPanelController({
   const viewport = useRef<NodesRef>(null);
   const scroll = useRef<NodesRef>(null);
   const scrollTop = useRef(0);
+  const [scrollAtTop, setScrollAtTop] = useState(true);
   const [viewportHeight, setViewportHeight] = useState(0);
   const [inner, setInner] = useState(defaultHeight);
   const [dragHeight, setDragHeight] = useState<number>();
@@ -39,7 +40,15 @@ function useFloatingPanelController({
   const max = anchors[anchors.length - 1]!;
   const current = panelHeight(height ?? inner, anchors);
   const shownHeight = dragHeight ?? current;
-  const atMax = shownHeight >= max - 0.5;
+  // 以停靠高度决定原生滚动权限，拖动途中不切换 UIScrollView 的手势开关。
+  const atMax = current >= max - 0.5;
+  const contentSlideAngles: [number, number][] | undefined = !contentDraggable
+    ? undefined
+    : !atMax
+      ? [[-180, 180]]
+      : scrollAtTop
+        ? [[45, 135]]
+        : undefined;
   const drag = useRef<{
     x: number;
     y: number;
@@ -80,6 +89,7 @@ function useFloatingPanelController({
   useEffect(() => {
     if (!atMax && scrollTop.current > 0) {
       scrollTop.current = 0;
+      setScrollAtTop(true);
       scroll.current?.invoke({ method: 'scrollTo', params: { offset: 0, smooth: false } }).exec();
     }
   }, [atMax]);
@@ -178,6 +188,8 @@ function useFloatingPanelController({
     contentDraggable,
     atMax,
     scrollTop,
+    setScrollAtTop,
+    contentSlideAngles,
     contentEvents,
     children,
     rootPortal,

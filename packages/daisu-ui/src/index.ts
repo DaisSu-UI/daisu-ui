@@ -413,3 +413,10 @@ export type {
   UiLocaleParams,
   UiTranslate,
 } from './locale.js';
+
+export { KeyboardProvider } from './KeyboardProvider.js';
+export type { KeyboardProviderProps } from './KeyboardProvider.js';
+export { KeyboardScrollView } from './KeyboardScrollView.js';
+export type { KeyboardScrollViewProps } from './KeyboardScrollView.js';
+export { useKeyboard, useKeyboardAvoidance } from './useKeyboard.js';
+export type { KeyboardState } from './useKeyboard.js';

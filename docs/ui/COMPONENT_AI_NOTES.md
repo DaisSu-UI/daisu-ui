@@ -138,3 +138,7 @@ MapPicker 复用 MapView 与 FloatingPanel；通过 requestLocation 注入真实
 MapPicker.value/defaultValue 是 MapPlace 或 null：受控值只通过 onChange 提出有效候选，父组件决定是否接收；外部回填需取消旧定位/查询，已有值不得被附近 POI 自动覆盖。定位元数据 accuracy 为米、timestamp 为 Unix 毫秒、address 为真实坐标地址；缺失元数据须提示未知，不补造精度与时间。默认 100 米精度上限、60 秒最大年龄、最多 1 次质量重试；locationTimeout 默认 20 秒覆盖全部重试与解析，取消后忽略迟到回包。定位失败不清空已有选址，地址解析失败不丢弃有效坐标。
 
 MapPicker 补充：定位失败后关键词搜索不依赖 located，可通过 searchCenter 指定搜索中心；不伪造 userLocation。queryTimeout 统一配置查询与地址超时（各自截止），迟到/重复回包作废，失败可分别重试。pageSize 1–30（默认20），分页仅追加去重并保留选中项。业务结果附 source/coordinateSystem/poiId/poiCoordinate/addressComponents/matchBasis；手选中心与 POI 原始坐标不得混用。宿主 location.cancel 按 requestId 取消，最后调用方退出才停止共享 SDK；地图 iOS 定位请求 Best，其他业务维持原策略。
+
+
+## KeyboardProvider / KeyboardScrollView（0.3.3）
+通用键盘避让见 components/keyboard-avoidance.md。表单用 mode="content"；固定筛选弹层用 mode="overlay" flexible={false}，按钮放在视口外并允许键盘覆盖。不要同时上移筛选 Popup，不为每个输入手动配置键盘属性。useKeyboard 的 reset 只重置布局状态，宿主键盘隐藏时调用；不关闭系统键盘。根部 KeyboardProvider 共享状态，原生 portal 继承 ConfigProvider 中的作用域。UI 不依赖业务或 Flutter 协议。

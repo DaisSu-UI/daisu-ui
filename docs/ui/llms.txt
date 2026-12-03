@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.2；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.3；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -58,6 +58,7 @@
 - [Pagination 分页](./pagination.md): Pagination、PaginationRoot、PaginationFrame、PaginationContent、PaginationArrow、PaginationSize、PaginationCurrent、PaginationSeparator、PaginationTotal、PaginationMessage
 - [Backtop 回到顶部](./backtop.md): Backtop、BacktopRoot、BacktopPosition、BacktopFrame、BacktopContent、BacktopText
 - [Tour 漫游](./tour.md): Tour、TourRoot、TourViewport、TourBlocker、TourHighlight、TourPopover、TourInfo、TourButtons
+- [KeyboardScrollView 键盘避让](./keyboard-avoidance.md): KeyboardProvider、KeyboardScrollView、useKeyboard、useKeyboardAvoidance、KeyboardProviderRoot、KeyboardScrollViewRoot、KeyboardScrollViewport、KeyboardScrollSpace、KeyboardScrollCovered
 - [Form 表单](./form-detail.md): Form、FormItem、zodAdapter、FormRoot、FormItemRoot、FormFrame、FormItemFrame、FormItemContent、FormItemPlaceholder、FormItemError
 - [Rate 评分](./rate.md): Rate、RateRoot、RateFrame、RateItem、RateEmpty、RateGlyph、RateFill、RateHit
 - [Switch 开关](./switch.md): Switch

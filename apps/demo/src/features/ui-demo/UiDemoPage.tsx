@@ -1,3 +1,4 @@
+import { KeyboardAvoidanceExample } from './examples/keyboard-avoidance.js';
 import { labelForDemoPage as labelFor } from './demoPageTitle.js';
 import { DemoAboutPage } from './DemoAboutPage.js';
 import {VideoPreviewExample} from './examples/video-preview.js';
@@ -182,6 +183,7 @@ function CurrentExample({ component, onOpen, onBack, theme, host }: { host?: Hos
   if (component === 'gap') return <GapExample />;
   if (component === 'divider') return <DividerExample />;
   if (component === 'textarea') return <TextareaExample />;
+  if (component === 'keyboard-avoidance') return <KeyboardAvoidanceExample />;
   if (component === 'input') return <InputExample />;
   if (component === 'checkbox') return <CheckboxExample />;
   if (component === 'radio') return <RadioExample />;

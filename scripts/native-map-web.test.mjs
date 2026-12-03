@@ -110,7 +110,7 @@ test('实际选址页面首次与重复重定位刷新附近地点，手选不�
   ];
   map().onPlaces({ requestId: initialQuery.id, places }); render();
   const rows = () => nodes().filter(node => node.props?.className === 'ui-map-picker-place-row');
-  const checked = row => row.props.children[1]?.props?.className === 'ui-map-picker-place-check';
+  const checked = row => row.props.children[1]?.props?.style?.opacity === 1;
   assert.deepEqual(rows().map(checked), [true, false, false]);
   rows()[1].props.bindtap(); render(); advance();
   assert.equal(map().query, undefined, '手选只移动标点，不发新查询');

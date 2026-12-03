@@ -830,6 +830,20 @@
       "status": "implemented",
       "primitiveEntry": "@daisu-ui/ui/primitives",
       "primitive": "VideoRoot"
+    },
+    {
+      "name": "KeyboardProvider",
+      "source": "KeyboardProvider.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "KeyboardProviderRoot"
+    },
+    {
+      "name": "KeyboardScrollView",
+      "source": "KeyboardScrollView.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "KeyboardScrollViewRoot"
     }
   ],
   "verification": "源码分层完成；以自动化检查和设备验收记录分别确认，implemented 不代表已发布或真机通过。"

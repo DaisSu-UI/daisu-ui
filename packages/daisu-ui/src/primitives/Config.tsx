@@ -1,5 +1,7 @@
+import { KeyboardContext } from '../keyboardScope.js';
+import { createKeyboardStore } from '../keyboardStore.js';
 import type { ConfigProviderProps } from '../ConfigProvider.js';
-import { useContext, useMemo } from '@lynx-js/react';
+import { useContext, useMemo, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { resolveLocale } from '../locale.js';
@@ -52,6 +54,9 @@ export function ConfigRoot({
   render,
 }: ConfigRootProps) {
   const parent = useContext(ConfigContext);
+  const ambientKeyboard = useContext(KeyboardContext);
+  const [localKeyboard] = useState(createKeyboardStore);
+  const keyboardScope = parent?.keyboardScope ?? ambientKeyboard ?? localKeyboard;
   const host = useUiEnvironment(parent?.environment, !parent);
   const environment = useMemo(() => {
     const source = resolveUiEnvironment(environmentInput, host);
@@ -80,6 +85,7 @@ export function ConfigRoot({
     ) };
     const config: ConfigProviderValue = {
       environment,
+      keyboardScope,
       locale: resolveLocale(locale, parent?.locale),
       theme: theme ?? parent?.theme ?? 'light',
       themeVars: variables,
@@ -101,7 +107,7 @@ export function ConfigRoot({
       keyboardAvoidance: keyboardAvoidance === undefined ? parent?.keyboardAvoidance : keyboardAvoidance,
     };
     return { config, scope };
-  }, [parent, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, style, environment]);
+  }, [parent, keyboardScope, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, style, environment]);
   return (
     <ConfigContext.Provider value={config}>
       {render({ config, scope, className, style, children })}
