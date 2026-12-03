@@ -91,7 +91,10 @@ test('系统接管导致触摸结束丢失时，下一次按下可以恢复面�
   } finally { cleanup(); }
 });
 
-test('展开列表仅在顶部接管下拉，向上及已滚动内容交给原生滚动', () => {
+test('Android 展开列表仅在顶部接管下拉，向上及已滚动内容交给原生滚动', () => {
+  const systemInfo = SystemInfo, platform = systemInfo.platform;
+  // 测试环境切换线程时会重新注入原对象，不能只替换当前 global。
+  Object.assign(systemInfo, { platform: 'Android' });
   try {
     const screen = render(<FloatingPanel anchors={[100, 400]} height={400} />);
     const content = screen.container.querySelector('.ui-floating-panel-content')!;
@@ -101,5 +104,51 @@ test('展开列表仅在顶部接管下拉，向上及已滚动内容交给原�
     expect(content.getAttribute('consume-slide-event')).toBeNull();
     fireEvent.scroll(scroll, { detail: { scrollTop: 0 } });
     expect(content.getAttribute('consume-slide-event')).toBe('[[45,135]]');
-  } finally { cleanup(); }
+  } finally { cleanup(); Object.assign(systemInfo, { platform }); }
+});
+
+test('iOS 面板不消费宿主手势，反复展开收起后保留列表点击和顶部下拉', () => {
+  const systemInfo = SystemInfo, platform = systemInfo.platform;
+  Object.assign(systemInfo, { platform: 'iOS' });
+  const heights: number[] = [];
+  let selected = 0;
+  function PickerPanel() {
+    const [height, setHeight] = useState(100);
+    return <FloatingPanel anchors={[100, 400]} height={height} onHeightChange={({ height: next }) => {
+      heights.push(next); setHeight(next);
+    }}><view className="place" bindtap={() => selected++}><text>地点</text></view></FloatingPanel>;
+  }
+  try {
+    const screen = render(<PickerPanel />);
+    const header = screen.container.querySelector('.ui-floating-panel-header')!;
+    const content = screen.container.querySelector('.ui-floating-panel-content')!;
+    const scroll = lynx.createSelectorQuery().select('.ui-floating-panel-scroll') as unknown as Element;
+    const swipeContent = (from: number, to: number) => {
+      touch(content, 'touchstart', 100, from);
+      touch(content, 'touchmove', 100, to);
+      touch(content, 'touchend', 100, to);
+    };
+    expect(screen.container.querySelector('.ui-floating-panel')!.getAttribute('ios-enable-simultaneous-touch')).toBe('true');
+    for (let index = 0; index < 3; index++) {
+      swipeContent(700, 300);
+      expect(screen.container.querySelector('.ui-floating-panel-scroll')!.getAttribute('enable-scroll')).toBe('true');
+      // 向上交给列表，列表离开顶部后下拉也不收起面板。
+      swipeContent(300, 200);
+      fireEvent.scroll(scroll, { detail: { scrollTop: 80 } });
+      swipeContent(300, 700);
+      expect(heights.length).toBe(index * 2 + 1);
+      fireEvent.scroll(scroll, { detail: { scrollTop: 0 } });
+      swipeContent(300, 700);
+      expect(screen.container.querySelector('.ui-floating-panel-scroll')!.getAttribute('enable-scroll')).toBe('false');
+      // 任一停靠点均不安装 consume-slide 的原生手势拦截。
+      expect(header.getAttribute('consume-slide-event')).toBeNull();
+      expect(content.getAttribute('consume-slide-event')).toBeNull();
+      fireEvent.tap(lynx.createSelectorQuery().select('.place') as unknown as Element);
+    }
+    expect(heights).toEqual([400, 100, 400, 100, 400, 100]);
+    expect(selected).toBe(3);
+  } finally {
+    cleanup();
+    Object.assign(systemInfo, { platform });
+  }
 });

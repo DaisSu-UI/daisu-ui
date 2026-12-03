@@ -40,9 +40,13 @@ function useFloatingPanelController({
   const max = anchors[anchors.length - 1]!;
   const current = panelHeight(height ?? inner, anchors);
   const shownHeight = dragHeight ?? current;
+  const ios = typeof SystemInfo !== 'undefined' && String(SystemInfo.platform).toLowerCase() === 'ios';
   // 以停靠高度决定原生滚动权限，拖动途中不切换 UIScrollView 的手势开关。
   const atMax = current >= max - 0.5;
-  const contentSlideAngles: [number, number][] | undefined = !contentDraggable
+  // iOS 的 consume-slide-event 会让外层原生手势失败，可能中断 Flutter
+  // 的触摸转发。仅让面板与 UIScrollView 并行接收触摸，不拦截宿主手势。
+  const headerSlideAngles: [number, number][] | undefined = ios ? undefined : [[-180, 180]];
+  const contentSlideAngles: [number, number][] | undefined = ios || !contentDraggable
     ? undefined
     : !atMax
       ? [[-180, 180]]
@@ -182,6 +186,8 @@ function useFloatingPanelController({
     inset,
     zIndex,
     headerEvents,
+    headerSlideAngles,
+    ios,
     localeText,
     scroll,
     showScrollbar,

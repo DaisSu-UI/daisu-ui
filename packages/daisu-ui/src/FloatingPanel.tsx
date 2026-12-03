@@ -56,6 +56,8 @@ function FloatingPanelVisual({
   inset,
   zIndex,
   headerEvents,
+  headerSlideAngles,
+  ios,
   localeText,
   scroll,
   showScrollbar,
@@ -78,6 +80,7 @@ function FloatingPanelVisual({
       />
       <FloatingPanelFrame
         className={`ui-floating-panel ${className}`}
+        ios-enable-simultaneous-touch={ios || undefined}
         style={{
           ...style,
           height: `${max}px`,
@@ -89,7 +92,7 @@ function FloatingPanelVisual({
       >
         <FloatingPanelHeader
           className="ui-floating-panel-header"
-          consume-slide-event={[[-180, 180]]}
+          consume-slide-event={headerSlideAngles}
           {...headerEvents}
           accessibility-element
           accessibility-traits="adjustable"
