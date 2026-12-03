@@ -32,7 +32,7 @@ npm run check:install
 ## 发布顺序
 
 1. 同步根目录、组件包和锁文件的版本信息；更新 README、更新日志、生成文档与 CLI 快照。
-2. 运行安装预检及现有质量门禁。CI 在组件测试前执行文档生成的 --check；共享 node_modules 的隔离检出也必须生成相同的第三方源码链接。生成命令结束后检查 git diff，提交正确的生成结果，保证工作区干净。
+2. 运行安装预检及现有质量门禁。CI 先执行 npm run ui:build 生成包的公开声明，再在组件测试前执行文档生成的 --check；共享 node_modules 的隔离检出也必须生成相同的第三方源码链接。生成命令结束后检查 git diff，提交正确的生成结果，保证工作区干净。
 3. 将已验证的提交推送到 developer 和 main，再推送匹配版本的 v 标签。不要移动已推送的版本标签；修复采用新的补丁版本。
 4. 在 Publish UI to npm / CLI CI and npm release 中核对发布步骤，再查询 npm 的精确版本、latest 和归档摘要。
 5. npm 确认后，消费者从 registry 更新精确依赖及锁文件，测试构建通过再提交。不要用本地预览包的结果冒充 registry 安装结果。
@@ -55,3 +55,7 @@ Actions API 不可用时，可继续核对 npm 的精确版本和 dist-tags；�
 ## 本次修复的边界
 
 0.3.4 修复了已经复现的内部 workspace 版本失配，并明确安装步骤、任务超时和标签触发规则。依赖安全审计、真实测试失败、Secrets 过期、远端不可达和外部服务限流仍会按各自阶段报告，不能保证所有外部条件永远不失败。维护时保留这些检查，不通过跳过安装、校验或凭据检查来获得绿色结果。
+
+## 文档示例检查的构建前置条件
+
+文档示例通过 @daisu-ui/ui 及 motion / primitives / router 公开入口导入，类型声明来自组件包 dist。干净 Runner 在 npm ci 后尚无该目录，必须先 npm run ui:build，再 node apps/docs/generate.mjs --check。三个 UI 工作流均显式保留此顺序，并由 scripts/workflow-order.test.mjs 检查。不能用本机已有 dist 的校验结果代替干净环境验证，也不通过添加 any 或将示例导向源码来绕过公开入口检查。

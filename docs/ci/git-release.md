@@ -14,11 +14,11 @@ UI 的 npm 自动发布工作流位于 `.github/workflows/release.yml`，由 Git
 | 分支或标签 | 用途 | GitHub 行为 |
 | --- | --- | --- |
 | `developer` | 日常组件、示例和文档开发 | 自动验证，不发布 npm |
-| `main` | 已验收源码和发布配置 | 自动验证；发布脚本或发布工作流变更时执行 npm 预演，不写入注册表 |
+| `main` | 已验收源码和发布配置 | 自动验证；可手动执行 npm 预演，不写入注册表 |
 | `v<组件版本>` | 指向已进入 main 的源码提交 | 重新验证并发布 npm |
 | `npm-dist` / `npm-v<版本>` | 可选的 Git 安装产物 | 不由 npm 工作流创建 |
 
-`.github/workflows/ci.yml` 处理 developer/main 推送、对应 PR 和手动验证；`.github/workflows/release.yml` 处理 `v*` 标签实际发布，以及 main 上发布配置变更或手动触发的发布预演。自动发布进一步核对仓库必须为 `DaisSu-UI/daisu-ui`、事件必须为标签 push、标签必须等于组件包版本、触发 SHA 必须等于当前源码、源码必须已进入远端 main。
+`.github/workflows/ci.yml` 处理 developer/main 推送、对应 PR 和手动验证；`.github/workflows/release.yml` 处理 `v*` 标签实际发布，以及 main 上手动触发的发布预演。自动发布进一步核对仓库必须为 `DaisSu-UI/daisu-ui`、事件必须为标签 push、标签必须等于组件包版本、触发 SHA 必须等于当前源码、源码必须已进入远端 main。
 
 本地同时有 `github` 和 `origin` 时，发布来源优先检查 `github/main`。GitHub 的干净克隆通常将 GitHub 命名为 `origin`，此时检查 `origin/main`。特殊环境可显式设置 `RELEASE_SOURCE_REMOTE=<远程名称>`；不会仅信任本地跟踪引用，而是重新 fetch 远端 main。
 
@@ -45,7 +45,8 @@ npm ci
 # 按下一次实际发布版本调整三处版本；不能复用已发布版本。
 npm pkg set version=0.1.0-beta.6
 npm pkg set version=0.1.0-beta.6 --workspace @daisu-ui/ui
-npm pkg set 'dependencies.@daisu-ui/ui=0.1.0-beta.6' --workspace @daisu-ui/demo
+# 私有 demo 始终链接当前 workspace，不固定上一个发布版本。
+npm pkg set 'dependencies.@daisu-ui/ui=*' --workspace @daisu-ui/demo
 npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 ```
 
@@ -81,7 +82,7 @@ git tag -a v0.1.0-beta.6 -m 'Daisu UI 0.1.0-beta.6'
 git push github refs/tags/v0.1.0-beta.6
 ```
 
-GitHub 的 `Publish UI to npm` 工作流执行：版本及 main 来源校验 → npm Token 身份和包读写权限核对 → 安装依赖 → 发布脚本测试 → 组件测试 → 类型检查 → Demo/文档构建 → 独立 UI 包校验 → 打包及完整性校验 → 发布 `@daisu-ui/ui`。
+GitHub 的 `Publish UI to npm` 工作流执行：版本及 main 来源校验 → npm Token 身份和包读写权限核对 → 安装依赖 → 构建 UI 声明与文档示例校验 → 发布脚本测试 → 组件测试 → 类型检查 → Demo/文档构建 → 独立 UI 包校验 → 打包及完整性校验 → 发布 `@daisu-ui/ui`。
 
 npm 包只包含 UI 库 ESM、保留 JSX 的组件、类型、样式、README、更新日志和许可证。根 workspace、Demo、文档站、CLI/MCP 和测试不进入 npm 包。发布归档与 `npm-release.json` 保存七天。
 

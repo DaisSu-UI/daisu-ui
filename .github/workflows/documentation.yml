@@ -34,6 +34,8 @@ jobs:
           cache: npm
       - name: Install locked workspace dependencies
         run: npm ci --no-audit --no-fund
+      - name: Build UI declarations for documentation examples
+        run: npm run ui:build
       - name: Check generated component documentation
         run: node apps/docs/generate.mjs --check
       - run: npm test
