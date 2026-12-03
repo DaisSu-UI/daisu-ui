@@ -13,9 +13,18 @@ import { forwardRef } from '@lynx-js/react';
 import { BubbleSurface } from './AnchoredBubble.js';
 import type { AnchoredBubbleProps, BubbleRef } from './AnchoredBubble.js';
 import { Icon } from './Icon.js';
+import { Loading } from './Loading.js';
 
 export type PopoverRef = BubbleRef;
-export type PopoverMenuItem = { content: string; iconClass?: string; [key: string]: unknown };
+export type PopoverMenuItem = {
+  content: string;
+  iconClass?: string;
+  /** 禁用当前菜单项；点击不关闭菜单，也不触发 onMenuClick。默认 false。 */
+  disabled?: boolean;
+  /** 显示加载图标并保留文案；加载期间不可选择。默认 false。 */
+  loading?: boolean;
+  [key: string]: unknown;
+};
 export type PopoverProps = Omit<AnchoredBubbleProps, 'kind'> & {
   content?: string | readonly PopoverMenuItem[];
   mode?: 'normal' | 'menu';
@@ -26,7 +35,7 @@ export const Popover = forwardRef<PopoverRef, PopoverProps>(function Popover(pro
   return <PopoverRoot {...props} ref={ref} render={(state) => <PopoverVisual {...state} />} />;
 });
 function PopoverVisual(state: PopoverRootState) {
-  const { contentNode, mode, items, content, choose } = state;
+  const { contentNode, mode, items, content, choose, disabled, localeText } = state;
   const body =
     contentNode ??
     (mode === 'menu' ? (
@@ -35,16 +44,25 @@ function PopoverVisual(state: PopoverRootState) {
           <PopoverMenuItemPart
             key={index}
             className="ui-popover-menu-item"
+            state={{ disabled: disabled || item.disabled, loading: item.loading }}
             accessibility-element
             accessibility-traits="button"
-            accessibility-label={item.content}
+            accessibility-label={[
+              item.content,
+              disabled || item.disabled ? localeText('common.disabled') : '',
+              item.loading ? localeText('common.loading') : '',
+            ].filter(Boolean).join(' ')}
             catchtap={() => {
               'background only';
               choose(item, index);
             }}
           >
             {index ? <PopoverMenuLine className="ui-popover-menu-line" /> : null}
-            {item.iconClass ? (
+            {item.loading ? (
+              <PopoverMenuIcon className="ui-popover-menu-icon">
+                <Loading size={14} color="var(--cso-ui-primary)" />
+              </PopoverMenuIcon>
+            ) : item.iconClass ? (
               <PopoverMenuIcon className="ui-popover-menu-icon">
                 <Icon name={item.iconClass} size={14} />
               </PopoverMenuIcon>

@@ -44,3 +44,53 @@ test('Popover custom content takes precedence over normal text or menu and ref f
     await waitFor(() => expect(events).toEqual(['open', 'close']));
   } finally { cleanup(); }
 });
+
+test('disabled and loading menu items keep the menu open without blocking another item', async () => {
+  const items: PopoverMenuItem[] = [
+    { content: '正常', payload: { id: 42 } },
+    { content: '禁用', iconClass: 'delete', disabled: true },
+    { content: '处理中', iconClass: 'check', loading: true },
+    { content: '禁用且加载', disabled: true, loading: true },
+  ];
+  const events: unknown[] = [];
+  try {
+    const screen = render(<Popover defaultShow duration={0} mode="menu" content={items}
+      onShowChange={show => events.push(show)} onMenuClick={event => events.push(event)} />);
+    await waitFor(() => expect(screen.container.querySelectorAll('.ui-popover-menu-item')).toHaveLength(4));
+    const rows = screen.container.querySelectorAll('.ui-popover-menu-item');
+    expect(rows[1]!.className).toContain('ui-disabled');
+    expect(rows[2]!.className).toContain('ui-loading');
+    expect(rows[2]!.querySelector('.ui-loading-root')).toBeTruthy();
+    expect(rows[2]!.querySelector('.ui-icon')).toBeNull();
+    expect(rows[2]!.querySelector('.ui-popover-menu-text')!.textContent).toBe('处理中');
+    for (const row of [rows[1]!, rows[2]!, rows[3]!, rows[2]!]) fireEvent.tap(row, { eventType: 'catchEvent' });
+    expect(events).toEqual([]);
+    expect(screen.container.querySelector('.ui-bubble-panel.ui-open')).toBeTruthy();
+    fireEvent.tap(rows[0]!, { eventType: 'catchEvent' });
+    expect(events).toEqual([false, { item: items[0], index: 0 }]);
+    expect((events[1] as { item: PopoverMenuItem }).item).toBe(items[0]);
+  } finally { cleanup(); }
+});
+
+for (const flag of ['disabled', 'loading'] as const) {
+  test(`a menu item becomes selectable when ${flag} is cleared while open`, async () => {
+    const events: unknown[] = [];
+    const blocked: PopoverMenuItem = { content: '保存', iconClass: 'check', [flag]: true };
+    const ready: PopoverMenuItem = { ...blocked, [flag]: false };
+    const props = { show: true, mode: 'menu' as const, onShowChange: (show: boolean) => events.push(show), onMenuClick: (event: unknown) => events.push(event) };
+    try {
+      const screen = render(<Popover {...props} content={[blocked]} />);
+      await waitFor(() => expect(screen.container.querySelector('.ui-popover-menu-item')).toBeTruthy());
+      fireEvent.tap(screen.container.querySelector('.ui-popover-menu-item')!, { eventType: 'catchEvent' });
+      expect(events).toEqual([]);
+      screen.rerender(<Popover {...props} content={[ready]} />);
+      await waitFor(() => expect(screen.container.querySelector(`.ui-popover-menu-item.ui-${flag}`)).toBeNull());
+      expect(screen.container.querySelector('.ui-loading-root')).toBeNull();
+      expect(screen.container.querySelector('.ui-popover-menu-icon .ui-icon')).toBeTruthy();
+      const row = screen.container.querySelector('.ui-popover-menu-item')!;
+      fireEvent.tap(row, { eventType: 'catchEvent' });
+      fireEvent.tap(row, { eventType: 'catchEvent' });
+      expect(events).toEqual([false, { item: ready, index: 0 }]);
+    } finally { cleanup(); }
+  });
+}

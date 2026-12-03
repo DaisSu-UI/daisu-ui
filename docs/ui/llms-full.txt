@@ -109,7 +109,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `Toast`/`useToast`：hook返回props与show/success/error/warning/info/loading(string|ToastOptions)/close，绑定具体<Toast {...toast.props}/>，无selector；重复调用替换并取消旧计时。msg/duration2000(0持久，loading默认0)、direction horizontal|vertical、iconName五类型、iconSize24、loadingType circular|spinner|dots、loadingColor白/loadingSize24/iconColor白、position top|middle-top|middle|bottom、zIndex100/coverfalse、iconClass公共Icon名或图片/iconNode、opened/closed。组件提供同名默认参数，options优先，再加show/onChange/requestKey/rootPortal/className/style。复用Icon/Loading/Overlay/Transition，200ms淡入淡出，24px图标与16px文案，局部Loading居中；无classPrefix/cssIcon。19例、浅深与计时/多实例验证，详情toast.md，示例/ui-demo/toast。
 
-- `Popover`：mode normal|menu，content字符串或readonly PopoverMenuItem[]{content,iconClass?,...业务字段}，contentNode优先，onMenuClick({item原始对象,index})；选择请求关闭后回调并阻止重复提交。其余参数及ref与Tooltip一致，共用原生定位/12向/换向/动态尺寸/200ms淡入淡出。菜单14px图标、12px间距及46px行，原生半像素分隔，浅深Token；根view外部点击refs.close。示例布局复用RadioGroup与Toast，普通/菜单/12向/嵌套/关闭/动态150→250，详情popover.md，示例/ui-demo/popover。
+- `Popover`：mode normal|menu，content字符串或readonly PopoverMenuItem[]{content,iconClass?,disabled?,loading?,...业务字段}；0.3.6起disabled/loading默认false，禁用项降低透明度，加载图标替换iconClass并保留文案，两种状态不关闭也不选择、不锁住其他项，更新为false后恢复选择（0.3.5无此能力），contentNode优先，onMenuClick({item原始对象,index})；选择请求关闭后回调并阻止重复提交。其余参数及ref与Tooltip一致，共用原生定位/12向/换向/动态尺寸/200ms淡入淡出。菜单14px图标、12px间距及46px行，原生半像素分隔，浅深Token；根view外部点击refs.close。示例布局复用RadioGroup与Toast，普通/菜单/12向/嵌套/关闭/动态150→250，详情popover.md，示例/ui-demo/popover。
 
 - `FloatingPanel`：height/defaultHeight0、anchors默认[100,原生viewport*.6]、duration300、contentDraggabletrue、safeAreaInsetBottomfalse/safeAreaBottom0、showScrollbartrue、onHeightChange({height})、zIndex10/rootPortalfalse/className/style/children。锚点归一排序去重夹视口，0取最小；纵向5px识别、最近锚点吸附、取消恢复、受控回写，仅拖完改变高度发事件。32px头部/36×4手柄/8px上圆角，transform+300ms回弹；最高位内容原生滚动，顶部向下收起，降下重置滚动。复用Tabs/Resize/Cell，3个官网示例与浅深触屏，宿主嵌套手势待真机。详情floating-panel.md，示例/ui-demo/floating-panel。
 
@@ -135,7 +135,7 @@ Input/Textarea共用TextField的受控回退保证：即使编辑草稿未变，
 
 ## 实际API
 
-Radio.value 为 string/number/boolean，严格匹配；RadioGroup支持value/defaultValue/onChange(value|null)、allowUncheck、children。公共样式type(circle/square/dot/button)、checkedColor/uncheckedColor、disabled/readonly、placement(left/right)、direction(horizontal/vertical)、size(large)、maxWidth、labelClassName/className/style、renderIcon({isChecked})。单项显式参数覆盖组；FormItem禁用优先。原options:string单选接口继续渲染旧业务RadioGroup，回调仍为string。
+Radio.value 为 string/number/boolean，严格匹配；RadioGroup支持value/defaultValue/onChange(value|null)、allowUncheck、children。公共样式type(circle/square/dot/button)、checkedColor/uncheckedColor、disabled/readonly、placement(left/right)、direction(horizontal/vertical)、size(large)、maxWidth、labelClassName/className/style、renderIcon({isChecked})。自0.3.6起默认选中色跟随ConfigProvider主题primary（--cso-ui-primary），显式checkedColor优先，半选与禁用选中态同样使用主题色；不再使用固定蓝色。单项显式参数覆盖组；FormItem禁用优先。原options:string单选接口继续渲染旧业务RadioGroup，回调仍为string。
 
 ## 示例与边界
 

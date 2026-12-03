@@ -1,5 +1,11 @@
 /** Demo-owned copy. Sample values, code and identifiers remain authored data. */
 export const demoEnglish: Readonly<Record<string, string>> = {
+  '菜单项状态': 'Menu item states',
+  '正常菜单项': 'Available item',
+  '禁用菜单项': 'Disabled item',
+  '保存设置': 'Save settings',
+  '状态菜单': 'State menu',
+  '结束加载': 'Finish loading',
   'KeyboardScrollView 键盘避让': 'KeyboardScrollView Keyboard avoidance',
   '键盘避让': 'Keyboard avoidance',
   '表单内容避让': 'Form content avoidance',
@@ -1321,6 +1327,12 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  '菜单项状态': '選單項目狀態',
+  '正常菜单项': '可用選單項目',
+  '禁用菜单项': '停用選單項目',
+  '保存设置': '儲存設定',
+  '状态菜单': '狀態選單',
+  '结束加载': '結束載入',
   'KeyboardScrollView 键盘避让': 'KeyboardScrollView 鍵盤避讓',
   '键盘避让': '鍵盤避讓',
   '表单内容避让': '表單內容避讓',

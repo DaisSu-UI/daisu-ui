@@ -40,6 +40,8 @@ Notify 使用 `useNotify()` 与 `<Notify {...notify.props} />` 配对；默认�
 
 Popover 嵌入 Search 的 prefix/suffix 等存在层叠边界的插槽时，显式开启 rootPortal，并在页面根部配置 RootPortalHost，使菜单显示在后续输入框之上。菜单选择通过 onMenuClick 回填受控状态，外部点击关闭通过 PopoverRef.close() 实现；详见 `components/popover.md` 的“嵌入输入组件”示例。
 
+Popover 的标准菜单项自 0.3.6 起支持 disabled?: boolean 与 loading?: boolean，默认 false。禁用或加载项的点击不会关闭菜单或触发 onMenuClick，也不会消耗其他项的选择机会；loading 用加载图标替换 iconClass 并保留文案，更新为 false 后恢复图标与选择。不要用组件级 disabled 代替单项禁用；contentNode 自定义内容需自行处理交互。0.3.5 及更早快照不具备该能力。
+
 Tour 的全屏层固定于视口，高亮和说明框使用该层内的 absolute 定位；不要把内部 Part 改成嵌套 fixed，Android Lynx 4.0 上曾出现测量与动画状态正常但内容不可见。滚动先通过 scrollToTarget 完成，再测量目标；自定义内容的 Icon 名称必须来自本库图标目录。详见 `components/tour.md`。
 
 DropMenu 弹层外壳的 event-through 会在原生继承，交互内容必须显式 event-through={false}；CSS pointer-events:auto 不能代替这项原生事件设置。组件返回菜单框和遮罩等多个节点，组合横向布局时使用外部 flex 容器分配空间，避免只把 flex 传给内部菜单框而得到0宽度。图标示例应提供真实选项或自定义内容，不能打开空白遮罩。详见 `components/drop-menu.md`。
@@ -142,3 +144,5 @@ MapPicker 补充：定位失败后关键词搜索不依赖 located，可通过 s
 
 ## KeyboardProvider / KeyboardScrollView（0.3.3）
 通用键盘避让见 components/keyboard-avoidance.md。表单用 mode="content"；固定筛选弹层用 mode="overlay" flexible={false}，按钮放在视口外并允许键盘覆盖。不要同时上移筛选 Popup，不为每个输入手动配置键盘属性。useKeyboard 的 reset 只重置布局状态，宿主键盘隐藏时调用；不关闭系统键盘。根部 KeyboardProvider 共享状态，原生 portal 继承 ConfigProvider 中的作用域。UI 不依赖业务或 Flutter 协议。
+
+Radio / RadioGroup 与 Checkbox / CheckboxGroup 自 0.3.6 起默认选中、半选颜色消费 --cso-ui-primary，跟随 ConfigProvider 的浅深主题及 themeVars.primary；显式 checkedColor 与单项覆盖仍有效。自定义 renderIcon 的颜色由使用方决定。不要用固定蓝色模拟默认选中态。

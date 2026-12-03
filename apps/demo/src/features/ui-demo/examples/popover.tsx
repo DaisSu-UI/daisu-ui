@@ -31,6 +31,7 @@ export function PopoverExample() {
   const refs = useRef<Record<string, PopoverRef | null>>({});
   const [placement, setPlacement] = useState<BubblePlacement>('bottom');
   const [width, setWidth] = useState(150);
+  const [menuLoading, setMenuLoading] = useState(true);
   const toast = useToast();
   const closeAll = (except?: string) => {
     'background only';
@@ -64,6 +65,35 @@ export function PopoverExample() {
             >
               <Button label={demoText('列表')} />
             </Popover>
+          </view>
+        </ExampleBlock>
+      </DemoGroup>
+      <DemoGroup title="组件状态">
+        <ExampleBlock title="菜单项状态">
+          <view className="demo-popover-state-row">
+          <view className="demo-popover-trigger">
+            <Popover
+              {...demoCopy(props('states'))}
+              mode="menu"
+              content={[
+                { content: demoText('正常菜单项'), iconClass: 'check' },
+                { content: demoText('禁用菜单项'), iconClass: 'delete', disabled: true },
+                { content: demoText('保存设置'), iconClass: 'download', loading: menuLoading },
+              ]}
+              onMenuClick={({ item }) => {
+                'background only';
+                toast.show(demoText('选择了') + item.content);
+              }}
+            >
+              <Button label={demoText('状态菜单')} />
+            </Popover>
+          </view>
+          <view className="demo-popover-state-control" catchtap={() => { 'background only'; }}>
+            <Button size="small" label={demoText(menuLoading ? '结束加载' : '重新加载')} onTap={() => {
+              'background only';
+              setMenuLoading(value => !value);
+            }} />
+          </view>
           </view>
         </ExampleBlock>
       </DemoGroup>

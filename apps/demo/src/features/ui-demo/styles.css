@@ -417,6 +417,7 @@
 
 .demo-popover-page .demo-group { background-color: transparent; }
 .demo-popover-trigger { height: 60px; display: flex; flex-direction: column; align-items: center; }
+.demo-popover-state-row { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
 .demo-popover-trigger .ui-popover { align-self: center; }
 .demo-popover-page .ui-button-label, .demo-popover-page .ui-bubble-text, .demo-popover-page .ui-popover-menu-text { font-family: Arial, sans-serif; }
 .demo-popover-options .radio-group { height: auto; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; }

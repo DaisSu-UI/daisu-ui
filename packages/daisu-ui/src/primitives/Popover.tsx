@@ -22,7 +22,7 @@ export const PopoverRoot = forwardRef<PopoverRef, PopoverRootProps>(function Pop
   }, [state.requested]);
   const choose = (item: PopoverMenuItem, index: number) => {
     'background only';
-    if (state.disabled || !state.requested || selected.current) return;
+    if (state.disabled || item.disabled || item.loading || !state.requested || selected.current) return;
     selected.current = true;
     state.request(false);
     onMenuClick?.({ item, index });

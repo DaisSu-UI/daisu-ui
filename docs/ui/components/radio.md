@@ -1,6 +1,6 @@
 # Radio 单选
 
-单选框用于从互斥选项中选择一项，通过 RadioGroup 管理选中值和公共属性。
+单选框用于从互斥选项中选择一项，通过 RadioGroup 管理选中值和公共属性。默认选中色跟随 ConfigProvider 的主题 primary，可通过 checkedColor 覆盖。
 
 ```tsx
 import { Radio, RadioGroup } from '@daisu-ui/ui';
@@ -50,6 +50,25 @@ const [value, setValue] = useState<string | null>('one');
   <Radio value="one">选项一</Radio>
   <Radio value="two">选项二</Radio>
 </RadioGroup>
+```
+
+## 主题定制
+
+### 跟随主题色
+
+0.3.6 起，默认选中态读取 `--cso-ui-primary`，响应浅深主题和 `themeVars.primary` 的变化；`checkedColor` 可在组或单项上覆盖，单项优先。
+
+```tsx
+import { ConfigProvider } from '@daisu-ui/ui';
+
+<ConfigProvider themeVars={{ primary: '#7c35b8' }}>
+  <RadioGroup defaultValue="one">
+    <Radio value="one">主题单选</Radio>
+    <Radio value="two" checkedColor="#267c43">
+      单项覆盖颜色
+    </Radio>
+  </RadioGroup>
+</ConfigProvider>
 ```
 
 ## Attributes 属性

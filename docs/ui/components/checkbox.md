@@ -1,6 +1,6 @@
 # Checkbox 复选框
 
-复选框用于选择一个或多个选项，支持分组、禁用、只读和按钮外观。
+复选框用于选择一个或多个选项，支持分组、禁用、只读和按钮外观。默认选中色跟随 ConfigProvider 的主题 primary，可通过 checkedColor 覆盖。
 
 ```tsx
 import { Checkbox, CheckboxGroup } from '@daisu-ui/ui';
@@ -54,6 +54,24 @@ const [checked, setChecked] = useState(false);
   <Checkbox value="one">选项一</Checkbox>
   <Checkbox value="two">选项二</Checkbox>
 </CheckboxGroup>
+```
+
+## 主题定制
+
+### 跟随主题色
+
+0.3.6 起，选中和半选状态默认使用 `--cso-ui-primary`，响应浅深主题和 `themeVars.primary` 的变化；显式 `checkedColor` 优先，`renderIcon` 自定义图标仍由使用方设置颜色。
+
+```tsx
+import { ConfigProvider } from '@daisu-ui/ui';
+
+<ConfigProvider themeVars={{ primary: '#7c35b8' }}>
+  <Checkbox value>主题多选</Checkbox>
+  <Checkbox indeterminate>主题半选</Checkbox>
+  <Checkbox value checkedColor="#267c43">
+    单项覆盖颜色
+  </Checkbox>
+</ConfigProvider>
 ```
 
 ## Attributes 属性

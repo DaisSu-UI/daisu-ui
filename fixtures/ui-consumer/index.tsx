@@ -20,6 +20,9 @@ root.render(
       <UI.Signature />
       <UI.BarCode value="123456789012" />
       <UI.QrCode text="@daisu-ui/ui" />
+      <UI.Popover mode="menu" content={[{ content: '禁用项', disabled: true }, { content: '加载项', loading: true }]}>
+        <UI.Button label="菜单状态" />
+      </UI.Popover>
       <text>{datetimePad(1)}: {parseRoutePath('/demo').path}: {exports}</text>
     </UI.RootPortalHost>
   </UI.ConfigProvider>,

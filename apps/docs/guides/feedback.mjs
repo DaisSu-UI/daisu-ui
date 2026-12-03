@@ -43,12 +43,18 @@ export default {
     ),
   ),
   popover: g(
-    "气泡用于在触发元素附近展示辅助内容或菜单，支持方向、箭头和自定义内容。",
+    "气泡用于在触发元素附近展示辅助内容或菜单，支持按钮锚定、边缘避让、方向、箭头和自定义内容；标准菜单项支持禁用与加载状态。",
     "Popover",
     e(
       "组件类型",
       "文字气泡",
       'return <Popover content="这里是提示内容"><Button label="显示气泡" /></Popover>;',
+    ),
+    e(
+      "组件状态",
+      "菜单项禁用与加载",
+      'const [loading, setLoading] = useState(true); return <><Popover mode="menu" content={[{ content: "编辑", iconClass: "edit" }, { content: "删除", iconClass: "delete", disabled: true }, { content: "保存", iconClass: "check", loading }]} onMenuClick={({ item, index }) => { \'background only\'; console.log(item, index); }}><Button label="状态菜单" /></Popover><Button label="结束加载" onTap={() => { \'background only\'; setLoading(false); }} /></>;',
+      "0.3.6 新增。`PopoverMenuItem.disabled` 与 `loading` 均为可选布尔值，默认 false。禁用项降低透明度；加载项用加载图标替换原图标并保留文案。两种状态均不触发 `onMenuClick`、不请求关闭菜单，也不锁住其他项；受控更新为 false 后可重新选择。正常选择仍按原始索引返回原始对象，先请求关闭再回调，并拦截重复点击。组件级 `Popover.disabled` 控制整个气泡；自定义 `contentNode` 的交互由使用方负责。",
     ),
     e(
       "组件样式",

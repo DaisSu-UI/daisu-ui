@@ -5,6 +5,7 @@ import { Radio, RadioGroup } from './Radio.js';
 import { Checkbox, CheckboxGroup } from './Checkbox.js';
 import type { CheckboxGroupRef } from './Checkbox.js';
 import { FormFieldContext } from './formContext.js';
+import { ConfigProvider } from './ConfigProvider.js';
 afterEach(cleanup);
 const tap = (element: Element) => fireEvent.tap(element, { eventType: 'catchEvent' });
 
@@ -49,3 +50,38 @@ test('Checkbox toggleAll skips disabled entries on demand and respects readonly'
   screen.rerender(<CheckboxGroup ref={ref} readonly defaultValue={[]} onChange={e=>changes.push(e.value)}><Checkbox name={1}>一</Checkbox></CheckboxGroup>);
   const count=changes.length;ref.current!.toggleAll(true);expect(changes).toHaveLength(count);
 });
+
+for (const type of ['circle', 'square', 'dot'] as const) {
+  test(`${type} Radio/Checkbox selection follows live theme colors and explicit overrides`, () => {
+    const draw = (theme: 'light' | 'dark', primary?: string) => (
+      <ConfigProvider theme={theme} themeVars={primary ? { primary } : {}}>
+        <RadioGroup value="chosen" type={type} checkedColor={undefined}>
+          <Radio value="chosen">主题单选</Radio>
+          <Radio value="custom" checkedColor="#267c43">未选中</Radio>
+        </RadioGroup>
+        <Checkbox value type={type}>主题多选</Checkbox>
+        <Checkbox value={false} indeterminate type={type}>主题半选</Checkbox>
+        <Checkbox value disabled type={type}>禁用选中</Checkbox>
+        <CheckboxGroup value={['custom']} type={type} checkedColor="#267c43">
+          <Checkbox name="custom" checkedColor="#912f74">自定义选中色</Checkbox>
+        </CheckboxGroup>
+      </ConfigProvider>
+    );
+    const screen = render(draw('light'));
+    const expectColors = (primary: string) => {
+      const selected = screen.container.querySelectorAll('.ui-choice-checked');
+      expect(selected).toHaveLength(5);
+      for (const element of [...selected].slice(0, 4)) {
+        const glyphs = element.querySelectorAll('svg');
+        expect(glyphs).toHaveLength(1);
+        expect(glyphs[0]!.getAttribute('content')).toContain(primary);
+      }
+      expect(selected[4]!.querySelector('svg')!.getAttribute('content')).toContain('#912f74');
+    };
+    expectColors('#f86100');
+    screen.rerender(draw('dark'));
+    expectColors('#ff812e');
+    screen.rerender(draw('dark', '#7c35b8'));
+    expectColors('#7c35b8');
+  });
+}
