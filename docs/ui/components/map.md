@@ -11,7 +11,7 @@ import { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback, MapPickerRo
 
 ### 固定位置详情
 
-MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。地址卡浮在地图底部，图标自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
+MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。初次进入和隐藏后重新打开默认 2D；右侧圆形玻璃 2D/3D 按钮只切换倾角与朝向，保持当前中心、缩放和固定标记。showDimensionControl 默认 true，传 false 隐藏切换按钮。按钮文案表示可切换到的目标模式。地址卡浮在地图底部，两个按钮自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
 
 ```tsx
 import type { MapPlace } from '@daisu-ui/ui';
@@ -201,6 +201,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | mode | 展示或格式化模式 | `ElementMode` | — |
 | dark | dark 配置 | `boolean` | — |
 | zoom | 首次展示或消费方替换位置时的缩放级别，默认 16.7。 | `number` | — |
+| showDimensionControl | 显示 2D/3D 切换按钮，默认 true；首次展示为 2D，仅切换视角。 | `boolean` | — |
 | statusBarHeight | statusBarHeight 配置 | `number` | — |
 | safeAreaBottom | 底部安全区高度 | `number` | — |
 | className | 根节点自定义类名 | `string` | — |
@@ -672,6 +673,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | mode | 展示或格式化模式 | `ElementMode` | — |
 | dark | dark 配置 | `boolean` | — |
 | zoom | 首次展示或消费方替换位置时的缩放级别，默认 16.7。 | `number` | — |
+| showDimensionControl | 显示 2D/3D 切换按钮，默认 true；首次展示为 2D，仅切换视角。 | `boolean` | — |
 | statusBarHeight | statusBarHeight 配置 | `number` | — |
 | safeAreaBottom | 底部安全区高度 | `number` | — |
 | className | 根节点自定义类名 | `string` | — |

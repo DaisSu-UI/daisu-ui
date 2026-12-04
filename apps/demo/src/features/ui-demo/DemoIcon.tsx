@@ -1,3 +1,4 @@
+import { useConfigProvider } from '@daisu-ui/ui';
 import type { UiDemoCategory } from './catalog.js';
 
 const paths = {
@@ -16,9 +17,10 @@ function markup(name: keyof typeof paths, color: string) {
 
 /** Inline SVG avoids platform-dependent text glyphs and external icon fonts. */
 export function DemoIcon({ name }: { name: UiDemoCategory | 'demo' | 'about' }) {
+  const primary = useConfigProvider().tokens['--cso-ui-primary'] ?? '#f86100';
   return <view className="ui-demo-line-icon">
     <svg className="ui-demo-icon-light" content={markup(name, '#4e5369')} />
     <svg className="ui-demo-icon-dark" content={markup(name, '#aeb9c8')} />
-    <svg className="ui-demo-icon-selected" content={markup(name, '#1c64fd')} />
+    <svg className="ui-demo-icon-selected" content={markup(name, primary)} />
   </view>;
 }

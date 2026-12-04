@@ -1,7 +1,7 @@
 import { useDemoLocale } from '../demoLocale.js';
 import { useEffect, useState } from '@lynx-js/react';
 import { Switch, SwitchThumb, SwitchTrack } from '@lynx-js/lynx-ui';
-import { Button, Cell, CellGroup, Slider } from '@daisu-ui/ui';
+import { Button, Cell, CellGroup, Slider, useConfigProvider } from '@daisu-ui/ui';
 import { usePressState } from '@daisu-ui/ui/utils';
 import { DemoGroup, ExampleBlock } from './shared.js';
 
@@ -17,7 +17,8 @@ function SettingsIcon() {
 
 function DemoRatingStar({ label, score, selected, onSelect }: { label: string; score: number; selected: boolean; onSelect: (score: number) => void }) {
   const press = usePressState(true);
-  return <view className={`demo-cell-star ${selected ? 'demo-cell-star-selected' : ''} ${press.pressed ? 'demo-cell-star-pressed' : ''}`} accessibility-element accessibility-traits="button" accessibility-label={`${label}：${score} 星`} {...press.events} bindtap={() => { 'background only'; onSelect(score); }}><svg content={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${starPath}" fill="${selected ? '#1c64fd' : '#c9cbd4'}" stroke="${selected ? '#1c64fd' : '#c9cbd4'}" stroke-linejoin="round"/></svg>`} /></view>;
+  const primary = useConfigProvider().tokens['--cso-ui-primary'] ?? '#f86100';
+  return <view className={`demo-cell-star ${selected ? 'demo-cell-star-selected' : ''} ${press.pressed ? 'demo-cell-star-pressed' : ''}`} accessibility-element accessibility-traits="button" accessibility-label={`${label}：${score} 星`} {...press.events} bindtap={() => { 'background only'; onSelect(score); }}><svg content={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${starPath}" fill="${selected ? primary : '#c9cbd4'}" stroke="${selected ? primary : '#c9cbd4'}" stroke-linejoin="round"/></svg>`} /></view>;
 }
 function DemoRating({ label }: { label: string }) {
   const { text: demoText } = useDemoLocale();

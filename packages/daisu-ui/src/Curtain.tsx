@@ -3,9 +3,10 @@ import { CurtainRoot } from './primitives/Curtain.js';
 
 import type { ReactNode } from '@lynx-js/react';
 import type { BaseEvent, CSSProperties, ImageErrorEvent, ImageLoadEvent } from '@lynx-js/types';
-import { Icon } from './Icon.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
 import { Popup } from './Popup.js';
+import type { PopupProps } from './Popup.js';
+import { useButtonEffect } from './buttonEffect.js';
 import type { LayerLifecycle } from './Overlay.js';
 export type CurtainClosePosition =
   | 'inset'
@@ -15,7 +16,7 @@ export type CurtainClosePosition =
   | 'top-right'
   | 'bottom-left'
   | 'bottom-right';
-export type CurtainProps = LayerLifecycle & {
+export type CurtainProps = LayerLifecycle & Pick<PopupProps, 'closeButtonEffect' | 'closeButtonGlass' | 'closeIconColor'> & {
   value: boolean;
   onChange?: (value: boolean) => void;
   src: string;
@@ -41,6 +42,7 @@ export type CurtainProps = LayerLifecycle & {
 };
 
 export function Curtain(props: CurtainProps) {
+  const closeButtonEffect = useButtonEffect(props.closeButtonEffect, 'glass');
   return (
     <CurtainRoot
       {...props}
@@ -105,19 +107,14 @@ export function Curtain(props: CurtainProps) {
             ) : (
               <LayerCloseButton
                 show={value && !failed}
-                className={`ui-curtain-close ui-curtain-close-${closePosition} ${customCloseClass}`}
+                effect={closeButtonEffect}
+                glass={props.closeButtonGlass}
+                iconColor={props.closeIconColor ?? (typeof customCloseStyle?.color === 'string' ? customCloseStyle.color : '#fff')}
+                className={`ui-layer-close-media ui-curtain-close ui-curtain-close-${closePosition} ${customCloseClass}`}
                 style={customCloseStyle}
                 onClose={handleLayerCloseButtonClose}
                 label={localeText('close.curtain')}
-              >
-                <Icon
-                  name="close"
-                  size={24}
-                  color={
-                    typeof customCloseStyle?.color === 'string' ? customCloseStyle.color : undefined
-                  }
-                />
-              </LayerCloseButton>
+              />
             )}
           </CurtainContent>
         </Popup>

@@ -37,7 +37,7 @@ import { CircleRoot, CircleFrame, CircleSvg, CircleContent, CircleText } from '@
 | --- | --- | --- | --- |
 | value | 目标百分比；裁剪至 0–100，NaN/Infinity 按 0 处理 | `number` | `0` |
 | size | 圆环直径，px，有限非负数 | `number` | `120` |
-| color | 颜色或只读渐变对象；键支持 `0` / `100` / `0%` / `100%`，按数值排序 | `CircleColor` | `'#1c64fd'` |
+| color | 颜色或只读渐变对象；键支持 `0` / `100` / `0%` / `100%`，按数值排序 | `CircleColor` | `'var(--cso-ui-primary)'` |
 | layerColor | 轨道颜色 | `string` | `'#f2f3f5'` |
 | fill | 圆环内部填充，默认透明 | `string` | — |
 | speed | 每秒变化的百分比；≤0 或 >1000 时立即绘制，非法值回退 50 | `number` | `50` |
@@ -55,7 +55,7 @@ import { CircleRoot, CircleFrame, CircleSvg, CircleContent, CircleText } from '@
 | --- | --- | --- | --- |
 | value | 目标百分比；裁剪至 0–100，NaN/Infinity 按 0 处理 | `number` | `0` |
 | size | 圆环直径，px，有限非负数 | `number` | `120` |
-| color | 颜色或只读渐变对象；键支持 `0` / `100` / `0%` / `100%`，按数值排序 | `CircleColor` | `'#1c64fd'` |
+| color | 颜色或只读渐变对象；键支持 `0` / `100` / `0%` / `100%`，按数值排序 | `CircleColor` | `'var(--cso-ui-primary)'` |
 | layerColor | 轨道颜色 | `string` | `'#f2f3f5'` |
 | fill | 圆环内部填充，默认透明 | `string` | — |
 | speed | 每秒变化的百分比；≤0 或 >1000 时立即绘制，非法值回退 50 | `number` | `50` |

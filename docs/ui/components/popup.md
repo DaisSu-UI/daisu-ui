@@ -10,7 +10,7 @@ import { Popup } from '@daisu-ui/ui';
 
 ### Liquid Glass 关闭按钮
 
-closable 启用的右侧关闭按钮默认使用 Liquid Glass，closeButtonEffect="default" 恢复普通样式。按钮保持40px、图标24px以及顶部和右侧16px边距。iOS 26+且宿主支持时显示原生玻璃，Android使用背景模糊，H5保留半透明外观；材质不改变关闭原因、遮罩及嵌套层级。
+closable 启用的右侧关闭按钮默认使用 Liquid Glass，closeButtonEffect="default" 恢复普通样式；closeButtonGlass 可覆盖 blurRadius、style、interactive、backgroundColor、borderColor、borderWidth，closeIconColor 可调整图标颜色。按钮保持40px、图标24px以及顶部和右侧16px边距。iOS 26+且宿主支持时显示原生玻璃，Android使用背景模糊，H5保留半透明外观；材质不改变关闭原因、遮罩及嵌套层级。
 
 ```tsx
 <Popup show={false} title="等级权益" closable closeButtonEffect="glass">
@@ -71,7 +71,9 @@ const [show, setShow] = useState(false);
 | transition | 居中 fade+zoom-in，其余对应方向 slide；可传名称数组 | `TransitionName \| readonly TransitionName[]` | — |
 | duration | 毫秒或boolean | `number` | — |
 | closable | 关闭按钮 | `boolean` | — |
-| closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `'default' \| 'glass'` | `'glass'` |
+| closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | — |
+| closeButtonGlass | closeButtonGlass 配置 | `ButtonGlassOptions` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | title | 左侧标题，支持文字或自定义节点；为关闭按钮预留空间 | `ReactNode` | — |
 | closeOnClickModal | 遮罩点击关闭 / 展示遮罩 | `boolean` | `true` |
 | modal | 遮罩点击关闭 / 展示遮罩 | `boolean` | — |
@@ -127,6 +129,20 @@ export type TransitionName =
   | 'slide-right'
   | 'zoom-in'
   | 'zoom-out';
+
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  interactive?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
 ```
 
 ## 主题定制

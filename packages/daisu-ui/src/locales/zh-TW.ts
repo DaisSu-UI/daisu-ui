@@ -33,6 +33,8 @@ export const zhTW: UiLocale = {
     'mapLocation.title': '位置詳情',
     'mapLocation.empty': '暫無位置資訊',
     'mapLocation.recenter': '回到定位點',
+    'mapLocation.switch2D': '切換到 2D 地圖',
+    'mapLocation.switch3D': '切換到 3D 地圖',
     "common.confirm": "確定",
     "common.confirmAction": "確認",
     "common.cancel": "取消",

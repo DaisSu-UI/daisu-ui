@@ -30,7 +30,7 @@ export function TourExample() {
       <Tour className="ui-demo-page demo-tour-layer" show={mode !== ''} onShowChange={show => { 'background only'; if (!show) setMode(''); }} steps={demoCopy(steps)} current={current} onCurrentChange={setCurrent} padding={10} mask={mode !== 'no-mask'} clickMaskNext={mode === 'click'} maskColor={mode === 'mask' ? 'rgba(255,0,0,.55)' : undefined} borderRadius={mode === 'mask' ? 15 : undefined} offset={mode === 'mask' ? 40 : undefined} rootPortal scrollToTarget={scrollToTarget}
         onFinish={() => { 'background only'; toast.success('引导完成'); }} onError={e => { 'background only'; toast.error(e.message); }}
         renderHighlight={mode === 'highlight' ? () => <view className="demo-tour-custom-highlight" /> : undefined}
-        renderContent={mode === 'content' ? () => <view className="demo-tour-custom-content"><Icon name="question-circle-fill" size={22} color="#1c64fd" /><text>{demoText("自定义引导内容区域")}</text></view> : undefined}
+        renderContent={mode === 'content' ? () => <view className="demo-tour-custom-content"><Icon name="question-circle-fill" size={22} color="var(--cso-ui-primary)" /><text>{demoText("自定义引导内容区域")}</text></view> : undefined}
         renderNext={mode === 'content' ? state => <Button label={demoText("下一步")} size="mini" onTap={state.next} /> : undefined}
         renderFinish={mode === 'content' ? state => <Button label={demoText("完成")} size="mini" onTap={state.finish} /> : undefined} />
       <Toast {...demoCopy(toast.props)} rootPortal />

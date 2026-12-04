@@ -98,7 +98,7 @@ function useStepController({ title, description, icon, status, className = '', s
         ? 'process'
         : 'wait');
   const primary =
-    config.tokens['--cso-ui-primary'] ?? (config.theme === 'dark' ? '#4d80f0' : '#1c64fd');
+    config.tokens['--cso-ui-primary'] ?? (config.theme === 'dark' ? '#ff812e' : '#f86100');
   const danger = config.tokens['--cso-ui-danger'] ?? '#f14646';
   const glyphColor =
     state === 'error' ? danger : state === 'wait' ? 'var(--cso-ui-text-muted)' : primary;

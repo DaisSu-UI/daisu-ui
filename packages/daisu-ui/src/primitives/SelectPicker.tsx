@@ -38,7 +38,7 @@ function useSelectPickerController(
     labelKey = 'label',
     checkedColor,
     selectSize,
-    loadingColor = '#4D80F0',
+    loadingColor = 'var(--cso-ui-primary)',
     beforeConfirm,
     onChange,
     onConfirm,

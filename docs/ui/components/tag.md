@@ -195,6 +195,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
+| `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-soft` | 共享主题 |
 | `--cso-ui-tag-default-color` | 当前组件 |
 | `--cso-ui-tag-light-cyan-bg` | 当前组件 |
 | `--cso-ui-tag-light-danger-bg` | 当前组件 |

@@ -175,7 +175,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
                           ) : null}
                         </CascaderOptionContent>
                         {path[index]?.value === option.value ? (
-                          <Icon name="check" size={20} color="#4D80F0" />
+                          <Icon name="check" size={20} color="var(--cso-ui-primary)" />
                         ) : null}
                       </CascaderOptionPart>
                     ))}

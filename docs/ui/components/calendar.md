@@ -269,6 +269,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-on-primary` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-soft` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |

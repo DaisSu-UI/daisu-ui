@@ -23,6 +23,7 @@ import { Popup } from './Popup.js';
 import type { PopupProps } from './Popup.js';
 import { Icon } from './Icon.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
+import { useButtonEffect } from './buttonEffect.js';
 import type { IconName } from './icons/paths.js';
 import { Loading } from './Loading.js';
 
@@ -56,6 +57,9 @@ export type ActionSheetProps = Pick<
   | 'safeAreaInsetBottom'
   | 'safeAreaBottom'
   | 'rootPortal'
+  | 'closeButtonEffect'
+  | 'closeButtonGlass'
+  | 'closeIconColor'
   | 'onEnter'
   | 'onAfterEnter'
   | 'onLeave'
@@ -77,6 +81,7 @@ export type ActionSheetProps = Pick<
 };
 
 export function ActionSheet(props: ActionSheetProps) {
+  const closeButtonEffect = useButtonEffect(props.closeButtonEffect, 'glass');
   return (
     <ActionSheetRoot
       {...props}
@@ -118,6 +123,9 @@ export function ActionSheet(props: ActionSheetProps) {
               <ActionSheetTitle className="ui-action-sheet-title">{title}</ActionSheetTitle>
               <LayerCloseButton
                 show={show}
+                effect={renderClose ? 'default' : closeButtonEffect}
+                glass={props.closeButtonGlass}
+                iconColor={props.closeIconColor ?? 'var(--cso-ui-text)'}
                 className="ui-action-sheet-close"
                 label={localeText('close.actionSheet')}
                 onClose={close}

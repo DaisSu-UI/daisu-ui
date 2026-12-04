@@ -76,7 +76,7 @@ const [visible, setVisible] = useState(false);
 | beforeConfirm | 确认前校验 | `(value: CascaderScalar, options: CascaderOption[]) => boolean \| Promise<boolean>` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | loading | 加载状态或自定义加载内容 | `boolean` | `false` |
-| loadingColor | 加载指示器颜色 | `string` | `'#4D80F0'` |
+| loadingColor | 加载指示器颜色 | `string` | `'var(--cso-ui-primary)'` |
 | lineTheme | 标签指示线外观 | `TabsLineTheme` | — |
 | lineWidth | 指示线宽度 | `number \| string` | — |
 | lineHeight | 行高或指示线高度 | `number \| string` | — |
@@ -108,7 +108,7 @@ const [visible, setVisible] = useState(false);
 | beforeConfirm | 确认前校验 | `(value: CascaderScalar, options: CascaderOption[]) => boolean \| Promise<boolean>` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | loading | 加载状态或自定义加载内容 | `boolean` | `false` |
-| loadingColor | 加载指示器颜色 | `string` | `'#4D80F0'` |
+| loadingColor | 加载指示器颜色 | `string` | `'var(--cso-ui-primary)'` |
 | lineTheme | 标签指示线外观 | `TabsLineTheme` | — |
 | lineWidth | 指示线宽度 | `number \| string` | — |
 | lineHeight | 行高或指示线高度 | `number \| string` | — |

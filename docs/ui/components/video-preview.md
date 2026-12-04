@@ -63,6 +63,9 @@ const preview = useVideoPreview();
 | url | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
 | poster | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
 | title | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
+| buttonEffect | buttonEffect 配置 | `ButtonEffect` | — |
+| buttonGlass | buttonGlass 配置 | `ButtonGlassOptions` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | zIndex | 公共Overlay层级 | `number` | — |
 | fullScreen | 播放区域填满预览层；默认区域高度248px；HTML5控件仍可进入浏览器原生全屏 | `boolean` | — |
 | closePosition | left-top / right-top；默认 right-top，按钮40px，距顶部及对应侧边16px | `'left-top' \| 'right-top'` | — |
@@ -83,6 +86,9 @@ const preview = useVideoPreview();
 | url | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
 | poster | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
 | title | 视频、封面与标题；支持HTTP(S)和相对地址，不执行脚本/data/file地址 | `string` | — |
+| buttonEffect | buttonEffect 配置 | `ButtonEffect` | — |
+| buttonGlass | buttonGlass 配置 | `ButtonGlassOptions` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | zIndex | 公共Overlay层级 | `number` | — |
 | fullScreen | 播放区域填满预览层；默认区域高度248px；HTML5控件仍可进入浏览器原生全屏 | `boolean` | — |
 | closePosition | left-top / right-top；默认 right-top，按钮40px，距顶部及对应侧边16px | `'left-top' \| 'right-top'` | — |
@@ -135,7 +141,24 @@ const preview = useVideoPreview();
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  interactive?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type VideoPreviewOptions = PreviewVideo & {
+  buttonEffect?: ButtonEffect;
+  buttonGlass?: ButtonGlassOptions;
+  closeIconColor?: string;
   zIndex?: number;
   fullScreen?: boolean;
   closePosition?: 'left-top' | 'right-top';

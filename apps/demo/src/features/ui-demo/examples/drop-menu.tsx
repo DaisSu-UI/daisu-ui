@@ -11,7 +11,7 @@ export function DropMenuExample({ theme }: { theme: 'light' | 'dark' }) {
   const { text: demoText, copy: demoCopy } = useDemoLocale();
   const filter = useRef<DropMenuItemRef>(null);
   const dialog = useDialog();
-  const common: Partial<DropMenuItemProps> = { rootPortal: true, popupClassName: 'ui-demo-page demo-drop-menu-popup', activeColor: theme === 'dark' ? '#5b90ff' : '#1c64fd' };
+  const common: Partial<DropMenuItemProps> = { rootPortal: true, popupClassName: 'ui-demo-page demo-drop-menu-popup' };
   return <view className="demo-drop-menu-page">
     <DemoGroup title="组件类型"><ExampleBlock title="基本用法" noPadding><DropMenu><DropMenuItem {...demoCopy(common)} defaultValue={1} options={demoCopy(goods)} /><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(sorts)} /></DropMenu></ExampleBlock></DemoGroup>
     <DemoGroup title="组件状态"><ExampleBlock title="禁用" noPadding><DropMenu><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(goods)} disabled /><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(sorts)} /></DropMenu></ExampleBlock></DemoGroup>

@@ -156,7 +156,7 @@ export default {
       "组件样式",
       "Liquid Glass 关闭按钮",
       'return <Popup show={false} title="等级权益" closable closeButtonEffect="glass"><text>弹层内容</text></Popup>;',
-      'closable 启用的右侧关闭按钮默认使用 Liquid Glass，closeButtonEffect="default" 恢复普通样式。按钮保持40px、图标24px以及顶部和右侧16px边距。iOS 26+且宿主支持时显示原生玻璃，Android使用背景模糊，H5保留半透明外观；材质不改变关闭原因、遮罩及嵌套层级。',
+      'closable 启用的右侧关闭按钮默认使用 Liquid Glass，closeButtonEffect="default" 恢复普通样式；closeButtonGlass 可覆盖 blurRadius、style、interactive、backgroundColor、borderColor、borderWidth，closeIconColor 可调整图标颜色。按钮保持40px、图标24px以及顶部和右侧16px边距。iOS 26+且宿主支持时显示原生玻璃，Android使用背景模糊，H5保留半透明外观；材质不改变关闭原因、遮罩及嵌套层级。',
     ),
     e(
       "组件类型",

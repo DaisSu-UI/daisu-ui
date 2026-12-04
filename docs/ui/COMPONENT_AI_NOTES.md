@@ -110,7 +110,7 @@ MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInf
 
 弹层标题与关闭：Popup 的 title 为可选左对齐标题栏；Popup、Dialog、ActionSheet、ImagePreview、VideoPreview 和 Curtain 复用 40px 圆形关闭按钮（24px图标、上/侧边距16px）；标题左边距16px，单行标题栏高72px，长标题为按钮预留空间。VideoPreview 默认右上角，显式位置参数保持可用。关闭走原有受控回调，背景采用主题变量，原生交互仍需设备验证。
 
-Liquid Glass：Button 通过 effect="glass" 显式开启，普通按钮默认 default；Popup 内置关闭按钮 closeButtonEffect 与 Navbar 内置返回箭头 backButtonEffect 默认 glass，设为 default 关闭。Navbar 的自定义 left/capsule 优先，leftArrow=false 不显示箭头。共用内部 GlassSurface 和 --cso-ui-glass-background，禁用/加载时关闭玻璃交互。iOS26+且宿主支持时显示原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。不改变弹层尺寸、标题间距、关闭协议或滚动定位。
+Liquid Glass：普通 Button 和 Picker、DatetimePicker、SelectPicker、Calendar、Cascader 的确认/取消按钮保持普通样式。Popup、ActionSheet（含 SelectPicker/Calendar/Cascader 的标题关闭按钮）、Dialog、Curtain、ImagePreview、VideoPreview 的内置关闭按钮默认 glass；Popup、ActionSheet、Dialog、Curtain 通过 closeButtonEffect/closeButtonGlass、媒体预览通过 buttonEffect/buttonGlass 调整，closeIconColor 显式控制图标颜色。媒体关闭按钮使用白色图标和深色半透明底，不继承浅色弹窗的灰色图标。ConfigProvider.button.glass 只调整已启用材质，显式 button.effect 才改变效果；参数 blurRadius（默认16逻辑像素）、style（regular/clear）、interactive、backgroundColor、borderColor、borderWidth 按字段合并，组件显式值优先，禁用/加载不启用玻璃交互。共用 GlassSurface/blur-view；ButtonRoot/Parts 保持无样式。iOS26+且宿主支持时为原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。
 
 
 ## 国际化
@@ -149,4 +149,6 @@ Radio / RadioGroup 与 Checkbox / CheckboxGroup 自 0.3.6 起默认选中、半�
 
 MapLocation 用于只读查看已有 GCJ-02 位置，value 为 MapPlace 或 null；地图手势仅改变视野，固定标记不可拖动且不受 select / markerdragend 事件修改。只允许消费方更新 value 来替换地点。active=false 释放地图；组件不调用定位、搜索、附近查询和逆地理，不提供选点或确认接口。需选择位置时使用 MapPicker。
 
-MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。
+MapLocation 首次进入及隐藏后重新打开默认 2D。showDimensionControl 默认 true；右侧圆形玻璃按钮在 2D 时显示 3D（目标模式），点击后显示 2D；false 隐藏切换入口。仅改变视野，不修改位置。MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。
+
+默认主色一致性：普通按钮、选择器勾选、日历选中态/区间底色、Loading、Circle、Tag.primary、Steps、Loadmore 重试及 Notify.primary 使用 ConfigProvider 的 primary/primary-soft/on-primary 等语义变量。Demo 不额外覆盖为固定蓝色；SVG 颜色通过主题解析为实际颜色，不能把 CSS var 字符串直接嵌入 SVG 文档。显式 color、checkedColor、activeColor、loadingColor 等覆盖仍优先。自定义颜色示例、info/lightblue 等明确语义与地图当前位置蓝点保持各自定义。

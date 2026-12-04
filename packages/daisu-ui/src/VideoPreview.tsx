@@ -8,9 +8,14 @@ import { Video } from './Video.js';
 
 import { Overlay } from './Overlay.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
+import type { ButtonEffect, ButtonGlassOptions } from './Button.js';
+import { useButtonEffect } from './buttonEffect.js';
 
 export type PreviewVideo = { url: string; poster?: string; title?: string };
 export type VideoPreviewOptions = PreviewVideo & {
+  buttonEffect?: ButtonEffect;
+  buttonGlass?: ButtonGlassOptions;
+  closeIconColor?: string;
   zIndex?: number;
   fullScreen?: boolean;
   closePosition?: 'left-top' | 'right-top';
@@ -35,6 +40,7 @@ export type VideoPreviewRef = { open: (video: VideoPreviewOptions) => boolean; c
 
 export const VideoPreview = forwardRef<VideoPreviewRef, VideoPreviewProps>(
   function VideoPreview(props, ref) {
+    const buttonEffect = useButtonEffect(undefined, 'glass');
     return (
       <VideoPreviewRoot
         {...props}
@@ -86,7 +92,10 @@ export const VideoPreview = forwardRef<VideoPreviewRef, VideoPreviewProps>(
             ) : null}
             <LayerCloseButton
               show={active}
-              className={`ui-video-preview-close ui-video-preview-close-${settings.closePosition ?? 'right-top'}`}
+              effect={settings.buttonEffect ?? buttonEffect}
+              glass={settings.buttonGlass}
+              iconColor={settings.closeIconColor ?? '#fff'}
+              className={`ui-layer-close-media ui-video-preview-close ui-video-preview-close-${settings.closePosition ?? 'right-top'}`}
               onClose={close}
               label={localeText('close.videoPreview')}
             />

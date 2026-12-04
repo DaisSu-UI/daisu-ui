@@ -48,7 +48,7 @@ import { LoadingRoot, LoadingFrame, LoadingSpinner, LoadingCircle, LoadingInner,
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | type | 渐变圆环、十二条旋转指示器、三圆点和四柱波形 | `LoadingType` | `'circular'` |
-| color | 动画及默认文字色；圆环SVG使用字面颜色，不使用CSS变量或currentColor | `string` | `'#1c64fd'` |
+| color | 动画及默认文字色；圆环SVG使用字面颜色，不使用CSS变量或currentColor | `string` | `'var(--cso-ui-primary)'` |
 | size | 非负数、数字字符串、px/rpx/rem/vw/vh；非法值回退28px，rpx按750设计宽换算vw | `LoadingSize` | `28` |
 | text | 加载文字；children优先 | `string` | — |
 | label | 旧文字别名，优先级children、text、label；使用label且未指定direction时保留水平排列、8px间距及原13px文字 | `string` | — |
@@ -63,7 +63,7 @@ import { LoadingRoot, LoadingFrame, LoadingSpinner, LoadingCircle, LoadingInner,
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | type | 渐变圆环、十二条旋转指示器、三圆点和四柱波形 | `LoadingType` | `'circular'` |
-| color | 动画及默认文字色；圆环SVG使用字面颜色，不使用CSS变量或currentColor | `string` | `'#1c64fd'` |
+| color | 动画及默认文字色；圆环SVG使用字面颜色，不使用CSS变量或currentColor | `string` | `'var(--cso-ui-primary)'` |
 | size | 非负数、数字字符串、px/rpx/rem/vw/vh；非法值回退28px，rpx按750设计宽换算vw | `LoadingSize` | `28` |
 | text | 加载文字；children优先 | `string` | — |
 | label | 旧文字别名，优先级children、text、label；使用label且未指定direction时保留水平排列、8px间距及原13px文字 | `string` | — |

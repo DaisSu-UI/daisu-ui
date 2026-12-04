@@ -20,7 +20,7 @@ export type ConfigProviderTheme = 'light' | 'dark';
 export type MotionConfig = { enabled: boolean; reducedMotion: boolean };
 export type ConfigButtonDefaults = Pick<
   ButtonProps,
-  'size' | 'tone' | 'round' | 'variant' | 'effect'
+  'size' | 'tone' | 'round' | 'variant' | 'effect' | 'glass'
 >;
 export type ConfigTagDefaults = Pick<TagProps, 'size' | 'variant' | 'round'>;
 export type ConfigProviderThemeVars = Partial<

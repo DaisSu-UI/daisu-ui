@@ -43,7 +43,7 @@ function useCascaderController(
     onLoadError,
     disabled: disabledProp,
     loading = false,
-    loadingColor = '#4D80F0',
+    loadingColor = 'var(--cso-ui-primary)',
     lineTheme,
     lineWidth,
     lineHeight,

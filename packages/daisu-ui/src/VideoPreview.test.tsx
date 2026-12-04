@@ -11,6 +11,7 @@ test('VideoPreview 复用 Video，受控关闭后立即移除播放器且回调�
   const screen = render(<VideoPreview ref={ref} show mode="browser" url="https://example.com/a.mp4" onShowChange={change} onClose={closed} duration={0} />);
   await waitFor(() => expect(screen.container.querySelector('daisu-video')).toBeTruthy());
   expect(screen.container.querySelector('daisu-rich-media')).toBeNull();
+  expect(screen.container.querySelector('.ui-video-preview-close blur-view')).toBeTruthy();
   const config = JSON.parse(screen.container.querySelector('daisu-video')!.getAttribute('video-config')!);
   expect(config.src).toBe('https://example.com/a.mp4');
   expect(config.paused).toBe(true);

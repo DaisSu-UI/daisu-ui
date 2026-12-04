@@ -12,5 +12,5 @@
 .ui-progress-align-left{justify-content:flex-start;}
 .ui-progress-align-center{justify-content:center;}
 .ui-progress-align-right{justify-content:flex-end;}
-.ui-progress-zero.ui-progress-inner .ui-progress-fill{background-color:var(--cso-ui-primary-soft-pressed,#e5edff);}
+.ui-progress-zero.ui-progress-inner .ui-progress-fill{background-color:var(--cso-ui-primary-soft-pressed);}
 .ui-progress-zero.ui-progress-inner .ui-progress-label{color:var(--cso-ui-text-muted);}

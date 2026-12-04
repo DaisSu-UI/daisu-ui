@@ -94,6 +94,9 @@ export function ConfigRoot({
         ...Object.fromEntries(
           Object.entries(button ?? {}).filter(([, value]) => value !== undefined),
         ),
+        ...(parent?.button.glass || button?.glass ? {
+          glass: { ...parent?.button.glass, ...Object.fromEntries(Object.entries(button?.glass ?? {}).filter(([, value]) => value !== undefined)) },
+        } : {}),
       },
       tag: {
         ...parent?.tag,

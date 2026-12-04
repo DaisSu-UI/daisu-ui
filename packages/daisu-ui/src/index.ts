@@ -27,7 +27,7 @@ export { Row, Col } from './Layout.js';
 export type { RowProps, ColProps } from './Layout.js';
 export type { TextProps } from './Text.js';
 export type { TextMode } from './textModel.js';
-export type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from './Button.js';
+export type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant, ButtonEffect, ButtonGlassOptions } from './Button.js';
 export { Card, SectionTitle } from './Card.js';
 export { Collapse, CollapseItem, CollapseViewMore } from './Collapse.js';
 export type { CollapseItemData, CollapseProps } from './Collapse.js';

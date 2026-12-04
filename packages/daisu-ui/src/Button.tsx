@@ -5,6 +5,8 @@ import { ButtonRoot, ButtonLabel, ButtonIcon, ButtonLoading } from './primitives
 import { usePressMotion } from './motion/usePressMotion.js';
 import { Loading } from './Loading.js';
 import { useThemeColor } from './themeColor.js';
+import type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
+export type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
 
 export type ButtonTone = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral';
 export type ButtonVariant = 'solid' | 'plain' | 'dashed' | 'soft' | 'subtle' | 'text';
@@ -16,7 +18,8 @@ export type ButtonProps = {
   tone?: ButtonTone;
   variant?: ButtonVariant;
   /** Native Liquid Glass on supported iOS 26+ hosts; translucent fallback elsewhere. */
-  effect?: 'default' | 'glass';
+  effect?: ButtonEffect;
+  glass?: ButtonGlassOptions;
   size?: ButtonSize;
   block?: boolean;
   loading?: boolean;
@@ -35,6 +38,7 @@ export function Button({
   tone: toneProp,
   variant: variantProp,
   effect: effectProp,
+  glass,
   size: sizeProp,
   block = false,
   loading = false,
@@ -72,7 +76,7 @@ export function Button({
       }
       accessibilityLabel={accessibilityLabel ?? label}
     >
-      {effect === 'glass' ? <GlassSurface interactive={!inactive} /> : null}
+      {effect === 'glass' ? <GlassSurface interactive={!inactive} options={glass} /> : null}
       <view className="ui-button-border" />
       <ButtonLoading className="ui-button-spinner">
         <Loading size={20} color={spinnerColor} />

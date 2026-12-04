@@ -56,6 +56,9 @@ const preview = useImagePreview();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| buttonEffect | buttonEffect 配置 | `ButtonEffect` | — |
+| buttonGlass | buttonGlass 配置 | `ButtonGlassOptions` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | images | 预览图片地址列表 | `readonly string[]` | — |
 | startPosition | 预览初始索引 | `number` | — |
 | showIndex | 是否显示当前索引 | `boolean` | — |
@@ -77,6 +80,9 @@ const preview = useImagePreview();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| buttonEffect | buttonEffect 配置 | `ButtonEffect` | — |
+| buttonGlass | buttonGlass 配置 | `ButtonGlassOptions` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | images | 预览图片地址列表 | `readonly string[]` | — |
 | startPosition | 预览初始索引 | `number` | — |
 | showIndex | 是否显示当前索引 | `boolean` | — |
@@ -148,7 +154,24 @@ const preview = useImagePreview();
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  interactive?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type ImagePreviewOptions = {
+  buttonEffect?: ButtonEffect;
+  buttonGlass?: ButtonGlassOptions;
+  closeIconColor?: string;
   images?: readonly string[];
   startPosition?: number;
   showIndex?: boolean;

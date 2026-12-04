@@ -33,6 +33,8 @@ export const enUS: UiLocale = {
     'mapLocation.title': 'Location details',
     'mapLocation.empty': 'No location available',
     'mapLocation.recenter': 'Return to location',
+    'mapLocation.switch2D': 'Switch to 2D map',
+    'mapLocation.switch3D': 'Switch to 3D map',
     "common.confirm": "Confirm",
     "common.confirmAction": "Confirm",
     "common.cancel": "Cancel",

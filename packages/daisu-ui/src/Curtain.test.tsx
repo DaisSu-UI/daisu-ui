@@ -19,3 +19,13 @@ test('Curtain modal click only closes when opted in, close button uses catchtap'
  await waitFor(()=>expect(screen.container.querySelector('.ui-overlay')).toBeTruthy());fireEvent.tap(screen.container.querySelector('.ui-overlay')!);expect(modal).toHaveBeenCalledTimes(1);expect(change).not.toHaveBeenCalled();
  screen.rerender(<Curtain src="test.png" value onChange={change} closeOnClickModal closePosition="bottom-right"/>);fireEvent.tap(screen.container.querySelector('.ui-overlay')!);expect(change).toHaveBeenCalledWith(false);fireEvent.tap(screen.container.querySelector('.ui-curtain-close')!,{eventType:'catchEvent'});expect(change).toHaveBeenCalledTimes(2);
 });
+
+test('Curtain close material and icon can be configured while retaining custom color and plain opt-out', async () => {
+ const screen = render(<Curtain src="test.png" value closeButtonGlass={{ blurRadius: 11 }} />);
+ await waitFor(() => expect(screen.container.querySelector('.ui-curtain-close blur-view')).toBeTruthy());
+ expect(screen.container.querySelector('.ui-curtain-close blur-view')!.getAttribute('blur-radius')).toBe('11px');
+ expect(screen.container.querySelector('.ui-curtain-close svg')!.getAttribute('content')).toContain('#fff');
+ screen.rerender(<Curtain src="test.png" value closeButtonEffect="default" customCloseStyle={{ color: '#123456' }} />);
+ expect(screen.container.querySelector('.ui-curtain-close blur-view')).toBeNull();
+ expect(screen.container.querySelector('.ui-curtain-close svg')!.getAttribute('content')).toContain('#123456');
+});

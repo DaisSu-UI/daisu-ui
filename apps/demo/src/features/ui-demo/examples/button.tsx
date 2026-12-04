@@ -24,7 +24,6 @@ const glyphPaths = {
   recycle: '<path d="m8 6 4-4 5 8M3 14l3-5 4 1M7 21H2l2-8m17-1 1 6h-9m5-8 4 2-1 5M7 18l-1 3 7 1"/>',
 };
 const colors: Record<string, [string, string]> = {
-  primary: ['#1c64fd', '#5b90ff'],
   success: ['#12b886', '#20c997'],
   info: ['#1d1f29', '#f7f8fa'],
   warning: ['#f57f00', '#ffa94d'],
@@ -89,10 +88,13 @@ function ButtonGlyph({
   variant?: ButtonVariant;
 }) {
   const { text: demoText } = useDemoLocale();
+  const { tokens } = useConfigProvider();
+  const primary = tokens['--cso-ui-primary'] ?? '#f86100';
+  const onPrimary = tokens['--cso-ui-on-primary'] ?? '#fff';
   const [light, dark] =
     variant === 'solid' && tone !== 'info'
-      ? ['#ffffff', '#ffffff']
-      : (colors[tone] ?? colors.primary!);
+      ? tone === 'primary' ? [onPrimary, onPrimary] : ['#ffffff', '#ffffff']
+      : (colors[tone] ?? [primary, primary]);
   const markup = (color: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${glyphPaths[name]}</svg>`;
   return (

@@ -10,7 +10,7 @@ import { circularLoadingSvg, loadingDimension } from '../loadingModel.js';
 import type { LoadingProps } from '../Loading.js';
 function useLoadingController({
   type = 'circular',
-  color = '#1c64fd',
+  color = 'var(--cso-ui-primary)',
   size = 28,
   text,
   label,

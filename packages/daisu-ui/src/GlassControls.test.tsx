@@ -4,6 +4,9 @@ import { Button } from './Button.js';
 import { ConfigProvider } from './ConfigProvider.js';
 import { Navbar } from './Navbar.js';
 import { Popup } from './Popup.js';
+import { InputNumber } from './InputNumber.js';
+import { ImagePreview } from './ImagePreview.js';
+import { ButtonRoot } from './primitives/Button.js';
 
 afterEach(cleanup);
 
@@ -20,7 +23,7 @@ test('glass buttons keep tap semantics through disabled, loading and theme chang
   expect(screen.container.querySelector('blur-view')!.getAttribute('glass-interactive')).toBe('false');
   screen.rerender(tree(false, false, 'dark')); tap(); expect(taps).toBe(2);
   expect(screen.container.querySelector('blur-view')!.getAttribute('ios-user-interface-style')).toBe('dark');
-  screen.rerender(<Button label="普通按钮" />);
+  screen.rerender(<Button label="普通按钮" effect="default" />);
   expect(screen.container.querySelector('blur-view')).toBeNull();
 });
 
@@ -56,4 +59,82 @@ test('popup glass close controls retain controlled close reasons and can opt out
   expect(screen.container.querySelector('.ui-popup-close blur-view')).toBeNull();
   fireEvent.tap(screen.container.querySelector('.ui-popup-close')!, { eventType: 'catchEvent' });
   expect(reasons).toEqual(['close', 'close']);
+});
+
+test('media close glyphs remain white on their own surface in both themes and accept explicit color overrides', () => {
+  const screen = render(<ConfigProvider theme="light"><ImagePreview show duration={0} images={[]} /></ConfigProvider>);
+  const glyph = () => screen.container.querySelector('.ui-image-preview-close svg')!.getAttribute('content');
+  expect(screen.container.querySelector('.ui-layer-close-media blur-view')).toBeTruthy();
+  expect(glyph()).toContain('#fff');
+  screen.rerender(<ConfigProvider theme="dark"><ImagePreview show duration={0} images={[]} /></ConfigProvider>);
+  expect(glyph()).toContain('#fff');
+  screen.rerender(<ImagePreview show duration={0} images={[]} closeIconColor="#123456" buttonGlass={{ backgroundColor: '#eeeeee' }} />);
+  expect(glyph()).toContain('#123456');
+  expect(screen.container.querySelector('blur-view')!.getAttribute('style')).toContain('rgb(238, 238, 238)');
+});
+
+test('popup material parameters and icon colors override scoped defaults while effect can be disabled', () => {
+  const tree = (effect: 'default' | 'glass') => <ConfigProvider button={{ effect, glass: { blurRadius: 8, style: 'clear' } }}>
+    <Popup show closable duration={0} closeButtonGlass={{ blurRadius: 12 }} closeIconColor="#123456" />
+  </ConfigProvider>;
+  const screen = render(tree('glass'));
+  expect(screen.container.querySelector('.ui-popup-close blur-view')!.getAttribute('blur-radius')).toBe('12px');
+  expect(screen.container.querySelector('.ui-popup-close blur-view')!.getAttribute('glass-style')).toBe('clear');
+  expect(screen.container.querySelector('.ui-popup-close svg')!.getAttribute('content')).toContain('#123456');
+  screen.rerender(tree('default'));
+  expect(screen.container.querySelector('blur-view')).toBeNull();
+});
+
+test('preview controls default to glass while ordinary buttons and specialized controls keep their original defaults', () => {
+  const content = <>
+    <Button label="操作" />
+    <ImagePreview show images={[]} duration={0} />
+    <InputNumber value={1} />
+  </>;
+  const screen = render(<ConfigProvider>{content}</ConfigProvider>);
+  expect(screen.container.querySelector('.ui-image-preview-close blur-view')).toBeTruthy();
+  expect(screen.container.querySelector('.ui-button blur-view')).toBeNull();
+  expect(screen.container.querySelector('.ui-input-number-action blur-view')).toBeNull();
+  screen.rerender(<ConfigProvider button={{ effect: 'default' }}>{content}</ConfigProvider>);
+  expect(screen.container.querySelector('blur-view')).toBeNull();
+  screen.rerender(<ConfigProvider button={{ effect: 'default' }}>
+    <Button label="普通按钮" />
+    <ImagePreview show images={[]} buttonEffect="glass" buttonGlass={{ blurRadius: 7, style: 'clear' }} duration={0} />
+  </ConfigProvider>);
+  expect(screen.container.querySelector('.ui-button blur-view')).toBeNull();
+  expect(screen.container.querySelector('.ui-image-preview-close blur-view')!.getAttribute('blur-radius')).toBe('7px');
+  expect(screen.container.querySelector('.ui-image-preview-close blur-view')!.getAttribute('glass-style')).toBe('clear');
+  screen.rerender(<ImagePreview show images={[]} buttonEffect="default" duration={0} />);
+  expect(screen.container.querySelector('blur-view')).toBeNull();
+});
+
+test('glass options merge by field across scopes and local overrides without enabling disabled material interaction', () => {
+  const screen = render(<ConfigProvider theme="dark" button={{ glass: { blurRadius: 9, backgroundColor: '#112233', borderColor: '#445566', interactive: false } }}>
+    <ConfigProvider button={{ glass: { borderWidth: 0 } }}>
+      <Button effect="glass" label="局部材质" glass={{ style: 'clear', blurRadius: undefined }} />
+      <Popup show closable duration={0} />
+    </ConfigProvider>
+  </ConfigProvider>);
+  const material = screen.container.querySelector('.ui-button blur-view')!;
+  expect(material.getAttribute('blur-radius')).toBe('9px');
+  expect(material.getAttribute('glass-style')).toBe('clear');
+  expect(material.getAttribute('glass-interactive')).toBe('false');
+  expect(material.getAttribute('ios-user-interface-style')).toBe('dark');
+  expect(material.getAttribute('style')).toContain('border-width: 0px');
+  expect(material.getAttribute('style')).toContain('rgb(17, 34, 51)');
+  const close = screen.container.querySelector('.ui-popup-close blur-view')!;
+  expect(close.getAttribute('blur-radius')).toBe('9px');
+  expect(close.getAttribute('glass-style')).toBe('regular');
+  screen.rerender(<Button effect="glass" label="非法数值" disabled glass={{ blurRadius: NaN, borderWidth: Infinity, interactive: true }} />);
+  expect(screen.container.querySelector('blur-view')!.getAttribute('blur-radius')).toBe('16px');
+  expect(screen.container.querySelector('blur-view')!.getAttribute('glass-interactive')).toBe('false');
+});
+
+test('instance effects opt out without adding material to unstyled primitives', () => {
+  const screen = render(<>
+    <Button label="普通操作" effect="default" />
+    <Popup show closable closeButtonEffect="default" duration={0} />
+    <ButtonRoot><text>无样式交互原语</text></ButtonRoot>
+  </>);
+  expect(screen.container.querySelector('blur-view')).toBeNull();
 });

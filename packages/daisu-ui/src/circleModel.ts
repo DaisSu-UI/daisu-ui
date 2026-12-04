@@ -13,7 +13,7 @@ export function circleSvg({ value, size, color, layerColor, fill, strokeWidth, s
   if (!diameter) return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"/>';
   const width = Number.isFinite(strokeWidth) ? Math.min(diameter, Math.max(0,strokeWidth)) : 18;
   const center = diameter / 2, stroke = width / 2, radius = center - stroke / 2, rate = progressPercentage(value);
-  const stops = circleStops(color), paint = typeof color === 'string' ? escape(color) : stops.length ? 'url(#circle-gradient)' : '#1c64fd';
+  const stops = circleStops(color), paint = typeof color === 'string' ? escape(color) : stops.length ? 'url(#circle-gradient)' : '#f86100';
   const definitions = stops.length ? `<defs><linearGradient id="circle-gradient" gradientUnits="userSpaceOnUse" x1="${diameter}" y1="0" x2="0" y2="0">${stops.map(stop => `<stop offset="${stop.offset}%" stop-color="${escape(stop.color)}"/>`).join('')}</linearGradient></defs>` : '';
   const trackStroke = fill ? width : stroke, track = `<circle cx="${center}" cy="${center}" r="${center - trackStroke / 2}" fill="${fill ? escape(fill) : 'none'}" stroke="${escape(layerColor)}" stroke-width="${trackStroke}"/>`;
   const attributes = `fill="none" stroke="${paint}" stroke-width="${stroke}" stroke-linecap="${strokeLinecap}"`;

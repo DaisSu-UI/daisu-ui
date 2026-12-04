@@ -61,7 +61,7 @@ export function SidebarLinkedExample({ page, theme }: { page: SidebarExamplePage
   const pages = page === 'sidebar-page';
   const items: readonly SidebarItem[] = sidebarCategories.map((name, index) => ({
     value: index, label: `分类${name}`, disabled: pages && index === 6,
-    ...(page === 'sidebar-anchor' ? {} : { renderIcon: ({ active: selected, disabled }) => <Icon name={pages ? 'thumb-up' : icons[index]!} size={18} color={disabled ? theme === 'dark' ? '#4e5369' : '#c9cbd4' : selected ? theme === 'dark' ? '#5b90ff' : '#1c64fd' : undefined} /> }),
+    ...(page === 'sidebar-anchor' ? {} : { renderIcon: ({ active: selected, disabled }) => <Icon name={pages ? 'thumb-up' : icons[index]!} size={18} color={disabled ? theme === 'dark' ? '#4e5369' : '#c9cbd4' : selected ? 'var(--cso-ui-primary)' : undefined} /> }),
   }));
   return <view className={`demo-sidebar-linked ${pages ? 'demo-sidebar-pages' : 'demo-sidebar-anchors'}`}>
     <Sidebar items={demoCopy(items)} value={active} onChange={({ value }) => {

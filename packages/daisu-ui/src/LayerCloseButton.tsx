@@ -4,6 +4,8 @@ import { Icon } from './Icon.js';
 import { ButtonRoot } from './primitives/Button.js';
 import { usePressMotion } from './motion/usePressMotion.js';
 import { GlassSurface } from './GlassSurface.js';
+import type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
+import type { IconProps } from './Icon.js';
 
 /** Shared close control for popup surfaces; positioning belongs to the surface. */
 export function LayerCloseButton({
@@ -14,6 +16,9 @@ export function LayerCloseButton({
   style,
   children,
   effect = 'default',
+  glass,
+  icon = 'close',
+  iconColor = 'var(--cso-ui-layer-close-color)',
 }: {
   show: boolean;
   onClose: () => void;
@@ -21,7 +26,10 @@ export function LayerCloseButton({
   className: string;
   style?: CSSProperties;
   children?: ReactNode;
-  effect?: 'default' | 'glass';
+  effect?: ButtonEffect;
+  glass?: ButtonGlassOptions;
+  icon?: IconProps['name'];
+  iconColor?: string;
 }) {
   const pressMotion = usePressMotion(show);
   return (
@@ -36,9 +44,9 @@ export function LayerCloseButton({
       onTap={onClose}
       accessibilityLabel={label}
     >
-      {effect === 'glass' ? <GlassSurface interactive={show} /> : null}
+      {effect === 'glass' ? <GlassSurface interactive={show} options={glass} /> : null}
       {children === undefined ? (
-        <Icon name="close" size={24} color="var(--cso-ui-layer-close-color)" />
+        <Icon name={icon} size={24} color={iconColor} />
       ) : (
         children
       )}

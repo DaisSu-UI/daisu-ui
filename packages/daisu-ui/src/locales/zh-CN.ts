@@ -32,6 +32,8 @@ export const zhCN = {
     'mapLocation.title': '位置详情',
     'mapLocation.empty': '暂无位置信息',
     'mapLocation.recenter': '回到定位点',
+    'mapLocation.switch2D': '切换到 2D 地图',
+    'mapLocation.switch3D': '切换到 3D 地图',
     "common.confirm": "确定",
     "common.confirmAction": "确认",
     "common.cancel": "取消",

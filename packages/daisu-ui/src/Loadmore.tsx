@@ -91,7 +91,7 @@ export function Loadmore(props: LoadmoreProps) {
                 <LoadmoreRetry className="ui-loadmore-retry">
                   {localeText('common.retry')}
                 </LoadmoreRetry>
-                <Icon name="refresh" size={16} color="#1c64fd" />
+                <Icon name="refresh" size={16} color="var(--cso-ui-primary)" />
               </>
             )
           ) : null}

@@ -27,3 +27,16 @@ test('ActionSheet emits original row/column coordinates and custom children repl
     expect(screen.getByText('自定义')).toBeTruthy(); expect(screen.container.querySelector('.ui-action-sheet-panel')).toBeNull();
   } finally { cleanup(); }
 });
+
+test('ActionSheet title close uses configurable glass without decorating cancel actions or custom slots', () => {
+  try {
+    const screen = render(<ActionSheet show duration={0} title="标题" cancelText="取消" closeButtonGlass={{ blurRadius: 10 }} />);
+    expect(screen.container.querySelector('.ui-action-sheet-close blur-view')!.getAttribute('blur-radius')).toBe('10px');
+    expect(screen.container.querySelector('.ui-action-sheet-cancel blur-view')).toBeNull();
+    screen.rerender(<ActionSheet show duration={0} title="标题" closeButtonEffect="default" />);
+    expect(screen.container.querySelector('blur-view')).toBeNull();
+    screen.rerender(<ActionSheet show duration={0} title="标题" renderClose={() => <text>确认</text>} />);
+    expect(screen.container.querySelector('blur-view')).toBeNull();
+    expect(screen.getByText('确认')).toBeTruthy();
+  } finally { cleanup(); }
+});

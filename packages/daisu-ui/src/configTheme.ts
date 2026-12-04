@@ -164,7 +164,7 @@ export function configThemeAppearance(theme: ConfigProviderTheme): Record<string
     ...Object.fromEntries(
       Object.entries({
         default: '#f2f3f5',
-        primary: '#f5f8ff',
+        primary: 'var(--cso-ui-primary-soft)',
         danger: '#fff5f5',
         warning: '#fff6eb',
         success: '#f3fbf9',

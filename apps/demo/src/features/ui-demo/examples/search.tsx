@@ -8,7 +8,7 @@ function Sample({ defaultValue = '', ...props }: SearchProps) {
 export function SearchExample({ theme }: { theme: 'light' | 'dark' }) {
   const { text: demoText, copy: demoCopy } = useDemoLocale();
   const iconColor = theme === 'dark' ? '#e5e6eb' : '#4e5369';
-  const primaryColor = theme === 'dark' ? '#5b90ff' : '#1c64fd';
+  const primaryColor = 'var(--cso-ui-primary)';
   const [basic, setBasic] = useState(''), [searchType, setSearchType] = useState('全部'), [filterOpen, setFilterOpen] = useState(false);
   const popovers = useRef<Record<string, PopoverRef | null>>({}), toast = useToast();
   const closeAll = (except?: string) => { 'background only'; for (const [key, ref] of Object.entries(popovers.current)) if (key !== except) ref?.close(); };

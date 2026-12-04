@@ -40,7 +40,12 @@ const [dark, setDark] = useState(false);
 ```tsx
 <ConfigProvider
   themeVars={{ primary: '#7c3aed', buttonRadius: 8 }}
-  button={{ round: true, size: 'large' }}
+  button={{
+    round: true,
+    size: 'large',
+    effect: 'glass',
+    glass: { blurRadius: 12, style: 'regular', borderWidth: 0.5 },
+  }}
 >
   <Button label="主题按钮" />
 </ConfigProvider>
@@ -196,7 +201,7 @@ export type ConfigProviderThemeVars = Partial<
 
 export type ConfigButtonDefaults = Pick<
   ButtonProps,
-  'size' | 'tone' | 'round' | 'variant' | 'effect'
+  'size' | 'tone' | 'round' | 'variant' | 'effect' | 'glass'
 >;
 
 export type ConfigTagDefaults = Pick<TagProps, 'size' | 'variant' | 'round'>;

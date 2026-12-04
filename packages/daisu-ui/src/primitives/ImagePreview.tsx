@@ -38,6 +38,9 @@ function useImagePreviewController(
     startPosition = 0,
     showIndex = true,
     loop = true,
+    buttonEffect,
+    buttonGlass,
+    closeIconColor,
     closeable = true,
     closeIcon = 'close',
     closeIconPosition = 'top-right',
@@ -120,6 +123,9 @@ function useImagePreviewController(
     localeText,
     closeIcon,
     renderContent,
+    buttonEffect,
+    buttonGlass,
+    closeIconColor,
   } as const;
 }
 export type ImagePreviewRootState = NonNullable<ReturnType<typeof useImagePreviewController>>;

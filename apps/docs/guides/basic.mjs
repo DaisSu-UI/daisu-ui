@@ -193,7 +193,7 @@ export default {
     e(
       "组件样式",
       "颜色与组件默认值",
-      'return <ConfigProvider themeVars={{ primary: "#7c3aed", buttonRadius: 8 }} button={{ round: true, size: "large" }}><Button label="主题按钮" /></ConfigProvider>;',
+      'return <ConfigProvider themeVars={{ primary: "#7c3aed", buttonRadius: 8 }} button={{ round: true, size: "large", effect: "glass", glass: { blurRadius: 12, style: "regular", borderWidth: 0.5 } }}><Button label="主题按钮" /></ConfigProvider>;',
     ),
     e(
       "国际化",

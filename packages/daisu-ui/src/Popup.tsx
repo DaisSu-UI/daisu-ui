@@ -15,6 +15,8 @@ import {
   usePopupState,
 } from './primitives/Popup.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
+import type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
+import { useButtonEffect } from './buttonEffect.js';
 
 export type PopupPosition = 'center' | 'top' | 'right' | 'bottom' | 'left';
 export type PopupCloseReason = 'modal' | 'close';
@@ -28,7 +30,9 @@ export type PopupProps = LayerLifecycle & {
   duration?: number;
   closable?: boolean;
   /** Close control material; defaults to native Liquid Glass where supported. */
-  closeButtonEffect?: 'default' | 'glass';
+  closeButtonEffect?: ButtonEffect;
+  closeButtonGlass?: ButtonGlassOptions;
+  closeIconColor?: string;
   /** Optional heading, aligned left with space reserved for the close control. */
   title?: ReactNode;
   closeOnClickModal?: boolean;
@@ -63,9 +67,10 @@ export function Popup({
   closeOnClickModal = true,
   zIndex = 10,
   rootPortal = false,
-  closeButtonEffect = 'glass',
+  closeButtonEffect: effect,
   ...props
 }: PopupProps) {
+  const closeButtonEffect = useButtonEffect(effect, 'glass');
   return (
     <PopupRoot
       show={show}
@@ -87,6 +92,8 @@ function PopupSurface({
   duration = 300,
   closable = false,
   closeButtonEffect,
+  closeButtonGlass,
+  closeIconColor,
   title,
   modal = true,
   modalStyle,
@@ -155,6 +162,8 @@ function PopupSurface({
               <LayerCloseButton
                 show={popup.show}
                 effect={closeButtonEffect}
+                glass={closeButtonGlass}
+                iconColor={closeIconColor ?? 'var(--cso-ui-text)'}
                 className="ui-popup-close"
                 label={t('close.popup')}
                 onClose={() => {

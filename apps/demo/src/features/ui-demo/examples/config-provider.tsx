@@ -1,6 +1,6 @@
 import { useDemoLocale } from '../demoLocale.js';
 import { useState } from '@lynx-js/react';
-import { Button, Calendar, Cell, CellGroup, ConfigProvider, Dialog, Input, Loadmore, Pagination, Popup, Radio, RadioGroup, Search, Switch, Tag } from '@daisu-ui/ui';
+import { Button, Calendar, Cell, CellGroup, ConfigProvider, Dialog, Input, InputNumber, Loadmore, Pagination, Popup, Radio, RadioGroup, Search, Switch, Tag } from '@daisu-ui/ui';
 import type { CalendarValue, ConfigButtonDefaults, ConfigTagDefaults } from '@daisu-ui/ui';
 import type { HostClient } from '../../../lib/host.js';
 import { ComplexFormExample } from './form-complex.js';
@@ -8,13 +8,15 @@ import { DemoGroup } from './shared.js';
 
 const options = {
   buttonSize:['unset','mini','small','medium','large'], buttonVariant:['unset','solid','plain','dashed','soft','text'], buttonType:['unset','primary','success','info','warning','danger'],
+  buttonEffect:['unset','glass','default'], glassStyle:['regular','clear'],
   tagSize:['unset','small','medium','large','extra-large','default'], tagVariant:['unset','light','dark','plain','dashed','text'],
 } as const;
 export function ConfigProviderExample({ host }: { host?: HostClient | null }) {
   const { text: demoText, copy: demoCopy } = useDemoLocale();
-  const [settings,setSettings] = useState<Record<keyof typeof options,string>>({buttonSize:'unset',buttonVariant:'unset',buttonType:'unset',tagSize:'unset',tagVariant:'unset'});
+  const [settings,setSettings] = useState<Record<keyof typeof options,string>>({buttonEffect:'unset',glassStyle:'regular',buttonSize:'unset',buttonVariant:'unset',buttonType:'unset',tagSize:'unset',tagVariant:'unset'});
   const [buttonRound,setButtonRound] = useState(false), [tagRound,setTagRound] = useState(false), [show,setShow] = useState(false);
-  const button: ConfigButtonDefaults = { ...(settings.buttonSize==='unset'?{}:{size:settings.buttonSize as ConfigButtonDefaults['size']}), ...(settings.buttonVariant==='unset'?{}:{variant:settings.buttonVariant as ConfigButtonDefaults['variant']}), ...(settings.buttonType==='unset'?{}:{tone:settings.buttonType as ConfigButtonDefaults['tone']}), ...(buttonRound?{round:true}:{}) };
+  const [glassBlur, setGlassBlur] = useState(16);
+  const button: ConfigButtonDefaults = { glass: { blurRadius: glassBlur, style: settings.glassStyle === 'clear' ? 'clear' : 'regular' }, ...(settings.buttonEffect === 'unset' ? {} : { effect: settings.buttonEffect as ConfigButtonDefaults['effect'] }), ...(settings.buttonSize==='unset'?{}:{size:settings.buttonSize as ConfigButtonDefaults['size']}), ...(settings.buttonVariant==='unset'?{}:{variant:settings.buttonVariant as ConfigButtonDefaults['variant']}), ...(settings.buttonType==='unset'?{}:{tone:settings.buttonType as ConfigButtonDefaults['tone']}), ...(buttonRound?{round:true}:{}) };
   const tag: ConfigTagDefaults = { ...(settings.tagSize==='unset'?{}:{size:settings.tagSize as ConfigTagDefaults['size']}), ...(settings.tagVariant==='unset'?{}:{variant:settings.tagVariant as ConfigTagDefaults['variant']}), ...(tagRound?{round:true}:{}) };
   const config = { ...(Object.keys(button).length?{button}:{}), ...(Object.keys(tag).length?{tag}:{}) };
   const control = (name: keyof typeof options, title: string) => <Cell key={name} title={demoText(title)} titleWidth="96px" center>
@@ -25,6 +27,8 @@ export function ConfigProviderExample({ host }: { host?: HostClient | null }) {
   return <view className="demo-config-provider-page">
     <DemoGroup title="全局配置 Playground">
       <CellGroup title={demoText("控制面板")} border>
+        {control('buttonEffect','Button.effect')}{control('glassStyle','glass.style')}
+        <Cell title="glass.blurRadius" titleWidth="120px" center><InputNumber className="demo-config-glass-blur" value={glassBlur} min={0} max={40} onChange={({ value }) => { 'background only'; if (typeof value === 'number') setGlassBlur(value); }} /></Cell>
         {control('buttonSize','Button.size')}{control('buttonVariant','Button.variant')}{control('buttonType','Button.tone')}
         <Cell title="Button.round" titleWidth="96px" center><Switch className="demo-config-switch" size={20} value={buttonRound} onChange={({value})=>setButtonRound(!!value)} /></Cell>
         {control('tagSize','Tag.size')}{control('tagVariant','Tag.variant')}

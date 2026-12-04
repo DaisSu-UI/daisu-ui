@@ -51,8 +51,10 @@
 .ui-button-large .ui-button-icon { width: 22px; height: 22px; }
 .ui-button-icon-only { width: var(--ui-button-height); padding: 0; }
 .ui-button-icon-only .ui-button-icon { margin-right: 0; }
-.ui-button-glass, .ui-button-glass.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-color); background-color: transparent; }
+.ui-button-glass, .ui-button-glass.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-color); background-color: transparent !important; }
 .ui-button-glass .ui-glass-surface { border-radius: var(--cso-ui-button-radius, 4px); }
 .ui-button-glass.ui-button-round .ui-glass-surface { border-radius: 9999px; }
 .ui-button-glass .ui-button-label, .ui-button-glass .ui-button-icon, .ui-button-glass .ui-button-spinner { position: relative; }
 .ui-button-spinner { width: 20px; height: 20px; margin-right: 6px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+
+.ui-button-glass .ui-button-border { border-width: 0; }

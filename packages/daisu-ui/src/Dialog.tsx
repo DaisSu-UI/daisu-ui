@@ -13,6 +13,7 @@ import { useLocale } from './useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { Popup } from './Popup.js';
+import type { PopupProps } from './Popup.js';
 import { Button } from './Button.js';
 import type { ButtonProps } from './Button.js';
 import { Icon } from './Icon.js';
@@ -24,7 +25,7 @@ export type DialogAction = Omit<ButtonProps, 'onTap' | 'label'> & {
   text: string;
   action?: 'confirm' | 'cancel' | 'action';
 };
-export type DialogOptions = {
+export type DialogOptions = Pick<PopupProps, 'closeButtonEffect' | 'closeButtonGlass' | 'closeIconColor'> & {
   title?: ReactNode;
   msg?: string;
   type?: 'alert' | 'confirm' | 'prompt';
@@ -111,6 +112,9 @@ function DialogVisual({
   headerImage,
   closeOnClickModal = false,
   showClose = false,
+  closeButtonEffect,
+  closeButtonGlass,
+  closeIconColor,
   zIndex = 99,
   lazyRender = true,
   rootPortal = false,
@@ -172,6 +176,9 @@ function DialogVisual({
       lazyRender={lazyRender}
       rootPortal={rootPortal}
       closable={showClose}
+      closeButtonEffect={closeButtonEffect}
+      closeButtonGlass={closeButtonGlass}
+      closeIconColor={closeIconColor}
       closeOnClickModal={closeOnClickModal}
       className={`ui-dialog ${className}`}
       style={{ backgroundColor: 'transparent', ...style }}

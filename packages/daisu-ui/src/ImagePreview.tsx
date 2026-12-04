@@ -11,13 +11,17 @@ import type { ImagePreviewRootState } from './primitives/ImagePreview.js';
 import { forwardRef } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
-import { Icon } from './Icon.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
+import type { ButtonEffect, ButtonGlassOptions } from './Button.js';
+import { useButtonEffect } from './buttonEffect.js';
 import { Img } from './Img.js';
 import { Overlay } from './Overlay.js';
 import { Swiper } from './Swiper.js';
 
 export type ImagePreviewOptions = {
+  buttonEffect?: ButtonEffect;
+  buttonGlass?: ButtonGlassOptions;
+  closeIconColor?: string;
   images?: readonly string[];
   startPosition?: number;
   showIndex?: boolean;
@@ -96,7 +100,11 @@ function ImagePreviewVisual({
   localeText,
   closeIcon,
   renderContent,
+  buttonEffect,
+  buttonGlass,
+  closeIconColor,
 }: ImagePreviewRootState) {
+  const resolvedButtonEffect = useButtonEffect(buttonEffect, 'glass');
   const slot = (node: ReactNode) =>
     typeof node === 'string' || typeof node === 'number' ? <text>{node}</text> : node;
   return (
@@ -171,12 +179,14 @@ function ImagePreviewVisual({
       ) : closeable ? (
         <LayerCloseButton
           show={visible}
-          className={`ui-image-preview-close ui-image-preview-close-${closeIconPosition}`}
+          effect={resolvedButtonEffect}
+          glass={buttonGlass}
+          icon={closeIcon}
+          iconColor={closeIconColor ?? '#fff'}
+          className={`ui-layer-close-media ui-image-preview-close ui-image-preview-close-${closeIconPosition}`}
           onClose={close}
           label={localeText('close.imagePreview')}
-        >
-          <Icon name={closeIcon} size={24} />
-        </LayerCloseButton>
+        />
       ) : null}
       {renderContent ? (
         <ImagePreviewContent className="ui-image-preview-content" event-through={false}>

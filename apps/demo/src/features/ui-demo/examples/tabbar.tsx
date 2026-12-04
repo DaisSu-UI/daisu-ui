@@ -25,7 +25,7 @@ export function TabbarExample({ theme }: { theme: 'light' | 'dark' }) {
   useEffect(() => () => { clearTimeout(toastTimer.current); for (const [timer, resolve] of pending.current) { clearTimeout(timer); resolve(false); } pending.current.clear(); }, []);
   const change = (index: number, value: TabbarValue) => { 'background only'; setValues(old => old.map((item, i) => i === index ? value : item)); };
   const show = (message: string) => { 'background only'; clearTimeout(toastTimer.current); setNotice(message); toastTimer.current = setTimeout(() => setNotice(''), 1500); };
-  const activeColor = theme === 'dark' ? '#5b90ff' : '#1c64fd';
+  const activeColor = 'var(--cso-ui-primary)';
   const danger = theme === 'dark' ? '#ff7875' : '#fa4350';
   const placeholder = theme === 'dark' ? '#696b70' : '#bfbfbf';
   const raised: readonly TabbarItem[] = [fixed[0]!, fixed[1]!, { children: <view className="demo-tabbar-raised"><Icon name="plus" size={32} color={activeColor} /></view> }, fixed[3]!, fixed[4]!];

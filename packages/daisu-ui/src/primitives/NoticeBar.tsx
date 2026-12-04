@@ -3,7 +3,7 @@ import { useLocale } from '../useLocale.js';
 import { forwardRef, useImperativeHandle, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 
-import { useConfigProvider } from '../configContext.js';
+import { useThemeColor } from '../themeColor.js';
 
 import type { Ref } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
@@ -40,8 +40,7 @@ function useNoticeBarController(
   const [closed, setClosed] = useState(false),
     [revision, setRevision] = useState(0),
     closedRef = useRef(false);
-  const config = useConfigProvider(),
-    foreground = color ?? colors[type][config.theme === 'dark' ? 1 : 0]!;
+  const foreground = useThemeColor(color, `--cso-ui-${type}`);
   useImperativeHandle(
     ref,
     () => ({

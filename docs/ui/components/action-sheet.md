@@ -68,7 +68,10 @@ const [show, setShow] = useState(false);
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | lazyRender | 对应 Popup 参数 | `boolean` | — |
+| closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | — |
+| closeButtonGlass | closeButtonGlass 配置 | `ButtonGlassOptions` | — |
 | actions | {name?,description?,color?,disabled?,loading?}[] | `readonly ActionSheetAction[]` | `[]` |
 | panels | 一维 Panel[] / 二维 Panel[][]；有 panels 时优先显示 | `readonly ActionSheetPanel[] \| readonly (readonly ActionSheetPanel[])[]` | `[]` |
 | title | 标题 / 取消按钮文案 | `string` | — |
@@ -90,7 +93,10 @@ const [show, setShow] = useState(false);
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |
+| closeIconColor | closeIconColor 配置 | `string` | — |
 | lazyRender | 对应 Popup 参数 | `boolean` | — |
+| closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | — |
+| closeButtonGlass | closeButtonGlass 配置 | `ButtonGlassOptions` | — |
 | actions | {name?,description?,color?,disabled?,loading?}[] | `readonly ActionSheetAction[]` | `[]` |
 | panels | 一维 Panel[] / 二维 Panel[][]；有 panels 时优先显示 | `readonly ActionSheetPanel[] \| readonly (readonly ActionSheetPanel[])[]` | `[]` |
 | title | 标题 / 取消按钮文案 | `string` | — |
@@ -159,6 +165,20 @@ const [show, setShow] = useState(false);
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  interactive?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type ActionSheetAction = {
   name?: string;
   description?: string;

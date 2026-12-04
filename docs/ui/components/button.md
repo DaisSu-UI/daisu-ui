@@ -119,7 +119,7 @@ import { Button } from '@daisu-ui/ui';
 
 ### Liquid Glass
 
-设置 `effect="glass"` 使用液态玻璃材质，可与尺寸、圆角、禁用和加载状态组合。普通 Button 默认保持 `effect="default"`。
+设置 `effect="glass"` 使用液态玻璃材质，可与尺寸、圆角、禁用和加载状态组合。普通 Button 默认使用 `effect="default"`，保留各类按钮的原有样式。
 
 ```tsx
 <Button label="玻璃按钮" effect="glass" tone="info" round />
@@ -128,6 +128,24 @@ import { Button } from '@daisu-ui/ui';
 ```
 
 基于 Lynx `blur-view`：iOS 26+ 且宿主支持时呈现原生 Liquid Glass；Android 使用背景模糊，H5 保留半透明背景、边框及按钮内容。H5 外观不代表原生材质验收。玻璃材质替换变体的底色，文字跟随语义颜色；点击、禁用和加载语义保持不变。
+
+### 玻璃材质参数与作用域
+
+Popup、Dialog、Curtain、ActionSheet（包括 Calendar、SelectPicker、Cascader 的标题关闭按钮）默认使用玻璃态，通过 `closeButtonEffect` 开关和 `closeButtonGlass` 调整。ImagePreview、VideoPreview 的关闭按钮默认使用玻璃态，通过 `buttonEffect` 和 `buttonGlass` 控制。媒体关闭按钮默认白色图标、深色半透明底，`closeIconColor` 可单独指定图标颜色。Picker、DatetimePicker、SelectPicker、Calendar、Cascader 的确认/取消操作保持普通样式，自定义插槽由调用者负责。
+
+配置优先级为组件显式值、`ConfigProvider.button` 作用域、组件自身默认值；材质参数按字段合并。仅设置 `ConfigProvider.button.glass` 会调整已启用玻璃态的控件，不会把普通按钮切为玻璃态。显式设置全局 `button.effect="glass"` 才会统一启用。
+
+```tsx
+<ConfigProvider button={{ glass: { blurRadius: 16, style: 'regular', interactive: true, backgroundColor: 'rgba(232,236,239,.35)', borderColor: 'rgba(142,142,147,.24)', borderWidth: 0.5 } }}>
+  <Button label="原有普通样式" />
+  <Popup closable closeButtonGlass={{ blurRadius: 10, style: 'clear' }} />
+  <ImagePreview buttonEffect="default" images={[]} />
+</ConfigProvider>
+```
+
+`blurRadius` 为逻辑像素，默认 16；`style` 为 regular（默认）或 clear；`interactive` 默认 true，但禁用/加载按钮始终关闭玻璃交互；`backgroundColor`、`borderColor`、`borderWidth` 省略时使用主题 CSS。数字必须有限且非负，非法模糊强度回退 16，非法边框宽度回退主题。背景透明度包含在颜色字符串中。圆角由 Button.round 与主题 buttonRadius 控制，不在材质层重复配置。主题默认背景仍支持 `--cso-ui-glass-background`。
+
+无样式的 `ButtonRoot` 和 Parts 不自动添加材质。列表选项、日期格子、滚轮和输入组件专用控件保持原实现。不支持原生玻璃的后端继续遵循已有背景模糊/半透明降级。
 
 ### 自定义类名
 
@@ -198,7 +216,8 @@ import { Button, Icon } from '@daisu-ui/ui';
 | label | 按钮文本 | `string` | — |
 | tone | 语义颜色 | `primary` / `success` / `info` / `warning` / `danger` / `neutral` | `primary` |
 | variant | 按钮外观 | `solid` / `plain` / `dashed` / `soft` / `subtle` / `text` | `solid` |
-| effect | 按钮材质效果 | `default` / `glass` | `default` |
+| effect | 按钮材质效果，显式值优先于全局配置 | `default` / `glass` | `default` |
+| glass | 玻璃材质参数，按字段覆盖 ConfigProvider.button.glass | `ButtonGlassOptions` | 继承作用域 |
 | size | 按钮尺寸 | `mini` / `small` / `medium` / `large` | `medium` |
 | round | 胶囊形圆角 | `boolean` | `false` |
 | disabled | 禁用状态 | `boolean` | `false` |

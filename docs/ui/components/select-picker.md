@@ -78,7 +78,7 @@ const [visible, setVisible] = useState(false);
 | labelKey | 显示文案字段名 | `string` | `'label'` |
 | checkedColor | 选中颜色 | `string` | — |
 | selectSize | 选中项尺寸 | `'large'` | — |
-| loadingColor | 加载指示器颜色 | `string` | `'#4D80F0'` |
+| loadingColor | 加载指示器颜色 | `string` | `'var(--cso-ui-primary)'` |
 | beforeConfirm | 确认前校验 | `(value: ChoiceValue \| ChoiceValue[]) => boolean \| Promise<boolean>` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
 | scrollIntoView | 滚动定位配置 | `boolean` | `true` |
@@ -111,7 +111,7 @@ const [visible, setVisible] = useState(false);
 | labelKey | 显示文案字段名 | `string` | `'label'` |
 | checkedColor | 选中颜色 | `string` | — |
 | selectSize | 选中项尺寸 | `'large'` | — |
-| loadingColor | 加载指示器颜色 | `string` | `'#4D80F0'` |
+| loadingColor | 加载指示器颜色 | `string` | `'var(--cso-ui-primary)'` |
 | beforeConfirm | 确认前校验 | `(value: ChoiceValue \| ChoiceValue[]) => boolean \| Promise<boolean>` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
 | scrollIntoView | 滚动定位配置 | `boolean` | `true` |

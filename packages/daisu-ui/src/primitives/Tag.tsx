@@ -8,7 +8,7 @@ import { useConfigProvider } from '../configContext.js';
 import { PartStateProvider, controllerPartState } from './state.js';
 export const palette = {
   default: '#4e5369',
-  primary: '#1c64fd',
+  primary: '#f86100',
   danger: '#f14646',
   warning: '#f57f00',
   success: '#12b886',
@@ -68,7 +68,9 @@ function useTagController({
       ? '#fff'
       : effectiveType === 'default'
         ? 'var(--cso-ui-text-regular)'
-        : palette[effectiveType]);
+        : effectiveType === 'primary'
+          ? 'var(--cso-ui-primary)'
+          : palette[effectiveType]);
   const tap = () => {
     'background only';
     if (dynamic) {

@@ -6,7 +6,7 @@ import { DemoGroup, ExampleBlock } from './shared.js';
 
 function Option({ label, checked, onChange, last = false }: { label: string; checked: boolean; onChange: () => void; last?: boolean }) {
   const { text: demoText } = useDemoLocale();
-  return <view className={`demo-backtop-option ${last ? 'demo-backtop-option-last' : ''}`} bindtap={onChange} accessibility-element accessibility-traits="button" accessibility-label={demoText(`${label}，${checked ? '已选中' : '未选中'}`)}><Icon name={checked ? 'check-circle-fill' : 'uncheck-circle'} color={checked ? '#1c64fd' : '#e5e6eb'} size={22} /><text>{demoText(label)}</text></view>;
+  return <view className={`demo-backtop-option ${last ? 'demo-backtop-option-last' : ''}`} bindtap={onChange} accessibility-element accessibility-traits="button" accessibility-label={demoText(`${label}，${checked ? '已选中' : '未选中'}`)}><Icon name={checked ? 'check-circle-fill' : 'uncheck-circle'} color={checked ? 'var(--cso-ui-primary)' : '#e5e6eb'} size={22} /><text>{demoText(label)}</text></view>;
 }
 
 export function BacktopExample() {

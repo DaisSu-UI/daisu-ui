@@ -11,7 +11,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 ## Public API
 
 - `Loadmore`：state(loading/finished/error，未设置留空)、loadingText/finishedText/errorText、loadingProps(公共LoadingProps并追加className)、loading/finished/error状态插槽、onReload仅error可触发、className/style。默认48px高，完成复用公共Divider，错误包含独立重试文案和refresh图标。不自动监听滚动或请求数据。示例loadmore使用官方List，每批15至60条，45条模拟错误，点击重试，200ms定时器防重/卸载清理。见 `docs/ui/components/loadmore.md`。
-- `Loading`：type(circular/spinner/dots/wave)、size非负数/数字字符串/px/rpx/rem/vw/vh默认28，保留small14/medium20/large28；color默认#1c64fd（SVG请用字面颜色）、text/children、direction(vertical/horizontal)默认vertical、className/style/spinnerClassName。旧label保留水平布局与原字号，显式direction优先。圆环SVG近似锥形渐变，800ms线性/12步旋转、三圆点800ms、波形834ms。无inheritColor，用显式color；见 `docs/ui/components/loading.md`，示例loading。
+- `Loading`：type(circular/spinner/dots/wave)、size非负数/数字字符串/px/rpx/rem/vw/vh默认28，保留small14/medium20/large28；color默认跟随主题 primary（SVG由组件解析为实际颜色）、text/children、direction(vertical/horizontal)默认vertical、className/style/spinnerClassName。旧label保留水平布局与原字号，显式direction优先。圆环SVG近似锥形渐变，800ms线性/12步旋转、三圆点800ms、波形834ms。无inheritColor，用显式color；见 `docs/ui/components/loading.md`，示例loading。
 - `Tag`：type十色、size(small/medium/default/large/extra-large)、variant(dark/light/plain/dashed/text)、round/mark、icon/iconSlot、color/bgColor、closable/onClose（调用方移除，阻止标签点击）、dynamic/add/onConfirm({value})（原生input聚焦，确认提交，失焦取消，每次空值）、children/label、onTap、className/style。兼容tone(info→primary/neutral→default)/plain，显式type/variant优先。无icon-prefix/css-icon，改用SVG或插槽。四组69例，见 `docs/ui/components/tag.md`，示例tag。
 - `Avatar`：src/text/icon、size(large56/medium48/normal36/small24或非负数/长度字符串)、shape(round/square)、bgColor/color、alt、mode(原生四种)、onTap/onError、children优先、className/style。失败按src隔离，切源恢复。`AvatarGroup`：items:AvatarGroupItem[]、maxCount、cascading(left-up顺序增层/right-up减层)、统一size/shape、collapseAvatar、vertical、className/style；重叠25%，N个可见项加一个折叠项。无uni-app独有mode、iconfont或CSS图标参数。详见 `docs/ui/components/avatar.md`，示例avatar。
 
@@ -177,7 +177,7 @@ const [visible, setVisible] = useState(false);
 
 `min=0/max=0` 约束多选数，max=0 不限；`filterable/filterPlaceholder='搜索'` 搜索并高亮匹配文字，隐藏项的已选状态保留。`checkedColor`、`selectSize='large'` 支持公共 Checkbox/Radio 的实际样式参数，不提供任意数值尺寸；默认尺寸使用公共控件的 22px 图标。
 
-`loading/loadingColor='#4D80F0'` 在内容区显示 48px Loading、行透明度 .4 并禁止选择；`disabled` 支持整体禁用，并继承 FormItem 的禁用约束。`showConfirm=false` 仅在 radio 隐藏底部按钮并自动执行校验/确认。`beforeConfirm(value)` 支持 boolean/Promise<boolean>，拒绝保留草稿；防重复点击，关闭、卸载或上游数据变化会使旧确认失效。
+`loading/loadingColor 默认跟随主题 primary` 在内容区显示 48px Loading、行透明度 .4 并禁止选择；`disabled` 支持整体禁用，并继承 FormItem 的禁用约束。`showConfirm=false` 仅在 radio 隐藏底部按钮并自动执行校验/确认。`beforeConfirm(value)` 支持 boolean/Promise<boolean>，拒绝保留草稿；防重复点击，关闭、卸载或上游数据变化会使旧确认失效。
 
 `visible/onVisibleChange` 控制显隐；不传 visible 时可用 Ref.open()/close()。`onOpen/onClose/onCancel` 分别对应打开、关闭、关闭按钮或遮罩取消；Ref.close 仅关闭。`closeOnClickModal=true`、`safeAreaInsetBottom=true`、`safeAreaBottom=0`、`rootPortal=false`、`zIndex=100`。RootPortal 需根 Host，跨挂载的定制 Token 用 ConfigProvider，示例也可通过 className 应用主题。
 
@@ -324,7 +324,7 @@ const [value, setValue] = useState<CalendarValue>([null, null]);
 - `beforeConfirm(lastValue, selectedOptions)` 支持 boolean/Promise<boolean>，拒绝保留草稿，重复确认和过期确认不提交。
 - `onChange/onConfirm({value,selectedOptions})`：成功确认后发出；静态树 value 为末级标量，lazyLoad 模式为路径数组，兼容已有 Form 地址用法。取消不回填。
 - `onOpen/onClose/onCancel`；遮罩/右上角关闭触发取消，确认和 Ref.close 只关闭。
-- `loading=false/loadingColor='#4D80F0'`；`lineTheme/lineWidth/lineHeight` 透传公共 Tabs。
+- `loading=false/loadingColor 默认跟随主题 primary`；`lineTheme/lineWidth/lineHeight` 透传公共 Tabs。
 - `closeOnClickModal=true/rootPortal=false/safeAreaInsetBottom=true/safeAreaBottom=0/zIndex=100/className/style`。
 
 ```tsx
@@ -732,7 +732,7 @@ Vue hide-text / percent-position 映射为 hideText / percentPosition，custom-c
 | --- | --- | --- |
 | value | 0 | 目标百分比；裁剪至 0–100，NaN/Infinity 按 0 处理 |
 | size | 120 | 圆环直径，px，有限非负数 |
-| color | #1c64fd | 颜色或只读渐变对象；键支持 `0` / `100` / `0%` / `100%`，按数值排序 |
+| color | 主题 primary | 颜色或只读渐变对象；键支持 `0` / `100` / `0%` / `100%`，按数值排序 |
 | layerColor | #f2f3f5 | 轨道颜色 |
 | fill | — | 圆环内部填充，默认透明 |
 | speed | 50 | 每秒变化的百分比；≤0 或 >1000 时立即绘制，非法值回退 50 |
@@ -1576,4 +1576,6 @@ UI构建及浏览器示例要求Node>=22.12.0；最低版本门禁覆盖22.12.0�
 
 MapLocation 用于只读查看已有 GCJ-02 位置，value 为 MapPlace 或 null；地图手势仅改变视野，固定标记不可拖动且不受 select / markerdragend 事件修改。只允许消费方更新 value 来替换地点。active=false 释放地图；组件不调用定位、搜索、附近查询和逆地理，不提供选点或确认接口。需选择位置时使用 MapPicker。
 
-MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。
+MapLocation 首次进入及隐藏后重新打开默认 2D。showDimensionControl 默认 true；右侧圆形玻璃按钮在 2D 时显示 3D（目标模式），点击后显示 2D；false 隐藏切换入口。仅改变视野，不修改位置。MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。
+
+玻璃按钮：普通 Button 与各类 Picker/Calendar 确认取消按钮保持普通样式。Popup、Dialog、Curtain、ActionSheet 及其派生选择器的标题关闭按钮默认 glass，使用 closeButtonEffect/closeButtonGlass；ImagePreview、VideoPreview 关闭按钮默认 glass，使用 buttonEffect/buttonGlass，媒体默认白色图标及深色半透明底，可用 closeIconColor 覆盖。ConfigProvider.button.glass 调整材质不会开启普通按钮的玻璃态。glass 支持 blurRadius、style、interactive、backgroundColor、borderColor、borderWidth，嵌套按字段合并。详情见 components/button.md。

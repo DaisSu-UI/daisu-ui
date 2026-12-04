@@ -7,7 +7,7 @@ import { useConfigProvider } from '../configContext.js';
 
 import { PartStateProvider, controllerPartState } from './state.js';
 export const palette = {
-  primary: ['#1c64fd', '#5b90ff'],
+  primary: ['#f86100', '#ff812e'],
   success: ['#12b886', '#20c997'],
   danger: ['#f14646', '#ff6b6b'],
   warning: ['#f57f00', '#ffa94d'],

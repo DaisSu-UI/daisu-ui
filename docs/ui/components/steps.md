@@ -150,6 +150,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-soft` | 共享主题 |
 | `--cso-ui-step-dot-finished-bg` | 共享主题 |
 | `--cso-ui-step-finished-bg` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |

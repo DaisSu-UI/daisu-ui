@@ -69,6 +69,9 @@ const dialog = useDialog();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| closeIconColor | closeIconColor 配置 | `string` | — |
+| closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | — |
+| closeButtonGlass | closeButtonGlass 配置 | `ButtonGlassOptions` | — |
 | title | ReactNode 标题 / 纯文本正文 | `ReactNode` | — |
 | msg | ReactNode 标题 / 纯文本正文 | `string` | — |
 | type | alert/confirm/prompt | `'alert' \| 'confirm' \| 'prompt'` | — |
@@ -137,6 +140,20 @@ const dialog = useDialog();
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  interactive?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type DialogResult = {
   action: 'confirm' | 'cancel' | 'modal' | 'close' | 'action';
   value: string;

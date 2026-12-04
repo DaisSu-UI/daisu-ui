@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 
 import { circleSvg } from '../circleModel.js';
+import { useThemeColor } from '../themeColor.js';
 
 import { progressPercentage } from '../progressModel.js';
 
@@ -12,7 +13,7 @@ import type { CircleProps } from '../Circle.js';
 function useCircleController({
   value = 0,
   size = 120,
-  color = '#1c64fd',
+  color = 'var(--cso-ui-primary)',
   layerColor = '#f2f3f5',
   fill,
   speed = 50,
@@ -25,6 +26,8 @@ function useCircleController({
   style,
 }: CircleProps) {
   const { t: localeText } = useLocale();
+  const themeColor = useThemeColor(typeof color === 'string' ? color : undefined, '--cso-ui-primary');
+  color = typeof color === 'string' ? themeColor : color;
   const target = progressPercentage(value),
     [current, setCurrent] = useState(target),
     animated = useRef(target);
