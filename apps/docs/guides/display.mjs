@@ -98,6 +98,12 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
       'const preview = useImagePreview(); return <><Button label="查看相册" onTap={() => { \'background only\'; preview.previewImage({ images: ["https://example.com/a.jpg", "https://example.com/b.jpg"], startPosition: 1 }); }} /><ImagePreview {...preview.props} /></>;',
     ),
     e(
+      "动画效果",
+      "缩略图共享转场",
+      'const preview = useImagePreview(); const source = useRef<ReturnType<ImagePreviewSharedTransition["getSource"]>>(null); return <><view ref={node => { \'background only\'; source.current = node; }} style={{ width: "88px", height: "88px" }} bindtap={() => { \'background only\'; preview.previewImage(["https://example.com/photo.jpg"]); }}><image src="https://example.com/photo.jpg" mode="aspectFill" style={{ width: "100%", height: "100%" }} /></view><ImagePreview {...preview.props} rootPortal sharedTransition={{ getSource: () => source.current, sourceRadius: 4, duration: { enter: 360, leave: 280 } }} /></>;',
+      "sharedTransition 可选开启缩略图到完整图片的展开与返回，默认保持淡入淡出。getSource(index) 返回当前相册索引对应、仍挂载在同一 LynxView 内的缩略图 NodesRef；切换图片后按当前索引重新测量返回位置，图片数组和节点索引必须一致。sourceRadius 默认4px；duration 为毫秒，可传数值或 {enter,leave}，默认360/280；easing 沿用 SharedTransitionEasingConfig，可分别配置进出曲线。源节点缺失、超出预览视口、测量失败或图片加载失败/超时会回退淡入淡出；遵循 ConfigProvider.motion 的禁用和 reducedMotion 配置。开启 rootPortal 需已有 RootPortalHost；缩略图保留挂载，不在业务复制动画内核。",
+    ),
+    e(
       "宿主能力",
       "注入保存适配器（模拟）",
       'const preview = useImagePreview(); const adapter = useMemo<ImageSaveAdapter>(() => ({ save: async () => { \'background only\'; return { status: "unsupported" }; } }), []); return <ConfigProvider imageSaveAdapter={adapter}><Button label="预览后长按（模拟）" onTap={() => { \'background only\'; preview.previewImage(["https://example.com/photo.jpg"]); }} /><ImagePreview {...preview.props} onSaveResult={event => { \'background only\'; console.log(event.url, event.result.status); }} /></ConfigProvider>;',

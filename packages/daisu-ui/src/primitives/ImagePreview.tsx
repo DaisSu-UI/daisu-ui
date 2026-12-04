@@ -43,17 +43,25 @@ function useImagePreviewController(
     buttonEffect,
     buttonGlass,
     closeIconColor,
+    sharedTransition,
     closeable = true,
     closeIcon = 'close',
     closeIconPosition = 'top-right',
     closeOnClick = true,
     zIndex = 1000,
   } = settings;
-  const [current, setCurrent] = useState(() => swiperIndex(startPosition, images.length, false)),
-    index = swiperIndex(current, images.length, false);
+  const wasVisible = useRef(false);
+  const resetInputs = useRef({ requestKey, revision, startPosition, images });
+  const [current, setCurrent] = useState(() => swiperIndex(startPosition, images.length, false));
+  // A newly opened session must expose its requested image in the first render.
+  // Effects synchronize paging state later; the transition must not capture the
+  // previous session's image/thumbnail while that synchronization is pending.
+  const resetPending = visible && (!wasVisible.current
+    || resetInputs.current.requestKey !== requestKey || resetInputs.current.revision !== revision
+    || resetInputs.current.startPosition !== startPosition || resetInputs.current.images !== images);
+  const index = swiperIndex(resetPending ? startPosition : current, images.length, false);
   const state = useRef({ visible, index, settings, onShowChange }),
-    closing = useRef(false),
-    wasVisible = useRef(false);
+    closing = useRef(false);
   state.current = { visible, index, settings, onShowChange };
   const config = useConfigProvider();
   const save = useImagePreviewSave({
@@ -97,6 +105,7 @@ function useImagePreviewController(
   );
   useEffect(() => {
     if (!visible) return;
+    resetInputs.current = { requestKey, revision, startPosition, images };
     setActive(true);
     closing.current = false;
     setCurrent(swiperIndex(startPosition, images.length, false));
@@ -134,6 +143,7 @@ function useImagePreviewController(
     localeText,
     closeIcon,
     renderContent,
+    sharedTransition,
     buttonEffect,
     buttonGlass,
     closeIconColor,

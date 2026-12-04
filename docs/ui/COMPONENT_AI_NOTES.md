@@ -82,6 +82,8 @@ ImagePreview 图片预览：原生等比图片、主线程分页、独立 hook/�
 
 ImagePreview 的自定义内容和指示器允许交互，必须显式使用 event-through={false}，避免原生事件穿透的继承使插槽按钮失效；全屏插槽容器使用 pointer-events:none、实际内容使用 auto，保留图片区域的滑动。自定义按钮可调用 renderContent 提供的 close，不能依赖图片点击关闭间接触发。
 
+ImagePreview.sharedTransition 可选启用缩略图展开/返回；getSource(index) 提供当前相册索引对应、同一 LynxView 中仍挂载的 NodesRef。保持源图挂载；分页后按当前索引返回，不能固定首次索引。sourceRadius 默认4px，duration 默认 {enter:360,leave:280} 毫秒，easing 复用 SharedTransitionEasingConfig。源图缺失/越界、测量失败、图片失败/超时、reducedMotion 回退淡入淡出；motion.enabled=false 立即完成。复用库内 Motion，不在业务另写预览动画。
+
 SwiperNav 轮播指示器：公共三指示器/八位置/导航按钮；Swiper与ImagePreview复用，见 components/swiper.md 中的 SwiperNav API。
 
 Table 表格：14组独立详情、排序/固定列/合并单元格/分页和虚拟窗口；columns配置替代wd-table-column，排序与编辑由调用方保存，见 components/table.md。
@@ -110,7 +112,7 @@ MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInf
 
 弹层标题与关闭：Popup 的 title 为可选左对齐标题栏；Popup、Dialog、ActionSheet、ImagePreview、VideoPreview 和 Curtain 复用 40px 圆形关闭按钮（24px图标、上/侧边距16px）；标题左边距16px，单行标题栏高72px，长标题为按钮预留空间。VideoPreview 默认右上角，显式位置参数保持可用。关闭走原有受控回调，背景采用主题变量，原生交互仍需设备验证。
 
-Liquid Glass：普通 Button 和 Picker、DatetimePicker、SelectPicker、Calendar、Cascader 的确认/取消按钮保持普通样式。Popup、ActionSheet（含 SelectPicker/Calendar/Cascader 的标题关闭按钮）、Dialog、Curtain、ImagePreview、VideoPreview 的内置关闭按钮默认 glass；Popup、ActionSheet、Dialog、Curtain 通过 closeButtonEffect/closeButtonGlass、媒体预览通过 buttonEffect/buttonGlass 调整，closeIconColor 显式控制图标颜色。媒体关闭按钮使用白色图标和深色半透明底，不继承浅色弹窗的灰色图标。ConfigProvider.button.glass 只调整已启用材质，显式 button.effect 才改变效果；参数 blurRadius（默认16逻辑像素）、style（regular/clear）、interactive、backgroundColor、borderColor、borderWidth 按字段合并，组件显式值优先，禁用/加载不启用玻璃交互。共用 GlassSurface/blur-view；ButtonRoot/Parts 保持无样式。iOS26+且宿主支持时为原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。
+Liquid Glass：普通 Button 和 Picker、DatetimePicker、SelectPicker、Calendar、Cascader 的确认/取消按钮保持普通样式。Popup、ActionSheet（含 SelectPicker/Calendar/Cascader 的标题关闭按钮）、Dialog、Curtain、ImagePreview、VideoPreview 的内置关闭按钮默认 glass；Popup、ActionSheet、Dialog、Curtain 通过 closeButtonEffect/closeButtonGlass、媒体预览通过 buttonEffect/buttonGlass 调整，closeIconColor 显式控制图标颜色。媒体关闭按钮使用白色图标和深色半透明底，不继承浅色弹窗的灰色图标。ConfigProvider.button.glass 只调整已启用材质，显式 button.effect 才改变效果；参数 blurRadius（默认16逻辑像素）、style（regular/clear）、interactive、autoUpdate（Android 背景自动采样）、backgroundColor、borderColor、borderWidth 按字段合并，组件显式值优先，禁用/加载不启用玻璃交互。autoUpdate 省略保留原生默认；固定不透明背景可关闭，地图、图片和滚动背景保持开启；初始关闭不保证生成模糊缓存，不把采样控制与按压动画混用。共用 GlassSurface/blur-view；ButtonRoot/Parts 保持无样式。iOS26+且宿主支持时为原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。
 
 
 ## 国际化

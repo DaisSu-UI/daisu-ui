@@ -14,6 +14,7 @@
 .data-list-body{position:relative;flex:1;min-height:0;height:0px;width:100%;}
 .native-refresh-header{width:100vw;height:50px;display:flex;flex-direction:row;align-items:center;justify-content:center;}
 .native-refresh-spinner{width:50px;height:50px;}
+.native-refresh-idle{animation-play-state:paused;}
 .native-refresh-label{font-size:var(--cso-ui-font-12, 12px);color:var(--cso-ui-text-muted);margin-left:2px;}
 .nav-back-circle{width:44px;height:44px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
 .nav-circle-button{background-color:rgba(48,49,51,.06);}

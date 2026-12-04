@@ -21,8 +21,13 @@ import { ActionSheet } from './ActionSheet.js';
 import { Toast } from './Toast.js';
 import type { ImageSaveAdapter, ImageSaveResultEvent } from './imageSave.js';
 import { useImagePreviewLongPress } from './useImagePreviewLongPress.js';
+import { ImagePreviewMotion } from './ImagePreviewMotion.js';
+import type { ImagePreviewSharedTransition } from './ImagePreviewMotion.js';
+export type { ImagePreviewSharedTransition } from './ImagePreviewMotion.js';
 
 export type ImagePreviewOptions = {
+  /** Optional thumbnail → fitted full image transition; missing/offscreen sources fade. */
+  sharedTransition?: ImagePreviewSharedTransition;
   buttonEffect?: ButtonEffect;
   buttonGlass?: ButtonGlassOptions;
   closeIconColor?: string;
@@ -126,6 +131,7 @@ function ImagePreviewVisual({
   buttonEffect,
   buttonGlass,
   closeIconColor,
+  sharedTransition,
   saveEnabled,
   isSaveMenuOpen,
   saveMenuVisible,
@@ -143,19 +149,21 @@ function ImagePreviewVisual({
   return (
     <>
       <Overlay
-        show={visible}
-        duration={duration}
+        show={sharedTransition ? visible || active : visible}
+        duration={sharedTransition ? 0 : duration}
         rootPortal={rootPortal}
         zIndex={zIndex}
         lockScroll
         className={`ui-image-preview ${className}`}
-        style={style}
+        style={sharedTransition ? { ...style, backgroundColor: 'transparent' } : style}
         onAfterLeave={() => {
           'background only';
           closing.current = false;
           setActive(false);
         }}
       >
+        <ImagePreviewStage active={active} options={sharedTransition} show={visible} index={index} src={images[index] ?? ''}
+          onAfterLeave={() => { 'background only'; closing.current = false; setActive(false); }}>
         {active ? (
           <Swiper
             key={`${requestKey}:${revision}`}
@@ -219,6 +227,7 @@ function ImagePreviewVisual({
             {slot(renderContent({ current: index, total: images.length, images, close }))}
           </ImagePreviewContent>
         ) : null}
+        </ImagePreviewStage>
       </Overlay>
       {saveEnabled ? <>
         <ActionSheet
@@ -244,4 +253,9 @@ function ImagePreviewVisual({
       </> : null}
     </>
   );
+}
+
+function ImagePreviewStage({ options, active, ...props }: { active: boolean; options?: ImagePreviewSharedTransition } & Omit<Parameters<typeof ImagePreviewMotion>[0], 'options'>) {
+  if (options && !active && !props.show) return null;
+  return options ? <ImagePreviewMotion options={options} {...props} /> : <>{props.children}</>;
 }

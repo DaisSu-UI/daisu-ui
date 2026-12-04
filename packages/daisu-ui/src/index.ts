@@ -367,6 +367,7 @@ export type {
   ImagePreviewProps,
   ImagePreviewRef,
   ImagePreviewSlot,
+  ImagePreviewSharedTransition,
 } from './ImagePreview.js';
 export { useImagePreview } from './useImagePreview.js';
 export { SwiperNav } from './SwiperNav.js';

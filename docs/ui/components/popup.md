@@ -138,6 +138,8 @@ export type ButtonGlassOptions = {
   /** Native glass material, when available. Defaults to regular. */
   style?: 'regular' | 'clear';
   interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
   /** Omitted colors follow the current theme. */
   backgroundColor?: string;
   borderColor?: string;

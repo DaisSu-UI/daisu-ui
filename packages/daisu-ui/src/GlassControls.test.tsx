@@ -138,3 +138,21 @@ test('instance effects opt out without adding material to unstyled primitives', 
   </>);
   expect(screen.container.querySelector('blur-view')).toBeNull();
 });
+
+test('Android backdrop sampling can stop in a scope and resume for a dynamic surface without changing tap behavior', () => {
+  let taps = 0;
+  const screen = render(<ConfigProvider button={{ glass: { autoUpdate: false, blurRadius: 9 } }}>
+    <Button effect="glass" label="固定背景" onTap={() => taps++} />
+    <Button effect="glass" label="动态背景" glass={{ autoUpdate: true }} />
+    <Popup show closable duration={0} />
+  </ConfigProvider>);
+  const materials = screen.container.querySelectorAll('.ui-button blur-view');
+  expect(materials[0]!.getAttribute('enable-auto-blur')).toBe('false');
+  expect(materials[0]!.getAttribute('blur-radius')).toBe('9px');
+  expect(materials[1]!.getAttribute('enable-auto-blur')).toBe('true');
+  expect(screen.container.querySelector('.ui-popup-close blur-view')!.getAttribute('enable-auto-blur')).toBe('false');
+  fireEvent.tap(screen.container.querySelector('.ui-button')!);
+  expect(taps).toBe(1);
+  screen.rerender(<Button effect="glass" label="默认行为" />);
+  expect(screen.container.querySelector('blur-view')!.hasAttribute('enable-auto-blur')).toBe(false);
+});

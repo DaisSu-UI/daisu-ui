@@ -38,11 +38,11 @@ function PagedListVisual({
   const defaultHeader = useMemo(
     () => (
       <view className="native-refresh-header">
-        <Loading className="native-refresh-spinner" size={24} color="var(--cso-ui-text-muted)" />
+        <Loading className="native-refresh-spinner" spinnerClassName={refreshing ? '' : 'native-refresh-idle'} size={24} color="var(--cso-ui-text-muted)" />
         <text className="native-refresh-label">{localeText('list.refreshing')}</text>
       </view>
     ),
-    [localeText],
+    [localeText, refreshing],
   );
   return (
     <DataListBody className="data-list-body" flatten={false}>

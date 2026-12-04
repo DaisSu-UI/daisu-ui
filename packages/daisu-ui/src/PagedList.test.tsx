@@ -11,6 +11,11 @@ test('default refresh header works without remote images and can be replaced', (
   const screen = render(<PagedList {...props}><text>row</text></PagedList>);
   expect(screen.container.querySelector('image')).toBeNull();
   expect(screen.container.querySelector('.ui-loading-root')).toBeTruthy();
+  expect(screen.container.querySelector('.ui-loading-spinner')!.className).toContain('native-refresh-idle');
+  screen.rerender(<PagedList {...props} refreshing><text>row</text></PagedList>);
+  expect(screen.container.querySelector('.ui-loading-spinner')!.className).not.toContain('native-refresh-idle');
+  screen.rerender(<PagedList {...props}><text>row</text></PagedList>);
+  expect(screen.container.querySelector('.ui-loading-spinner')!.className).toContain('native-refresh-idle');
   screen.rerender(<PagedList {...props} refreshHeader={<text>Custom header</text>}><text>row</text></PagedList>);
   expect(screen.getByText('Custom header')).toBeTruthy();
   expect(screen.container.querySelector('.native-refresh-header')).toBeNull();

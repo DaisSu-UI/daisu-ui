@@ -1279,6 +1279,8 @@ const preview = useImagePreview();
 
 React 控制参数：`show?:boolean`、`onShowChange(show)`、`options?:ImagePreviewOptions`（覆盖直接传入的默认属性）、`requestKey?:number=0`、`rootPortal?:boolean=false`、`duration?:number=300`、`className/style`。注意 onChange 是索引事件，显示状态回填使用 onShowChange。启用 rootPortal 时页面必须有 RootPortalHost。
 
+可选 `sharedTransition?:ImagePreviewSharedTransition`：`getSource(index)` 返回同一 LynxView 内当前相册索引对应且仍挂载的缩略图 NodesRef，图片数组与节点索引保持一致。缩略图展开为居中完整图片，分页后按当前图片重新测量并缩回；源节点保持挂载。`sourceRadius?:number=4`，`duration?:number|{enter:number,leave:number}={enter:360,leave:280}`（毫秒），`easing?:SharedTransitionEasingConfig` 沿用共享转场进出曲线。源图缺失/超出视口、测量失败、图片加载失败或超时回退淡入淡出；ConfigProvider.motion.enabled=false 立即完成，reducedMotion 使用短淡入淡出。未配置保持原有预览。根 portal 需要 RootPortalHost，业务只提供源图节点，不复制动画状态机。
+
 `useImagePreview(defaults?)` 返回 `{props,previewImage,closeImagePreview}`。previewImage 接受图片数组或 ImagePreviewOptions，每次调用都会替换本次选项并重置起点；上一次的隐藏页码等选项不会泄漏到下一次。不同 hook 完全独立。挂载组件后再调用，关闭使用 closeImagePreview。
 
 组件 ref：`open(input?)`、`close()`、`setActive(index)`、`closeSaveMenu():boolean`。close 始终关闭预览；closeSaveMenu 返回是否消费了菜单关闭，供宿主返回键先关闭菜单，再关闭预览。未传 show 时可由 ref 管理开关；传 show 时需通过 onShowChange 回填。open 的参数接受数组/选项，不传参数则使用组件配置。索引的非有限值归零，负数/超长值限制到合法范围；空数组只保留可关闭的空浮层。关闭动画结束后卸载轮播，释放图片节点，快速重开会取消旧离场。
@@ -1582,4 +1584,4 @@ MapLocation 用于只读查看已有 GCJ-02 位置，value 为 MapPlace 或 null
 
 MapLocation 首次进入及隐藏后重新打开默认 2D。showDimensionControl 默认 true；右侧圆形玻璃按钮在 2D 时显示 3D（目标模式），点击后显示 2D；false 隐藏切换入口。仅改变视野，不修改位置。MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。
 
-玻璃按钮：普通 Button 与各类 Picker/Calendar 确认取消按钮保持普通样式。Popup、Dialog、Curtain、ActionSheet 及其派生选择器的标题关闭按钮默认 glass，使用 closeButtonEffect/closeButtonGlass；ImagePreview、VideoPreview 关闭按钮默认 glass，使用 buttonEffect/buttonGlass，媒体默认白色图标及深色半透明底，可用 closeIconColor 覆盖。ConfigProvider.button.glass 调整材质不会开启普通按钮的玻璃态。glass 支持 blurRadius、style、interactive、backgroundColor、borderColor、borderWidth，嵌套按字段合并。详情见 components/button.md。
+玻璃按钮：普通 Button 与各类 Picker/Calendar 确认取消按钮保持普通样式。Popup、Dialog、Curtain、ActionSheet 及其派生选择器的标题关闭按钮默认 glass，使用 closeButtonEffect/closeButtonGlass；ImagePreview、VideoPreview 关闭按钮默认 glass，使用 buttonEffect/buttonGlass，媒体默认白色图标及深色半透明底，可用 closeIconColor 覆盖。ConfigProvider.button.glass 调整材质不会开启普通按钮的玻璃态。glass 支持 blurRadius、style、interactive、autoUpdate、backgroundColor、borderColor、borderWidth，嵌套按字段合并。autoUpdate 控制 Android 背景自动采样，省略沿用原生默认；固定不透明背景可关闭，地图或图片等动态背景保留开启，不影响按压动效。详情见 components/button.md。
