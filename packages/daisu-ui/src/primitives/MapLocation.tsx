@@ -14,6 +14,7 @@ function useMapLocationController(props: MapLocationProps) {
   const key = place ? JSON.stringify([place.id, place.latitude, place.longitude]) : '';
   const [viewport, setViewport] = useState<{ key: string; center: MapCoordinate; zoom: number } | null>(null);
   const [failure, setFailure] = useState({ key: '', message: '' });
+  const [threeD, setThreeD] = useState(false);
   const [addressHeight, setAddressHeight] = useState(140 + Math.max(0, props.safeAreaBottom ?? 0));
   const markers = useMemo(() => place ? [{ id: place.id || 'map-location', title: place.name, latitude: place.latitude, longitude: place.longitude, draggable: false }] : [], [place?.id, place?.name, place?.latitude, place?.longitude]);
   const center = viewport?.key === key ? viewport.center : place;
@@ -42,7 +43,11 @@ function useMapLocationController(props: MapLocationProps) {
     'background only';
     setFailure({ key, message: '' });
   };
-  return { props, place, key, markers, center, zoom, recenter, addressHeight, measureAddress, receiveRegion, receiveError, ready, localeText, error: failure.key === key ? failure.message : '', dark: props.dark ?? (config.theme === 'dark') };
+  const toggleDimension = () => {
+    'background only';
+    if (props.active !== false) setThreeD(value => !value);
+  };
+  return { props, place, key, markers, center, zoom, threeD, toggleDimension, recenter, addressHeight, measureAddress, receiveRegion, receiveError, ready, localeText, error: failure.key === key ? failure.message : '', dark: props.dark ?? (config.theme === 'dark') };
 }
 export type MapLocationRootState = ReturnType<typeof useMapLocationController>;
 export type MapLocationRootProps = MapLocationProps & { render: (state: MapLocationRootState) => ReactNode };

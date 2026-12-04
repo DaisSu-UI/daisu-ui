@@ -25,7 +25,15 @@ for (const theme of ['light', 'dark']) {
     const before = JSON.parse(await map.getAttribute('map-config'));
     expect(before.selectable).toBe(false);
     expect(before.gestures).toBe(true);
+    expect(before).toMatchObject({ pitch: 0, bearing: 0 });
     expect(before.markers[0]).toMatchObject({ latitude: 22.2677, longitude: 113.5818, draggable: false });
+    const dimension = page.locator('.ui-map-location-dimension .ui-button');
+    await expect(dimension).toHaveAttribute('accessibility-label', '切换到 3D 地图');
+    await dimension.click();
+    await expect.poll(async () => JSON.parse(await map.getAttribute('map-config')).pitch).toBe(48);
+    expect(JSON.parse(await map.getAttribute('map-config')).markers).toEqual(before.markers);
+    await dimension.click();
+    await expect.poll(async () => JSON.parse(await map.getAttribute('map-config')).pitch).toBe(0);
     await page.evaluate(() => {
       const map = window.mapLocationFixture.maps[0];
       map.emit({ type: 'regionchange', source: 'gesture', latitude: 22.3, longitude: 113.6, zoom: 18 });
@@ -52,6 +60,10 @@ for (const theme of ['light', 'dark']) {
     expect(recenter.x).toBeGreaterThan(root.x + root.width / 2);
     expect(recenter.y + recenter.height).toBeLessThanOrEqual(address.y - 8);
     expect(Math.abs(address.y - recenter.y - recenter.height - 16)).toBeLessThanOrEqual(1);
+    const dimensionBox = await dimension.boundingBox();
+    expect(Math.abs(dimensionBox.width - dimensionBox.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(dimensionBox.x - recenter.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(recenter.y - dimensionBox.y - dimensionBox.height - 12)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath(`map-location-${theme}.png`) });
     await page.locator('.ui-map-location-back .ui-button').click();
     await expect(page.locator('.ui-map-location')).toHaveCount(0);

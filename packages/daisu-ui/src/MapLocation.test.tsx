@@ -46,6 +46,25 @@ test('only external values replace the fixed location, theme changes preserve th
   expect(screen.container.querySelector('daisu-map')).toBeNull();
 });
 
+test('dimension control defaults to 2D, toggles only the camera view, and can be hidden', () => {
+  const screen = render(<MapLocation mode="native" value={place} />);
+  const config = () => JSON.parse(screen.container.querySelector('daisu-map')!.getAttribute('map-config')!);
+  const button = () => screen.container.querySelector('.ui-map-location-dimension .ui-button')!;
+  expect(config()).toMatchObject({ pitch: 0, bearing: 0 });
+  const markers = config().markers;
+  signal(screen.container.querySelector('daisu-map')!, { type: 'regionchange', source: 'gesture', latitude: 35, longitude: 118, zoom: 18 });
+  expect(button().getAttribute('accessibility-label')).toBe('切换到 3D 地图');
+  fireEvent.tap(button());
+  expect(config()).toMatchObject({ pitch: 48, bearing: -18, center: { latitude: 35, longitude: 118 }, zoom: 18, markers });
+  fireEvent.tap(screen.container.querySelector('.ui-map-location-recenter .ui-button')!);
+  expect(config()).toMatchObject({ pitch: 48, bearing: -18, zoom: 18, markers });
+  fireEvent.tap(button());
+  expect(config()).toMatchObject({ pitch: 0, bearing: 0, zoom: 18, markers });
+  screen.rerender(<MapLocation mode="native" value={place} showDimensionControl={false} />);
+  expect(screen.container.querySelector('.ui-map-location-dimension')).toBeNull();
+  expect(config()).toMatchObject({ pitch: 0, bearing: 0, markers });
+});
+
 test('errors and back are reported without starting selection, and empty labels are localized', () => {
   const onError = rstest.fn(), onBack = rstest.fn();
   const screen = render(<ConfigProvider locale="en-US"><MapLocation mode="native" value={place} onError={onError} onBack={onBack} /></ConfigProvider>);

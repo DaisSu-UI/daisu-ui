@@ -1,5 +1,6 @@
 import type { CSSProperties } from "@lynx-js/types";
 import { Button } from "./Button.js";
+import { Icon } from "./Icon.js";
 import { FloatingPanel } from "./FloatingPanel.js";
 import { Loading } from "./Loading.js";
 import { MapView } from "./MapView.js";
@@ -87,8 +88,6 @@ export type MapPickerProps = {
   }) => void;
   onCancel?: () => void;
 };
-const locateGlyph = (color: string) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28"><g fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round"><circle cx="14" cy="14" r="9"/><path d="M14 1V5M14 23V27M1 14H5M23 14H27"/></g><circle cx="14" cy="14" r="3.4" fill="${color}"/></svg>`;
 const selectedGlyph =
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6" fill="none" stroke="#ff6a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function MatchedPlaceText({
@@ -233,25 +232,27 @@ function MapPickerContent(state: MapPickerRootState) {
       </view>
       <view
         className="ui-map-picker-topbar"
-        style={{ top: `${(props.statusBarHeight ?? 0) + 16}px` }}
+        style={{ top: `${Math.max(0, props.statusBarHeight ?? 0) + 12}px` }}
       >
         <view
           className={
             kind === "picker" ? "ui-map-picker-cancel" : "ui-map-picker-back"
           }
-          bindtap={props.onCancel}
-          accessibility-element
-          accessibility-traits="button"
-          accessibility-label={text("返回")}
         >
-          <text>{kind === "picker" ? text("取消") : "‹"}</text>
+          <Button
+            icon={<Icon name={kind === "picker" ? "close" : "left"} size={24} color="var(--cso-ui-text)" />}
+            accessibilityLabel={text(kind === "picker" ? "取消" : "返回")}
+            onTap={props.onCancel}
+            tone="info" variant="plain" effect="glass" round size="large"
+          />
         </view>
         {kind === "picker" ? (
           <view className="ui-map-picker-send">
             <Button
               disabled={!ready || locating || loading || !selected}
-              label={text("确认")}
-              size="small"
+              icon={<Icon name="check" size={24} color="var(--cso-ui-primary)" />}
+              accessibilityLabel={text("确认")}
+              tone="primary" variant="plain" effect="glass" round size="large"
               onTap={() => {
                 "background only";
                 if (selected)
@@ -278,24 +279,16 @@ function MapPickerContent(state: MapPickerRootState) {
         style={{ bottom: `${shown}px` }}
         flatten={false}
         native-interaction-enabled
-        catchtap={
-          kind === "picker"
-            ? relocate
-            : () => {
-                "background only";
-              }
-        }
+        catchtap={() => { "background only"; }}
       >
         <view
           className="ui-map-picker-locate"
-          catchtap={relocate}
-          accessibility-element
-          accessibility-label={text("重新定位到我的位置")}
-          accessibility-traits="button"
         >
-          <svg
-            content={locateGlyph(theme === "dark" ? "#f5f5f5" : "#1f2329")}
-            style={{ width: "26px", height: "26px" }}
+          <Button
+            icon={<Icon name="locate" size={24} color="var(--cso-ui-text)" />}
+            accessibilityLabel={text("重新定位到我的位置")}
+            onTap={relocate}
+            tone="info" variant="plain" effect="glass" round size="large"
           />
         </view>
         {kind === "location" ? (

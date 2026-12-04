@@ -2,6 +2,7 @@
 .ui-map-location-stage { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
 .ui-map-location-back { position: absolute; left: 16px; width: var(--cso-ui-length-44, 44px); z-index: 2; }
 .ui-map-location-recenter { position: absolute; right: 16px; width: var(--cso-ui-length-44, 44px); z-index: 2; }
+.ui-map-location-dimension { position: absolute; right: 16px; width: var(--cso-ui-length-44, 44px); margin-bottom: var(--cso-ui-length-44, 44px); z-index: 2; }
 .ui-map-location-address { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; background-color: var(--cso-ui-surface); border-top-left-radius: 16px; border-top-right-radius: 16px; z-index: 1; }
 .ui-map-location-name { font-size: var(--cso-ui-font-18, 18px); line-height: var(--cso-ui-length-26, 26px); font-weight: 700; color: var(--cso-ui-text); white-space: normal; }
 .ui-map-location-detail { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-22, 22px); color: var(--cso-ui-text-regular); white-space: normal; }
