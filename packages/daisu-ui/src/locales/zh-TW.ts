@@ -30,6 +30,8 @@ export const zhTW: UiLocale = {
     'mapPicker.waiting': '等待地圖載入',
     'mapPicker.selected': '已選中',
     'mapPicker.back': '返回',
+    'mapLocation.title': '位置詳情',
+    'mapLocation.empty': '暫無位置資訊',
     "common.confirm": "確定",
     "common.confirmAction": "確認",
     "common.cancel": "取消",

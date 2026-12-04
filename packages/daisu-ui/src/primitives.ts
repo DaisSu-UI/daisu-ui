@@ -274,6 +274,8 @@ export { VideoRoot, VideoSurface, VideoFrame, VideoFallback } from './primitives
 export type { NativeVideoProps } from './primitives/Video.js';
 
 export { MapPickerRoot } from './primitives/MapPicker.js';
+export { MapLocationRoot, MapLocationFrame, MapLocationStage, MapLocationAddress, MapLocationName, MapLocationDetail, MapLocationStatus } from './primitives/MapLocation.js';
+export type { MapLocationRootProps, MapLocationRootState } from './primitives/MapLocation.js';
 export type { MapPickerRootProps, MapPickerRootState } from './primitives/MapPicker.js';
 
 export { KeyboardProviderRoot, KeyboardScrollViewRoot, KeyboardScrollViewport, KeyboardScrollSpace, KeyboardScrollCovered } from './primitives/KeyboardAvoidance.js';

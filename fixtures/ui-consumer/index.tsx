@@ -18,6 +18,7 @@ root.render(
       <UI.Button {...button} />
       <UI.Upload adapter={upload} />
       <UI.Signature />
+      <UI.MapLocation value={{ id: 'saved', name: '位置', address: '地址', latitude: 36.67, longitude: 117.13 }} />
       <UI.BarCode value="123456789012" />
       <UI.QrCode text="@daisu-ui/ui" />
       <UI.Popover mode="menu" content={[{ content: '禁用项', disabled: true }, { content: '加载项', loading: true }]}>

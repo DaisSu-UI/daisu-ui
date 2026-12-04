@@ -29,6 +29,8 @@ export const zhCN = {
     'mapPicker.waiting': '等待地图加载',
     'mapPicker.selected': '已选中',
     'mapPicker.back': '返回',
+    'mapLocation.title': '位置详情',
+    'mapLocation.empty': '暂无位置信息',
     "common.confirm": "确定",
     "common.confirmAction": "确认",
     "common.cancel": "取消",
