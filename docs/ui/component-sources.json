@@ -2714,6 +2714,10 @@
         "path": "packages/daisu-ui/src/MapPicker.tsx"
       },
       {
+        "name": "MapLocation",
+        "path": "packages/daisu-ui/src/MapLocation.tsx"
+      },
+      {
         "name": "MapViewRoot",
         "path": "packages/daisu-ui/src/primitives/MapView.tsx"
       },
@@ -2732,6 +2736,38 @@
       {
         "name": "MapPickerRoot",
         "path": "packages/daisu-ui/src/primitives/MapPicker.tsx"
+      },
+      {
+        "name": "MapLocationRoot",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationFrame",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationStage",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationControl",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationAddress",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationName",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationDetail",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
+        "name": "MapLocationStatus",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/map.tsx",

@@ -3,8 +3,37 @@
 页面内地图，原生使用高德，H5 使用 高德 JSAPI 2.0。统一 GCJ-02 坐标，支持标记、拖动选址、地图手势、倾斜视角及地点查询。
 
 ```tsx
-import { MapView, MapPicker } from '@daisu-ui/ui';
-import { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback, MapPickerRoot } from '@daisu-ui/ui/primitives';
+import { MapView, MapPicker, MapLocation } from '@daisu-ui/ui';
+import { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback, MapPickerRoot, MapLocationRoot, MapLocationFrame, MapLocationStage, MapLocationControl, MapLocationAddress, MapLocationName, MapLocationDetail, MapLocationStatus } from '@daisu-ui/ui/primitives';
+```
+
+## 只读用法
+
+### 固定位置详情
+
+MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。地址卡浮在地图底部，图标自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
+
+```tsx
+import type { MapPlace } from '@daisu-ui/ui';
+
+const place: MapPlace = {
+  id: 'saved',
+  name: '机构位置',
+  address: '机构详细地址',
+  latitude: 36.6726,
+  longitude: 117.1322,
+  coordinateSystem: 'gcj02',
+};
+
+<view style={{ height: '600px' }}>
+  <MapLocation
+    value={place}
+    onBack={() => {
+      'background only';
+      console.log('返回');
+    }}
+  />
+</view>
 ```
 
 ## 交互用法
@@ -34,8 +63,6 @@ MapPicker 是包含搜索、附近地点列表、重定位按钮和 FloatingPane
 
 ```tsx
 import { useState } from '@lynx-js/react';
-
-import type { MapPlace } from '@daisu-ui/ui';
 
 const [place, setPlace] = useState<MapPlace | null>(null);
 
@@ -162,6 +189,20 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | statusBarHeight | statusBarHeight 配置 | `number` | — |
 | safeAreaBottom | 底部安全区高度 | `number` | — |
 | panelZIndex | 浮动面板层级，默认 10；嵌入弹层时应高于外层遮罩。 | `number` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+
+### MapLocation
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `MapPlace \| null` | 必填 |
+| active | 当前步骤或激活状态 | `boolean` | — |
+| mode | 展示或格式化模式 | `ElementMode` | — |
+| dark | dark 配置 | `boolean` | — |
+| zoom | 首次展示或消费方替换位置时的缩放级别，默认 16.7。 | `number` | — |
+| statusBarHeight | statusBarHeight 配置 | `number` | — |
+| safeAreaBottom | 底部安全区高度 | `number` | — |
 | className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
 
@@ -622,6 +663,20 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
 
+### MapLocationRoot
+
+| 参数 | 说明 | 类型 / 可选值 | 默认值 |
+| --- | --- | --- | --- |
+| value | 当前值；传入后由调用方更新 | `MapPlace \| null` | 必填 |
+| active | 当前步骤或激活状态 | `boolean` | — |
+| mode | 展示或格式化模式 | `ElementMode` | — |
+| dark | dark 配置 | `boolean` | — |
+| zoom | 首次展示或消费方替换位置时的缩放级别，默认 16.7。 | `number` | — |
+| statusBarHeight | statusBarHeight 配置 | `number` | — |
+| safeAreaBottom | 底部安全区高度 | `number` | — |
+| className | 根节点自定义类名 | `string` | — |
+| style | 根节点样式 | `CSSProperties` | — |
+
 ## Parts 结构
 
 从 `@daisu-ui/ui/primitives` 导入。结构 Part 显式接收 className、style、state、ref 及对应 Lynx 元素属性；默认样式仅由主题组合提供。通用参数见 [Primitives 与 Parts](primitives.md)。
@@ -630,6 +685,13 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | --- | --- |
 | MapViewFrame | ViewPartProps |
 | MapViewFallback | TextPartProps |
+| MapLocationFrame | ViewPartProps |
+| MapLocationStage | ViewPartProps |
+| MapLocationControl | ViewPartProps |
+| MapLocationAddress | ViewPartProps |
+| MapLocationName | TextPartProps |
+| MapLocationDetail | TextPartProps |
+| MapLocationStatus | TextPartProps |
 
 ## Events 事件
 
@@ -646,6 +708,8 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | MapPicker.onChange | 值发生变化时触发 | (event: { place: MapPlace }) => void |
 | MapPicker.onConfirm | 确认选择时触发 | (event: { place: MapPlace; location?: MapPickerLocation; }) => void |
 | MapPicker.onCancel | 取消操作时触发 | () => void |
+| MapLocation.onBack | 对应操作发生时触发 | () => void |
+| MapLocation.onError | 发生错误时触发 | (event: MapErrorSignal) => void |
 | MapViewRoot.onReady | 对应操作发生时触发 | (event: MapPositionSignal) => void |
 | MapViewRoot.onRegionChange | 对应操作发生时触发 | (event: MapPositionSignal) => void |
 | MapViewRoot.onSelect | 对应操作发生时触发 | (event: MapPositionSignal) => void |
@@ -657,6 +721,8 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | MapPickerRoot.onChange | 值发生变化时触发 | (event: { place: MapPlace }) => void |
 | MapPickerRoot.onConfirm | 确认选择时触发 | (event: { place: MapPlace; location?: MapPickerLocation; }) => void |
 | MapPickerRoot.onCancel | 取消操作时触发 | () => void |
+| MapLocationRoot.onBack | 对应操作发生时触发 | () => void |
+| MapLocationRoot.onError | 发生错误时触发 | (event: MapErrorSignal) => void |
 
 ## 内容插槽
 
@@ -665,6 +731,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | MapViewRoot.render | 自定义区域内容 | (state: { mode: ElementBackend; config: string; handleEvent: (event: { detail: MapSignal }) => void }) => import('@lynx-js/react').ReactNode |
 | MapViewSurface.children | 自定义内容 | ReactNode |
 | MapPickerRoot.render | 自定义区域内容 | (state: MapPickerRootState) => ReactNode |
+| MapLocationRoot.render | 自定义区域内容 | (state: MapLocationRootState) => ReactNode |
 
 ## 数据类型
 
@@ -761,23 +828,28 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-canvas` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
 | `--cso-ui-font-12` | 共享主题 |
 | `--cso-ui-font-13` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-font-15` | 共享主题 |
+| `--cso-ui-font-18` | 共享主题 |
 | `--cso-ui-font-30` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |
+| `--cso-ui-length-26` | 共享主题 |
 | `--cso-ui-length-32` | 共享主题 |
 | `--cso-ui-length-34` | 共享主题 |
+| `--cso-ui-length-44` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
+| `--cso-ui-text-regular` | 共享主题 |
 
 ## 源代码
 
-[MapView 组件源码](./sources/map/MapView.tsx.txt) · [MapPicker 组件源码](./sources/map/MapPicker.tsx.txt) · [MapViewRoot 组件源码](./sources/map/MapView.tsx.txt) · [MapViewSurface 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFrame 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFallback 组件源码](./sources/map/MapView.tsx.txt) · [MapPickerRoot 组件源码](./sources/map/MapPicker.tsx.txt) · [示例源码](./sources/map/demo.tsx.txt) · [文档源码](./sources/map/docs.md.txt)
+[MapView 组件源码](./sources/map/MapView.tsx.txt) · [MapPicker 组件源码](./sources/map/MapPicker.tsx.txt) · [MapLocation 组件源码](./sources/map/MapLocation.tsx.txt) · [MapViewRoot 组件源码](./sources/map/MapView.tsx.txt) · [MapViewSurface 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFrame 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFallback 组件源码](./sources/map/MapView.tsx.txt) · [MapPickerRoot 组件源码](./sources/map/MapPicker.tsx.txt) · [MapLocationRoot 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationFrame 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationStage 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationControl 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationAddress 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationName 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationDetail 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationStatus 组件源码](./sources/map/MapLocation.tsx.txt) · [示例源码](./sources/map/demo.tsx.txt) · [文档源码](./sources/map/docs.md.txt)

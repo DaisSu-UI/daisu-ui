@@ -1,5 +1,5 @@
 import { useInitData, useState } from "@lynx-js/react";
-import { Dialog, MapPicker } from "@daisu-ui/ui";
+import { Dialog, MapLocation, MapPicker } from "@daisu-ui/ui";
 import type { MapPickerProps, MapPlace } from "@daisu-ui/ui";
 import { useRouterSnapshot } from "@daisu-ui/ui/router";
 import { useAppRouter } from "../../../app/router.js";
@@ -42,7 +42,7 @@ export function MapScenarioPage({
   const { text } = useDemoLocale();
   return (
     <view className="page">
-      <MapPicker
+      {kind === 'location' ? <MapLocation value={{ id: 'demo-fixed-location', name: text('位置详情'), address: '', latitude: 22.2677, longitude: 113.5818 }} active={active} dark={theme === 'dark'} statusBarHeight={statusBarHeight} safeAreaBottom={Number(init.bottomSafeAreaHeight) || 0} onBack={onBack} /> : <MapPicker
         {...init.mapPickerOptions}
         {...options}
         variant={kind}
@@ -65,7 +65,7 @@ export function MapScenarioPage({
           setSelected(place);
           setSent(true);
         }}
-      />
+      />}
       <Dialog
         show={sent && !!selected}
         onChange={setSent}

@@ -2,7 +2,9 @@ import { g, e } from "./shared.mjs";
 export default {
   map: g(
     '页面内地图，原生使用高德，H5 使用 高德 JSAPI 2.0。统一 GCJ-02 坐标，支持标记、拖动选址、地图手势、倾斜视角及地点查询。',
-    'MapView MapPicker',
+    'MapView MapPicker MapLocation',
+    e('只读用法', '固定位置详情', `const place: MapPlace = { id: 'saved', name: '机构位置', address: '机构详细地址', latitude: 36.6726, longitude: 117.1322, coordinateSystem: 'gcj02' }; return <view style={{ height: '600px' }}><MapLocation value={place} onBack={() => { 'background only'; console.log('返回'); }} /></view>;`,
+      'MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。地址卡浮在地图底部，图标自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。'),
     e('交互用法', '可复用地图选址', `return <MapPicker hideSearch maxSearchRadius={1000} requestLocation={receive => { 'background only'; receive({ error: 'location_unsupported' }); }} onConfirm={({ place }) => { 'background only'; console.log(place); }} />;`,
       'MapPicker 是包含搜索、附近地点列表、重定位按钮和 FloatingPanel 的业务选址组件，Demo 使用同一实现。hideSearch 默认 false；true 时不渲染搜索区域，仍可拖动选址和选择附近地点。searchRadius 默认 10000 米，nearbyRadius 默认 1500 米；maxSearchRadius 是两类查询共同上限，默认 10000 米，有效范围 100–10000 米。直接使用 MapView 时也可设置 maxSearchRadius。requestLocation 必须由业务提供，回调返回 GCJ-02 坐标或错误，并可返回取消函数；本例明确返回定位不可用，接入时替换为真实宿主/浏览器定位，不使用示例坐标冒充当前位置。隐藏路由时设置 active=false。onConfirm 返回 {place}，由业务决定保存和关闭页面。'),
     e('交互用法', '已有地址回显与定位质量', `const [place, setPlace] = useState<MapPlace | null>(null);

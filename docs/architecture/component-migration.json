@@ -818,6 +818,13 @@
       "primitive": "MapViewRoot"
     },
     {
+      "name": "MapLocation",
+      "source": "MapLocation.tsx",
+      "status": "implemented",
+      "primitiveEntry": "@daisu-ui/ui/primitives",
+      "primitive": "MapLocationRoot"
+    },
+    {
       "name": "MapPicker",
       "source": "MapPicker.tsx",
       "status": "implemented",

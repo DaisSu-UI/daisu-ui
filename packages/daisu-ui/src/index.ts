@@ -1,5 +1,7 @@
 import './styles.css';
 export { MapPicker } from './MapPicker.js';
+export { MapLocation } from './MapLocation.js';
+export type { MapLocationProps } from './MapLocation.js';
 export type { MapPickerProps, MapPickerLocation, MapPickerLocationReply } from './MapPicker.js';
 export type { MapLocationCandidate, MapLocationArea, MapLocationGeocoding } from './mapLocationMatch.js';
 export { MapView } from './MapView.js';
