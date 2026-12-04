@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "24"
           cache: npm
@@ -63,7 +63,7 @@ jobs:
           DAISU_DOCS_BASE_PATH: /${{ github.event.repository.name }}/
       - name: Package verified static site
         run: node scripts/docs-release.mjs pack --id "$GITHUB_SHA" --commit "$GITHUB_SHA"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: docs-site-${{ github.sha }}
           path: artifacts/docs-site/
@@ -82,7 +82,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: "3.41.6"
@@ -130,8 +130,8 @@ jobs:
       group: docs-site-deployment
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "24"
       - name: Validate production source
@@ -142,7 +142,7 @@ jobs:
             echo 'Production deployment and rollback require main.' >&2
             exit 1
           fi
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: docs-site-${{ github.sha }}
           path: artifacts/docs-site/

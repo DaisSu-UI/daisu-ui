@@ -23,11 +23,11 @@ jobs:
     if: github.repository == 'DaisSu-UI/daisu-ui' && (github.ref_type == 'tag' || github.ref == 'refs/heads/main')
     steps:
       - name: Checkout tagged source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: '24'
           cache: npm
@@ -58,7 +58,7 @@ jobs:
       - name: Prepare the verified npm archive
         run: node scripts/prepare-npm-package.mjs
       - name: Save release artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ui-npm-package
           path: |
