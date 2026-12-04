@@ -129,7 +129,7 @@
 - [工具与按压反馈](./utilities.md): usePressState、calendarValues、calendarWeekNumber、datetimeLabel、datetimePad、swiperIndex
 - [浏览器能力注册](./web-registration.md): registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerQrCodeExport、registerMapElement、registerVideoElement
 - [Primitives 与 Parts](./primitives.md): ButtonRoot、ButtonLabel、ButtonIcon、ButtonLoading、useButtonState、SwitchRoot、SwitchTrack、SwitchThumb、SwitchLabel、useSwitchState、Presence、PopupRoot、PopupBackdrop、PopupContent、PopupClose、PopupAnchor、PopupHeader、PopupTitle、PopupBody、usePopupState、DialogRoot、DialogInput、DialogConfirm、DialogCancel、DialogClose、useDialogState、SectionTitleRoot、SectionTitleEyebrow、SectionTitleHeading、SectionTitleDescription
-- [完整 Motion](./motion.md): animateStyles、usePressMotion、animate、stagger、motionValue、spring、springValue、mix、progress、mapValue、clamp、transformValue、styleEffect、useMotionValueRef、useMotionValueRefEvent
+- [完整 Motion](./motion.md): SharedTransition、animateStyles、usePressMotion、animate、stagger、motionValue、spring、springValue、mix、progress、mapValue、clamp、transformValue、styleEffect、useMotionValueRef、useMotionValueRefEvent
 
 ## 扩展约束
 

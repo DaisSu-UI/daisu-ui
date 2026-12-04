@@ -16,6 +16,8 @@ export const mapExamplePages = [
   { id: 'map-location', label: '位置详情' },
 ] as const;
 
+export const motionExamplePages = [{ id: 'shared-transition', label: '共享元素转场' }] as const;
+
 export const componentGroups = [
   { id: 'basic', label: '基础', icon: '◇', items: [{ id: 'button', label: 'Button 按钮' }, { id: 'icon', label: 'Icon 图标' }, { id: 'text', label: 'Text 文本' }, { id: 'layout', label: 'Layout 布局' }, { id: 'card', label: 'Card 卡片' }, { id: 'cell', label: 'Cell 单元格' }, { id: 'divider', label: 'Divider 分割线' }, { id: 'fab', label: 'Fab 悬浮按钮' }, { id: 'transition', label: 'Transition 动画' }, { id: 'resize', label: 'Resize 监听元素尺寸变化' }, { id: 'config-provider', label: 'ConfigProvider 全局配置' }, { id: 'root-portal', label: 'Root Portal 根节点传送门' }] },
   { id: 'navigation', label: '导航', icon: '☰', items: [{ id: 'router', label: 'Router 路由' }, { id: 'navbar', label: 'Navbar 导航栏' }, { id: 'tabbar', label: 'Tabbar 标签栏' }, { id: 'tabs', label: 'Tab 标签页' }, { id: 'segmented', label: 'Segmented 分段器' }, { id: 'sidebar', label: 'Sidebar 侧边栏' }, { id: 'index-bar', label: 'IndexBar 索引栏' }, { id: 'pagination', label: 'Pagination 分页' }, { id: 'backtop', label: 'Backtop 回到顶部' }, { id: 'tour', label: 'Tour 漫游' }] },
@@ -25,11 +27,11 @@ export const componentGroups = [
 ] as const;
 
 export type UiDemoCategory = typeof componentGroups[number]['id'];
-export type UiDemoComponent = typeof componentGroups[number]['items'][number]['id'] | typeof formExamplePages[number]['id'] | typeof sidebarExamplePages[number]['id'] | typeof mapExamplePages[number]['id'] | 'stepper' | 'signature-landscape' | 'about';
+export type UiDemoComponent = typeof componentGroups[number]['items'][number]['id'] | typeof formExamplePages[number]['id'] | typeof sidebarExamplePages[number]['id'] | typeof mapExamplePages[number]['id'] | typeof motionExamplePages[number]['id'] | 'stepper' | 'signature-landscape' | 'about';
 export type UiDemoPage = 'overview' | UiDemoCategory | UiDemoComponent;
 
 const categoryIds = componentGroups.map(group => group.id);
-const componentIds = [...componentGroups.flatMap(group => group.items.map(item => item.id)), ...sidebarExamplePages.map(item => item.id), ...formExamplePages.map(item => item.id), ...mapExamplePages.map(item => item.id), 'stepper', 'signature-landscape', 'about'];
+const componentIds = [...componentGroups.flatMap(group => group.items.map(item => item.id)), ...sidebarExamplePages.map(item => item.id), ...formExamplePages.map(item => item.id), ...mapExamplePages.map(item => item.id), ...motionExamplePages.map(item => item.id), 'stepper', 'signature-landscape', 'about'];
 
 export function isUiDemoCategory(value: string): value is UiDemoCategory {
   return (categoryIds as readonly string[]).includes(value);
@@ -41,6 +43,7 @@ export function isUiDemoComponent(value: string): value is UiDemoComponent {
 
 export function categoryForComponent(component: UiDemoComponent): UiDemoCategory {
   if (component === 'about') return 'basic';
+  if (component === 'shared-transition') return 'basic';
   if (mapExamplePages.some(item => item.id === component)) return 'display';
   if (formExamplePages.some(item => item.id === component)) return 'form';
   if (component === 'signature-landscape') return 'form';

@@ -4,7 +4,7 @@ import { Button, Transition } from '@daisu-ui/ui';
 import type { TransitionName } from '@daisu-ui/ui';
 import { DemoGroup, ExampleBlock } from './shared.js';
 
-export function TransitionExample() {
+export function TransitionExample({ onSharedTransition }: { onSharedTransition?: () => void }) {
   const { text: demoText } = useDemoLocale();
   const [show, setShow] = useState(false);
   const [name, setName] = useState<TransitionName>('fade');
@@ -48,6 +48,9 @@ export function TransitionExample() {
   );
   return (
     <view className="demo-transition-page">
+      <DemoGroup title="共享元素转场"><ExampleBlock title="卡片展开详情">
+        <Button label={demoText('查看共享元素转场')} onTap={onSharedTransition} />
+      </ExampleBlock></DemoGroup>
       <DemoGroup title="组件类型">
         <ExampleBlock title="Fade 动画">
           {buttons(['fade', 'fade-up', 'fade-down', 'fade-left', 'fade-right'])}

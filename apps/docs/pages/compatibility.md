@@ -106,7 +106,7 @@
 | [工具与按压反馈](./utilities.md) · usePressState、calendarValues、calendarWeekNumber、datetimeLabel、datetimePad、swiperIndex | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [浏览器能力注册](./web-registration.md) · registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerQrCodeExport、registerMapElement、registerVideoElement | 仅浏览器宿主入口 | 不适用；不注册原生元素 | 不适用；不注册原生元素 | 挂载 lynx-view 前注册，不能放入原生 Bundle |
 | [Primitives 与 Parts](./primitives.md) · ButtonRoot、ButtonLabel、ButtonIcon、ButtonLoading、useButtonState、SwitchRoot、SwitchTrack、SwitchThumb、SwitchLabel、useSwitchState、Presence、PopupRoot、PopupBackdrop、PopupContent、PopupClose、PopupAnchor、PopupHeader、PopupTitle、PopupBody、usePopupState、DialogRoot、DialogInput、DialogConfirm、DialogCancel、DialogClose、useDialogState、SectionTitleRoot、SectionTitleEyebrow、SectionTitleHeading、SectionTitleDescription | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
-| [完整 Motion](./motion.md) · animateStyles、usePressMotion、animate、stagger、motionValue、spring、springValue、mix、progress、mapValue、clamp、transformValue、styleEffect、useMotionValueRef、useMotionValueRefEvent | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
+| [完整 Motion](./motion.md) · SharedTransition、animateStyles、usePressMotion、animate、stagger、motionValue、spring、springValue、mix、progress、mapValue、clamp、transformValue、styleEffect、useMotionValueRef、useMotionValueRefEvent | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 
 ## 真机验收记录
 

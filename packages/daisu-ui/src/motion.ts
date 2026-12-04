@@ -5,3 +5,6 @@ export type { MotionValue } from '@lynx-js/motion';
 export { usePressMotion } from './motion/usePressMotion.js';
 export { animateStyles } from './motion/animateStyles.js';
 export type { MotionStyles, MotionStyleSnapshot, StyleMotionOptions } from './motion/animateStyles.js';
+export { SharedTransition } from './motion/SharedTransition.js';
+export type { SharedTransitionProps } from './motion/SharedTransition.js';
+export type { SharedTransitionEasing, SharedTransitionEasingConfig } from './motion/sharedEasing.js';

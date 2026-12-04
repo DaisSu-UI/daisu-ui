@@ -81,6 +81,7 @@ import { LayoutExample } from './examples/layout.js';
 import { IconExample } from './examples/icon.js';
 import { ResizeExample } from './examples/resize.js';
 import { TransitionExample } from './examples/transition.js';
+import { SharedTransitionExample } from './examples/shared-transition.js';
 import { RootPortalExample } from './examples/root-portal.js';
 import { FabExample } from './examples/fab.js';
 import { PaginationExample } from './examples/pagination.js';
@@ -170,7 +171,7 @@ function CurrentExample({ component, onOpen, onBack, theme, host }: { host?: Hos
   if (component === 'layout') return <LayoutExample />;
   if (component === 'icon') return <IconExample />;
   if (component === 'resize') return <ResizeExample />;
-  if (component === 'transition') return <TransitionExample />;
+  if (component === 'transition') return <TransitionExample onSharedTransition={() => { 'background only'; onOpen('shared-transition'); }} />;
   if (component === 'root-portal') return <RootPortalExample />;
   if (component === 'fab') return <FabExample />;
   if (component === 'pagination') return <PaginationExample />;
@@ -196,6 +197,7 @@ function CurrentExample({ component, onOpen, onBack, theme, host }: { host?: Hos
 }
 
 export function UiDemoPage({ page, onOpen, onBack, statusBarHeight = 0, theme = 'light', host, onThemeChange = () => {}, onHome = onBack }: { onHome?: () => void; host?: HostClient | null; page: UiDemoPageName; onOpen: (page: Exclude<UiDemoPageName, 'overview'>) => void; onBack: () => void; statusBarHeight?: number; theme?: 'light' | 'dark'; onThemeChange?: (theme: 'light' | 'dark') => void }) {
+  if (page === 'shared-transition') return <SharedTransitionExample onBack={onBack} statusBarHeight={statusBarHeight} />;
   if (page === 'map-picker' || page === 'map-location') return <MapScenarioPage kind={page === 'map-picker' ? 'picker' : 'location'} onBack={onBack} theme={theme} statusBarHeight={statusBarHeight} />;
   if (page === 'about') return <DemoAboutPage onBack={onBack} onHome={onHome} statusBarHeight={statusBarHeight} theme={theme} onThemeChange={onThemeChange} />;
   if (page === 'overview') return <view className="page ui-demo-page"><DemoHomePage onOpen={onOpen} statusBarHeight={statusBarHeight} /></view>;

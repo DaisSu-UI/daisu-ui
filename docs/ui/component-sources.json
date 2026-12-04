@@ -3644,6 +3644,10 @@
   "motion": {
     "components": [
       {
+        "name": "SharedTransition",
+        "path": "packages/daisu-ui/src/motion/SharedTransition.tsx"
+      },
+      {
         "name": "animateStyles",
         "path": "packages/daisu-ui/src/motion/animateStyles.ts"
       },

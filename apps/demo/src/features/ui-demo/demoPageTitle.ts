@@ -1,4 +1,4 @@
-import { componentGroups, formExamplePages, sidebarExamplePages, mapExamplePages } from './catalog.js';
+import { componentGroups, formExamplePages, sidebarExamplePages, mapExamplePages, motionExamplePages } from './catalog.js';
 import type { UiDemoPage } from './catalog.js';
 import { translateDemo } from './demoMessages.js';
 
@@ -6,7 +6,7 @@ export function labelForDemoPage(page: UiDemoPage): string {
   if (page === 'about') return '关于我们';
   if (page === 'signature-landscape') return '横屏签名';
   if (page === 'stepper') return 'InputNumber 计数器';
-  const extra = [...formExamplePages, ...sidebarExamplePages, ...mapExamplePages].find(item => item.id === page);
+  const extra = [...formExamplePages, ...sidebarExamplePages, ...mapExamplePages, ...motionExamplePages].find(item => item.id === page);
   if (extra) return extra.label;
   for (const group of componentGroups) {
     if (group.id === page) return group.label;

@@ -1,0 +1,23 @@
+.demo-shared-page { background-color: var(--cso-ui-canvas); }
+.demo-shared-list { flex: 1; height: 0; }
+.demo-shared-intro { padding: 26px 20px 22px; }
+.demo-shared-eyebrow { color: var(--cso-ui-primary); font-size: var(--cso-ui-font-12, 12px); font-weight: 700; letter-spacing: 2px; }
+.demo-shared-intro-title { margin-top: 10px; color: var(--cso-ui-text); font-size: var(--cso-ui-font-24, 24px); font-weight: 700; }
+.demo-shared-hint { margin-top: 12px; color: var(--cso-ui-text-muted); font-size: var(--cso-ui-font-14, 14px); line-height: 22px; }
+.demo-shared-option { display: flex; flex-direction: row; align-items: center; justify-content: space-between; margin-top: 20px; }
+.demo-shared-option text { color: var(--cso-ui-text-regular); font-size: var(--cso-ui-font-14, 14px); }
+.demo-shared-easing { margin-top: 18px; }
+.demo-shared-easing > text { margin-bottom: 8px; color: var(--cso-ui-text-regular); font-size: var(--cso-ui-font-14, 14px); }
+.demo-shared-curve-value { margin-top: 8px; color: var(--cso-ui-text-muted); font-size: var(--cso-ui-font-12, 12px); }
+.demo-shared-grid { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; padding: 0 16px; }
+.demo-shared-card { width: calc(50% - 7px); margin-bottom: 14px; border-radius: 20px; overflow: hidden; background-color: var(--cso-ui-surface); }
+.demo-shared-image { display: flex; width: 100%; aspect-ratio: 1.65; flex-shrink: 0; }
+.demo-shared-heading { padding: 14px; flex-shrink: 0; }
+.demo-shared-tag { font-size: var(--cso-ui-font-12, 12px); color: var(--cso-ui-primary); font-weight: 600; }
+.demo-shared-title { margin-top: 8px; font-size: var(--cso-ui-font-18, 18px); line-height: 26px; color: var(--cso-ui-text); font-weight: 700; }
+.demo-shared-description { margin-top: 10px; font-size: var(--cso-ui-font-12, 12px); line-height: 20px; color: var(--cso-ui-text-muted); }
+.demo-shared-detail-scroll { width: 100%; height: 100%; }
+.demo-shared-body { flex-direction: column; padding: 0 20px 40px; }
+.demo-shared-section-title { margin-top: 8px; font-size: var(--cso-ui-font-18, 18px); color: var(--cso-ui-text); font-weight: 600; }
+.demo-shared-paragraph { margin: 18px 0; font-size: var(--cso-ui-font-16, 16px); line-height: 28px; color: var(--cso-ui-text-regular); }
+.demo-shared-back { position: absolute; left: 16px; width: 38px; height: 38px; display: flex; flex-direction: row; align-items: center; justify-content: center; border-radius: 19px; background-color: rgba(0, 0, 0, 0.46); transition-property: opacity; transition-duration: 160ms; }
