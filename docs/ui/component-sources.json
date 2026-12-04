@@ -2750,6 +2750,10 @@
         "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
       },
       {
+        "name": "MapLocationControl",
+        "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
+      },
+      {
         "name": "MapLocationAddress",
         "path": "packages/daisu-ui/src/primitives/MapLocation.tsx"
       },

@@ -4,14 +4,14 @@
 
 ```tsx
 import { MapView, MapPicker, MapLocation } from '@daisu-ui/ui';
-import { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback, MapPickerRoot, MapLocationRoot, MapLocationFrame, MapLocationStage, MapLocationAddress, MapLocationName, MapLocationDetail, MapLocationStatus } from '@daisu-ui/ui/primitives';
+import { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback, MapPickerRoot, MapLocationRoot, MapLocationFrame, MapLocationStage, MapLocationControl, MapLocationAddress, MapLocationName, MapLocationDetail, MapLocationStatus } from '@daisu-ui/ui/primitives';
 ```
 
 ## 只读用法
 
 ### 固定位置详情
 
-MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
+MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。地址卡浮在地图底部，图标自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
 
 ```tsx
 import type { MapPlace } from '@daisu-ui/ui';
@@ -687,6 +687,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | MapViewFallback | TextPartProps |
 | MapLocationFrame | ViewPartProps |
 | MapLocationStage | ViewPartProps |
+| MapLocationControl | ViewPartProps |
 | MapLocationAddress | ViewPartProps |
 | MapLocationName | TextPartProps |
 | MapLocationDetail | TextPartProps |
@@ -840,6 +841,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-length-26` | 共享主题 |
 | `--cso-ui-length-32` | 共享主题 |
 | `--cso-ui-length-34` | 共享主题 |
+| `--cso-ui-length-44` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
@@ -850,4 +852,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[MapView 组件源码](./sources/map/MapView.tsx.txt) · [MapPicker 组件源码](./sources/map/MapPicker.tsx.txt) · [MapLocation 组件源码](./sources/map/MapLocation.tsx.txt) · [MapViewRoot 组件源码](./sources/map/MapView.tsx.txt) · [MapViewSurface 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFrame 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFallback 组件源码](./sources/map/MapView.tsx.txt) · [MapPickerRoot 组件源码](./sources/map/MapPicker.tsx.txt) · [MapLocationRoot 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationFrame 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationStage 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationAddress 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationName 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationDetail 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationStatus 组件源码](./sources/map/MapLocation.tsx.txt) · [示例源码](./sources/map/demo.tsx.txt) · [文档源码](./sources/map/docs.md.txt)
+[MapView 组件源码](./sources/map/MapView.tsx.txt) · [MapPicker 组件源码](./sources/map/MapPicker.tsx.txt) · [MapLocation 组件源码](./sources/map/MapLocation.tsx.txt) · [MapViewRoot 组件源码](./sources/map/MapView.tsx.txt) · [MapViewSurface 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFrame 组件源码](./sources/map/MapView.tsx.txt) · [MapViewFallback 组件源码](./sources/map/MapView.tsx.txt) · [MapPickerRoot 组件源码](./sources/map/MapPicker.tsx.txt) · [MapLocationRoot 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationFrame 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationStage 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationControl 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationAddress 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationName 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationDetail 组件源码](./sources/map/MapLocation.tsx.txt) · [MapLocationStatus 组件源码](./sources/map/MapLocation.tsx.txt) · [示例源码](./sources/map/demo.tsx.txt) · [文档源码](./sources/map/docs.md.txt)

@@ -32,6 +32,7 @@ export const zhTW: UiLocale = {
     'mapPicker.back': '返回',
     'mapLocation.title': '位置詳情',
     'mapLocation.empty': '暫無位置資訊',
+    'mapLocation.recenter': '回到定位點',
     "common.confirm": "確定",
     "common.confirmAction": "確認",
     "common.cancel": "取消",

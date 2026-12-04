@@ -32,6 +32,7 @@ export const enUS: UiLocale = {
     'mapPicker.back': 'Back',
     'mapLocation.title': 'Location details',
     'mapLocation.empty': 'No location available',
+    'mapLocation.recenter': 'Return to location',
     "common.confirm": "Confirm",
     "common.confirmAction": "Confirm",
     "common.cancel": "Cancel",

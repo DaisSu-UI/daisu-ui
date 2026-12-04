@@ -1,6 +1,6 @@
 # 平台兼容性总表
 
-本表对应 @daisu-ui/ui@0.3.8，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
+本表对应 @daisu-ui/ui@0.3.9，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
 
 ## 如何理解状态
 
@@ -83,7 +83,7 @@
 | [BarCode 条形码](./bar-code.md) · BarCode、BarCodeRoot、BarCodeFrame、BarCodeSvg、BarCodeLabel、BarCodeMeasure | SVG 展示与导出 | SVG 待设备验收 | SVG 待设备验收 | 导出 SVG data URL，不是 PNG 临时文件 |
 | [Table 表格](./table.md) · Table、TableRoot、TableValue、TableBorders、TableHeaderCell、TableLastRow、TableContent、TableHeader、TableFixed、TableFrame、TableMeasures、TableMeasure、TableHorizontal、TableVertical、TableBody | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [ImagePreview 图片预览](./image-preview.md) · ImagePreview、ImagePreviewRoot、ImagePreviewItem、ImagePreviewCustomIndicator、ImagePreviewIndex、ImagePreviewCustomClose、ImagePreviewContent | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
-| [MapView 原生地图](./map.md) · MapView、MapPicker、MapLocation、MapViewRoot、MapViewSurface、MapViewFrame、MapViewFallback、MapPickerRoot、MapLocationRoot、MapLocationFrame、MapLocationStage、MapLocationAddress、MapLocationName、MapLocationDetail、MapLocationStatus | 高德 JSAPI 2.0 浏览器后端；选址与位置详情示例 | 已实现原生扩展，待实际宿主验收 | 已实现原生扩展，待实际宿主验收 | Web 注册 @daisu-ui/ui/web，需 高德 Web Key/安全配置/域名白名单/网络；原生注册 daisu-map，复用高德 SDK、Key 与隐私状态；统一 GCJ-02 坐标 |
+| [MapView 原生地图](./map.md) · MapView、MapPicker、MapLocation、MapViewRoot、MapViewSurface、MapViewFrame、MapViewFallback、MapPickerRoot、MapLocationRoot、MapLocationFrame、MapLocationStage、MapLocationControl、MapLocationAddress、MapLocationName、MapLocationDetail、MapLocationStatus | 高德 JSAPI 2.0 浏览器后端；选址与位置详情示例 | 已实现原生扩展，待实际宿主验收 | 已实现原生扩展，待实际宿主验收 | Web 注册 @daisu-ui/ui/web，需 高德 Web Key/安全配置/域名白名单/网络；原生注册 daisu-map，复用高德 SDK、Key 与隐私状态；统一 GCJ-02 坐标 |
 | [Video 原生视频](./video.md) · Video、VideoRoot、VideoSurface、VideoFrame、VideoFallback | HTML5 内嵌播放器 | 已实现原生播放器扩展，待实际宿主验收 | 已实现原生播放器扩展，待实际宿主验收 | Web 注册 @daisu-ui/ui/web；原生注册 daisu-video；解码、网络、格式和生命周期需各端验证 |
 | [VideoPreview 视频预览](./video-preview.md) · VideoPreview、VideoPreviewRoot、VideoPreviewStage | 复用 Video；自动选择 HTML5 后端 | 复用原生 Video 扩展，待实际宿主验收 | 复用原生 Video 扩展，待实际宿主验收 | 默认 auto；原生声明 daisu-video 能力；Web 注册 @daisu-ui/ui/web |
 | [Swiper 轮播图](./swiper.md) · Swiper、SwiperNav、SwiperIndicator、SwiperNavRoot、SwiperFraction、SwiperDot、SwiperControl、SwiperRoot、SwiperCardViewportPart、SwiperCardContent、SwiperClip、SwiperNative、SwiperTitle、SwiperItemPart、SwiperFrame、SwiperMeasure | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |

@@ -148,3 +148,5 @@ MapPicker 补充：定位失败后关键词搜索不依赖 located，可通过 s
 Radio / RadioGroup 与 Checkbox / CheckboxGroup 自 0.3.6 起默认选中、半选颜色消费 --cso-ui-primary，跟随 ConfigProvider 的浅深主题及 themeVars.primary；显式 checkedColor 与单项覆盖仍有效。自定义 renderIcon 的颜色由使用方决定。不要用固定蓝色模拟默认选中态。
 
 MapLocation 用于只读查看已有 GCJ-02 位置，value 为 MapPlace 或 null；地图手势仅改变视野，固定标记不可拖动且不受 select / markerdragend 事件修改。只允许消费方更新 value 来替换地点。active=false 释放地图；组件不调用定位、搜索、附近查询和逆地理，不提供选点或确认接口。需选择位置时使用 MapPicker。
+
+MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。

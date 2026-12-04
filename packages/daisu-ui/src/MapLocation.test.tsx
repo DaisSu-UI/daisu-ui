@@ -19,6 +19,8 @@ test('read-only map permits camera gestures while select and marker drag signals
   expect(config()).toMatchObject({ center: { latitude: 35, longitude: 118 }, zoom: 18, markers: [{ latitude: 36.67, longitude: 117.13, draggable: false }] });
   for (const type of ['select', 'markertap', 'markerdragend']) signal(map, { type, source: 'gesture', latitude: 34, longitude: 119, zoom: 19 });
   expect(config()).toMatchObject({ center: { latitude: 35, longitude: 118 }, zoom: 18, markers: [{ latitude: 36.67, longitude: 117.13 }] });
+  fireEvent.tap(screen.container.querySelector('.ui-map-location-recenter .ui-button')!);
+  expect(config()).toMatchObject({ center: { latitude: 36.67, longitude: 117.13 }, zoom: 18, markers: [{ latitude: 36.67, longitude: 117.13, draggable: false }] });
   expect(config().query).toBeUndefined();
   expect(config().reverseQuery).toBeUndefined();
   expect(screen.getByText('原位置')).toBeTruthy();
@@ -50,8 +52,8 @@ test('errors and back are reported without starting selection, and empty labels 
   signal(screen.container.querySelector('daisu-map')!, { type: 'error', message: '地图加载失败' });
   expect(onError).toHaveBeenCalledExactlyOnceWith({ type: 'error', message: '地图加载失败' });
   expect(screen.getByText('地图加载失败')).toBeTruthy();
-  expect(screen.getByText('Location details')).toBeTruthy();
-  fireEvent.tap(screen.container.querySelector('.nav-left')!);
+  expect(screen.container.querySelector('.ui-map-location-recenter .ui-button')!.getAttribute('accessibility-label')).toBe('Return to location');
+  fireEvent.tap(screen.container.querySelector('.ui-map-location-back .ui-button')!);
   expect(onBack).toHaveBeenCalledTimes(1);
   screen.rerender(<ConfigProvider locale="zh-TW"><MapLocation value={null} /></ConfigProvider>);
   expect(screen.getByText('暫無位置資訊')).toBeTruthy();

@@ -31,6 +31,7 @@ export const zhCN = {
     'mapPicker.back': '返回',
     'mapLocation.title': '位置详情',
     'mapLocation.empty': '暂无位置信息',
+    'mapLocation.recenter': '回到定位点',
     "common.confirm": "确定",
     "common.confirmAction": "确认",
     "common.cancel": "取消",

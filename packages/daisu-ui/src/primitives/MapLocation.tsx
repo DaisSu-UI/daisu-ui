@@ -14,9 +14,19 @@ function useMapLocationController(props: MapLocationProps) {
   const key = place ? JSON.stringify([place.id, place.latitude, place.longitude]) : '';
   const [viewport, setViewport] = useState<{ key: string; center: MapCoordinate; zoom: number } | null>(null);
   const [failure, setFailure] = useState({ key: '', message: '' });
+  const [addressHeight, setAddressHeight] = useState(140 + Math.max(0, props.safeAreaBottom ?? 0));
   const markers = useMemo(() => place ? [{ id: place.id || 'map-location', title: place.name, latitude: place.latitude, longitude: place.longitude, draggable: false }] : [], [place?.id, place?.name, place?.latitude, place?.longitude]);
   const center = viewport?.key === key ? viewport.center : place;
   const zoom = viewport?.key === key ? viewport.zoom : (props.zoom ?? 16.7);
+  const recenter = () => {
+    'background only';
+    if (props.active === false || !place) return;
+    setViewport({ key, center: { latitude: place.latitude, longitude: place.longitude }, zoom });
+  };
+  const measureAddress = (height: number) => {
+    'background only';
+    if (Number.isFinite(height) && height > 0) setAddressHeight(height);
+  };
   const receiveRegion = (point: MapPositionSignal) => {
     'background only';
     if (props.active === false || !place || point.source !== 'gesture') return;
@@ -32,7 +42,7 @@ function useMapLocationController(props: MapLocationProps) {
     'background only';
     setFailure({ key, message: '' });
   };
-  return { props, place, key, markers, center, zoom, receiveRegion, receiveError, ready, localeText, error: failure.key === key ? failure.message : '', dark: props.dark ?? (config.theme === 'dark') };
+  return { props, place, key, markers, center, zoom, recenter, addressHeight, measureAddress, receiveRegion, receiveError, ready, localeText, error: failure.key === key ? failure.message : '', dark: props.dark ?? (config.theme === 'dark') };
 }
 export type MapLocationRootState = ReturnType<typeof useMapLocationController>;
 export type MapLocationRootProps = MapLocationProps & { render: (state: MapLocationRootState) => ReactNode };
@@ -43,6 +53,7 @@ export function MapLocationRoot({ render, ...props }: MapLocationRootProps) {
 }
 export const MapLocationFrame = createViewPart('MapLocationFrame');
 export const MapLocationStage = createViewPart('MapLocationStage');
+export const MapLocationControl = createViewPart('MapLocationControl');
 export const MapLocationAddress = createViewPart('MapLocationAddress');
 export const MapLocationName = createTextPart('MapLocationName');
 export const MapLocationDetail = createTextPart('MapLocationDetail');
