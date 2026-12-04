@@ -11,7 +11,7 @@ import { MapViewRoot, MapViewSurface, MapViewFrame, MapViewFallback, MapPickerRo
 
 ### 固定位置详情
 
-MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。初次进入和隐藏后重新打开默认 2D；右侧圆形玻璃 2D/3D 按钮只切换倾角与朝向，保持当前中心、缩放和固定标记。showDimensionControl 默认 true，传 false 隐藏切换按钮。按钮文案表示可切换到的目标模式。地址卡浮在地图底部，两个按钮自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
+MapLocation 是轻量只读查看组件，允许拖动、缩放地图；固定标记的 GCJ-02 经纬度始终来自 value，标记不可拖动，点击或移动地图不会选点。底图铺满容器，返回按钮浮于左上角；右侧“回到定位点”图标把视野移回 value 坐标并保留当前缩放，不请求设备定位。默认以 2D 展示；右侧圆形玻璃 2D/3D 按钮只切换倾角与朝向，保持当前中心、缩放和固定标记。showDimensionControl 默认 true，传 false 可隐藏切换按钮。地址卡浮在地图底部，右侧两个按钮自动避让地址卡。组件不依赖 MapPicker 控制器，不申请设备定位，不执行地点搜索、附近查询或逆地理解析；无搜索、重定位或确认按钮。仅消费方更新 value 才能替换业务位置。value=null 或坐标无效时显示缺省状态；active=false 时卸载地图。应用自行提供 Popup 或页面路由，浏览器注册和原生地图能力与 MapView 相同。
 
 ```tsx
 import type { MapPlace } from '@daisu-ui/ui';
@@ -28,6 +28,7 @@ const place: MapPlace = {
 <view style={{ height: '600px' }}>
   <MapLocation
     value={place}
+    showDimensionControl
     onBack={() => {
       'background only';
       console.log('返回');
@@ -40,7 +41,7 @@ const place: MapPlace = {
 
 ### 可复用地图选址
 
-MapPicker 是包含搜索、附近地点列表、重定位按钮和 FloatingPanel 的业务选址组件，Demo 使用同一实现。hideSearch 默认 false；true 时不渲染搜索区域，仍可拖动选址和选择附近地点。searchRadius 默认 10000 米，nearbyRadius 默认 1500 米；maxSearchRadius 是两类查询共同上限，默认 10000 米，有效范围 100–10000 米。直接使用 MapView 时也可设置 maxSearchRadius。requestLocation 必须由业务提供，回调返回 GCJ-02 坐标或错误，并可返回取消函数；本例明确返回定位不可用，接入时替换为真实宿主/浏览器定位，不使用示例坐标冒充当前位置。隐藏路由时设置 active=false。onConfirm 返回 {place}，由业务决定保存和关闭页面。
+MapPicker 是包含搜索、附近地点列表、重定位按钮和 FloatingPanel 的业务选址组件，Demo 使用同一实现。顶部取消和确认使用圆形玻璃图标按钮，右侧重定位与 MapLocation 使用相同玻璃样式；按钮仍提供本地化无障碍名称，确认沿用未就绪、定位中、查询中和无选中项时禁用的行为。hideSearch 默认 false；true 时不渲染搜索区域，仍可拖动选址和选择附近地点。searchRadius 默认 10000 米，nearbyRadius 默认 1500 米；maxSearchRadius 是两类查询共同上限，默认 10000 米，有效范围 100–10000 米。直接使用 MapView 时也可设置 maxSearchRadius。requestLocation 必须由业务提供，回调返回 GCJ-02 坐标或错误，并可返回取消函数；本例明确返回定位不可用，接入时替换为真实宿主/浏览器定位，不使用示例坐标冒充当前位置。隐藏路由时设置 active=false。onConfirm 返回 {place}，由业务决定保存和关闭页面。
 
 ```tsx
 <MapPicker
@@ -117,7 +118,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 
 ### 原生地图
 
-默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址与位置详情复用 FloatingPanel，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。
+默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址使用 FloatingPanel，位置详情使用轻量 MapLocation，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。
 
 ```tsx
 <MapView
@@ -837,12 +838,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-font-15` | 共享主题 |
 | `--cso-ui-font-18` | 共享主题 |
-| `--cso-ui-font-30` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |
 | `--cso-ui-length-26` | 共享主题 |
 | `--cso-ui-length-32` | 共享主题 |
-| `--cso-ui-length-34` | 共享主题 |
 | `--cso-ui-length-44` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |

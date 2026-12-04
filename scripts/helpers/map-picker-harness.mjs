@@ -108,7 +108,7 @@ export function createPickerHarness(initialOptions = {}) {
       name === "react/jsx-runtime"
         ? imports[name]
         : Object.fromEntries(
-            ["Button", "FloatingPanel", "Loading", "MapView", "Search"].map(
+            ["Button", "Icon", "FloatingPanel", "Loading", "MapView", "Search"].map(
               (name) => [name, name],
             ),
           ),
@@ -213,8 +213,8 @@ export function createPickerHarness(initialOptions = {}) {
   const map = () => nodes().find((node) => node.type === "MapView").props;
   const locate = () =>
     nodes()
-      .find((node) => node.props?.className === "ui-map-picker-tools")
-      .props.catchtap();
+      .find((node) => node.type === "Button" && node.props.accessibilityLabel === "重新定位到我的位置")
+      .props.onTap();
   const advance = (duration = 500) => {
     const target = now + duration;
     let runs = 0;

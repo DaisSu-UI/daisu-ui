@@ -91,7 +91,7 @@ test("defaultValue 首次回显且不定位；附近结果与 defaultValue 后�
     h.setOptions({ defaultValue: other });
     assert.equal(h.current.selected.id, "saved");
     h.nodes()
-      .find((n) => n.type === "Button")
+      .find((n) => n.type === "Button" && n.props.accessibilityLabel === "确认")
       .props.onTap();
     assert.equal(h.confirmed[0].id, "saved");
   } finally {
@@ -162,7 +162,7 @@ test("value 受控：未接收候选值不改变选中地址；回填、同坐�
     assert.equal(h.current.selected, null);
     assert.equal(h.map().query, undefined);
     assert.equal(
-      h.nodes().find((n) => n.type === "Button").props.disabled,
+      h.nodes().find((n) => n.type === "Button" && n.props.accessibilityLabel === "确认").props.disabled,
       true,
     );
   } finally {
@@ -395,7 +395,7 @@ test("真实定位置顶并默认选中；更近的 A/B 座和查询失败均不
     assert.equal(h.current.selected.latitude, 36.69);
     assert.equal(h.map().center.latitude, 36.69);
     h.nodes()
-      .find((n) => n.type === "Button")
+      .find((n) => n.type === "Button" && n.props.accessibilityLabel === "确认")
       .props.onTap();
     assert.equal(h.confirmed.at(-1).id, "current-coordinate");
     const rows = h
@@ -584,7 +584,7 @@ test("宿主逆地理候选在组件内匹配楼栋，确认与地图蓝点仍�
     assert.equal(h.map().userLocation.latitude, latitude);
     assert.equal(h.current.places.length, 1, "匹配到的同一 POI 只显示一次");
     h.nodes()
-      .find((n) => n.type === "Button")
+      .find((n) => n.type === "Button" && n.props.accessibilityLabel === "确认")
       .props.onTap();
     assert.equal(h.confirmed.at(-1).latitude, latitude);
   } finally {
@@ -943,7 +943,7 @@ for (const controlled of [false, true]) {
           "已选一条和两个不同地点，同名不同门店必须保留",
         );
         h.nodes()
-          .find((n) => n.type === "Button" && n.props.label === "确认")
+          .find((n) => n.type === "Button" && n.props.accessibilityLabel === "确认")
           .props.onTap();
         assert.equal(
           h.confirmed.at(-1).latitude,
