@@ -1,4 +1,10 @@
 export default {
+  imageSaveAdapter: "图片保存宿主适配器；undefined 继承，null 禁用",
+  saveAdapter: "覆盖全局图片保存适配器；undefined 继承，null 禁用",
+  saveable: "是否启用默认长按保存菜单；还需提供适配器",
+  onSaveResult: "有效预览会话的保存结果，含图片地址、索引及状态",
+  onSaveMenuChange: "默认保存菜单显隐变化，用于协调宿主返回键",
+  closeSaveMenu: "关闭保存菜单并返回是否消费；不取消正在写入的操作",
   effect: "材质效果，glass 启用 Liquid Glass",
   backButtonEffect: "内置返回按钮材质，默认 glass；default 关闭效果",
   closeButtonEffect: "关闭按钮材质，默认 glass；default 关闭效果",

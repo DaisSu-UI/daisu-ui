@@ -3,6 +3,21 @@ import { test, expect } from '@playwright/test';
 test.use({ viewport: { width: 536, height: 1085 } });
 
 for (const theme of ['light', 'dark']) {
+  test(`served MapPicker shows three round glass icon controls (${theme})`, async ({ page }, testInfo) => {
+    await page.goto(`/?theme=${theme}&locale=zh-CN#/ui-demo/map-picker`);
+    const controls = page.locator('.ui-map-picker-topbar .ui-button, .ui-map-picker-locate .ui-button');
+    await expect(controls).toHaveCount(3);
+    for (const button of await controls.all()) {
+      await expect(button).toHaveClass(/ui-button-glass/);
+      await expect(button).toHaveClass(/ui-button-round/);
+      await expect(button.locator('.ui-button-label')).toHaveCount(0);
+      const box = await button.boundingBox();
+      expect(Math.abs(box.width - box.height)).toBeLessThanOrEqual(1);
+    }
+    await page.screenshot({ path: testInfo.outputPath(`map-picker-round-glass-${theme}.png`) });
+    await page.locator('.ui-map-picker-cancel .ui-button').click();
+    await expect(page.locator('.ui-map-picker')).toHaveCount(0);
+  });
   test(`served MapLocation starts in 2D and keeps its visible dimension control (${theme})`, async ({ page }, testInfo) => {
     // Inspect the actual served Demo bundle, without replacing the map element.
     await page.goto(`/?theme=${theme}&locale=zh-CN#/ui-demo/map-location`);

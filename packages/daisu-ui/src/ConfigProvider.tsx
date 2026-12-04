@@ -5,6 +5,7 @@ import type { CSSProperties } from '@lynx-js/types';
 
 import type { UiLocaleInput } from './locale.js';
 import type { UiEnvironmentInput } from './environmentModel.js';
+import type { ImageSaveAdapter } from './imageSave.js';
 
 import type {
   ConfigButtonDefaults,
@@ -40,6 +41,8 @@ export type ConfigProviderProps = {
   motion?: Partial<MotionConfig>;
   /** 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 */
   keyboardAvoidance?: InputKeyboardAvoidance | null;
+  /** 图片保存宿主适配器；undefined 继承上层，null 禁用本作用域保存。 */
+  imageSaveAdapter?: ImageSaveAdapter | null;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;

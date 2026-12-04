@@ -1,6 +1,6 @@
 # ConfigProvider 全局配置
 
-全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。
+全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。imageSaveAdapter 可一次注入图片保存宿主能力，ImagePreview 自动继承；嵌套 Provider 的 undefined 继承、null 禁用。详见 ImagePreview 保存适配器示例。
 
 ```tsx
 import { ConfigProvider, useLocale, useUiEnvironment } from '@daisu-ui/ui';
@@ -98,6 +98,7 @@ import { Search, Loadmore } from '@daisu-ui/ui';
 | tag | 标签默认属性 | `ConfigTagDefaults` | — |
 | motion | motion 配置 | `Partial<MotionConfig>` | — |
 | keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
+| imageSaveAdapter | 图片保存宿主适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -127,6 +128,7 @@ useUiEnvironment(override?: UiEnvironmentInput, enabled?: boolean): import("./en
 | tag | 标签默认属性 | `ConfigTagDefaults` | — |
 | motion | motion 配置 | `Partial<MotionConfig>` | — |
 | keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
+| imageSaveAdapter | 图片保存宿主适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -215,17 +217,19 @@ export type InputKeyboardAvoidance = {
   onKeyboardHeightChange?: (event: { height: number }) => void;
 };
 
+export type ImageSaveAdapter = {
+  /** 仅在用户点击保存后从后台线程调用；saved 必须代表已完成写入。 */
+  save: (
+    request: ImageSaveRequest,
+  ) => ImageSaveResult | Promise<ImageSaveResult>;
+};
+
 export type ConfigRootState = {
   config: ConfigProviderValue;
   scope: Record<string, string>;
   className: string;
   style?: CSSProperties;
   children?: ReactNode;
-};
-
-export type UiLocale = {
-  readonly name: string;
-  readonly messages: UiLocaleMessages;
 };
 ```
 

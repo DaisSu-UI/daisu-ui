@@ -361,6 +361,7 @@ export type {
 } from './Swiper.js';
 
 export { ImagePreview } from './ImagePreview.js';
+export type { ImageSaveAdapter, ImageSaveRequest, ImageSaveStatus, ImageSaveResult, ImageSaveResultEvent } from './imageSave.js';
 export type {
   ImagePreviewOptions,
   ImagePreviewProps,

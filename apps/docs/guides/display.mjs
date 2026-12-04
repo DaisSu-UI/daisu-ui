@@ -85,7 +85,7 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
     ),
   ),
   "image-preview": g(
-    "图片预览用于全屏查看图片组，支持切换、缩放、长按事件与自定义内容。",
+    "图片预览用于全屏查看图片组，支持分页、长按事件与自定义内容。注入宿主保存适配器后，长按可打开保存菜单。",
     "ImagePreview",
     e(
       "基础用法",
@@ -96,6 +96,12 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
       "内容形态",
       "多张图片",
       'const preview = useImagePreview(); return <><Button label="查看相册" onTap={() => { \'background only\'; preview.previewImage({ images: ["https://example.com/a.jpg", "https://example.com/b.jpg"], startPosition: 1 }); }} /><ImagePreview {...preview.props} /></>;',
+    ),
+    e(
+      "宿主能力",
+      "注入保存适配器（模拟）",
+      'const preview = useImagePreview(); const adapter = useMemo<ImageSaveAdapter>(() => ({ save: async () => { \'background only\'; return { status: "unsupported" }; } }), []); return <ConfigProvider imageSaveAdapter={adapter}><Button label="预览后长按（模拟）" onTap={() => { \'background only\'; preview.previewImage(["https://example.com/photo.jpg"]); }} /><ImagePreview {...preview.props} onSaveResult={event => { \'background only\'; console.log(event.url, event.result.status); }} /></ConfigProvider>;',
+      "此例仅展示协议，不写入相册。真实适配器实现 ImageSaveAdapter.save({url,index})，在后台线程调用现有宿主保存能力，返回明确的 ImageSaveResult.status。UI 处理长按 ActionSheet、保存中防重和结果 Toast。saved 仅用于已完成写入；浏览器只能确认发起下载时返回 download-started。权限检查、申请及系统设置由宿主负责，不在 UI 库内调用 Flutter 或 NativeModules。未配置适配器不显示默认菜单；saveable=false 或 saveAdapter=null 可禁用，onLongPress 仍正常触发。局部 saveAdapter 覆盖全局注入；同一约定支持受控、hook 与 ref。适配器使用模块常量或 useMemo 保持引用稳定。结果状态为 saved / download-started / permission-denied / download-failed / save-failed / unsupported / invalid-source / busy；旧接口的 true 或空返回值按失败处理。onSaveMenuChange(show) 和 ref.closeSaveMenu():boolean 可让返回键先关菜单；ref.close() 始终关闭整个预览。关闭菜单不取消正在进行的保存，预览关闭或重开后旧结果不会回调或弹提示。",
     ),
   ),
   "video-preview": g(

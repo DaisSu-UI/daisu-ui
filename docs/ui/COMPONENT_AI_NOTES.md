@@ -78,7 +78,7 @@ Swiper 轮播图：复用官方主线程横向分页；受控/非受控、自动
 
 Swiper 卡片使用 neighborHeight（示例 168px）启用主线程进度动画；不要再叠加 customPrevClass/customNextClass 的 height 过渡。轮播尺寸须通过独立测量节点读取，避免子布局事件导致分页重置。
 
-ImagePreview 图片预览：原生等比图片、主线程分页、独立hook/受控/ref、事件与11入口详情，见 components/image-preview.md。
+ImagePreview 图片预览：原生等比图片、主线程分页、独立 hook/受控/ref。ConfigProvider.imageSaveAdapter 全局注入，ImagePreview.saveAdapter 局部覆盖；undefined 继承、null 或 saveable=false 禁用默认保存。长按仍触发 onLongPress；有适配器才显示公共 ActionSheet，用户点击保存才调用 adapter.save({url,index})，UI 防重、锁定目标、处理迟到结果并用 Toast 提示。权限与写入属于宿主；复用已有 saveImage，不在 UI 内加 Flutter 协议或原生权限 API。saved 为已完成写入，download-started 仅为已发起下载；不接受 true 假成功。onSaveResult 和 onSaveMenuChange / ref.closeSaveMenu 可接入宿主返回键。适配器应保持引用稳定，H5 DOM 下载在 Web 宿主入口实现。详见 components/image-preview.md。
 
 ImagePreview 的自定义内容和指示器允许交互，必须显式使用 event-through={false}，避免原生事件穿透的继承使插槽按钮失效；全屏插槽容器使用 pointer-events:none、实际内容使用 auto，保留图片区域的滑动。自定义按钮可调用 renderContent 提供的 close，不能依赖图片点击关闭间接触发。
 

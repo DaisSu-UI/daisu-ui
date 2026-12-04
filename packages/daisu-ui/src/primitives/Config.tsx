@@ -48,6 +48,7 @@ export function ConfigRoot({
   tag,
   motion,
   keyboardAvoidance,
+  imageSaveAdapter,
   children,
   className = '',
   style,
@@ -108,9 +109,10 @@ export function ConfigRoot({
       },
       tokens: { ...parent?.tokens, ...scope },
       keyboardAvoidance: keyboardAvoidance === undefined ? parent?.keyboardAvoidance : keyboardAvoidance,
+      imageSaveAdapter: imageSaveAdapter === undefined ? parent?.imageSaveAdapter : imageSaveAdapter,
     };
     return { config, scope };
-  }, [parent, keyboardScope, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, style, environment]);
+  }, [parent, keyboardScope, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, imageSaveAdapter, style, environment]);
   return (
     <ConfigContext.Provider value={config}>
       {render({ config, scope, className, style, children })}

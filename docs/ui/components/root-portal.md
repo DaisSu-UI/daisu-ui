@@ -100,6 +100,8 @@ export type ConfigProviderValue = {
   tokens: Record<string, string>;
   motion: MotionConfig;
   keyboardAvoidance?: InputKeyboardAvoidance | null;
+  /** 图片保存宿主能力；undefined 继承，null 显式禁用。 */
+  imageSaveAdapter?: ImageSaveAdapter | null;
   /** @internal Scope captured with native portal configuration. */
   keyboardScope?: KeyboardStore;
 };

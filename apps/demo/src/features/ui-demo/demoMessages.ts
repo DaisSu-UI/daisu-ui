@@ -35,6 +35,10 @@ export const demoEnglish: Readonly<Record<string, string>> = {
   "不必急着抵达目的地，沿途的风景就是出发的意义。": "There is no need to hurry. The scenery along the way is the reason to go.",
   "向下滚动阅读，再点击返回。列表会保留刚才的位置，卡片也会回到它原来的地方。": "Scroll to read, then go back. The list keeps its position and the card returns to where it began.",
 
+  '图片保存适配器': 'Image save adapter',
+  '长按保存（模拟）': 'Long press to save (simulation)',
+  '模拟，不下载或写入相册；实际保存由宿主适配器提供。': 'Simulation only: no download or album write. The host adapter performs real saves.',
+  '体验长按保存菜单': 'Try the long-press save menu',
   '菜单项状态': 'Menu item states',
   '正常菜单项': 'Available item',
   '禁用菜单项': 'Disabled item',
@@ -1362,6 +1366,10 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  '图片保存适配器': '圖片儲存適配器',
+  '长按保存（模拟）': '長按儲存（模擬）',
+  '模拟，不下载或写入相册；实际保存由宿主适配器提供。': '模擬，不下載或寫入相簿；實際儲存由宿主適配器提供。',
+  '体验长按保存菜单': '體驗長按儲存選單',
   '菜单项状态': '選單項目狀態',
   '正常菜单项': '可用選單項目',
   '禁用菜单项': '停用選單項目',

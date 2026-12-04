@@ -4,6 +4,8 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@l
 import type { ReactNode } from '@lynx-js/react';
 
 import { swiperIndex } from '../swiperModel.js';
+import { useConfigProvider } from '../configContext.js';
+import { useImagePreviewSave } from '../useImagePreviewSave.js';
 
 import type { Ref } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
@@ -53,10 +55,16 @@ function useImagePreviewController(
     closing = useRef(false),
     wasVisible = useRef(false);
   state.current = { visible, index, settings, onShowChange };
+  const config = useConfigProvider();
+  const save = useImagePreviewSave({
+    visible, requestKey, revision, images, settings,
+    adapter: settings.saveAdapter === undefined ? config.imageSaveAdapter : settings.saveAdapter,
+  });
   const close = () => {
     'background only';
     if (!state.current.visible || closing.current) return;
     closing.current = true;
+    save.resetSave();
     setInnerShow(false);
     state.current.onShowChange?.(false);
   };
@@ -65,6 +73,7 @@ function useImagePreviewController(
     () => ({
       open(input) {
         'background only';
+        save.resetSave();
         setImperative(
           input === undefined
             ? {}
@@ -78,6 +87,7 @@ function useImagePreviewController(
         state.current.onShowChange?.(true);
       },
       close,
+      closeSaveMenu: save.closeSaveMenu,
       setActive(value) {
         'background only';
         setCurrent(swiperIndex(value, state.current.settings.images?.length ?? 0, false));
@@ -97,6 +107,7 @@ function useImagePreviewController(
     wasVisible.current = visible;
   }, [visible]);
   return {
+    ...save,
     visible,
     duration,
     rootPortal,

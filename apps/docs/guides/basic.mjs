@@ -183,7 +183,7 @@ export default {
     ),
   ),
   "config-provider": g(
-    "全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。",
+    "全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。imageSaveAdapter 可一次注入图片保存宿主能力，ImagePreview 自动继承；嵌套 Provider 的 undefined 继承、null 禁用。详见 ImagePreview 保存适配器示例。",
     "ConfigProvider useLocale useUiEnvironment",
     e(
       "主题模式",

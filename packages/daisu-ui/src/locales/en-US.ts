@@ -2,6 +2,17 @@ import type { UiLocale } from '../locale.js';
 export const enUS: UiLocale = {
   name: "en-US",
   messages: {
+    "imagePreview.save": "Save image",
+    "imagePreview.saving": "Saving image",
+    "imagePreview.saved": "Saved to album",
+    "imagePreview.download-started": "Download started. Check your browser downloads.",
+    "imagePreview.permission-denied": "Photo access denied. Allow access in system settings.",
+    "imagePreview.download-failed": "Image download failed. Please retry.",
+    "imagePreview.save-failed": "Image save failed. Please retry.",
+    "imagePreview.unsupported": "Saving images is unavailable in this environment.",
+    "imagePreview.invalid-source": "The image source is unavailable.",
+    "imagePreview.busy": "An image is being saved. Please wait.",
+
     "mapPicker.searchAroundCenter":"Searching around the map center",
     "mapPicker.total":"Total places",
     "mapPicker.retryQuery": "Retry search",

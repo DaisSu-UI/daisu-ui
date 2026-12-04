@@ -1,6 +1,6 @@
 # ImagePreview 图片预览
 
-图片预览用于全屏查看图片组，支持切换、缩放、长按事件与自定义内容。
+图片预览用于全屏查看图片组，支持分页、长按事件与自定义内容。注入宿主保存适配器后，长按可打开保存菜单。
 
 ```tsx
 import { ImagePreview } from '@daisu-ui/ui';
@@ -50,6 +50,49 @@ const preview = useImagePreview();
 <ImagePreview {...preview.props} />
 ```
 
+## 宿主能力
+
+### 注入保存适配器（模拟）
+
+此例仅展示协议，不写入相册。真实适配器实现 ImageSaveAdapter.save({url,index})，在后台线程调用现有宿主保存能力，返回明确的 ImageSaveResult.status。UI 处理长按 ActionSheet、保存中防重和结果 Toast。saved 仅用于已完成写入；浏览器只能确认发起下载时返回 download-started。权限检查、申请及系统设置由宿主负责，不在 UI 库内调用 Flutter 或 NativeModules。未配置适配器不显示默认菜单；saveable=false 或 saveAdapter=null 可禁用，onLongPress 仍正常触发。局部 saveAdapter 覆盖全局注入；同一约定支持受控、hook 与 ref。适配器使用模块常量或 useMemo 保持引用稳定。结果状态为 saved / download-started / permission-denied / download-failed / save-failed / unsupported / invalid-source / busy；旧接口的 true 或空返回值按失败处理。onSaveMenuChange(show) 和 ref.closeSaveMenu():boolean 可让返回键先关菜单；ref.close() 始终关闭整个预览。关闭菜单不取消正在进行的保存，预览关闭或重开后旧结果不会回调或弹提示。
+
+```tsx
+import { ConfigProvider } from '@daisu-ui/ui';
+
+import { useMemo } from '@lynx-js/react';
+
+import type { ImageSaveAdapter } from '@daisu-ui/ui';
+
+const preview = useImagePreview();
+
+const adapter = useMemo<ImageSaveAdapter>(
+  () => ({
+    save: async () => {
+      'background only';
+      return { status: 'unsupported' };
+    },
+  }),
+  [],
+);
+
+<ConfigProvider imageSaveAdapter={adapter}>
+  <Button
+    label="预览后长按（模拟）"
+    onTap={() => {
+      'background only';
+      preview.previewImage(['https://example.com/photo.jpg']);
+    }}
+  />
+  <ImagePreview
+    {...preview.props}
+    onSaveResult={(event) => {
+      'background only';
+      console.log(event.url, event.result.status);
+    }}
+  />
+</ConfigProvider>
+```
+
 ## Attributes 属性
 
 ### ImagePreview
@@ -68,6 +111,8 @@ const preview = useImagePreview();
 | closeIconPosition | 关闭图标位置 | `'top-left' \| 'top-right'` | — |
 | closeOnClick | 点击内容是否关闭 | `boolean` | — |
 | zIndex | 浮层层级 | `number` | — |
+| saveable | 是否启用默认长按保存菜单；还需提供适配器 | `boolean` | — |
+| saveAdapter | 覆盖全局图片保存适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
 | show | 是否显示 | `boolean` | — |
 | options | 选项配置 | `ImagePreviewOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
@@ -92,6 +137,8 @@ const preview = useImagePreview();
 | closeIconPosition | 关闭图标位置 | `'top-left' \| 'top-right'` | — |
 | closeOnClick | 点击内容是否关闭 | `boolean` | — |
 | zIndex | 浮层层级 | `number` | — |
+| saveable | 是否启用默认长按保存菜单；还需提供适配器 | `boolean` | — |
+| saveAdapter | 覆盖全局图片保存适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
 | show | 是否显示 | `boolean` | — |
 | options | 选项配置 | `ImagePreviewOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
@@ -121,12 +168,16 @@ const preview = useImagePreview();
 | ImagePreview.onChange | 值发生变化时触发 | (index: number) => void |
 | ImagePreview.onClick | 点击时触发 | (index: number) => void |
 | ImagePreview.onLongPress | 对应操作发生时触发 | (index: number) => void |
+| ImagePreview.onSaveResult | 有效预览会话的保存结果，含图片地址、索引及状态 | (event: ImageSaveResultEvent) => void |
+| ImagePreview.onSaveMenuChange | 默认保存菜单显隐变化，用于协调宿主返回键 | (show: boolean) => void |
 | ImagePreview.onShowChange | 显示状态变化时触发 | (show: boolean) => void |
 | ImagePreviewRoot.onOpen | 打开时触发 | () => void |
 | ImagePreviewRoot.onClose | 关闭时触发 | () => void |
 | ImagePreviewRoot.onChange | 值发生变化时触发 | (index: number) => void |
 | ImagePreviewRoot.onClick | 点击时触发 | (index: number) => void |
 | ImagePreviewRoot.onLongPress | 对应操作发生时触发 | (index: number) => void |
+| ImagePreviewRoot.onSaveResult | 有效预览会话的保存结果，含图片地址、索引及状态 | (event: ImageSaveResultEvent) => void |
+| ImagePreviewRoot.onSaveMenuChange | 默认保存菜单显隐变化，用于协调宿主返回键 | (show: boolean) => void |
 | ImagePreviewRoot.onShowChange | 显示状态变化时触发 | (show: boolean) => void |
 
 ## 内容插槽
@@ -150,6 +201,7 @@ const preview = useImagePreview();
 | open | 打开面板 | (input?: readonly string[] \| ImagePreviewOptions) => void |
 | close | 关闭面板 | () => void |
 | setActive | 调用实例方法 | (index: number) => void |
+| closeSaveMenu | 返回是否关闭了保存菜单；不会取消已提交的宿主写入。 | () => boolean |
 
 ## 数据类型
 
@@ -166,6 +218,17 @@ export type ButtonGlassOptions = {
   backgroundColor?: string;
   borderColor?: string;
   borderWidth?: number;
+};
+
+export type ImageSaveAdapter = {
+  /** 仅在用户点击保存后从后台线程调用；saved 必须代表已完成写入。 */
+  save: (
+    request: ImageSaveRequest,
+  ) => ImageSaveResult | Promise<ImageSaveResult>;
+};
+
+export type ImageSaveResultEvent = ImageSaveRequest & {
+  result: ImageSaveResult;
 };
 
 export type ImagePreviewOptions = {
@@ -186,6 +249,13 @@ export type ImagePreviewOptions = {
   onChange?: (index: number) => void;
   onClick?: (index: number) => void;
   onLongPress?: (index: number) => void;
+  /** 默认 true；仅配置保存适配器后，长按才显示保存菜单。 */
+  saveable?: boolean;
+  /** 覆盖 ConfigProvider.imageSaveAdapter；null 禁用，undefined 继承。 */
+  saveAdapter?: ImageSaveAdapter | null;
+  onSaveResult?: (event: ImageSaveResultEvent) => void;
+  /** 宿主可据此协调返回键：先关闭菜单，再关闭预览。 */
+  onSaveMenuChange?: (show: boolean) => void;
 };
 
 export type ImagePreviewSlot = {

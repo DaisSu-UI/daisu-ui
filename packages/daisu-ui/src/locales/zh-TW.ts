@@ -2,6 +2,17 @@ import type { UiLocale } from '../locale.js';
 export const zhTW: UiLocale = {
   name: "zh-TW",
   messages: {
+    "imagePreview.save": "儲存到相簿",
+    "imagePreview.saving": "正在儲存",
+    "imagePreview.saved": "已儲存到相簿",
+    "imagePreview.download-started": "已開始下載，請查看瀏覽器下載記錄",
+    "imagePreview.permission-denied": "未取得相簿寫入權限，請在系統設定中允許",
+    "imagePreview.download-failed": "圖片下載失敗，請重試",
+    "imagePreview.save-failed": "圖片儲存失敗，請重試",
+    "imagePreview.unsupported": "目前環境不支援儲存圖片",
+    "imagePreview.invalid-source": "圖片位址無法使用",
+    "imagePreview.busy": "正在儲存圖片，請稍候",
+
     "mapPicker.searchAroundCenter":"依地圖中心搜尋",
     "mapPicker.total":"地點總數",
     "mapPicker.retryQuery": "重試查詢",

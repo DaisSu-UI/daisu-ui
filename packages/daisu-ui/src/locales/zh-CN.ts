@@ -1,6 +1,17 @@
 export const zhCN = {
   name: "zh-CN",
   messages: {
+    "imagePreview.save": "保存到相册",
+    "imagePreview.saving": "正在保存",
+    "imagePreview.saved": "已保存到相册",
+    "imagePreview.download-started": "已发起下载，请查看浏览器下载记录",
+    "imagePreview.permission-denied": "未获得相册写入权限，请在系统设置中允许",
+    "imagePreview.download-failed": "图片下载失败，请重试",
+    "imagePreview.save-failed": "图片保存失败，请重试",
+    "imagePreview.unsupported": "当前环境不支持保存图片",
+    "imagePreview.invalid-source": "图片地址不可用",
+    "imagePreview.busy": "正在保存图片，请稍候",
+
     "mapPicker.searchAroundCenter":"按地图中心搜索",
     "mapPicker.total":"地点总数",
     "mapPicker.retryQuery": "重试查询",
