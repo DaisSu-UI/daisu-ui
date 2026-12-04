@@ -21,13 +21,13 @@ jobs:
     outputs:
       changed: ${{ steps.site.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           repository: DaisSu-UI/daisu-ui
           ref: main
           path: ui-source
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: '24'
       - name: Pull the verified project site
