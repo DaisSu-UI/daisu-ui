@@ -109,9 +109,13 @@ function useMapPickerController(props: MapPickerProps) {
   const [places, setPlaces] = useState<MapPlace[]>([]);
   const [reverseQuery, setReverseQuery] = useState<MapReverseQuery>();
   const [resolving, setResolving] = useState(false);
+  const [resolvingLocation, setResolvingLocation] = useState(false);
   const [addressError, setAddressError] = useState("");
   const reverseSerial = useRef(0);
-  const reverseContext = useRef<MapReverseQuery>();
+  const reverseContext = useRef<MapReverseQuery & {
+    location?: MapPickerLocation;
+    previous?: MapPickerLocation;
+  }>();
   const [loadingMore, setLoadingMore] = useState(false);
   const [page, setPage] = useState(1);
   const [total, setTotal] = useState<number>();
@@ -158,6 +162,7 @@ function useMapPickerController(props: MapPickerProps) {
     reverseContext.current = undefined;
     setReverseQuery(undefined);
     setResolving(false);
+    setResolvingLocation(false);
   };
   const invalidate = () => {
     "background only";
@@ -303,6 +308,13 @@ function useMapPickerController(props: MapPickerProps) {
         setBrowse(point);
         setLocated(true);
         setQueryVersion((value) => value + 1);
+        // 坐标先显示；未带地址的宿主回包由地图补齐，与附近 POI 查询互不等待。
+        if (!result.data.address?.trim()) {
+          const reverse = { id: ++reverseSerial.current, center: point };
+          reverseContext.current = { ...reverse, location: result.data, previous: locationInfo };
+          setReverseQuery(reverse);
+          setResolvingLocation(true);
+        }
       },
       locationInfo,
     );
@@ -390,7 +402,7 @@ function useMapPickerController(props: MapPickerProps) {
     return () => clearTimeout(timeout);
   }, [query?.id, loading, loadingMore, queryDeadline]);
   useEffect(() => {
-    if (!reverseQuery || !resolving) return;
+    if (!reverseQuery || (!resolving && !resolvingLocation)) return;
     const id = reverseQuery.id;
     const timeout = setTimeout(() => {
       if (reverseSerial.current !== id) return;
@@ -398,7 +410,7 @@ function useMapPickerController(props: MapPickerProps) {
       setAddressError("地址解析超时，请重试");
     }, queryDeadline);
     return () => clearTimeout(timeout);
-  }, [reverseQuery?.id, resolving, queryDeadline]);
+  }, [reverseQuery?.id, resolving, resolvingLocation, queryDeadline]);
   useEffect(() => {
     if (!active) {
       setListSelection(null);
@@ -426,8 +438,12 @@ function useMapPickerController(props: MapPickerProps) {
   };
   const select = (point: MapPositionSignal) => {
     "background only";
-    if (!active || point.source === "programmatic" || locationPending.current)
+    if (!active || point.source === "programmatic")
       return;
+    // 用户操作优先；停止定位后，较晚的回包不能再移动地图或刷新列表。
+    cancelLocation.current?.();
+    locationPending.current = false;
+    setLocating(false);
     invalidate();
     preserveSelection.current = true;
     const center = coordinate(point),
@@ -478,6 +494,17 @@ function useMapPickerController(props: MapPickerProps) {
       return;
     }
     setAddressError("");
+    if (context.location) {
+      const location = { ...context.location, ...value.result, ...context.center };
+      const place = describeMapPlace(context.center, location, "location", context.previous);
+      setLocationInfo(location);
+      setLocationPlace(place);
+      if (current?.id === "current-coordinate" &&
+          current.latitude === context.center.latitude && current.longitude === context.center.longitude) {
+        updateSelected(place);
+      }
+      return;
+    }
     if (
       current?.id === "map-center" &&
       current.latitude === context.center.latitude &&
@@ -488,14 +515,17 @@ function useMapPickerController(props: MapPickerProps) {
   const retryAddress = () => {
     "background only";
     const current = selection.current.value;
-    if (!current || current.source !== "map") return;
+    if (!current || (current.source !== "map" && current.source !== "location")) return;
     const reverse = {
       id: ++reverseSerial.current,
       center: coordinate(current),
     };
-    reverseContext.current = reverse;
+    reverseContext.current = current.source === "location" && locationInfo
+      ? { ...reverse, location: locationInfo }
+      : reverse;
     setReverseQuery(reverse);
-    setResolving(true);
+    setResolving(current.source !== "location");
+    setResolvingLocation(current.source === "location");
     setAddressError("");
   };
   const receive = (value: MapPlacesSignal) => {
@@ -568,7 +598,7 @@ function useMapPickerController(props: MapPickerProps) {
   const visiblePlaces =
     locating || waiting
       ? []
-      : currentPlace && pinCurrentLocation && !resultKeyword
+      : currentPlace && pinCurrentLocation && !resultKeyword && !resolvingLocation
         ? [
             currentPlace,
             ...nearbyPlaces.filter(
@@ -580,6 +610,7 @@ function useMapPickerController(props: MapPickerProps) {
         : nearbyPlaces;
   const savedSelection =
     listSelection &&
+    !(resolvingLocation && listSelection.id === "current-coordinate") &&
     !resultKeyword &&
     !visiblePlaces.some((place) => place.id === listSelection.id)
       ? listSelection
@@ -598,6 +629,7 @@ function useMapPickerController(props: MapPickerProps) {
     camera,
     userLocation,
     locationInfo,
+    resolvingLocation,
     savedSelection,
     zoom,
     threeD,

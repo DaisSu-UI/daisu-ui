@@ -282,7 +282,7 @@ test("重试共享总截止时间；旧回包和退出页面后的回包不会�
   }
 });
 
-test("兼容仅提供坐标的定位；无地址时保留坐标，明确展示质量未知与地址缺失", () => {
+test("坐标回包立即更新地图和蓝点；地址与附近查询并行，地址失败不丢弃坐标", () => {
   const h = createPickerHarness();
   try {
     h.render();
@@ -290,8 +290,16 @@ test("兼容仅提供坐标的定位；无地址时保留坐标，明确展示�
     h.render();
     h.locations[0].callback({ data: { latitude: 36.69, longitude: 117.15 } });
     h.render();
+    assert.equal(h.map().center.latitude, 36.69);
+    assert.equal(h.map().userLocation.longitude, 117.15);
+    assert.ok(h.map().reverseQuery, "地址尚未返回时已经更新相机和蓝点");
+    const reverse = h.map().reverseQuery;
     h.advance();
     reply(h);
+    assert.equal(h.current.places[0].id, other.id, "附近地点先到即可显示，不等逆地理");
+    assert.equal(h.current.resolvingLocation, true);
+    h.map().onAddress({ requestId: reverse.id, center: reverse.center, message: "地址解析失败" });
+    h.render();
     assert.equal(h.current.userLocation.latitude, 36.69);
     assert.equal(h.current.locationInfo.accuracy, undefined);
     const texts = h
@@ -304,6 +312,53 @@ test("兼容仅提供坐标的定位；无地址时保留坐标，明确展示�
   } finally {
     h.cleanup();
   }
+});
+
+test("定位地址回包只补齐定位行，不再次移动相机、替换真实坐标或重查附近列表", () => {
+  const h = createPickerHarness();
+  try {
+    boot(h);
+    const timestamp = h.now;
+    result(h, undefined, { address: undefined, timestamp });
+    const pending = h.map().reverseQuery;
+    h.advance();
+    const query = h.map().query;
+    h.map().onPlaces({ requestId: query.id, places: [other] });
+    h.render();
+    assert.equal(h.current.places[0].id, other.id);
+    h.map().onAddress({ requestId: pending.id, center: pending.center, result: {
+      name: "真实建筑", address: "完整地址", addressComponents: { city: "济南市" },
+    } });
+    h.render();
+    h.advance();
+    assert.equal(h.current.selected.id, "current-coordinate");
+    assert.equal(h.current.selected.name, "真实建筑");
+    assert.equal(h.current.selected.latitude, 36.69);
+    assert.equal(h.current.locationInfo.timestamp, timestamp);
+    assert.equal(h.current.locationInfo.accuracy, 10);
+    assert.equal(h.map().center.latitude, 36.69);
+    assert.equal(h.map().query, undefined, "地址补齐不应触发第二次地点请求");
+    assert.equal(h.current.places[0].id, "current-coordinate");
+    assert.equal(h.current.places[1].id, other.id);
+  } finally { h.cleanup(); }
+});
+
+test("手选 POI 后迟到的定位地址不能覆盖选中值、相机或附近列表", () => {
+  const h = createPickerHarness();
+  try {
+    boot(h);
+    result(h, undefined, { address: undefined });
+    const pending = h.map().reverseQuery;
+    h.advance();
+    reply(h);
+    h.current.choose(other);
+    h.render();
+    h.map().onAddress({ requestId: pending.id, center: pending.center, result: { name: "迟到建筑", address: "迟到地址" } });
+    h.render();
+    assert.equal(h.current.selected.id, other.id);
+    assert.equal(h.map().center.latitude, other.latitude);
+    assert.equal(h.current.locationInfo.address, undefined);
+  } finally { h.cleanup(); }
 });
 
 test("拒绝无效定位元数据，缺失元数据保持兼容；参数非法时使用安全默认值", () => {

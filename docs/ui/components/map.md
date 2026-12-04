@@ -118,7 +118,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 
 ### 原生地图
 
-默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址使用 FloatingPanel，位置详情使用轻量 MapLocation，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。
+默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址使用 FloatingPanel，位置详情使用轻量 MapLocation，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位回包可先只含坐标和质量信息，组件立即移动地图并显示蓝点，再用 reverseQuery 补齐地址，与附近查询并行；附近列表先返回即可显示，地址补齐不再移动相机或重查列表；拖动、手选和重新定位后旧地址回包作废。宿主 location.current 可传 coordinateOnly:true 启用坐标优先，旧宿主可继续返回完整地址。定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。
 
 ```tsx
 <MapView
@@ -169,7 +169,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | value | 当前值；传入后由调用方更新 | `MapPlace \| null` | — |
 | defaultValue | 非受控模式的初始值 | `MapPlace \| null` | — |
 | requestLocation | 获取真实 GCJ-02 定位；返回取消函数，在页面隐藏或卸载时调用。 | `( receive: (result: MapPickerLocationReply) => void, ) => (() => void) \| void` | 必填 |
-| locationTimeout | 定位总时限，包含重试与地址解析，单位毫秒，默认 20000。 | `number` | — |
+| locationTimeout | 获取定位回包的总时限，包含重试；坐标回包后地址由 queryTimeout 单独限时。默认 20000。 | `number` | — |
 | maxLocationAccuracy | 可接受的定位精度上限，单位米，默认 100。 | `number` | — |
 | maxLocationAge | 可接受的定位结果最大年龄，单位毫秒，默认 60000。 | `number` | — |
 | locationRetryCount | 定位结果过期或精度不达标时的重试次数，0–3，默认 1。 | `number` | — |
@@ -641,7 +641,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | value | 当前值；传入后由调用方更新 | `MapPlace \| null` | — |
 | defaultValue | 非受控模式的初始值 | `MapPlace \| null` | — |
 | requestLocation | 获取真实 GCJ-02 定位；返回取消函数，在页面隐藏或卸载时调用。 | `( receive: (result: MapPickerLocationReply) => void, ) => (() => void) \| void` | 必填 |
-| locationTimeout | 定位总时限，包含重试与地址解析，单位毫秒，默认 20000。 | `number` | — |
+| locationTimeout | 获取定位回包的总时限，包含重试；坐标回包后地址由 queryTimeout 单独限时。默认 20000。 | `number` | — |
 | maxLocationAccuracy | 可接受的定位精度上限，单位米，默认 100。 | `number` | — |
 | maxLocationAge | 可接受的定位结果最大年龄，单位毫秒，默认 60000。 | `number` | — |
 | locationRetryCount | 定位结果过期或精度不达标时的重试次数，0–3，默认 1。 | `number` | — |

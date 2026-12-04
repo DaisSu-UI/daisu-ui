@@ -42,7 +42,7 @@ export function requestCurrentLocation(browser: boolean, receive: (result: Locat
   emitter.addListener(event, listener);
   try {
     if (browser) NativeModules.DemoBridge.postMessage(JSON.stringify({ type: 'map-location', requestId }));
-    else NativeModules.FlutterBridge.postMessage('host', JSON.stringify({ requestId, method: 'location.current', args: {} }));
+    else NativeModules.FlutterBridge.postMessage('host', JSON.stringify({ requestId, method: 'location.current', args: { coordinateOnly: true } }));
   } catch {
     finish({ error: 'location_unsupported' });
   }

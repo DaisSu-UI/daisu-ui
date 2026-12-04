@@ -4,6 +4,8 @@ export type UiEnvironment = {
   screenHeight: number;
   viewportWidth: number;
   viewportHeight: number;
+  /** Status bar overlapping the Lynx viewport, in logical px; 0 for an inset viewport. */
+  statusBarHeight?: number;
   fontScale: number;
   /** Host-registered family; empty follows the platform default. */
   fontFamily: string;
@@ -42,6 +44,8 @@ export function resolveUiEnvironment(
     if (typeof value === "number" && Number.isFinite(value) && value > 0)
       next[name] = value;
   }
+  if (typeof source.statusBarHeight === 'number' && Number.isFinite(source.statusBarHeight) && source.statusBarHeight >= 0)
+    next.statusBarHeight = source.statusBarHeight;
   if (source.fontSizes && typeof source.fontSizes === "object") {
     next.fontSizes = Object.fromEntries(
       Object.entries(source.fontSizes).filter(

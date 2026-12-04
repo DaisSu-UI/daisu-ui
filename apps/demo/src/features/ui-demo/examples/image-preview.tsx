@@ -16,12 +16,12 @@ const simulatedSave: ImageSaveAdapter = { save: async () => {
   await new Promise<void>(resolve => setTimeout(resolve, 800));
   return { status: 'unsupported' };
 } };
-export function ImagePreviewExample(){
+export function ImagePreviewExample({ statusBarHeight = 0 }: { statusBarHeight?: number }){
   const { text: demoText, copy: demoCopy } = useDemoLocale();
- const preview=useImagePreview(),custom=useImagePreview(),saving=useImagePreview();
+ const preview=useImagePreview({ statusBarHeight }),custom=useImagePreview({ statusBarHeight }),saving=useImagePreview({ statusBarHeight });
  const open=(input:ImagePreviewOptions={})=>{ 'background only';preview.previewImage({images,...input}); };
  return <view className="demo-image-preview-page">
-  <ThumbnailPreviewExample />
+  <ThumbnailPreviewExample statusBarHeight={statusBarHeight} />
   <DemoGroup title="组件类型"><ExampleBlock title="基本用法"><Button label={demoText("预览图片")} onTap={()=>open()}/></ExampleBlock><ExampleBlock title="传入图片数组"><Button label={demoText("直接传入数组")} onTap={()=>preview.previewImage(images)}/></ExampleBlock></DemoGroup>
   <DemoGroup title="组件变体"><ExampleBlock title="指定起始位置"><Button label={demoText("从第二张开始")} onTap={()=>open({startPosition:1})}/></ExampleBlock></DemoGroup>
   <DemoGroup title="组件配置"><ExampleBlock title="隐藏页码"><Button label={demoText("不显示页码")} onTap={()=>open({showIndex:false})}/></ExampleBlock><ExampleBlock title="隐藏关闭按钮"><Button label={demoText("不显示关闭按钮")} onTap={()=>open({closeable:false})}/></ExampleBlock><ExampleBlock title="关闭按钮位置"><Button label={demoText("左上角")} onTap={()=>open({closeIconPosition:'top-left'})}/><Button label={demoText("右上角")} onTap={()=>open({closeIconPosition:'top-right'})}/></ExampleBlock><ExampleBlock title="禁用点击关闭"><Button label={demoText("点击不关闭")} onTap={()=>open({closeOnClick:false})}/></ExampleBlock><ExampleBlock title="禁用循环"><Button label={demoText("禁用循环播放")} onTap={()=>open({loop:false})}/></ExampleBlock></DemoGroup>
@@ -33,17 +33,20 @@ export function ImagePreviewExample(){
  </view>;
 }
 
-function ThumbnailPreviewExample() {
+function ThumbnailPreviewExample({ statusBarHeight }: { statusBarHeight: number }) {
   const { text: demoText } = useDemoLocale();
   const nodes = useRef<Record<number, NodesRef | null>>({});
   const [selected, setSelected] = useState(-1), [enabled, setEnabled] = useState(true);
-  return <DemoGroup title="缩略图共享转场"><ExampleBlock title="点击图片展开" description="滑动切换图片后，关闭时缩回当前图片的位置。">
+  const [zoomable, setZoomable] = useState(true), [swipeToClose, setSwipeToClose] = useState(true);
+  return <DemoGroup title="缩略图共享转场"><ExampleBlock title="点击图片展开" description="双指或双击缩放，放大后拖动查看；原始倍率向下拖动关闭，左右滑动切图。">
     <view className="demo-shared-option"><text>{demoText('共享元素动画')}</text><Switch value={enabled} onChange={({ value }) => { 'background only'; setEnabled(value === true); }} /></view>
+    <view className="demo-shared-option"><text>{demoText('缩放手势')}</text><Switch value={zoomable} onChange={({ value }) => { 'background only'; setZoomable(value === true); }} /></view>
+    <view className="demo-shared-option"><text>{demoText('下拉关闭')}</text><Switch value={swipeToClose} onChange={({ value }) => { 'background only'; setSwipeToClose(value === true); }} /></view>
     <Upload readonly size={88} fileList={images.map(url => ({ url }))}
       adapter={{ chooseAndUpload: async () => null, preview: (_files, index) => { 'background only'; setSelected(index); } }}
       renderPreviewCover={({ index }) => <view ref={node => { 'background only'; nodes.current[index] = node; }} flatten={false} user-interaction-enabled={false}
         style={{ position: 'absolute', left: '0px', top: '0px', width: '100%', height: '100%', pointerEvents: 'none' }} />} />
-    <ImagePreview show={selected >= 0} images={images} startPosition={Math.max(0, selected)} rootPortal
+    <ImagePreview statusBarHeight={statusBarHeight} zoomable={zoomable} swipeToClose={swipeToClose} show={selected >= 0} images={images} startPosition={Math.max(0, selected)} rootPortal
       onShowChange={show => { 'background only'; if (!show) setSelected(-1); }}
       sharedTransition={enabled ? { getSource: index => nodes.current[index], sourceRadius: 4, duration: { enter: 360, leave: 280 } } : undefined} />
   </ExampleBlock></DemoGroup>;

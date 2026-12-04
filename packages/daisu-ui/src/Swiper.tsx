@@ -11,7 +11,7 @@ import {
 import { SwiperRoot } from './primitives/Swiper.js';
 import type { SwiperRootState } from './primitives/Swiper.js';
 
-import { forwardRef, useMainThreadRef, useMemo } from '@lynx-js/react';
+import { forwardRef, useContext, useMainThreadRef, useMemo } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties, MainThread } from '@lynx-js/types';
 import { Swiper as NativeSwiper, SwiperItem as NativeSwiperItem } from '@lynx-js/lynx-ui';
@@ -21,6 +21,7 @@ import { Img } from './Img.js';
 import type { ImgMode } from './imgModel.js';
 import { imgDimension } from './imgModel.js';
 import { swiperIndex, swiperNumber } from './swiperModel.js';
+import { SwiperTouchScope } from './swiperTouchScope.js';
 import { swiperCardFrame } from './swiperAnimation.js' with { runtime: 'shared' };
 export type SwiperItem = string | Record<string, unknown>;
 export type SwiperChangeSource = 'autoplay' | 'touch' | 'nav';
@@ -160,6 +161,7 @@ function SwiperVisual({
   customIndicatorClass,
   move,
 }: SwiperRootState) {
+  const childOwnsTouch = useContext(SwiperTouchScope);
   const config = typeof indicator === 'object' ? indicator : {},
     slot = (node: ReactNode) =>
       typeof node === 'string' || typeof node === 'number' ? <text>{node}</text> : node;
@@ -188,7 +190,8 @@ function SwiperVisual({
               loopDuplicateCount={Math.min(count, Math.max(2, multiple + 1))}
               main-thread:customAnimation={card ? cardAnimation : undefined}
               customAnimationFirstScreen={card ? cardFirstFrame : undefined}
-              experimentalHorizontalSwipeOnly
+              experimentalHorizontalSwipeOnly={!childOwnsTouch}
+              consumeSlideEvent={childOwnsTouch ? [] : undefined}
               mode="normal"
               modeConfig={{ align: 'start' }}
               onSwipeStart={swipeStart}
@@ -261,6 +264,7 @@ function SwiperVisual({
       ) : null,
     [
       ready,
+      childOwnsTouch,
       before,
       viewport,
       box.height,
@@ -292,6 +296,7 @@ function SwiperVisual({
       className={`ui-swiper ${card ? 'ui-swiper-card-motion' : ''} ${className}`}
       style={{ height: imgDimension(height, 192), ...style }}
       flatten={false}
+      ios-enable-simultaneous-touch={childOwnsTouch || undefined}
       catchtouchstart={() => {
         'background only';
         // The carousel owns horizontal gestures, including starts in a router's back region.

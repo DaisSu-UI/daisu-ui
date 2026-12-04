@@ -390,7 +390,7 @@ UploadFile 为 `{ url, name?, path?, status?: 'success' | 'loading' | 'fail', me
 - Vue v-model 映射为 fileList/onChange；slots 映射为 children/renderPreviewCover。
 - 当前 Flutter 协议是单张图片的「选择并上传」原子操作。**未实现** video/file/media、多选、autoUpload/submit/abort、beforeUpload、扩展名过滤、buildFormData、action/header/formData/uploadMethod 等 uni-app 网络配置；UI 层无法在选择和上传之间拦截或撤销宿主请求。beforeChoose 不能充当 beforeUpload。maxSizeKB/source 通过宿主适配器配置；不增加无效参数和演示入口。
 - 宿主上传返回前拿不到本地待上传图片，上传中仅在入口显示进度；收到结果后回填成功图片。
-- Flutter 图片预览继续使用现有宿主协议；H5 宿主已实现黑底预览、计数、左右按钮、触屏切换、Esc 关闭及焦点/滚动恢复。当前公共 ImagePreview 支持适配器驱动的保存菜单；实际相册写入与权限由宿主提供，不内置原生保存能力或高级缩放。
+- Flutter 图片预览继续使用现有宿主协议；H5 宿主已实现黑底预览、计数、左右按钮、触屏切换、Esc 关闭及焦点/滚动恢复。当前公共 ImagePreview 支持适配器驱动的保存菜单；实际相册写入与权限由宿主提供，不内置原生相册写入；图片缩放与拖动由公共 ImagePreview 的主线程手势处理。
 - H5 交互验证的上传响应使用测试拦截，不代表真实后端或 Flutter 真机已验收。
 
 
@@ -1273,9 +1273,11 @@ const preview = useImagePreview();
 <ImagePreview {...preview.props} rootPortal />
 ```
 
+手势默认参数：`zoomable=true`、`maxScale=3`（1–20）和`doubleTapScale=2`；双指围绕中心缩放，双击放大/还原，放大后单指在图片实际边界内拖动。原始倍率横向分页，`swipeToClose=true` 时向下拖动超过视口阈值关闭，未达阈值或touchcancel回弹；多指变单指继续平移而不误触关闭。zoomable=false禁用缩放；swipeToClose=false仅禁用下拉关闭。共享转场从当前缩放/下拉几何衔接返回，不先跳回等比位置。关闭/卸载停止动画与计时器，隐藏Overlay撤销consume-slide-event，原生取消时离场生命周期有超时兜底。iOS预览和其内部Swiper沿用浮动面板的并行触摸策略：预览自行仲裁缩放/拖动/分页，不让consume-slide-event打断Flutter宿主触摸序列；普通Swiper及Android行为保持原有策略。此平台分支的配置检查不能代替iOS真机复验。
+
 组件或 hook 默认参数：`images?:readonly string[]=[]`、`startPosition?:number=0`、`showIndex?:boolean=true`、`loop?:boolean=true`、`closeable?:boolean=true`、`closeIcon?:string='close'`（公共 Icon 名）、`closeIconPosition?:'top-left'|'top-right'='top-right'`、`closeOnClick?:boolean=true`、`zIndex?:number=1000`。
 
-事件：`onOpen()/onClose()` 在显示状态变化时触发一次；`onChange(index)` 在分页结束时触发；`onClick(index)` 点击当前项时触发；`onLongPress(index)` 在原生通过 bindlongpress 转发。当前 Web Core 不合成长按事件，H5 复用库内触摸/鼠标绑定持续按住 600ms 触发；移动超过 10px、多指、结束或取消会清理，关闭和卸载同样清理。原生不启用重复计时器。滑动期间不触发点击关闭，长按菜单打开后松手不会误关预览。
+事件：`onOpen()/onClose()` 在显示状态变化时触发一次；`onChange(index)` 在分页结束时触发；`onClick(index)` 点击当前项时触发。默认 zoomable=true，单击延后280ms辨别双击。`onLongPress(index)` 在原生通过 bindlongpress 转发，H5 由同一手势所有者持续按住600ms触发；移动超过8px、多指、结束、取消、关闭或卸载均清理。长按和多指操作后的tap不得误关预览。
 
 React 控制参数：`show?:boolean`、`onShowChange(show)`、`options?:ImagePreviewOptions`（覆盖直接传入的默认属性）、`requestKey?:number=0`、`rootPortal?:boolean=false`、`duration?:number=300`、`className/style`。注意 onChange 是索引事件，显示状态回填使用 onShowChange。启用 rootPortal 时页面必须有 RootPortalHost。
 
@@ -1287,7 +1289,7 @@ React 控制参数：`show?:boolean`、`onShowChange(show)`、`options?:ImagePre
 
 插槽：`renderClose(close)`、`renderIndicator({current,total})`、`renderContent({current,total,images,close})`，返回 ReactNode。自定义关闭优先于 closeable，自定义指示器优先于 showIndex。底部内容可以绝对定位并包含按钮。可通过公共 `SwiperNav` 复刻点条状指示器：`<SwiperNav current={current} total={total} type="dots-bar" style={{bottom:'64px'}}/>`。
 
-浮层背景默认 rgba(0,0,0,.75)，通过 `--cso-ui-image-preview-bg` 或 style 定制；页码/关闭按钮距顶部 16px，默认白色。使用 aspectFit 分页查看。保存使用跨宿主约定：ConfigProvider.imageSaveAdapter 全局注入，ImagePreview.saveAdapter 局部覆盖（undefined 继承、null 禁用）；saveable 默认 true，但仅有适配器才显示长按保存 ActionSheet。保留 onLongPress(index)。长按不调用宿主，用户点击保存后才调用 adapter.save({url,index})，使用长按时锁定的图片地址；同实例保存期间防止重复写入。关闭菜单不取消已提交写入；关闭、重开、更换图片或适配器、卸载会屏蔽旧请求的迟到结果。不要在 render 中重复创建适配器对象，使用模块常量或 useMemo 保持身份稳定。
+浮层背景默认 rgba(0,0,0,.75)，通过 `--cso-ui-image-preview-bg` 或 style 定制；页码、关闭按钮及自定义关闭插槽距安全区底部16px，默认白色。statusBarHeight 可显式覆盖预览视口的状态栏占用；未设置时使用 ConfigProvider 的 --cso-ui-safe-area-top，缺省回退environment.statusBarHeight，再回退0。宿主已避开状态栏的视口应传0，旋转后更新同一环境；rootPortal保留安全区配置。使用 aspectFit 分页查看。保存使用跨宿主约定：ConfigProvider.imageSaveAdapter 全局注入，ImagePreview.saveAdapter 局部覆盖（undefined 继承、null 禁用）；saveable 默认 true，但仅有适配器才显示长按保存 ActionSheet。保留 onLongPress(index)。长按不调用宿主，用户点击保存后才调用 adapter.save({url,index})，使用长按时锁定的图片地址；同实例保存期间防止重复写入。关闭菜单不取消已提交写入；关闭、重开、更换图片或适配器、卸载会屏蔽旧请求的迟到结果。不要在 render 中重复创建适配器对象，使用模块常量或 useMemo 保持身份稳定。
 
 公共类型 ImageSaveRequest、ImageSaveStatus、ImageSaveResult、ImageSaveAdapter、ImageSaveResultEvent 均从 @daisu-ui/ui 导入。ImageSaveAdapter.save 返回 {status} 或 Promise<{status}>；status 为 saved / download-started / permission-denied / download-failed / save-failed / unsupported / invalid-source / busy。saved 必须表示相册写入已完成；download-started 只表示浏览器发起下载。抛错、拒绝、true、空响应或未知状态均按 save-failed 处理。UI 使用公共 Toast 提示三语言结果，onSaveResult({url,index,result}) 仅报告仍有效预览会话的完成结果；onSaveMenuChange(show) 与 ref.closeSaveMenu 协调返回键。
 

@@ -58,8 +58,8 @@ function OverlayVisual({
       <OverlayContent
         className="ui-overlay-content"
         event-through={false}
-        consume-slide-event={lockScroll ? [[-180, 180]] : undefined}
-        catchtouchmove={lockScroll ? () => {} : undefined}
+        consume-slide-event={lockScroll && show ? [[-180, 180]] : undefined}
+        catchtouchmove={lockScroll && show ? () => {} : undefined}
       >
         {children}
       </OverlayContent>

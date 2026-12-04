@@ -26,6 +26,7 @@ export const enUS: UiLocale = {
     'mapPicker.unknownQuality': 'Location accuracy or time is unknown. Please check the position.',
     'mapPicker.accuracy': 'Accuracy',
     'mapPicker.noAddress': 'Address unavailable; coordinates can still be selected',
+    'mapPicker.resolvingAddress': 'Resolving address',
     'mapPicker.permission': 'Location permission is off. Enable it and locate again.',
     'mapPicker.locationTimeout': 'Location timed out. Please try again.',
     'mapPicker.unavailable': 'Location is unavailable. Check location services and try again.',

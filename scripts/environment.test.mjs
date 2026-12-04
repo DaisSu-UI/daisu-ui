@@ -11,6 +11,13 @@ import {
   calendarScrollTarget,
 } from "../packages/daisu-ui/dist/calendarModel.js";
 import { readFileSync, readdirSync } from "node:fs";
+test('viewport status bar inset follows valid host updates and accepts zero after rotation', () => {
+  const host = resolveUiEnvironment({ statusBarHeight: 48 });
+  assert.equal(host.statusBarHeight, 48);
+  assert.equal(resolveUiEnvironment({ statusBarHeight: -1 }, host), host);
+  assert.equal(resolveUiEnvironment({ statusBarHeight: NaN }, host), host);
+  assert.equal(resolveUiEnvironment({ statusBarHeight: 0 }, host).statusBarHeight, 0);
+});
 
 test('host font families reach typography tokens and empty updates restore the platform default', () => {
   const host = resolveUiEnvironment({ fontFamily: 'DaisuHostFont_abc', fontScale: 1.5 });

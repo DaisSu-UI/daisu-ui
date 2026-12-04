@@ -13,7 +13,7 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
     e('交互用法', '无定位搜索与分页', `return <MapPicker searchCenter={{latitude:36.6726,longitude:117.1322}} pageSize={10} queryTimeout={25000} requestLocation={receive=>{ 'background only'; receive({error:'location_permission_denied'}); }} onConfirm={({place})=>{ 'background only'; console.log(place.source,place.coordinateSystem,place.addressComponents,place.poiCoordinate,place.matchBasis); }} />;`,
       '定位失败或拒绝权限后，仍可按可见地图中心搜索；searchCenter 可指定无定位时的搜索中心，不能冒充真实位置。pageSize 为每页条数（1–30，默认 20），三端页码从 1 开始，支持加载更多、总数与到底提示，翻页追加按 ID 去重且不清空已选项。queryTimeout 默认 25000 毫秒，查询和地址解析独立超时，旧/重复/超时回包均不得覆盖状态；查询失败与地址失败各有重试入口。onConfirm.place 保留 id/name/address/latitude/longitude，并携带 source（location/map/poi/saved）、coordinateSystem=gcj02、poiId、poiCoordinate、addressComponents（province/city/district/adcode/township/street/streetNumber，按服务可用字段返回）和 matchBasis。匹配依据不是楼栋识别准确率承诺。底层 MapView 可独立使用 reverseQuery/onAddress；query.page/pageSize 与 onPlaces.page/total/hasMore 提供分页协议。原生宿主更新地图元素后需重新编译安装。'),
     e('组件类型', '原生地图', 'return <MapView center={{ latitude: 39.9087, longitude: 116.3975 }} zoom={14} markers={[{ id: "beijing", latitude: 39.9087, longitude: 116.3975, title: "北京", draggable: true }]} onSelect={point => { \'background only\'; console.log(point); }} />;',
-      '默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址使用 FloatingPanel，位置详情使用轻量 MapLocation，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。'),
+      '默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址使用 FloatingPanel，位置详情使用轻量 MapLocation，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位回包可先只含坐标和质量信息，组件立即移动地图并显示蓝点，再用 reverseQuery 补齐地址，与附近查询并行；附近列表先返回即可显示，地址补齐不再移动相机或重查列表；拖动、手选和重新定位后旧地址回包作废。宿主 location.current 可传 coordinateOnly:true 启用坐标优先，旧宿主可继续返回完整地址。定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。'),
   ),
   video: g(
     '页面内嵌视频，原生使用系统播放器，H5 使用 HTML5 video。提供播放控件、暂停、静音、循环和进度定位。',
@@ -85,7 +85,7 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
     ),
   ),
   "image-preview": g(
-    "图片预览用于全屏查看图片组，支持分页、长按事件与自定义内容。注入宿主保存适配器后，长按可打开保存菜单。",
+    "图片预览用于全屏查看图片组，支持双指/双击缩放、放大后拖动、下拉关闭、分页、长按保存与自定义内容。",
     "ImagePreview",
     e(
       "基础用法",
@@ -96,6 +96,12 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
       "内容形态",
       "多张图片",
       'const preview = useImagePreview(); return <><Button label="查看相册" onTap={() => { \'background only\'; preview.previewImage({ images: ["https://example.com/a.jpg", "https://example.com/b.jpg"], startPosition: 1 }); }} /><ImagePreview {...preview.props} /></>;',
+    ),
+    e(
+      "手势与安全区",
+      "缩放、拖动和手势关闭",
+      'const preview = useImagePreview(); return <><Button label="查看可缩放图片" onTap={() => { \'background only\'; preview.previewImage(["https://example.com/photo.jpg"]); }} /><ImagePreview {...preview.props} zoomable maxScale={3} doubleTapScale={2} swipeToClose statusBarHeight={48} /></>;',
+      "默认支持双指缩放（1–3 倍）、双击放大/还原；放大后单指拖动受图片真实边界约束，恢复原始倍率后左右滑动切图。原始倍率下向下拖动超过阈值后关闭，距离不足或 touchcancel 回弹；多指操作后抬起一指不会误触关闭或点击。zoomable=false 禁用双指和双击缩放；swipeToClose=false 仅关闭下拉退出。点击关闭在可双击时延后280ms辨别双击，closeOnClick=false不影响双击或手势关闭。statusBarHeight 传入预览视口实际被状态栏覆盖的逻辑像素；已由宿主避开的区域传0，避免重复累加。未显式传入时使用 ConfigProvider.themeVars['--cso-ui-safe-area-top']，缺省回退environment.statusBarHeight，再回退0px；关闭按钮、自定义关闭插槽及页码统一额外留16px。库不猜测业务宿主字段，宿主负责更新旋转后的安全区。根Portal同样遵守该值。共享转场从缩放/下拉后的当前图片几何衔接返回；取消、关闭和卸载清理计时器与手势，隐藏遮罩不保留原生滑动拦截。",
     ),
     e(
       "动画效果",

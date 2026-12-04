@@ -26,6 +26,7 @@ export const zhTW: UiLocale = {
     'mapPicker.unknownQuality': '定位精度或時間未知，請核對位置',
     'mapPicker.accuracy': '定位精度',
     'mapPicker.noAddress': '地址暫未解析，可使用座標選址',
+    'mapPicker.resolvingAddress': '正在解析地址',
     'mapPicker.permission': '定位權限未開啟，請授權後點擊重新定位',
     'mapPicker.locationTimeout': '定位逾時，請點擊重新定位',
     'mapPicker.unavailable': '目前位置不可用，請檢查定位服務後重試',

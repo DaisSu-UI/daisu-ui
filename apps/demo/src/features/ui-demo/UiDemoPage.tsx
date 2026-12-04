@@ -103,12 +103,12 @@ import { NavigationExample } from './examples/navigation.js';
 import { AiGuideExample } from './examples/ai-guide.js';
 
 
-function CurrentExample({ component, onOpen, onBack, theme, host }: { host?: HostClient | null; component: UiDemoComponent; onOpen: (page: Exclude<UiDemoPageName, 'overview'>) => void; onBack: () => void; theme: 'light' | 'dark' }) {
+function CurrentExample({ component, onOpen, onBack, theme, host, statusBarHeight = 0 }: { statusBarHeight?: number; host?: HostClient | null; component: UiDemoComponent; onOpen: (page: Exclude<UiDemoPageName, 'overview'>) => void; onBack: () => void; theme: 'light' | 'dark' }) {
   if (component === 'map') return <MapExample theme={theme} onOpen={onOpen} />;
   if (component === 'video') return <VideoExample />;
   if (component === 'video-preview') return <VideoPreviewExample />;
   if (component === 'img-cropper') return <ImgCropperExample />;
-  if (component === 'image-preview') return <ImagePreviewExample />;
+  if (component === 'image-preview') return <ImagePreviewExample statusBarHeight={statusBarHeight} />;
   if (component === 'qr-code') return <QrCodeExample />;
   if (component === 'bar-code') return <BarCodeExample />;
   if (component === 'table') return <TableExample />;
@@ -212,6 +212,6 @@ export function UiDemoPage({ page, onOpen, onBack, statusBarHeight = 0, theme = 
   return <view className="page ui-demo-page">
     <DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} />
     {page === 'root-portal' || page === 'config-provider' ? <DemoThemeToolbar theme={theme} onChange={onThemeChange} /> : null}
-    {page === 'signature-landscape' ? <SignatureLandscapeExample /> : page === 'icon' ? <IconExample /> : <scroll-view style={{ zIndex: 0 }} className="ui-demo-component-scroll" scroll-orientation="vertical" scroll-y={true}><view className={`ui-demo-component-content ${page === 'cell' ? 'ui-demo-cell-content' : ''} ${page === 'grid' || page === 'signature' || page === 'notify' || page === 'select-picker' || page === 'picker' || page === 'password-input' || page === 'keyboard' || page.startsWith('form-') || page === 'textarea' || page === 'input' || page === 'tabs' || page === 'swipe-action' || page === 'floating-panel' || page === 'popover' || page === 'toast' || page === 'tooltip' || page === 'drop-menu' || page === 'sort-button' || page === 'rate' || page === 'switch' || page === 'dialog' || page === 'action-sheet' || page === 'popup' || page === 'overlay' || page === 'transition' || page === 'root-portal' || page === 'navbar' || page === 'tabbar' ? 'ui-demo-transparent-content' : ''}`}><CurrentExample component={page} onOpen={onOpen} onBack={onBack} theme={theme} host={host} /><view className="ui-demo-bottom-space" /></view></scroll-view>}
+    {page === 'signature-landscape' ? <SignatureLandscapeExample /> : page === 'icon' ? <IconExample /> : <scroll-view style={{ zIndex: 0 }} className="ui-demo-component-scroll" scroll-orientation="vertical" scroll-y={true}><view className={`ui-demo-component-content ${page === 'cell' ? 'ui-demo-cell-content' : ''} ${page === 'grid' || page === 'signature' || page === 'notify' || page === 'select-picker' || page === 'picker' || page === 'password-input' || page === 'keyboard' || page.startsWith('form-') || page === 'textarea' || page === 'input' || page === 'tabs' || page === 'swipe-action' || page === 'floating-panel' || page === 'popover' || page === 'toast' || page === 'tooltip' || page === 'drop-menu' || page === 'sort-button' || page === 'rate' || page === 'switch' || page === 'dialog' || page === 'action-sheet' || page === 'popup' || page === 'overlay' || page === 'transition' || page === 'root-portal' || page === 'navbar' || page === 'tabbar' ? 'ui-demo-transparent-content' : ''}`}><CurrentExample statusBarHeight={statusBarHeight} component={page} onOpen={onOpen} onBack={onBack} theme={theme} host={host} /><view className="ui-demo-bottom-space" /></view></scroll-view>}
   </view>;
 }

@@ -99,7 +99,7 @@ test('实际选址页面首次与重复重定位刷新附近地点，手选不�
   assert.equal(locations.length, 1);
   assert.equal(nodes().filter(node => node.type === 'Loading').length, 1, '定位阶段只显示一个加载组件');
   assert.equal(map().query, undefined, '真实定位返回前不查询示例坐标');
-  locations[0].callback({ data: point }); render(); advance();
+  locations[0].callback({ data: { ...point, address: '定位完整地址' } }); render(); advance();
   const initialQuery = map().query;
   assert.equal(nodes().filter(node => node.type === 'Loading').length, 1, '查询附近地点时显示加载组件');
   assert.deepEqual(JSON.parse(JSON.stringify(initialQuery.center)), point);
@@ -121,7 +121,7 @@ test('实际选址页面首次与重复重定位刷新附近地点，手选不�
   assert.equal(rows().length, 0, '重定位立即清空旧列表');
   map().onPlaces({ requestId: initialQuery.id, places }); render();
   assert.equal(rows().length, 0, '旧回包不能恢复旧列表');
-  locations[1].callback({ data: point }); render(); advance();
+  locations[1].callback({ data: { ...point, address: '定位完整地址' } }); render(); advance();
   assert.equal(map().center.latitude, point.latitude);
   assert.ok(map().query.id > initialQuery.id, '同一 GPS 坐标也必须重新查询');
   map().onPlaces({ requestId: map().query.id, places }); render();

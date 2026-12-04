@@ -25,6 +25,7 @@ export const zhCN = {
     'mapPicker.unknownQuality': '定位精度或时间未知，请核对位置',
     'mapPicker.accuracy': '定位精度',
     'mapPicker.noAddress': '地址暂未解析，可使用坐标选址',
+    'mapPicker.resolvingAddress': '正在解析地址',
     'mapPicker.permission': '定位权限未开启，请授权后点击重新定位',
     'mapPicker.locationTimeout': '定位超时，请点击重新定位',
     'mapPicker.unavailable': '当前位置不可用，请检查定位服务后重试',

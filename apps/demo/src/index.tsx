@@ -15,17 +15,17 @@ import './features/ui-demo/styles.css';
 
 function Demo() {
   const environment = useUiEnvironment();
-  const data = useInitData() as { page?: string; theme?: string; viewportWidth?: number; browserMedia?: boolean; navigation?: RouterHistoryState; locale?: string };
+  const data = useInitData() as { statusBarHeight?: number; page?: string; theme?: string; viewportWidth?: number; browserMedia?: boolean; navigation?: RouterHistoryState; locale?: string };
   // Explorer forwards URL demo_page / demo_theme / demo_locale as global props.
   // Explicit host initData always wins; these keys only configure this Demo.
-  const launch = lynx.__globalProps as { demoPage?: string; demoTheme?: string; demoLocale?: string; screenWidth?: number } | null;
+  const launch = lynx.__globalProps as { demoPage?: string; demoTheme?: string; demoLocale?: string; statusBarHeight?: number; screenWidth?: number } | null;
   const [router] = useState(() => createAppRouter(data.page ?? launch?.demoPage, data.navigation));
   const [theme, setTheme] = useState<'light' | 'dark'>((data.theme ?? launch?.demoTheme) === 'dark' ? 'dark' : 'light');
   useEffect(() => { if (data.browserMedia) return connectRouterHistory(router, createDemoHistory()); }, [router, data.browserMedia]);
   return <DemoLocaleProvider initialLocale={data.locale ?? launch?.demoLocale} theme={theme}><DemoPresentation router={router} browser={!!data.browserMedia} />
     <RootPortalHost>
       <RouterView router={router} viewportWidth={environment.viewportWidth || data.viewportWidth || launch?.screenWidth || 375} renderRoute={route =>
-        <UiDemoPage page={route.page} theme={theme} onThemeChange={setTheme}
+        <UiDemoPage statusBarHeight={data.statusBarHeight ?? launch?.statusBarHeight ?? 0} page={route.page} theme={theme} onThemeChange={setTheme}
           onOpen={page => { 'background only'; void router.push(`/ui-demo/${page}`); }}
           onHome={() => { 'background only'; void router.reset('/ui-demo/index'); }}
           onBack={() => { 'background only'; void router.back(); }} />

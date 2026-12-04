@@ -42,7 +42,7 @@ export type MapPickerProps = {
   requestLocation: (
     receive: (result: MapPickerLocationReply) => void,
   ) => (() => void) | void;
-  /** 定位总时限，包含重试与地址解析，单位毫秒，默认 20000。 */
+  /** 获取定位回包的总时限，包含重试；坐标回包后地址由 queryTimeout 单独限时。默认 20000。 */
   locationTimeout?: number;
   /** 可接受的定位精度上限，单位米，默认 100。 */
   maxLocationAccuracy?: number;
@@ -130,6 +130,7 @@ function MapPickerContent(state: MapPickerRootState) {
     camera,
     userLocation,
     locationInfo,
+    resolvingLocation,
     savedSelection,
     zoom,
     threeD,
@@ -249,7 +250,7 @@ function MapPickerContent(state: MapPickerRootState) {
         {kind === "picker" ? (
           <view className="ui-map-picker-send">
             <Button
-              disabled={!ready || locating || loading || !selected}
+              disabled={!ready || locating || loading || !selected || (resolvingLocation && selected.source === "location")}
               icon={<Icon name="check" size={24} color="var(--cso-ui-primary)" />}
               accessibilityLabel={text("确认")}
               tone="primary" variant="plain" effect="glass" round size="large"
@@ -384,7 +385,7 @@ function MapPickerContent(state: MapPickerRootState) {
                 ? text("定位精度或时间未知，请核对位置")
                 : `${text("定位精度")} ${Math.round(locationInfo.accuracy)}m`}
               {!locationInfo.address
-                ? ` · ${text("地址暂未解析，可使用坐标选址")}`
+                ? ` · ${text(resolvingLocation ? "正在解析地址" : "地址暂未解析，可使用坐标选址")}`
                 : ""}
             </text>
           </view>

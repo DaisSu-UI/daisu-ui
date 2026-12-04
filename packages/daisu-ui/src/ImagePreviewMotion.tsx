@@ -1,6 +1,6 @@
 import { runOnBackground, runOnMainThread, useCallback, useEffect, useMainThreadRef, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
-import type { MainThread, NodesRef } from '@lynx-js/types';
+import type { MainThread, NodesRef, CSSProperties } from '@lynx-js/types';
 import { useConfigProvider } from './configContext.js';
 import { animateStyles } from './motion/animateStyles.js';
 import type { MotionStyleSnapshot } from './motion/animateStyles.js';
@@ -9,6 +9,7 @@ import { resolveSharedEasing } from './motion/sharedEasing.js';
 import type { SharedTransitionEasingConfig } from './motion/sharedEasing.js';
 import type { SharedRect } from './motion/sharedGeometry.js';
 import { previewImageFrame, previewSourceFrame } from './imagePreviewGeometry.js';
+import type { PreviewGestureBridge } from './ImagePreviewGestures.js';
 
 export type ImagePreviewSharedTransition = {
   /** Current gallery index → mounted thumbnail. Never return a node from another LynxView. */
@@ -21,9 +22,11 @@ type Frame = { id: number; opening: boolean; src: string; viewport: SharedRect; 
 type Phase = 'preparing' | 'moving' | 'open' | 'closing';
 
 /** Image-specific composition over the same main-thread Motion engine as SharedTransition. */
-export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, children }: {
+export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, children, gestureBridge, backdropColor }: {
   show: boolean; index: number; src: string; options: ImagePreviewSharedTransition;
   onAfterLeave: () => void; children: ReactNode;
+  gestureBridge?: PreviewGestureBridge;
+  backdropColor?: CSSProperties['backgroundColor'];
 }) {
   const { motion } = useConfigProvider();
   const viewport = useRef<NodesRef | null>(null);
@@ -33,6 +36,7 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
   latest.current = { show, index, src, options, onAfterLeave, phase };
   const generation = useRef(0), timer = useRef<ReturnType<typeof setTimeout>>();
   const started = useRef(0);
+  const completed = useRef(0);
   const hero = useMainThreadRef<MainThread.Element | null>(null);
   const backdrop = useMainThreadRef<MainThread.Element | null>(null);
   const gallery = useMainThreadRef<MainThread.Element | null>(null);
@@ -42,7 +46,8 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
   const gallerySnapshot = useMainThreadRef<MotionStyleSnapshot>({ opacity: 0 });
   const complete = useCallback((id: number, opening: boolean) => {
     'background only';
-    if (generation.current !== id || latest.current.show !== opening) return;
+    if (generation.current !== id || latest.current.show !== opening || completed.current === id) return;
+    completed.current = id;
     clearTimeout(timer.current);
     if (opening) setPhase('open');
     else latest.current.onAfterLeave();
@@ -56,6 +61,9 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
     const duration = config.duration ?? { enter: 360, leave: 280 };
     const configured = typeof duration === 'number' ? duration : duration[opening ? 'enter' : 'leave'];
     const seconds = motion.enabled && Number.isFinite(configured) ? Math.min(Math.max(0, configured), motion.reducedMotion ? 140 : Infinity) / 1000 : 0;
+    // Native gesture cancellation can interrupt a compositor completion callback.
+    // Lifecycle release is bounded even when the visual driver never resolves.
+    timer.current = setTimeout(() => complete(id, opening), seconds * 1000 + 350);
     setPhase(boxes ? 'moving' : opening ? 'preparing' : 'closing');
     runOnMainThread((token: number, entering: boolean, geometry: typeof boxes, time: number, ease: ReturnType<typeof resolveSharedEasing>) => {
       'main thread';
@@ -82,6 +90,7 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
         hero.current?.setStyleProperty('opacity', '0');
         update(gallery.current, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, gallerySnapshot.current, true);
       }
+      if (!entering && gestureBridge) backdropSnapshot.current.opacity = gestureBridge.current.opacity;
       update(backdrop.current, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, backdropSnapshot.current, false);
       if (!controls.length) { finish(token, entering); return; }
       stops.current = controls.map(control => () => control.stop());
@@ -114,7 +123,9 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
   const galleryVisible = phase === 'open' || phase === 'closing';
   return <>
     <view className="ui-image-preview-motion-viewport" ref={viewport} flatten={false} user-interaction-enabled={false} />
-    <view className="ui-image-preview-motion-backdrop" main-thread:ref={backdrop} user-interaction-enabled={false} style={{ opacity: 0 }} />
+    <view className="ui-image-preview-motion-backdrop" main-thread:ref={node => {
+      'main thread'; backdrop.current = node; if (gestureBridge) gestureBridge.current.backdrop = node;
+    }} user-interaction-enabled={false} style={{ opacity: 0, backgroundColor: backdropColor }} />
     <view className="ui-image-preview-motion-gallery" main-thread:ref={gallery} style={{ opacity: galleryVisible ? 1 : 0 }} user-interaction-enabled={show && phase === 'open'}>{children}</view>
     {frame ? <view className="ui-image-preview-motion-image" main-thread:ref={hero} flatten={false} user-interaction-enabled={false}
       style={{ opacity: phase === 'moving' ? undefined : 0, width: `${frame.source.width}px`, height: `${frame.source.height}px`, transform: `translate(${frame.source.left}px, ${frame.source.top}px)` }}>
@@ -124,7 +135,14 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
           const fitted = previewImageFrame(frame.viewport, event.detail);
           if (!fitted) { play(frame.id, frame.opening); return; }
           const rawRadius = latest.current.options.sourceRadius ?? 4;
-          play(frame.id, frame.opening, { from: frame.opening ? frame.source : fitted, to: frame.opening ? fitted : frame.source, radius: Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4, preserve: frame.preserve });
+          const playFrame = (returnRect?: SharedRect | null) => {
+            'background only';
+            const from = returnRect && returnRect.width > 0 && returnRect.height > 0
+              ? { ...returnRect, left: returnRect.left + frame.viewport.left, top: returnRect.top + frame.viewport.top } : fitted;
+            play(frame.id, frame.opening, { from: frame.opening ? frame.source : from, to: frame.opening ? fitted : frame.source, radius: Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4, preserve: frame.preserve });
+          };
+          if (!frame.opening && gestureBridge) runOnMainThread(() => { 'main thread'; return gestureBridge.current.rect; })().then(rect => playFrame(rect as SharedRect | null));
+          else playFrame();
         }} binderror={() => { 'background only'; play(frame.id, frame.opening); }} />
     </view> : null}
   </>;

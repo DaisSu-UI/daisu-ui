@@ -11,7 +11,18 @@ import { Swiper } from './Swiper.js';
 import type { SwiperRef } from './Swiper.js';
 import { swiperIndex, swiperNumber } from './swiperModel.js';
 import { swiperCardFrame } from './swiperAnimation.js';
+import { SwiperTouchScope } from './swiperTouchScope.js';
 const list=['a.jpg','b.jpg','c.jpg'];
+test('a parent-owned touch scope keeps iOS host gestures alive while ordinary Swipers keep their axis guard', () => {
+ const screen = render(<SwiperTouchScope.Provider value={true}><Swiper list={list} autoplay={false} /></SwiperTouchScope.Provider>);
+ resize(screen.container.querySelector('.ui-swiper')!);
+ expect(native.props!.consumeSlideEvent).toEqual([]);
+ expect(screen.container.querySelector('.ui-swiper')!.getAttribute('ios-enable-simultaneous-touch')).toBe('true');
+ screen.rerender(<Swiper list={list} autoplay={false} />);
+ resize(screen.container.querySelector('.ui-swiper')!);
+ expect(native.props!.consumeSlideEvent).toBeUndefined();
+ expect(screen.container.querySelector('.ui-swiper')!.getAttribute('ios-enable-simultaneous-touch')).toBeNull();
+});
 test('Swiper keeps touch starts inside the carousel while preserving item taps', () => {
  const parentStart=rstest.fn(),parentTap=rstest.fn(),click=rstest.fn();
  const screen=render(<view catchtouchstart={parentStart} bindtap={parentTap}><Swiper list={list} autoplay={false} onClick={click}/></view>);
@@ -25,6 +36,16 @@ test('Swiper keeps touch starts inside the carousel while preserving item taps',
 function resize(node:Element,width=390,height=192){fireEvent(node.querySelector('.ui-swiper-measure')||node,Object.assign(new Event('bindEvent:layoutchange'),{eventType:'bindEvent',eventName:'layoutchange',detail:{width,height}}));}
 function start(){native.props!.onSwipeStart?.(0);}
 function finish(index:number){native.props!.onSwipeStop?.(index);}
+test('settling the current page releases a pager interrupted by a child pinch without emitting a change', () => {
+  const ref = createRef<SwiperRef>(), changed = rstest.fn();
+  const screen = render(<Swiper ref={ref} list={list} autoplay={false} onChange={changed} />);
+  resize(screen.container.querySelector('.ui-swiper')!);
+  start(); ref.current!.swipeTo(0);
+  expect(native.swipeTo).toHaveBeenLastCalledWith(0, { animate: false });
+  finish(0); expect(changed).not.toHaveBeenCalled();
+  fireEvent.tap(screen.container.querySelectorAll('.ui-swiper-dot')[1]!, { eventType: 'catchEvent' });
+  expect(native.swipeNext).toHaveBeenCalled();
+});
 beforeEach(()=>{native.swipeTo.mockClear();native.swipeNext.mockClear();native.swipePrev.mockClear();native.props=null;});
 afterEach(()=>{cleanup();rstest.useRealTimers();});
 test('Swiper normalizes invalid indexes, boundaries, dimensions and empty lists',()=>{

@@ -11,9 +11,13 @@ test('Overlay is controlled, honors content tap boundaries and completes both li
     expect(screen.container.querySelector('.ui-overlay')).toBeNull();
     screen.rerender(<Overlay {...props} show><view catchtap={() => {}}><text>内容</text></view></Overlay>);
     await waitFor(() => expect(events).toEqual(['before-enter', 'enter', 'after-enter']));
+    expect(screen.container.querySelector('.ui-overlay-content')!.getAttribute('consume-slide-event')).toBe('[[-180,180]]');
     fireEvent.tap(screen.container.querySelector('.ui-overlay')!);
     expect(taps).toBe(1);
     screen.rerender(<Overlay {...props} />);
+    // iOS platform gestures are independent of user-interaction-enabled. A
+    // retained hidden shell must relinquish platform swipe consumption as well.
+    expect(screen.container.querySelector('.ui-overlay-content')!.hasAttribute('consume-slide-event')).toBe(false);
     // The backdrop continues to catch taps while fading out, but cannot request another close.
     fireEvent.tap(screen.container.querySelector('.ui-overlay')!);
     expect(taps).toBe(1);

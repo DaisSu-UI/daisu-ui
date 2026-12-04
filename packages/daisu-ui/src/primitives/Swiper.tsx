@@ -117,9 +117,16 @@ function useSwiperController(
   }, []);
   const move = (target: number, source: SwiperChangeSource = 'nav') => {
     'background only';
-    if (!ready || (draggingRef.current && !pending.current) || !native.current) return;
+    if (!ready || !native.current) return;
     const next = swiperIndex(target, count, loop);
-    if (next === latest.current) return;
+    if (next === latest.current) {
+      // A child pinch/pan can take ownership after the pager received touchstart.
+      // Explicitly settling the same page must release that interrupted gesture.
+      pending.current = { index: next, source, notify: false };
+      native.current.swipeTo(next, { animate: false });
+      return;
+    }
+    if (draggingRef.current && !pending.current) return;
     pending.current = { index: next, source, notify: true };
     if (loop && target === latest.current + 1) native.current.swipeNext();
     else if (loop && target === latest.current - 1) native.current.swipePrev();

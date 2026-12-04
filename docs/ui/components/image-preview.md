@@ -1,6 +1,6 @@
 # ImagePreview 图片预览
 
-图片预览用于全屏查看图片组，支持分页、长按事件与自定义内容。注入宿主保存适配器后，长按可打开保存菜单。
+图片预览用于全屏查看图片组，支持双指/双击缩放、放大后拖动、下拉关闭、分页、长按保存与自定义内容。
 
 ```tsx
 import { ImagePreview } from '@daisu-ui/ui';
@@ -48,6 +48,32 @@ const preview = useImagePreview();
   }}
 />
 <ImagePreview {...preview.props} />
+```
+
+## 手势与安全区
+
+### 缩放、拖动和手势关闭
+
+默认支持双指缩放（1–3 倍）、双击放大/还原；放大后单指拖动受图片真实边界约束，恢复原始倍率后左右滑动切图。原始倍率下向下拖动超过阈值后关闭，距离不足或 touchcancel 回弹；多指操作后抬起一指不会误触关闭或点击。zoomable=false 禁用双指和双击缩放；swipeToClose=false 仅关闭下拉退出。点击关闭在可双击时延后280ms辨别双击，closeOnClick=false不影响双击或手势关闭。statusBarHeight 传入预览视口实际被状态栏覆盖的逻辑像素；已由宿主避开的区域传0，避免重复累加。未显式传入时使用 ConfigProvider.themeVars['--cso-ui-safe-area-top']，缺省回退environment.statusBarHeight，再回退0px；关闭按钮、自定义关闭插槽及页码统一额外留16px。库不猜测业务宿主字段，宿主负责更新旋转后的安全区。根Portal同样遵守该值。共享转场从缩放/下拉后的当前图片几何衔接返回；取消、关闭和卸载清理计时器与手势，隐藏遮罩不保留原生滑动拦截。
+
+```tsx
+const preview = useImagePreview();
+
+<Button
+  label="查看可缩放图片"
+  onTap={() => {
+    'background only';
+    preview.previewImage(['https://example.com/photo.jpg']);
+  }}
+/>
+<ImagePreview
+  {...preview.props}
+  zoomable
+  maxScale={3}
+  doubleTapScale={2}
+  swipeToClose
+  statusBarHeight={48}
+/>
 ```
 
 ## 动画效果
@@ -143,6 +169,11 @@ const adapter = useMemo<ImageSaveAdapter>(
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| zoomable | 双指与双击缩放，默认 true。 | `boolean` | — |
+| maxScale | 相对等比完整图片的最大倍率，默认 3，范围 1–20。 | `number` | — |
+| doubleTapScale | 双击放大倍率，默认 2，不超过 maxScale。 | `number` | — |
+| swipeToClose | 原始倍率下向下拖动关闭，默认 true；放大时仅移动图片。 | `boolean` | — |
+| statusBarHeight | 预览视口内被状态栏占用的高度（逻辑 px）；不包含已由宿主避开的区域。 | `number` | — |
 | sharedTransition | Optional thumbnail → fitted full image transition; missing/offscreen sources fade. | `ImagePreviewSharedTransition` | — |
 | buttonEffect | buttonEffect 配置 | `ButtonEffect` | — |
 | buttonGlass | buttonGlass 配置 | `ButtonGlassOptions` | — |
@@ -170,6 +201,11 @@ const adapter = useMemo<ImageSaveAdapter>(
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| zoomable | 双指与双击缩放，默认 true。 | `boolean` | — |
+| maxScale | 相对等比完整图片的最大倍率，默认 3，范围 1–20。 | `number` | — |
+| doubleTapScale | 双击放大倍率，默认 2，不超过 maxScale。 | `number` | — |
+| swipeToClose | 原始倍率下向下拖动关闭，默认 true；放大时仅移动图片。 | `boolean` | — |
+| statusBarHeight | 预览视口内被状态栏占用的高度（逻辑 px）；不包含已由宿主避开的区域。 | `number` | — |
 | sharedTransition | Optional thumbnail → fitted full image transition; missing/offscreen sources fade. | `ImagePreviewSharedTransition` | — |
 | buttonEffect | buttonEffect 配置 | `ButtonEffect` | — |
 | buttonGlass | buttonGlass 配置 | `ButtonGlassOptions` | — |
@@ -288,6 +324,16 @@ export type ImageSaveResultEvent = ImageSaveRequest & {
 };
 
 export type ImagePreviewOptions = {
+  /** 双指与双击缩放，默认 true。 */
+  zoomable?: boolean;
+  /** 相对等比完整图片的最大倍率，默认 3，范围 1–20。 */
+  maxScale?: number;
+  /** 双击放大倍率，默认 2，不超过 maxScale。 */
+  doubleTapScale?: number;
+  /** 原始倍率下向下拖动关闭，默认 true；放大时仅移动图片。 */
+  swipeToClose?: boolean;
+  /** 预览视口内被状态栏占用的高度（逻辑 px）；不包含已由宿主避开的区域。 */
+  statusBarHeight?: number;
   /** Optional thumbnail → fitted full image transition; missing/offscreen sources fade. */
   sharedTransition?: ImagePreviewSharedTransition;
   buttonEffect?: ButtonEffect;

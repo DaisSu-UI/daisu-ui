@@ -78,7 +78,7 @@ Swiper 轮播图：复用官方主线程横向分页；受控/非受控、自动
 
 Swiper 卡片使用 neighborHeight（示例 168px）启用主线程进度动画；不要再叠加 customPrevClass/customNextClass 的 height 过渡。轮播尺寸须通过独立测量节点读取，避免子布局事件导致分页重置。
 
-ImagePreview 图片预览：原生等比图片、主线程分页、独立 hook/受控/ref。ConfigProvider.imageSaveAdapter 全局注入，ImagePreview.saveAdapter 局部覆盖；undefined 继承、null 或 saveable=false 禁用默认保存。长按仍触发 onLongPress；有适配器才显示公共 ActionSheet，用户点击保存才调用 adapter.save({url,index})，UI 防重、锁定目标、处理迟到结果并用 Toast 提示。权限与写入属于宿主；复用已有 saveImage，不在 UI 内加 Flutter 协议或原生权限 API。saved 为已完成写入，download-started 仅为已发起下载；不接受 true 假成功。onSaveResult 和 onSaveMenuChange / ref.closeSaveMenu 可接入宿主返回键。适配器应保持引用稳定，H5 DOM 下载在 Web 宿主入口实现。详见 components/image-preview.md。
+ImagePreview 图片预览：原生等比图片、主线程分页、双指/双击缩放与受边界约束的平移；原始倍率下拉关闭，支持zoomable/maxScale/doubleTapScale/swipeToClose。多指结束、取消及关闭必须释放手势和平台拦截；共享转场从当前图片几何返回。statusBarHeight或ConfigProvider的安全区token/环境字段统一避开状态栏，宿主已避开的视口传0。独立 hook/受控/ref。ConfigProvider.imageSaveAdapter 全局注入，ImagePreview.saveAdapter 局部覆盖；undefined 继承、null 或 saveable=false 禁用默认保存。长按仍触发 onLongPress；有适配器才显示公共 ActionSheet，用户点击保存才调用 adapter.save({url,index})，UI 防重、锁定目标、处理迟到结果并用 Toast 提示。权限与写入属于宿主；复用已有 saveImage，不在 UI 内加 Flutter 协议或原生权限 API。saved 为已完成写入，download-started 仅为已发起下载；不接受 true 假成功。onSaveResult 和 onSaveMenuChange / ref.closeSaveMenu 可接入宿主返回键。适配器应保持引用稳定，H5 DOM 下载在 Web 宿主入口实现。详见 components/image-preview.md。
 
 ImagePreview 的自定义内容和指示器允许交互，必须显式使用 event-through={false}，避免原生事件穿透的继承使插槽按钮失效；全屏插槽容器使用 pointer-events:none、实际内容使用 auto，保留图片区域的滑动。自定义按钮可调用 renderContent 提供的 close，不能依赖图片点击关闭间接触发。
 
@@ -141,7 +141,7 @@ MapPicker 复用 MapView 与 FloatingPanel；通过 requestLocation 注入真实
 
 MapPicker.value/defaultValue 是 MapPlace 或 null：受控值只通过 onChange 提出有效候选，父组件决定是否接收；外部回填需取消旧定位/查询，已有值不得被附近 POI 自动覆盖。定位元数据 accuracy 为米、timestamp 为 Unix 毫秒、address 为真实坐标地址；缺失元数据须提示未知，不补造精度与时间。默认 100 米精度上限、60 秒最大年龄、最多 1 次质量重试；locationTimeout 默认 20 秒覆盖全部重试与解析，取消后忽略迟到回包。定位失败不清空已有选址，地址解析失败不丢弃有效坐标。
 
-MapPicker 补充：定位失败后关键词搜索不依赖 located，可通过 searchCenter 指定搜索中心；不伪造 userLocation。queryTimeout 统一配置查询与地址超时（各自截止），迟到/重复回包作废，失败可分别重试。pageSize 1–30（默认20），分页仅追加去重并保留选中项。业务结果附 source/coordinateSystem/poiId/poiCoordinate/addressComponents/matchBasis；手选中心与 POI 原始坐标不得混用。宿主 location.cancel 按 requestId 取消，最后调用方退出才停止共享 SDK；地图 iOS 定位请求 Best，其他业务维持原策略。
+MapPicker 补充：定位失败后关键词搜索不依赖 located，可通过 searchCenter 指定搜索中心；不伪造 userLocation。queryTimeout 统一配置查询与地址超时（各自截止），迟到/重复回包作废，失败可分别重试。pageSize 1–30（默认20），分页仅追加去重并保留选中项。业务结果附 source/coordinateSystem/poiId/poiCoordinate/addressComponents/matchBasis；手选中心与 POI 原始坐标不得混用。宿主 location.cancel 按 requestId 取消，最后调用方退出才停止共享 SDK；iOS 的 desiredAccuracy 由宿主按业务场景配置；真实 accuracy 和时间仍参与校验，不将请求精度冒充实际精度。location.current 的 coordinateOnly:true 允许坐标先返回，MapPicker 立即更新相机与蓝点，再并行请求地址和附近列表。地址补齐只更新定位项，不重查附近列表或移动相机；手选、拖动、重定位或隐藏后旧回包无效。
 
 
 ## KeyboardProvider / KeyboardScrollView（0.3.3）
