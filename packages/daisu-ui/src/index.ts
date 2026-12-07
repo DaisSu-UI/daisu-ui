@@ -368,6 +368,10 @@ export type {
   ImagePreviewRef,
   ImagePreviewSlot,
   ImagePreviewSharedTransition,
+  ImagePreviewGestureConfig,
+  ImagePreviewSlideConfig,
+  ImagePreviewInitialAlignment,
+  ImagePreviewSlideEvent,
 } from './ImagePreview.js';
 export { useImagePreview } from './useImagePreview.js';
 export { SwiperNav } from './SwiperNav.js';
@@ -424,3 +428,9 @@ export { KeyboardScrollView } from './KeyboardScrollView.js';
 export type { KeyboardScrollViewProps } from './KeyboardScrollView.js';
 export { useKeyboard, useKeyboardAvoidance } from './useKeyboard.js';
 export type { KeyboardState } from './useKeyboard.js';
+
+export { ImageEditor } from './ImageEditor.js';
+export type { ImageEditorProps, ImageEditorRef } from './ImageEditor.js';
+export { createImageEditorAdapter } from './imageEditorAdapter.js';
+export type { ImageEditorAdapter, ImageEditorSource, ImageEditorExportRequest, ImageEditorResult, ImageEditorMode, ImageEditorHostCall } from './imageEditorAdapter.js';
+export type { ImageEditorDraft } from './imageEditorModel.js';

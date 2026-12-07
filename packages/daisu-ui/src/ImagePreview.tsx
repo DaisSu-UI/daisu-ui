@@ -8,7 +8,7 @@ import {
 import { ImagePreviewRoot } from './primitives/ImagePreview.js';
 import type { ImagePreviewRootState } from './primitives/ImagePreview.js';
 
-import { forwardRef, runOnMainThread, useRef } from '@lynx-js/react';
+import { forwardRef, runOnBackground, runOnMainThread, useEffect, useRef } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import type { ButtonEffect, ButtonGlassOptions } from './Button.js';
@@ -27,6 +27,8 @@ import type { PreviewGestureBridge } from './ImagePreviewGestures.js';
 import { ImagePreviewMotion } from './ImagePreviewMotion.js';
 import type { ImagePreviewSharedTransition } from './ImagePreviewMotion.js';
 export type { ImagePreviewSharedTransition } from './ImagePreviewMotion.js';
+import type { ImagePreviewGestureConfig, ImagePreviewSlideConfig, ImagePreviewSlideEvent } from './imagePreviewConfig.js';
+export type { ImagePreviewGestureConfig, ImagePreviewSlideConfig, ImagePreviewInitialAlignment, ImagePreviewSlideEvent } from './imagePreviewConfig.js';
 
 export type ImagePreviewOptions = {
   /** 双指与双击缩放，默认 true。 */
@@ -37,6 +39,12 @@ export type ImagePreviewOptions = {
   doubleTapScale?: number;
   /** 原始倍率下向下拖动关闭，默认 true；放大时仅移动图片。 */
   swipeToClose?: boolean;
+  /** 主线程缩放、初始位置、惯性与分页缓存配置。 */
+  gestureConfig?: ImagePreviewGestureConfig;
+  /** 主线程滑动退出方向、范围、缩放、背景与回弹配置。swipeToClose=false 时关闭退出手势。 */
+  slideConfig?: ImagePreviewSlideConfig;
+  /** 后台线程观察拖动开始、位移（最多约每32ms）及松手；不用于同步改变几何。 */
+  onSlidingPage?: (event: ImagePreviewSlideEvent) => void;
   /** 预览视口内被状态栏占用的高度（逻辑 px）；不包含已由宿主避开的区域。 */
   statusBarHeight?: number;
   /** Optional thumbnail → fitted full image transition; missing/offscreen sources fade. */
@@ -114,7 +122,8 @@ function ImagePreviewSlide({ src, index, bridge, onLongPress }: {
     <ImagePreviewGestureImage index={index} bridge={bridge}>
       <Img src={src} width="100%" height="100%" mode="aspectFit" showLoading={false} showError={false}
         onLoad={event => { 'background only'; runOnMainThread((size: { width: number; height: number }) => {
-          'main thread'; bridge.current.sizes[index] = size;
+          'main thread'; bridge.current.sizes[index] = { ...size, imageKey: src };
+          bridge.current.imageLoaded?.(index);
         })({ width: event.detail.width, height: event.detail.height }); }} />
     </ImagePreviewGestureImage>
   </ImagePreviewItem>;
@@ -150,7 +159,7 @@ function ImagePreviewVisual({
   buttonGlass,
   closeIconColor,
   sharedTransition,
-  zoomable, maxScale, doubleTapScale, swipeToClose, statusBarHeight,
+  zoomable, maxScale, doubleTapScale, swipeToClose, statusBarHeight, gestureConfig, slideConfig, onSlidingPage,
   saveEnabled,
   isSaveMenuOpen,
   saveMenuVisible,
@@ -163,9 +172,23 @@ function ImagePreviewVisual({
   dismissSaveResult,
 }: ImagePreviewRootState) {
   const resolvedButtonEffect = useButtonEffect(buttonEffect, 'glass');
-  const { environment } = useConfigProvider();
+  const { environment, tokens } = useConfigProvider();
   const ios = typeof SystemInfo !== 'undefined' && String(SystemInfo.platform).toLowerCase() === 'ios';
   const bridge = usePreviewGestureBridge();
+  const gestureLeaveCompleted = useRef(false);
+  useEffect(() => { if (visible) gestureLeaveCompleted.current = false; }, [visible]);
+  const closeAfterGesture = () => { 'background only'; gestureLeaveCompleted.current = true; close(); };
+  const closeFromControl = () => {
+    'background only';
+    if (!state.current.visible || closing.current) return;
+    if (!sharedTransition) { close(); return; }
+    runOnMainThread(() => {
+      'main thread';
+      if (bridge.current.closing) return;
+      const driven = bridge.current.dismiss?.(() => { runOnBackground(close)(); });
+      if (!driven) runOnBackground(close)();
+    })();
+  };
   const pager = useRef<SwiperRef>(null);
   const interaction = useRef<'tap' | 'gesture' | 'longpress'>('tap');
   const press = (itemIndex: number) => {
@@ -173,16 +196,20 @@ function ImagePreviewVisual({
     if (!state.current.visible || closing.current || interaction.current !== 'tap') return;
     interaction.current = 'longpress'; openSaveMenu(itemIndex);
   };
-  const controlsTop = statusBarHeight === undefined
-    ? `calc(var(--cso-ui-safe-area-top, ${environment.statusBarHeight ?? 0}px) + 16px)`
-    : `${16 + (Number.isFinite(statusBarHeight) ? Math.max(0, statusBarHeight) : 0)}px`;
+  // Native inline calc(var(..., fallback)) does not resolve an absent variable
+  // consistently. Resolve the Provider's logical-pixel inset before styling.
+  const scopedTop = tokens['--cso-ui-safe-area-top'];
+  const tokenTop = scopedTop !== undefined && /^-?\d+(?:\.\d+)?(?:px)?$/.test(scopedTop.trim())
+    ? Number.parseFloat(scopedTop) : NaN;
+  const topInset = statusBarHeight ?? (Number.isFinite(tokenTop) ? tokenTop : environment.statusBarHeight ?? 0);
+  const controlsTop = `${16 + (Number.isFinite(topInset) ? Math.max(0, topInset) : 0)}px`;
   const slot = (node: ReactNode) =>
     typeof node === 'string' || typeof node === 'number' ? <text>{node}</text> : node;
   return (
     <>
       <Overlay
         show={sharedTransition ? visible || active : visible}
-        duration={sharedTransition ? 0 : duration}
+        duration={sharedTransition || (!visible && gestureLeaveCompleted.current) ? 0 : duration}
         rootPortal={rootPortal}
         zIndex={zIndex}
         lockScroll={!ios}
@@ -194,18 +221,21 @@ function ImagePreviewVisual({
           setActive(false);
         }}
       >
-        <ImagePreviewStage active={active} options={sharedTransition} show={visible} index={index} src={images[index] ?? ''} gestureBridge={bridge} backdropColor={style?.backgroundColor}
+        <ImagePreviewStage active={active} options={sharedTransition} show={visible} index={index} src={images[index] ?? ''} imageCount={images.length} gestureBridge={bridge} backdropColor={style?.backgroundColor}
           onAfterLeave={() => { 'background only'; closing.current = false; setActive(false); }}>
         {active ? (
-          <ImagePreviewGestures bridge={bridge} index={index} session={`${requestKey}:${revision}:${images[index] ?? ''}`}
+          <ImagePreviewGestures bridge={bridge} index={index} session={`${requestKey}:${revision}`} imageKey={images[index] ?? ''} previewVisible={visible}
             enabled={visible && !closing.current && !saveMenuVisible} zoomable={zoomable} maxScale={maxScale}
+            plainDismiss={!sharedTransition} dismissDuration={duration}
+            gestureConfig={gestureConfig} slideConfig={slideConfig}
+            onSlidingPage={onSlidingPage}
             doubleTapScale={doubleTapScale} swipeToClose={swipeToClose}
             onClaim={() => { 'background only'; interaction.current = 'gesture'; pager.current?.swipeTo(index); }}
             onPressStart={() => { 'background only'; interaction.current = 'tap'; }}
             onClick={() => { 'background only'; if (!state.current.visible || closing.current || isSaveMenuOpen() || interaction.current !== 'tap') return;
-              state.current.settings.onClick?.(index); if (closeOnClick) close(); }}
+              state.current.settings.onClick?.(index); if (closeOnClick) closeFromControl(); }}
             onLongPress={() => { 'background only'; press(index); }}
-            onClose={close}>
+            onClose={closeAfterGesture}>
           <Swiper ref={pager}
             key={`${requestKey}:${revision}`}
             list={images}
@@ -225,7 +255,7 @@ function ImagePreviewVisual({
               'background only';
               if (!state.current.visible || closing.current || isSaveMenuOpen() || interaction.current !== 'tap') return;
               state.current.settings.onClick?.(clicked);
-              if (closeOnClick) close();
+              if (closeOnClick) closeFromControl();
             }}
             renderItem={({ item, index: itemIndex }) => (
               <ImagePreviewSlide
@@ -245,7 +275,7 @@ function ImagePreviewVisual({
         ) : null}
         {renderClose ? (
           <ImagePreviewCustomClose className="ui-image-preview-custom-close" style={{ top: controlsTop }} catchtap={() => {}}>
-            {slot(renderClose(close))}
+            {slot(renderClose(closeFromControl))}
           </ImagePreviewCustomClose>
         ) : closeable ? (
           <LayerCloseButton
@@ -256,13 +286,13 @@ function ImagePreviewVisual({
             iconColor={closeIconColor ?? '#fff'}
             className={`ui-layer-close-media ui-image-preview-close ui-image-preview-close-${closeIconPosition}`}
             style={{ top: controlsTop }}
-            onClose={close}
+            onClose={closeFromControl}
             label={localeText('close.imagePreview')}
           />
         ) : null}
         {renderContent ? (
           <ImagePreviewContent className="ui-image-preview-content" event-through={false}>
-            {slot(renderContent({ current: index, total: images.length, images, close }))}
+            {slot(renderContent({ current: index, total: images.length, images, close: closeFromControl }))}
           </ImagePreviewContent>
         ) : null}
         </ImagePreviewStage>
@@ -298,5 +328,8 @@ function ImagePreviewStage({ options, active, gestureBridge, backdropColor, ...p
   return options ? <ImagePreviewMotion options={options} gestureBridge={gestureBridge} backdropColor={backdropColor} {...props} /> : <>
     <view className="ui-image-preview-backdrop" style={{ backgroundColor: backdropColor }} user-interaction-enabled={false} main-thread:ref={node => {
       'main thread'; gestureBridge.current.backdrop = node;
-    }} />{props.children}</>;
+    }} />
+    <view className="ui-image-preview-gallery ui-image-preview-motion-gallery" main-thread:ref={node => {
+      'main thread'; gestureBridge.current.gallery = node;
+    }}>{props.children}</view></>;
 }

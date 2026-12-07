@@ -2703,6 +2703,24 @@
     "demo": "apps/demo/src/features/ui-demo/examples/image-preview.tsx",
     "doc": "docs/ui/components/image-preview.md"
   },
+  "image-editor": {
+    "components": [
+      {
+        "name": "ImageEditor",
+        "path": "packages/daisu-ui/src/ImageEditor.tsx"
+      },
+      {
+        "name": "createImageEditorAdapter",
+        "path": "packages/daisu-ui/src/imageEditorAdapter.ts"
+      },
+      {
+        "name": "ImageEditorRoot",
+        "path": "packages/daisu-ui/src/primitives/ImageEditor.tsx"
+      }
+    ],
+    "demo": "apps/demo/src/features/ui-demo/examples/image-editor.tsx",
+    "doc": "docs/ui/components/image-editor.md"
+  },
   "map": {
     "components": [
       {
@@ -3534,6 +3552,10 @@
       {
         "name": "registerImgCropper",
         "path": "packages/daisu-ui/src/web/imgCropperElement.ts"
+      },
+      {
+        "name": "registerImageEditor",
+        "path": "packages/daisu-ui/src/web/imageEditorProcessor.ts"
       },
       {
         "name": "registerQrCodeExport",

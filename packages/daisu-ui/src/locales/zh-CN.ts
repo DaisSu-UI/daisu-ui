@@ -1,6 +1,22 @@
 export const zhCN = {
   name: "zh-CN",
   messages: {
+    "imageEditor.zoomIn": "放大",
+    "imageEditor.zoomOut": "缩小",
+    "imageEditor.loading": "图片加载中",
+    "imageEditor.choose": "选择图片",
+    "imageEditor.unsupported": "当前宿主未提供图片编辑适配器",
+    "imageEditor.timeout": "处理超时，请重试",
+    "imageEditor.retry": "重试",
+    "imageEditor.original": "原图",
+    "imageEditor.free": "自由",
+    "imageEditor.rotate": "旋转",
+    "imageEditor.flipX": "水平翻转",
+    "imageEditor.flipY": "垂直翻转",
+    "imageEditor.undo": "撤销",
+    "imageEditor.redo": "重做",
+    "imageEditor.reset": "重置",
+
     "imagePreview.save": "保存到相册",
     "imagePreview.saving": "正在保存",
     "imagePreview.saved": "已保存到相册",

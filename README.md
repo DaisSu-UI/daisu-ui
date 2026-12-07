@@ -16,7 +16,7 @@
 
 文档与交互示例：[Daisu UI 首页](https://daissu-ui.github.io/)。
 
-> 当前正式版本为 `0.3.13`，新增地图坐标优先与地址并行补齐，并优化图片预览手势；保留统一玻璃材质、图片保存适配器和只读地图能力。从 beta 升级将包含 0.2.0 的破坏性 API 变更；升级前请阅读[组件架构与迁移说明](https://daissu-ui.github.io/#/component-architecture)。
+> 当前正式版本为 `0.3.14`，新增图片编辑与 App 裁剪适配，完善图片预览手势和玻璃交互配置；保留统一玻璃材质、图片保存适配器和只读地图能力。从 beta 升级将包含 0.2.0 的破坏性 API 变更；升级前请阅读[组件架构与迁移说明](https://daissu-ui.github.io/#/component-architecture)。
 
 ## ✨ 特性
 

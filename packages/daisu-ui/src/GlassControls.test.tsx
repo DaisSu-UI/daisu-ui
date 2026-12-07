@@ -6,6 +6,7 @@ import { Navbar } from './Navbar.js';
 import { Popup } from './Popup.js';
 import { InputNumber } from './InputNumber.js';
 import { ImagePreview } from './ImagePreview.js';
+import { LayerCloseButton } from './LayerCloseButton.js';
 import { ButtonRoot } from './primitives/Button.js';
 
 afterEach(cleanup);
@@ -156,3 +157,34 @@ test('Android backdrop sampling can stop in a scope and resume for a dynamic sur
   screen.rerender(<Button effect="glass" label="默认行为" />);
   expect(screen.container.querySelector('blur-view')!.hasAttribute('enable-auto-blur')).toBe(false);
 });
+
+
+for (const theme of ['light', 'dark'] as const) {
+  test(`glass touch highlighting defaults off across navigation, buttons and close controls (${theme})`, () => {
+    let backs = 0, adds = 0, closes = 0;
+    const controls = <>
+      <Navbar onBack={() => backs++} rightContent={<Button effect="glass" label="新增" onTap={() => adds++} />} />
+      <LayerCloseButton show onClose={() => closes++} label="关闭" className="test-glass-close" effect="glass" />
+    </>;
+    const screen = render(<ConfigProvider theme={theme}>{controls}</ConfigProvider>);
+    const surfaces = () => screen.container.querySelectorAll('blur-view');
+    expect(surfaces().length).toBe(3);
+    for (const surface of surfaces()) {
+      expect(surface.getAttribute('glass-interactive')).toBe('false');
+      expect(surface.getAttribute('blur-effect')).toBe('glass');
+    }
+    fireEvent.tap(screen.container.querySelector('.nav-left')!);
+    fireEvent.tap(screen.container.querySelector('.ui-button')!);
+    fireEvent.tap(screen.container.querySelector('.test-glass-close')!, { eventType: 'catchEvent' });
+    expect([backs, adds, closes]).toEqual([1, 1, 1]);
+    screen.rerender(<ConfigProvider theme={theme} button={{ glass: { interactive: true } }}>{controls}</ConfigProvider>);
+    for (const surface of surfaces()) expect(surface.getAttribute('glass-interactive')).toBe('true');
+    screen.rerender(<ConfigProvider theme={theme} button={{ glass: { interactive: true } }}>
+      <Button effect="glass" label="局部关闭" glass={{ interactive: false }} />
+      <Button effect="glass" label="禁用" disabled />
+      <Button effect="glass" label="加载" loading />
+      <Navbar leftDisabled />
+    </ConfigProvider>);
+    for (const surface of surfaces()) expect(surface.getAttribute('glass-interactive')).toBe('false');
+  });
+}

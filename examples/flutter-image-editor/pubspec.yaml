@@ -1,0 +1,9 @@
+name: daisu_image_editor_example
+description: Flutter host adapter for Daisu ImageEditor and ImgCropper.
+publish_to: none
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+dependencies:
+  image: ^4.11.0
+dev_dependencies:
+  test: ^1.25.15

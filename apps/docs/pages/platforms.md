@@ -18,7 +18,7 @@ import { registerDaisuWebComponents } from '@daisu-ui/ui/web';
 registerDaisuWebComponents();
 ```
 
-RichText 和 VideoPreview 使用 mediaMode="browser"；ImgCropper 使用 mode="browser"；QrCode 使用 exportMode="browser"。这些模式不会自动为原生宿主添加后端。
+RichText 和 VideoPreview 使用 mediaMode="browser"；ImgCropper 和 ImageEditor 默认 mode="auto"（App 需注入 imageEditorAdapter）；QrCode 使用 exportMode="browser"。这些模式不会自动为原生宿主添加后端。
 
 ## 上传与宿主接口
 

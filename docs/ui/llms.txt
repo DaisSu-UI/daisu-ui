@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.13；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.14；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -106,6 +106,7 @@
 - [BarCode 条形码](./bar-code.md): BarCode、BarCodeRoot、BarCodeFrame、BarCodeSvg、BarCodeLabel、BarCodeMeasure
 - [Table 表格](./table.md): Table、TableRoot、TableValue、TableBorders、TableHeaderCell、TableLastRow、TableContent、TableHeader、TableFixed、TableFrame、TableMeasures、TableMeasure、TableHorizontal、TableVertical、TableBody
 - [ImagePreview 图片预览](./image-preview.md): ImagePreview、ImagePreviewRoot、ImagePreviewItem、ImagePreviewCustomIndicator、ImagePreviewIndex、ImagePreviewCustomClose、ImagePreviewContent
+- [ImageEditor 图片编辑](./image-editor.md): ImageEditor、createImageEditorAdapter、ImageEditorRoot
 - [MapView 原生地图](./map.md): MapView、MapPicker、MapLocation、MapViewRoot、MapViewSurface、MapViewFrame、MapViewFallback、MapPickerRoot、MapLocationRoot、MapLocationFrame、MapLocationStage、MapLocationControl、MapLocationAddress、MapLocationName、MapLocationDetail、MapLocationStatus
 - [Video 原生视频](./video.md): Video、VideoRoot、VideoSurface、VideoFrame、VideoFallback
 - [VideoPreview 视频预览](./video-preview.md): VideoPreview、VideoPreviewRoot、VideoPreviewStage
@@ -127,7 +128,7 @@
 - [PagedList 分页列表](./paged-list.md): PagedList、PagedListRoot、DataListBody
 - [轻量控件](./compact-controls.md): EmptyState、EmptyStateRoot、EmptyStateFrame、EmptyMark、EmptyMarkLine、EmptyTitle、EmptyDescription、EmptyAction
 - [工具与按压反馈](./utilities.md): usePressState、calendarValues、calendarWeekNumber、datetimeLabel、datetimePad、swiperIndex
-- [浏览器能力注册](./web-registration.md): registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerQrCodeExport、registerMapElement、registerVideoElement
+- [浏览器能力注册](./web-registration.md): registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerImageEditor、registerQrCodeExport、registerMapElement、registerVideoElement
 - [Primitives 与 Parts](./primitives.md): ButtonRoot、ButtonLabel、ButtonIcon、ButtonLoading、useButtonState、SwitchRoot、SwitchTrack、SwitchThumb、SwitchLabel、useSwitchState、Presence、PopupRoot、PopupBackdrop、PopupContent、PopupClose、PopupAnchor、PopupHeader、PopupTitle、PopupBody、usePopupState、DialogRoot、DialogInput、DialogConfirm、DialogCancel、DialogClose、useDialogState、SectionTitleRoot、SectionTitleEyebrow、SectionTitleHeading、SectionTitleDescription
 - [完整 Motion](./motion.md): SharedTransition、animateStyles、usePressMotion、animate、stagger、motionValue、spring、springValue、mix、progress、mapValue、clamp、transformValue、styleEffect、useMotionValueRef、useMotionValueRefEvent
 

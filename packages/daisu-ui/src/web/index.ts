@@ -1,3 +1,5 @@
+import { registerImageEditor } from './imageEditorProcessor.js';
+export { registerImageEditor };
 /** Browser-only registration, before mounting <lynx-view>. */
 import { registerRichTextMedia } from './richTextMediaElement.js';
 import { registerImgCropper } from './imgCropperElement.js';
@@ -9,4 +11,4 @@ export { registerRichTextMedia, registerImgCropper, registerQrCodeExport };
 export { registerMapElement, registerVideoElement };
 export { resolveBrowserMapAddress, resolveBrowserMapLocation } from './mapElement.js';
 export type { BrowserMapOptions } from './mapElement.js';
-export function registerDaisuWebComponents(options: { map?: BrowserMapOptions } = {}) { registerRichTextMedia(); registerImgCropper(); registerQrCodeExport(); registerMapElement(options.map); registerVideoElement(); }
+export function registerDaisuWebComponents(options: { map?: BrowserMapOptions } = {}) { registerRichTextMedia(); registerImgCropper(); registerImageEditor(); registerQrCodeExport(); registerMapElement(options.map); registerVideoElement(); }

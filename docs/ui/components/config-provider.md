@@ -99,6 +99,7 @@ import { Search, Loadmore } from '@daisu-ui/ui';
 | motion | motion 配置 | `Partial<MotionConfig>` | — |
 | keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
 | imageSaveAdapter | 图片保存宿主适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
+| imageEditorAdapter | App image preparation/export; undefined inherits, null disables. | `ImageEditorAdapter \| null` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -129,6 +130,7 @@ useUiEnvironment(override?: UiEnvironmentInput, enabled?: boolean): import("./en
 | motion | motion 配置 | `Partial<MotionConfig>` | — |
 | keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
 | imageSaveAdapter | 图片保存宿主适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
+| imageEditorAdapter | App image preparation/export; undefined inherits, null disables. | `ImageEditorAdapter \| null` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -224,12 +226,13 @@ export type ImageSaveAdapter = {
   ) => ImageSaveResult | Promise<ImageSaveResult>;
 };
 
-export type ConfigRootState = {
-  config: ConfigProviderValue;
-  scope: Record<string, string>;
-  className: string;
-  style?: CSSProperties;
-  children?: ReactNode;
+export type ImageEditorAdapter = {
+  prepare: (request: { uri: string }) => Promise<ImageEditorSource>;
+  export: (request: ImageEditorExportRequest) => Promise<ImageEditorResult>;
+  /** Release only adapter-owned temporary files. Confirmed results belong to the caller. */
+  release?: (uri: string) => void | Promise<void>;
+  /** Optional system picker; null means the user cancelled. */
+  chooseImage?: () => Promise<string | null>;
 };
 ```
 

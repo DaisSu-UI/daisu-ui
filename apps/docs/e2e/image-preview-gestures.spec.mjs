@@ -5,8 +5,19 @@ const sample = (page, title) => page.locator('.demo-example').filter({
 });
 const preview = page => page.locator('.ui-image-preview:visible');
 async function scale(page) {
-  return preview(page).locator('.ui-image-preview-image').evaluateAll(nodes =>
-    Math.max(1, ...nodes.map(node => new DOMMatrixReadOnly(getComputedStyle(node).transform).a)));
+  return preview(page).evaluate(root => {
+    const gallery = root.querySelector('.ui-image-preview-motion-gallery');
+    const pageScale = gallery ? new DOMMatrixReadOnly(getComputedStyle(gallery).transform).a : 1;
+    const viewport = root.getBoundingClientRect();
+    const center = viewport.x + viewport.width / 2;
+    const images = Array.from(root.querySelectorAll('.ui-image-preview-image'));
+    images.sort((a, b) => {
+      const first = a.closest('.ui-swiper-item').getBoundingClientRect();
+      const second = b.closest('.ui-swiper-item').getBoundingClientRect();
+      return Math.abs(first.x + first.width / 2 - center) - Math.abs(second.x + second.width / 2 - center);
+    });
+    return new DOMMatrixReadOnly(getComputedStyle(images[0]).transform).a * pageScale;
+  });
 }
 async function open(page, theme) {
   await page.goto(`demo/?theme=${theme}&locale=zh-CN#/ui-demo/image-preview`);

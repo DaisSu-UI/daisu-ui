@@ -10,7 +10,27 @@ import type { ImagePreviewRef } from './ImagePreview.js';
 import { useImagePreview } from './useImagePreview.js';
 import { ConfigProvider } from './ConfigProvider.js';
 import { RootPortalHost } from './RootPortal.js';
+import { ImagePreviewRoot } from './primitives/ImagePreview.js';
+import type { ImagePreviewRootState } from './primitives/ImagePreview.js';
 const images=['first.jpg','second.jpg','third.jpg'];
+test('preview configuration merges each field across defaults, options and ref sessions without leaking previous overrides', async () => {
+ const ref = createRef<ImagePreviewRef>();
+ let state: ImagePreviewRootState;
+ const sliding = rstest.fn();
+ render(<ImagePreviewRoot ref={ref} images={images}
+   gestureConfig={{ minScale: .8, initialScale: 1.5, cacheGesture: true }}
+   slideConfig={{ slideAxis: 'horizontal', resetPageDuration: 300 }}
+   options={{ gestureConfig: { initialScale: 2 }, slideConfig: { slideDirection: 'both' }, onSlidingPage: sliding }}
+   render={value => { state = value; return <view />; }} />);
+ ref.current!.open({ gestureConfig: { speed: 2 }, slideConfig: { resetPageDuration: 0 } });
+ await waitFor(() => expect(state.gestureConfig).toEqual({ minScale: .8, initialScale: 2, cacheGesture: true, speed: 2 }));
+ expect(state!.slideConfig).toEqual({ slideAxis: 'horizontal', slideDirection: 'both', resetPageDuration: 0 });
+ state!.onSlidingPage?.({ index: 0, phase: 'end', offset: { x: 80, y: 0 }, slideOffset: { x: 80, y: 0 }, viewport: { width: 360, height: 675 }, scale: .8, opacity: .5, willClose: true });
+ expect(sliding).toHaveBeenCalledTimes(1);
+ ref.current!.close(); ref.current!.open(images);
+ await waitFor(() => expect(state.gestureConfig).toEqual({ minScale: .8, initialScale: 2, cacheGesture: true }));
+ expect(state!.slideConfig).toEqual({ slideAxis: 'horizontal', slideDirection: 'both', resetPageDuration: 300 });
+});
 test('iOS preview uses simultaneous touch and relinquishes host blocking; Android retains its visible overlay lock', async () => {
  const info = globalThis.SystemInfo as { platform: string }, original = info.platform;
  try {
@@ -34,7 +54,7 @@ test('preview controls and page number share the host inset through RootPortal a
  const screen = render(content());
  await waitFor(() => expect(screen.container.querySelector('.ui-image-preview-close')).toBeTruthy());
  for (const selector of ['.ui-image-preview-close', '.ui-image-preview-index'])
-  expect(screen.container.querySelector(selector)!.getAttribute('style')).toContain('54px');
+  expect((screen.container.querySelector(selector) as HTMLElement).style.top).toBe('70px');
  screen.rerender(content(0));
  for (const selector of ['.ui-image-preview-close', '.ui-image-preview-index'])
   expect((screen.container.querySelector(selector) as HTMLElement).style.top).toBe('16px');
@@ -79,4 +99,17 @@ test('ImagePreview custom content and indicators opt into native input and conte
  expect(close).not.toHaveBeenCalled();
  fireEvent.tap(screen.getByText('content close'));
  expect(close).toHaveBeenCalledWith(false);
+});
+
+
+test('preview resolves scoped safe area to native pixel styles and explicit zero overrides it', () => {
+ const tree = (inset?: number) => <ConfigProvider environment={{ statusBarHeight: 54 }} themeVars={{ '--cso-ui-safe-area-top': '32px' }}>
+   <ImagePreview show images={images} statusBarHeight={inset} duration={0} />
+ </ConfigProvider>;
+ const screen = render(tree());
+ for (const selector of ['.ui-image-preview-close', '.ui-image-preview-index'])
+   expect((screen.container.querySelector(selector) as HTMLElement).style.top).toBe('48px');
+ screen.rerender(tree(0));
+ for (const selector of ['.ui-image-preview-close', '.ui-image-preview-index'])
+   expect((screen.container.querySelector(selector) as HTMLElement).style.top).toBe('16px');
 });

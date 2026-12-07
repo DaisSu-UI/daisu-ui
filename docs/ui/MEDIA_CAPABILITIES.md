@@ -18,7 +18,7 @@ UI 仓库维护组件的公开 API、浏览器适配器和接入示例。消费�
 
 ## ImgCropper 与 Upload
 
-浏览器 ImgCropper 提供文件选择、拖动缩放、旋转和 PNG / JPEG 导出，见 [图片裁剪](components/img-cropper.md)。原生接入需提供可用的图片读取、编辑与导出后端，并返回真实文件路径、尺寸及失败或取消结果。
+浏览器 ImgCropper 提供文件选择、拖动缩放、旋转和 PNG / JPEG 导出，见 [图片裁剪](components/img-cropper.md)。App模式已补充Lynx裁剪界面，与ImageEditor共用imageEditorAdapter；宿主实现图片准备、导出及释放。Flutter完整参考实现见 examples/flutter-image-editor，返回真实文件路径和尺寸。两者默认auto判断浏览器/App；原生设备验收仍待完成。
 
 Upload 使用消费方注入的 `UploadAdapter`，当前选择上传入口为 `chooseAndUpload`。业务上传地址、认证和进度由适配器管理；独立选图、上传前裁剪和文件上传等扩展需先明确宿主能力和协议，见 [上传](components/upload.md)。
 

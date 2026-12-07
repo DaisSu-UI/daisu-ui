@@ -248,7 +248,7 @@ export default {
   },
   "img-cropper": {
     打开裁剪器:
-      '设置 `mode="browser"` 使用浏览器裁剪能力，通过 `show` 控制显示，`imgSrc` 指定图片，`onConfirm` 返回裁剪结果。',
+      '默认 `mode="auto"` 自动选择浏览器/App，通过 `show` 控制显示，`imgSrc` 指定图片，`onConfirm` 返回真实结果；App在ConfigProvider注入imageEditorAdapter。',
     裁剪尺寸: "通过 `imgWidth` 和 `imgHeight` 指定图片初始显示尺寸；裁剪框比例由 `aspectRatio` 控制。",
   },
   signature: {

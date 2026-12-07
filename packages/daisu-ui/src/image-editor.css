@@ -1,0 +1,19 @@
+.ui-image-editor { width:100%; height:100%; display:flex; flex-direction:column; background-color:#151515; color:#fff; padding-top:var(--cso-ui-safe-area-top, 0px); padding-bottom:var(--cso-ui-safe-area-bottom, 0px); }
+.ui-image-editor-viewport { position:relative; flex:1; min-height:80px; width:100%; overflow:hidden; }
+.ui-image-editor-image { position:absolute; transform-origin:50% 50%; }
+.ui-image-editor-mask { position:absolute; background-color:rgba(0,0,0,.65); pointer-events:none; }
+.ui-image-editor-frame { position:absolute; border:1px solid #fff; pointer-events:none; }
+.ui-image-editor-grid-x { position:absolute; top:0; width:1px; height:100%; background-color:rgba(255,255,255,.4); }
+.ui-image-editor-grid-y { position:absolute; left:0; height:1px; width:100%; background-color:rgba(255,255,255,.4); }
+.ui-image-editor-corner { position:absolute; width:36px; height:36px; display:flex; align-items:center; justify-content:center; }
+.ui-image-editor-corner-mark { width:16px; height:16px; border-color:#fff; border-style:solid; }
+.ui-image-editor-corner-0 { border-width:3px 0 0 3px; }
+.ui-image-editor-corner-1 { border-width:3px 3px 0 0; }
+.ui-image-editor-corner-2 { border-width:0 0 3px 3px; }
+.ui-image-editor-corner-3 { border-width:0 3px 3px 0; }
+.ui-image-editor-tools { flex-shrink:0; padding:12px; }
+.ui-image-editor-row { display:flex; flex-direction:row; flex-wrap:wrap; justify-content:center; gap:8px; margin-bottom:8px; }
+.ui-image-editor-actions { display:flex; flex-direction:row; justify-content:space-between; align-items:center; }
+.ui-image-editor-empty { flex:1; display:flex; align-items:center; justify-content:center; gap:16px; }
+.ui-image-editor-hint { color:#fff; font-size:var(--cso-ui-font-14, 14px); }
+.ui-image-editor-error { padding:12px; color:#ffb5b5; font-size:var(--cso-ui-font-14, 14px); white-space:normal; }

@@ -3,6 +3,8 @@ import { ImgCropperRoot } from './primitives/ImgCropper.js';
 import { forwardRef } from '@lynx-js/react';
 import type { CSSProperties, NodesRef, StandardProps } from '@lynx-js/types';
 import { Overlay } from './Overlay.js';
+import { ImageEditor } from './ImageEditor.js';
+import type { ImageEditorAdapter } from './imageEditorAdapter.js';
 
 import type { ImgCropperResult, ImgCropperSignal } from './imgCropperModel.js';
 export type { ImgCropperResult } from './imgCropperModel.js';
@@ -38,7 +40,9 @@ export type ImgCropperProps = {
   cancelButtonText?: string;
   confirmButtonText?: string;
   autoChoose?: boolean;
-  mode?: 'browser' | 'none';
+  /** auto selects browser Canvas or the App adapter. native is an alias for app. */
+  mode?: 'auto' | 'browser' | 'app' | 'native' | 'none';
+  adapter?: ImageEditorAdapter | null;
   rootPortal?: boolean;
   topInset?: number;
   zIndex?: number;
@@ -62,7 +66,7 @@ export type ImgCropperRef = {
   revokeResult: (url: string) => void;
 };
 
-/** Browser canvas editor. The browser host must call registerImgCropper(). */
+/** Avatar cropper. Browser host registers Canvas; App shares the ImageEditor engine. */
 export const ImgCropper = forwardRef<ImgCropperRef, ImgCropperProps>(
   function ImgCropper(props, ref) {
     return (
@@ -85,7 +89,23 @@ export const ImgCropper = forwardRef<ImgCropperRef, ImgCropperProps>(
           change,
           cancel,
           localeText,
+          appEditor,
         }) => (
+          mode === 'app' ? <ImageEditor ref={appEditor} show={visible && !error} src={config.imgSrc}
+            mode="app" adapter={props.adapter} aspectRatio={config.aspectRatio} cropOnly
+            rootPortal={rootPortal} zIndex={zIndex} topInset={inset} maxScale={config.maxScale}
+            exportScale={config.exportScale} quality={config.quality} fileType={config.fileType}
+            disabledRotate={config.disabledRotate} confirmButtonText={config.confirmButtonText}
+            cancelButtonText={config.cancelButtonText} className={className} style={style}
+            onConfirm={result => { 'background only';
+              if (!state.current.visible || closing.current) return;
+              closing.current = true;
+              try { state.current.onConfirm?.(result); } finally { change(false); }
+            }} onCancel={cancel} onImgLoaded={props.onImgLoaded}
+            onError={event => { 'background only';
+              if (event.phase === 'prepare') props.onImgLoadError?.({ err: event.message });
+              props.onError?.(event);
+            }} /> :
           <Overlay
             show={visible && mode === 'browser' && !error}
             rootPortal={rootPortal}

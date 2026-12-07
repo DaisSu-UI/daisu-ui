@@ -2,6 +2,22 @@ import type { UiLocale } from '../locale.js';
 export const enUS: UiLocale = {
   name: "en-US",
   messages: {
+    "imageEditor.zoomIn": "Zoom in",
+    "imageEditor.zoomOut": "Zoom out",
+    "imageEditor.loading": "Loading image",
+    "imageEditor.choose": "Choose image",
+    "imageEditor.unsupported": "This host has no image editor adapter",
+    "imageEditor.timeout": "Processing timed out. Please retry",
+    "imageEditor.retry": "Retry",
+    "imageEditor.original": "Original",
+    "imageEditor.free": "Free",
+    "imageEditor.rotate": "Rotate",
+    "imageEditor.flipX": "Flip horizontal",
+    "imageEditor.flipY": "Flip vertical",
+    "imageEditor.undo": "Undo",
+    "imageEditor.redo": "Redo",
+    "imageEditor.reset": "Reset",
+
     "imagePreview.save": "Save image",
     "imagePreview.saving": "Saving image",
     "imagePreview.saved": "Saved to album",

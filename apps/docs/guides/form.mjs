@@ -417,17 +417,17 @@ export default {
     ),
   ),
   "img-cropper": g(
-    "图片裁剪器用于选取图片区域、旋转和导出裁剪结果，浏览器模式通过 Web 宿主提供裁剪能力。",
+    "头像裁剪器用于单次选取图片区域、旋转和导出。默认auto选择浏览器Canvas或App的Lynx界面；App通过ConfigProvider.imageEditorAdapter提供图片处理能力，复用ImageEditor导出协议。",
     "ImgCropper",
     e(
       "基础用法",
       "打开裁剪器",
-      'const [show, setShow] = useState(false); return <><Button label="裁剪图片" onTap={() => { \'background only\'; setShow(true); }} /><ImgCropper show={show} onShowChange={setShow} mode="browser" imgSrc="https://example.com/photo.jpg" onConfirm={result => { \'background only\'; console.log(result); }} /></>;',
+      'const [show, setShow] = useState(false); return <><Button label="裁剪图片" onTap={() => { \'background only\'; setShow(true); }} /><ImgCropper show={show} onShowChange={setShow} imgSrc="https://example.com/photo.jpg" onConfirm={result => { \'background only\'; console.log(result); }} /></>;',
     ),
     e(
       "组件样式",
       "裁剪尺寸",
-      'return <ImgCropper show={false} mode="browser" imgWidth={280} imgHeight={280} />;',
+      'return <ImgCropper show={false} imgWidth={280} imgHeight={280} />;',
     ),
   ),
   signature: g(

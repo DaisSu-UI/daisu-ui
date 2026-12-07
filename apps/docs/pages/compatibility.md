@@ -1,6 +1,6 @@
 # 平台兼容性总表
 
-本表对应 @daisu-ui/ui@0.3.13，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
+本表对应 @daisu-ui/ui@0.3.14，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
 
 ## 如何理解状态
 
@@ -57,7 +57,7 @@
 | [Calendar 日历选择器](./calendar.md) · Calendar、CalendarRoot、CalendarShortcuts、CalendarRange、CalendarRangeItem、CalendarRangeEllipsis、CalendarRangeLine、CalendarRangeSeparator、CalendarConfirm、CalendarConfirmLine、CalendarConfirmButton | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [CalendarView 日历面板](./calendar-view.md) · CalendarView、CalendarViewRoot、CalendarControl、CalendarViewFrame、CalendarControls、CalendarControlSide、CalendarWeekdays、CalendarPanelTitle、CalendarScrollViewport、CalendarScroll、CalendarScrollContent、CalendarTime、CalendarTimeLabel、CalendarTimePicker | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Upload 上传](./upload.md) · Upload、UploadRoot、UploadFrame、UploadPreview、UploadPicture、UploadImage、UploadBorder、UploadStatus、UploadRemove、UploadEvokeSlot、UploadCount | 需调用方 UploadAdapter | 需宿主 UploadAdapter，待设备验收 | 需宿主 UploadAdapter，待设备验收 | 选图、授权、上传、失败/取消均由宿主提供 |
-| [ImgCropper 图片裁剪](./img-cropper.md) · ImgCropper、ImgCropperRoot | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
+| [ImgCropper 图片裁剪](./img-cropper.md) · ImgCropper、ImgCropperRoot | 选图、裁剪与Canvas导出 | Lynx裁剪与宿主适配器，待设备验收 | Lynx裁剪与宿主适配器，待设备验收 | 默认auto；App与ImageEditor共用imageEditorAdapter |
 | [Signature 签名](./signature.md) · Signature、SignatureRoot、SignatureFrame、SignatureContent、SignatureBoard、SignatureFooterPart | 有浏览器示例；PNG 编码 | 笔迹/触摸待设备验收 | 笔迹/触摸待设备验收 | 独立 PNG 编码；不提供通用 Canvas 解码能力 |
 | [SlideVerify 滑动验证](./slide-verify.md) · SlideVerify、SlideVerifyRoot、SlideVerifyFrame、SlideVerifyCopy、SlideVerifyTrack、SlideVerifySuccessCopy、SlideVerifyButton | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [NoticeBar 通知栏](./notice-bar.md) · NoticeBar、NoticeBarRoot、NoticeBarFrame、NoticeBarPrefix、NoticeBarSuffix、NoticeBarLabel、NoticeBarViewport、NoticeBarContent | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
@@ -83,6 +83,7 @@
 | [BarCode 条形码](./bar-code.md) · BarCode、BarCodeRoot、BarCodeFrame、BarCodeSvg、BarCodeLabel、BarCodeMeasure | SVG 展示与导出 | SVG 待设备验收 | SVG 待设备验收 | 导出 SVG data URL，不是 PNG 临时文件 |
 | [Table 表格](./table.md) · Table、TableRoot、TableValue、TableBorders、TableHeaderCell、TableLastRow、TableContent、TableHeader、TableFixed、TableFrame、TableMeasures、TableMeasure、TableHorizontal、TableVertical、TableBody | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [ImagePreview 图片预览](./image-preview.md) · ImagePreview、ImagePreviewRoot、ImagePreviewItem、ImagePreviewCustomIndicator、ImagePreviewIndex、ImagePreviewCustomClose、ImagePreviewContent | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
+| [ImageEditor 图片编辑](./image-editor.md) · ImageEditor、createImageEditorAdapter、ImageEditorRoot | Lynx交互和Canvas导出 | Lynx交互与宿主适配器，待设备验收 | Lynx交互与宿主适配器，待设备验收 | auto选择平台；浏览器registerDaisuWebComponents；App提供imageEditorAdapter |
 | [MapView 原生地图](./map.md) · MapView、MapPicker、MapLocation、MapViewRoot、MapViewSurface、MapViewFrame、MapViewFallback、MapPickerRoot、MapLocationRoot、MapLocationFrame、MapLocationStage、MapLocationControl、MapLocationAddress、MapLocationName、MapLocationDetail、MapLocationStatus | 高德 JSAPI 2.0 浏览器后端；选址与位置详情示例 | 已实现原生扩展，待实际宿主验收 | 已实现原生扩展，待实际宿主验收 | Web 注册 @daisu-ui/ui/web，需 高德 Web Key/安全配置/域名白名单/网络；原生注册 daisu-map，复用高德 SDK、Key 与隐私状态；统一 GCJ-02 坐标 |
 | [Video 原生视频](./video.md) · Video、VideoRoot、VideoSurface、VideoFrame、VideoFallback | HTML5 内嵌播放器 | 已实现原生播放器扩展，待实际宿主验收 | 已实现原生播放器扩展，待实际宿主验收 | Web 注册 @daisu-ui/ui/web；原生注册 daisu-video；解码、网络、格式和生命周期需各端验证 |
 | [VideoPreview 视频预览](./video-preview.md) · VideoPreview、VideoPreviewRoot、VideoPreviewStage | 复用 Video；自动选择 HTML5 后端 | 复用原生 Video 扩展，待实际宿主验收 | 复用原生 Video 扩展，待实际宿主验收 | 默认 auto；原生声明 daisu-video 能力；Web 注册 @daisu-ui/ui/web |
@@ -104,7 +105,7 @@
 | [PagedList 分页列表](./paged-list.md) · PagedList、PagedListRoot、DataListBody | FeedList 组合示例 | 官方 FeedList 后端，待设备验收 | 官方 FeedList 后端，待设备验收 | 原生刷新、唯一 listId、固定高度；性能须真机验证 |
 | [轻量控件](./compact-controls.md) · EmptyState、EmptyStateRoot、EmptyStateFrame、EmptyMark、EmptyMarkLine、EmptyTitle、EmptyDescription、EmptyAction | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [工具与按压反馈](./utilities.md) · usePressState、calendarValues、calendarWeekNumber、datetimeLabel、datetimePad、swiperIndex | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
-| [浏览器能力注册](./web-registration.md) · registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerQrCodeExport、registerMapElement、registerVideoElement | 仅浏览器宿主入口 | 不适用；不注册原生元素 | 不适用；不注册原生元素 | 挂载 lynx-view 前注册，不能放入原生 Bundle |
+| [浏览器能力注册](./web-registration.md) · registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerImageEditor、registerQrCodeExport、registerMapElement、registerVideoElement | 仅浏览器宿主入口 | 不适用；不注册原生元素 | 不适用；不注册原生元素 | 挂载 lynx-view 前注册，不能放入原生 Bundle |
 | [Primitives 与 Parts](./primitives.md) · ButtonRoot、ButtonLabel、ButtonIcon、ButtonLoading、useButtonState、SwitchRoot、SwitchTrack、SwitchThumb、SwitchLabel、useSwitchState、Presence、PopupRoot、PopupBackdrop、PopupContent、PopupClose、PopupAnchor、PopupHeader、PopupTitle、PopupBody、usePopupState、DialogRoot、DialogInput、DialogConfirm、DialogCancel、DialogClose、useDialogState、SectionTitleRoot、SectionTitleEyebrow、SectionTitleHeading、SectionTitleDescription | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [完整 Motion](./motion.md) · SharedTransition、animateStyles、usePressMotion、animate、stagger、motionValue、spring、springValue、mix、progress、mapValue、clamp、transformValue、styleEffect、useMotionValueRef、useMotionValueRefEvent | 组合示例与类型检查 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 

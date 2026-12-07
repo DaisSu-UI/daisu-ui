@@ -6,14 +6,25 @@ import { animateStyles } from './motion/animateStyles.js';
 import type { MotionStyleSnapshot } from './motion/animateStyles.js';
 import type { SharedRect } from './motion/sharedGeometry.js';
 import { newPreviewGesture, startPreviewGesture, movePreviewGesture, finishPreviewGesture,
-  togglePreviewZoom, previewGestureRect } from './imagePreviewGestureModel.js' with { runtime: 'shared' };
+  togglePreviewZoom, previewGestureRect, previewEventPoints, previewDismissOpacity, initializePreviewGesture } from './imagePreviewGestureModel.js' with { runtime: 'shared' };
 import type { PreviewGesture, PreviewPoint } from './imagePreviewGestureModel.js';
+import { resolvePreviewConfig } from './imagePreviewConfig.js';
+import type { ImagePreviewGestureConfig, ImagePreviewSlideConfig, ImagePreviewSlideEvent } from './imagePreviewConfig.js';
 import { SwiperTouchScope } from './swiperTouchScope.js';
+import { previewComposedTransform } from './imagePreviewGeometry.js' with { runtime: 'shared' };
 
 type ImageNode = { index: number; node: MainThread.Element; snapshot: MotionStyleSnapshot };
 export type PreviewGestureBridge = MainThreadRef<{
-  images: ImageNode[]; sizes: Record<number, { width: number; height: number }>;
+  images: ImageNode[]; sizes: Record<number, { width: number; height: number; imageKey: string }>;
   rect: SharedRect | null; backdrop: MainThread.Element | null; opacity: number;
+  opacitySnapshot?: MotionStyleSnapshot;
+  dismiss?: (onFinished: () => void) => boolean;
+  closing?: boolean;
+  stop?: () => void;
+  gallery?: MainThread.Element | null;
+  gallerySnapshot?: MotionStyleSnapshot;
+  imageLoaded?: (index: number) => void;
+  imageTransforms?: Record<number, { x: number; y: number; scale: number }>;
 }>;
 export function usePreviewGestureBridge(): PreviewGestureBridge {
   return useMainThreadRef({ images: [], sizes: {}, rect: null, backdrop: null, opacity: 1 });
@@ -27,34 +38,54 @@ export function ImagePreviewGestureImage({ index, bridge, children }: {
   function attach(node: MainThread.Element | null) {
     'main thread';
     bridge.current.images = bridge.current.images.filter(item => item.node !== previous.current);
-    if (node) bridge.current.images.push({ index, node, snapshot: { x: 0, y: 0, scale: 1 } });
+    if (node) {
+      // A pager may mount its image after the initial driver effect/layout.
+      // Apply the current target immediately, including cached/initial zoom.
+      const snapshot = { ...(bridge.current.imageTransforms?.[index] ?? { x: 0, y: 0, scale: 1 }) };
+      node.setStyleProperty('transform', `translate(${snapshot.x}px, ${snapshot.y}px) scale(${snapshot.scale})`);
+      bridge.current.images.push({ index, node, snapshot });
+    }
     previous.current = node;
   }
   return <view className="ui-image-preview-image" flatten={false} main-thread:ref={attach}>{children}</view>;
 }
 
 /** One owner arbitrates pinch/pan/dismiss against the existing main-thread pager. */
-export function ImagePreviewGestures({ bridge, index, session, enabled, zoomable, maxScale, doubleTapScale,
+export function ImagePreviewGestures({ bridge, index, session, imageKey, previewVisible, enabled, zoomable, maxScale, doubleTapScale, plainDismiss, dismissDuration, gestureConfig, slideConfig, onSlidingPage,
   swipeToClose, onClick, onLongPress, onClose, onClaim, onPressStart, children }: {
-  bridge: PreviewGestureBridge; index: number; session: string; enabled: boolean;
+  bridge: PreviewGestureBridge; index: number; session: string; imageKey: string; previewVisible: boolean; enabled: boolean;
   zoomable: boolean; maxScale: number; doubleTapScale: number; swipeToClose: boolean;
+  plainDismiss: boolean; dismissDuration: number;
+  gestureConfig?: ImagePreviewGestureConfig; slideConfig?: ImagePreviewSlideConfig;
+  onSlidingPage?: (event: ImagePreviewSlideEvent) => void;
   onClick: () => void; onLongPress: () => void; onClose: () => void; onClaim: () => void;
   onPressStart: () => void;
   children: ReactNode;
 }) {
   const { motion } = useConfigProvider();
-  const seconds = motion.enabled ? motion.reducedMotion ? .1 : .18 : 0;
-  const gesture = useMainThreadRef<PreviewGesture>(newPreviewGesture());
+  const config = resolvePreviewConfig(gestureConfig, slideConfig, maxScale), configKey = JSON.stringify(config);
+  const seconds = motion.enabled ? Math.min(config.animationDuration, motion.reducedMotion ? 100 : Infinity) / 1000 : 0;
+  const reboundSeconds = motion.enabled ? Math.min(config.resetPageDuration, motion.reducedMotion ? 140 : Infinity) / 1000 : 0;
+  const leaveSeconds = motion.enabled && Number.isFinite(dismissDuration)
+    ? Math.min(Math.max(0, dismissDuration), motion.reducedMotion ? 140 : Infinity) / 1000 : 0;
+  const gesture = useMainThreadRef<PreviewGesture>(newPreviewGesture(config));
+  const cache = useMainThreadRef<Record<number, { imageKey: string; width: number; height: number; x: number; y: number; scale: number }>>({});
+  const previous = useMainThreadRef({ session, imageKey, index, configKey });
+  const imageInitialized = useMainThreadRef(false);
   const stops = useMainThreadRef<Array<() => void>>([]);
   const lastTouch = useMainThreadRef(0);
   const lastPhysicalTap = useMainThreadRef(0);
+  const leaveTimer = useMainThreadRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const leaveDone = useMainThreadRef(false);
+  const leaveGeneration = useMainThreadRef(0);
+  const lastSlideEvent = useMainThreadRef(0), observeSlide = typeof onSlidingPage === 'function';
   const browser = typeof SystemInfo !== 'undefined' && ['web', 'web-ssr'].includes(String(SystemInfo.platform).toLowerCase());
   const ios = typeof SystemInfo !== 'undefined' && String(SystemInfo.platform).toLowerCase() === 'ios';
   // Browser gesture arbitration must be declared before the first touch. This
   // Web-only style is never sent to the native Lynx CSS parser.
   const webStyle: (CSSProperties & { touchAction: string }) | undefined = browser ? { touchAction: 'none' } : undefined;
-  const latest = useRef({ enabled, index, onClick, onLongPress, onClose, onClaim, onPressStart });
-  latest.current = { enabled, index, onClick, onLongPress, onClose, onClaim, onPressStart };
+  const latest = useRef({ enabled, index, onClick, onLongPress, onClose, onClaim, onPressStart, onSlidingPage });
+  latest.current = { enabled, index, onClick, onLongPress, onClose, onClaim, onPressStart, onSlidingPage };
   const pressTimer = useRef<ReturnType<typeof setTimeout>>(), tapTimer = useRef<ReturnType<typeof setTimeout>>();
   const tap = useRef<{ at: number; x: number; y: number }>(), pressFired = useRef(false);
   const mounted = useRef(true), token = useRef(0);
@@ -62,29 +93,73 @@ export function ImagePreviewGestures({ bridge, index, session, enabled, zoomable
     'background only';
     clearTimeout(pressTimer.current); clearTimeout(tapTimer.current); tap.current = undefined;
   };
-  function apply(animated: boolean) {
+  const notifySlide = (event: ImagePreviewSlideEvent) => { 'background only'; if (mounted.current) latest.current.onSlidingPage?.(event); };
+  function slideEvent(phase: ImagePreviewSlideEvent['phase'], willClose = false) {
     'main thread';
+    const s = gesture.current;
+    return { index, phase, offset: { x: s.x, y: s.y }, slideOffset: { x: s.slideX, y: s.slideY },
+      viewport: { width: s.width, height: s.height }, scale: s.scale, opacity: previewDismissOpacity(s), willClose };
+  }
+  function publishSlide(event: ImagePreviewSlideEvent) {
+    'main thread';
+    if (!observeSlide) return;
+    const now = Date.now();
+    if (event.phase === 'move' && now - lastSlideEvent.current < 32) return;
+    lastSlideEvent.current = now; runOnBackground(notifySlide)(event);
+  }
+  function apply(animated: boolean, requestedTime?: number) {
+    'main thread';
+    const time = requestedTime === undefined ? seconds : requestedTime;
+    // extended_image drives both rebound tweens with one linear controller.
+    // Keep the backdrop in step with the image, including an interrupted return.
+    const ease = requestedTime === undefined ? 'easeOut' : 'linear';
     stops.current.forEach(stop => stop()); stops.current = [];
     const s = gesture.current, b = bridge.current;
-    const opacity = s.scale < 1 && s.y > 0 ? Math.max(.15, 1 - s.y / Math.max(1, s.height) * 1.2) : 1;
+    const wholePage = config.slideType === 'wholePage' && (s.mode === 'dismiss' || s.rebounding);
+    const opacity = previewDismissOpacity(s);
     b.rect = previewGestureRect(s);
+    (b.imageTransforms ??= {})[index] = { x: wholePage ? 0 : s.x, y: wholePage ? 0 : s.y, scale: wholePage ? s.returnScale : s.scale };
     for (const item of b.images) {
       if (item.index !== index) continue;
-      if (animated && seconds) {
-        const control = animateStyles(item.node, { x: s.x, y: s.y, scale: s.scale }, { duration: seconds, ease: 'easeOut' }, item.snapshot);
+      if (animated && time) {
+        const control = animateStyles(item.node, { x: wholePage ? 0 : s.x, y: wholePage ? 0 : s.y, scale: wholePage ? s.returnScale : s.scale }, { duration: time, ease }, item.snapshot);
         stops.current.push(() => control.stop());
       } else {
-        item.node.setStyleProperty('transform', `translate(${s.x}px, ${s.y}px) scale(${s.scale})`);
-        Object.assign(item.snapshot, { x: s.x, y: s.y, scale: s.scale });
+        const x = wholePage ? 0 : s.x, y = wholePage ? 0 : s.y, scale = wholePage ? s.returnScale : s.scale;
+        item.node.setStyleProperty('transform', `translate(${x}px, ${y}px) scale(${scale})`);
+        Object.assign(item.snapshot, { x, y, scale });
+      }
+    }
+    const page = b.gallerySnapshot ?? (b.gallerySnapshot = { x: 0, y: 0, scale: 1 });
+    if (b.gallery && (wholePage || page.x !== 0 || page.y !== 0 || page.scale !== 1)) {
+      const target = { x: wholePage ? s.x : 0, y: wholePage ? s.y : 0, scale: wholePage ? s.scale / s.returnScale : 1 };
+      if (animated && time) {
+        const control = animateStyles(b.gallery, target, { duration: time, ease }, page);
+        stops.current.push(() => control.stop());
+      } else {
+        b.gallery.setStyleProperty('transform', `translate(${target.x}px, ${target.y}px) scale(${target.scale})`);
+        Object.assign(page, target);
       }
     }
     if (b.backdrop) {
-      if (animated && seconds) {
-        const control = animateStyles(b.backdrop, { opacity }, { duration: seconds }, { opacity: b.opacity });
+      const snapshot = b.opacitySnapshot ?? (b.opacitySnapshot = { opacity: b.opacity });
+      if (animated && time) {
+        const control = animateStyles(b.backdrop, { opacity }, { duration: time, ease }, snapshot);
         stops.current.push(() => control.stop());
-      } else b.backdrop.setStyleProperty('opacity', String(opacity));
+      } else {
+        b.backdrop.setStyleProperty('opacity', String(opacity)); snapshot.opacity = opacity;
+      }
     }
     b.opacity = opacity;
+  }
+  function resetImages() {
+    'main thread';
+    const b = bridge.current;
+    b.imageTransforms = {};
+    for (const item of b.images) {
+      item.node.setStyleProperty('transform', 'translate(0px, 0px) scale(1)');
+      Object.assign(item.snapshot, { x: 0, y: 0, scale: 1 });
+    }
   }
   const longPress = () => {
     'background only';
@@ -113,6 +188,41 @@ export function ImagePreviewGestures({ bridge, index, session, enabled, zoomable
   };
   const endPress = () => { 'background only'; clearTimeout(pressTimer.current); };
   const close = () => { 'background only'; if (latest.current.enabled) latest.current.onClose(); };
+  function dismissPlain() {
+    'main thread';
+    if (!plainDismiss || bridge.current.closing) return false;
+    const b = bridge.current, s = gesture.current;
+    const ticket = ++leaveGeneration.current;
+    b.closing = true; leaveDone.current = false;
+    b.gallery?.setAttribute('user-interaction-enabled', false);
+    const done = () => {
+      if (leaveDone.current || leaveGeneration.current !== ticket) return;
+      leaveDone.current = true;
+      if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
+      b.gallery?.setStyleProperty('opacity', '0'); b.backdrop?.setStyleProperty('opacity', '0');
+      runOnBackground(close)();
+    };
+    if (!leaveSeconds) { done(); return true; }
+    // No source rectangle exists. Continue the released slide while fading;
+    // never reset to the fitted frame or run a second Overlay leave afterwards.
+    const travel = Math.min((config.slideAxis === 'horizontal' ? s.width : s.height) * .18, Math.max(48, s.dismissDistance * .5));
+    const distance = Math.max(1, s.dismissDistance);
+    const x = s.x + (config.slideAxis === 'vertical' ? 0 : s.slideX / distance * travel);
+    const y = s.y + (config.slideAxis === 'horizontal' ? 0 : s.slideY / distance * travel);
+    const wholePage = config.slideType === 'wholePage' && !!b.gallery;
+    const controls: ReturnType<typeof animateStyles>[] = [];
+    if (!wholePage) for (const item of b.images) if (item.index === index)
+      controls.push(animateStyles(item.node, { x, y, scale: s.scale }, { duration: leaveSeconds, ease: 'easeOut' }, item.snapshot));
+    if (b.gallery) controls.push(animateStyles(b.gallery, wholePage ? { opacity: 0, x, y, scale: s.scale / s.returnScale } : { opacity: 0 },
+      { duration: leaveSeconds, ease: 'easeOut' }, wholePage ? b.gallerySnapshot ?? { opacity: 1, x: s.x, y: s.y, scale: s.scale / s.returnScale } : { opacity: 1 }));
+    if (b.backdrop) controls.push(animateStyles(b.backdrop, { opacity: 0 }, { duration: leaveSeconds, ease: 'easeOut' }, b.opacitySnapshot ?? { opacity: b.opacity }));
+    stops.current = controls.map(control => () => control.stop());
+    let remaining = controls.length;
+    controls.forEach(control => control.then(() => { remaining--; if (!remaining) done(); }));
+    leaveTimer.current = setTimeout(done, leaveSeconds * 1000 + 150);
+    if (!remaining) done();
+    return true;
+  }
   const clicked = (x: number, y: number) => {
     'background only';
     if (!latest.current.enabled || pressFired.current) return;
@@ -136,13 +246,14 @@ export function ImagePreviewGestures({ bridge, index, session, enabled, zoomable
   };
   function start(points: readonly PreviewPoint[]) {
     'main thread';
+    if (bridge.current.closing) return true;
     if (!enabled) return false;
     stops.current.forEach(stop => stop()); stops.current = [];
     const s = gesture.current, size = bridge.current.sizes[index];
-    if (size) { s.imageWidth = size.width; s.imageHeight = size.height; }
+    if (size?.imageKey === imageKey) { s.imageWidth = size.width; s.imageHeight = size.height; }
     // Rebase an interrupted snap animation at the currently displayed transform.
     const image = Object.values(bridge.current.images).find(item => item.index === index);
-    if (image) { s.scale = Number(image.snapshot.scale ?? s.scale); s.x = Number(image.snapshot.x ?? s.x); s.y = Number(image.snapshot.y ?? s.y); }
+    if (image) Object.assign(s, previewComposedTransform(image.snapshot, bridge.current.gallerySnapshot));
     const owned = startPreviewGesture(s, points, zoomable);
     if (points.length === 1) runOnBackground(beginPress)();
     if (owned && points.length > 1) runOnBackground(claim)();
@@ -150,28 +261,40 @@ export function ImagePreviewGestures({ bridge, index, session, enabled, zoomable
   }
   function move(points: readonly PreviewPoint[]) {
     'main thread';
+    if (bridge.current.closing) return true;
     if (!enabled) return false;
-    const s = gesture.current, wasMoved = s.moved;
+    const s = gesture.current, wasMoved = s.moved, wasSliding = s.mode === 'dismiss';
     const owned = movePreviewGesture(s, points, maxScale, swipeToClose);
     if (!wasMoved && s.moved) {
       if (owned && s.mode !== 'pending') runOnBackground(claim)();
       else runOnBackground(cancelPending)();
     }
     if (owned && s.mode !== 'pending') apply(false);
+    if (owned && s.mode === 'dismiss' && observeSlide) publishSlide(slideEvent(wasSliding ? 'move' : 'start'));
     return owned;
   }
   function finish(points: readonly PreviewPoint[], cancelled: boolean) {
     'main thread';
+    if (bridge.current.closing) return true;
     const s = gesture.current;
     if (s.mode === 'idle') return false;
     const tapped = enabled && !cancelled && !points.length && !s.moved && !s.multiple && !s.suppressed
       && (s.mode === 'pending' || s.mode === 'pan');
     const tapX = s.startX, tapY = s.startY;
     const owned = s.mode !== 'page' && s.mode !== 'pending';
+    const wasDismiss = s.mode === 'dismiss';
+    const released = wasDismiss && observeSlide ? slideEvent('end') : undefined;
     const dismiss = finishPreviewGesture(s, points, cancelled || !enabled, swipeToClose);
+    if (released) { released.willClose = dismiss; publishSlide(released); }
     runOnBackground(endPress)();
-    if (dismiss) { apply(false); runOnBackground(close)(); }
-    else if (!points.length || cancelled) apply(true);
+    if (dismiss) {
+      apply(false);
+      // Keep React commits out of the flight; the main-thread shuttle signals
+      // visibility only after reaching the thumbnail.
+      const driven = bridge.current.dismiss?.(() => { runOnBackground(close)(); }) || dismissPlain();
+      if (!driven) runOnBackground(close)();
+    }
+    else if (!points.length || cancelled) apply(true, wasDismiss ? reboundSeconds : undefined);
     if (tapped) { lastPhysicalTap.current = Date.now(); runOnBackground(clicked)(tapX, tapY); }
     return owned;
   }
@@ -180,46 +303,110 @@ export function ImagePreviewGestures({ bridge, index, session, enabled, zoomable
     runOnMainThread(() => {
       'main thread';
       stops.current.forEach(stop => stop()); stops.current = [];
-      const old = gesture.current;
-      gesture.current = { ...newPreviewGesture(), width: old.width, height: old.height };
-      bridge.current.rect = null;
-      for (const item of Object.values(bridge.current.images)) {
-        item.node.setStyleProperty('transform', 'translate(0px, 0px) scale(1)');
-        Object.assign(item.snapshot, { x: 0, y: 0, scale: 1 });
+      leaveGeneration.current++;
+      if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
+      const old = gesture.current, meta = previous.current, b = bridge.current;
+      if (meta.session !== session || meta.configKey !== configKey || !config.cacheGesture) cache.current = {};
+      else if (old.width && old.height) {
+        const image = b.images.find(item => item.index === meta.index);
+        const displayed = previewComposedTransform(image?.snapshot, b.gallerySnapshot);
+        cache.current[meta.index] = { imageKey: meta.imageKey, width: old.width, height: old.height,
+          x: old.rebounding ? 0 : displayed.x, y: old.rebounding ? 0 : displayed.y,
+          scale: old.rebounding ? old.returnScale : displayed.scale };
       }
+      const next = { ...newPreviewGesture(config), width: old.width, height: old.height };
+      const candidateSize = b.sizes[index];
+      const size = candidateSize?.imageKey === imageKey ? candidateSize : undefined;
+      if (size) { next.imageWidth = size.width; next.imageHeight = size.height; }
+      initializePreviewGesture(next);
+      const saved = config.cacheGesture ? cache.current[index] : undefined;
+      if (saved && saved.imageKey === imageKey && saved.width === old.width && saved.height === old.height) {
+        next.scale = Math.min(config.maxScale, Math.max(config.minScale, saved.scale));
+        next.x = saved.x; next.y = saved.y;
+      }
+      gesture.current = next; imageInitialized.current = !!size;
+      previous.current = { session, imageKey, index, configKey };
+      b.rect = null; b.closing = false; leaveDone.current = false;
+      if (plainDismiss) { b.gallery?.setStyleProperty('opacity', '1'); b.gallery?.setAttribute('user-interaction-enabled', true); }
+      if (b.gallerySnapshot) b.gallerySnapshot.opacity = 1;
+      if (!config.cacheGesture || !Object.keys(cache.current).length) resetImages();
+      apply(false);
     })();
-  }, [index, session, zoomable, maxScale, doubleTapScale, swipeToClose]);
+  }, [index, session, imageKey, configKey, zoomable, doubleTapScale, swipeToClose]);
   useEffect(() => {
-    if (enabled) return;
+    if (previewVisible) return;
+    runOnMainThread(() => { 'main thread'; cache.current = {}; })();
+  }, [previewVisible]);
+  useEffect(() => {
+    runOnMainThread(() => {
+      'main thread';
+      bridge.current.imageLoaded = loadedIndex => {
+        if (loadedIndex !== index || imageInitialized.current) return;
+        const size = bridge.current.sizes[index], s = gesture.current;
+        if (!size || size.imageKey !== imageKey) return;
+        s.imageWidth = size.width; s.imageHeight = size.height; imageInitialized.current = true;
+        if (!s.moved && (s.mode === 'idle' || s.mode === 'pending')) { initializePreviewGesture(s); apply(false); }
+      };
+    })();
+    return () => { runOnMainThread(() => { 'main thread'; bridge.current.imageLoaded = undefined; })(); };
+  }, [index, imageKey, configKey]);
+  useEffect(() => {
+    if (enabled) {
+      runOnMainThread(() => {
+        'main thread';
+        if (!bridge.current.closing) return;
+        leaveGeneration.current++;
+        if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
+        bridge.current.closing = false;
+        const s = gesture.current;
+        s.dismissDistance = 0; s.slideX = 0; s.slideY = 0; s.rebounding = false; s.mode = 'idle';
+        initializePreviewGesture(s); apply(false);
+        if (plainDismiss) { bridge.current.gallery?.setStyleProperty('opacity', '1'); bridge.current.gallery?.setAttribute('user-interaction-enabled', true); }
+      })();
+      return;
+    }
     token.current++; cancelPending();
     runOnMainThread(() => {
       'main thread';
       stops.current.forEach(stop => stop()); stops.current = [];
+      leaveGeneration.current++;
+      if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
       const s = gesture.current, image = bridge.current.images.find(item => item.index === index);
       if (image) {
-        s.x = Number(image.snapshot.x ?? s.x); s.y = Number(image.snapshot.y ?? s.y);
-        s.scale = Number(image.snapshot.scale ?? s.scale);
+        Object.assign(s, previewComposedTransform(image.snapshot, bridge.current.gallerySnapshot));
         bridge.current.rect = previewGestureRect(s);
       }
     })();
   }, [enabled]);
   useEffect(() => { mounted.current = true; return () => {
     mounted.current = false; token.current++; cancelPending();
-    runOnMainThread(() => { 'main thread'; stops.current.forEach(stop => stop()); stops.current = []; bridge.current.rect = null; })();
+    runOnMainThread(() => {
+      'main thread'; stops.current.forEach(stop => stop()); stops.current = []; bridge.current.rect = null;
+      leaveGeneration.current++;
+      if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
+    })();
   }; }, []);
+  useEffect(() => {
+    runOnMainThread(() => {
+      'main thread';
+      bridge.current.stop = () => { stops.current.forEach(stop => stop()); stops.current = []; };
+    })();
+    return () => { runOnMainThread(() => { 'main thread'; bridge.current.stop = undefined; })(); };
+  }, []);
   return <view className="ui-image-preview-gestures" flatten={false} style={webStyle} ios-enable-simultaneous-touch={ios || undefined}
     main-thread:bindlayoutchange={event => {
       'main thread';
       const s = gesture.current;
       if (s.width !== event.detail.width || s.height !== event.detail.height) {
         s.width = event.detail.width; s.height = event.detail.height;
-        s.scale = 1; s.x = 0; s.y = 0; s.mode = 'idle'; s.suppressed = true;
+        s.mode = 'idle'; s.suppressed = true; s.rebounding = false; s.dismissDistance = 0; s.slideX = 0; s.slideY = 0;
+        cache.current = {}; resetImages(); initializePreviewGesture(s);
         apply(false); runOnBackground(cancelPending)();
       }
     }}
-    main-thread:capture-bindtouchstart={event => { 'main thread'; lastTouch.current = Date.now(); if (start(event.touches)) event.stopPropagation(); }}
-    main-thread:capture-bindtouchmove={event => { 'main thread'; if (move(event.touches)) event.stopPropagation(); }}
-    main-thread:capture-bindtouchend={event => { 'main thread'; if (finish(event.touches, false)) event.stopPropagation(); }}
+    main-thread:capture-bindtouchstart={event => { 'main thread'; lastTouch.current = Date.now(); if (start(previewEventPoints(event.touches, event.changedTouches, false, browser))) event.stopPropagation(); }}
+    main-thread:capture-bindtouchmove={event => { 'main thread'; if (move(previewEventPoints(event.touches, event.changedTouches, false, browser))) event.stopPropagation(); }}
+    main-thread:capture-bindtouchend={event => { 'main thread'; if (finish(previewEventPoints(event.touches, event.changedTouches, true, browser), false)) event.stopPropagation(); }}
     main-thread:capture-bindtouchcancel={event => { 'main thread'; if (finish([], true)) event.stopPropagation(); }}
     main-thread:capture-bindmousedown={event => {
       'main thread';

@@ -2,6 +2,22 @@ import type { UiLocale } from '../locale.js';
 export const zhTW: UiLocale = {
   name: "zh-TW",
   messages: {
+    "imageEditor.zoomIn": "放大",
+    "imageEditor.zoomOut": "縮小",
+    "imageEditor.loading": "圖片載入中",
+    "imageEditor.choose": "選擇圖片",
+    "imageEditor.unsupported": "目前宿主未提供圖片編輯適配器",
+    "imageEditor.timeout": "處理逾時，請重試",
+    "imageEditor.retry": "重試",
+    "imageEditor.original": "原圖",
+    "imageEditor.free": "自由",
+    "imageEditor.rotate": "旋轉",
+    "imageEditor.flipX": "水平翻轉",
+    "imageEditor.flipY": "垂直翻轉",
+    "imageEditor.undo": "撤銷",
+    "imageEditor.redo": "重做",
+    "imageEditor.reset": "重設",
+
     "imagePreview.save": "儲存到相簿",
     "imagePreview.saving": "正在儲存",
     "imagePreview.saved": "已儲存到相簿",

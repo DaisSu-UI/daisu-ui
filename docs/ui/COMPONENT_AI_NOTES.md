@@ -80,6 +80,8 @@ Swiper 卡片使用 neighborHeight（示例 168px）启用主线程进度动画�
 
 ImagePreview 图片预览：原生等比图片、主线程分页、双指/双击缩放与受边界约束的平移；原始倍率下拉关闭，支持zoomable/maxScale/doubleTapScale/swipeToClose。多指结束、取消及关闭必须释放手势和平台拦截；共享转场从当前图片几何返回。statusBarHeight或ConfigProvider的安全区token/环境字段统一避开状态栏，宿主已避开的视口传0。独立 hook/受控/ref。ConfigProvider.imageSaveAdapter 全局注入，ImagePreview.saveAdapter 局部覆盖；undefined 继承、null 或 saveable=false 禁用默认保存。长按仍触发 onLongPress；有适配器才显示公共 ActionSheet，用户点击保存才调用 adapter.save({url,index})，UI 防重、锁定目标、处理迟到结果并用 Toast 提示。权限与写入属于宿主；复用已有 saveImage，不在 UI 内加 Flutter 协议或原生权限 API。saved 为已完成写入，download-started 仅为已发起下载；不接受 true 假成功。onSaveResult 和 onSaveMenuChange / ref.closeSaveMenu 可接入宿主返回键。适配器应保持引用稳定，H5 DOM 下载在 Web 宿主入口实现。详见 components/image-preview.md。
 
+ImagePreview配置：gestureConfig公开minScale/initialScale、animationMinScale/animationMaxScale、九方位initialAlignment、speed、inertialSpeed（默认0，速度外推毫秒系数）、cacheGesture、animationDuration；稳定maxScale复用顶层。slideConfig公开slideAxis/slideDirection、slideType（onlyImage/wholePage）、lockCrossAxis、scaleAnchor、minScale、closeThreshold、scaleDistance、backgroundFadeDistance和resetPageDuration。配置按直接属性→options→ref.open逐字段覆盖。cacheGesture仅本次打开，关闭/配置/视口变化清理；放大后用ref.setActive翻页。横向/both退出优先于水平分页；swipeToClose=false关闭所有方向退出。回弹图片/背景共用线性进度。onSlidingPage在后台观察start/move/end，move约32ms节流，逻辑px；willClose仅end有效，不在回弹逐帧回调，不每帧setState。不接受Flutter Widget/Route或同步几何handler空参数。公开类型ImagePreviewGestureConfig/ImagePreviewSlideConfig/ImagePreviewInitialAlignment/ImagePreviewSlideEvent，详见components/image-preview.md。
+
 ImagePreview 的自定义内容和指示器允许交互，必须显式使用 event-through={false}，避免原生事件穿透的继承使插槽按钮失效；全屏插槽容器使用 pointer-events:none、实际内容使用 auto，保留图片区域的滑动。自定义按钮可调用 renderContent 提供的 close，不能依赖图片点击关闭间接触发。
 
 ImagePreview.sharedTransition 可选启用缩略图展开/返回；getSource(index) 提供当前相册索引对应、同一 LynxView 中仍挂载的 NodesRef。保持源图挂载；分页后按当前索引返回，不能固定首次索引。sourceRadius 默认4px，duration 默认 {enter:360,leave:280} 毫秒，easing 复用 SharedTransitionEasingConfig。源图缺失/越界、测量失败、图片失败/超时、reducedMotion 回退淡入淡出；motion.enabled=false 立即完成。复用库内 Motion，不在业务另写预览动画。
@@ -102,7 +104,7 @@ RichText 富文本：packages/daisu-ui 中的原生 HTML 解析、图文/链接�
 
 RichText 的 onScrollToAnchor 适配器应把目标限制在 0 到“内容高度减去视口高度”的范围内。Android scrollTo 在超出范围时会实际滚动到边界，同时返回 code=4；不能把最后章节无法顶齐误报成锚点失效，也不能吞掉其它真实滚动错误。Demo 对成功跳转不重复写入相同状态，避免整页无效重渲染。
 
-MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInfo.platform 和 initData.nativeElements；原生未声明扩展时显示提示或拒绝预览，不直接创建未知标签。浏览器入口仍须注册 daisu-ui/web。VideoPreview 内部复用 Video，旧 mediaMode 为兼容别名，hook 按实例隔离；真实原生播放待设备验收。ImgCropper 仍须 mode="browser"，输出真实 Canvas PNG/JPEG，Blob URL 须按生命周期回收，Flutter 裁剪后端未实现。见 components/video-preview.md、components/img-cropper.md。MapView.userLocation 接收宿主提供的 GCJ-02 坐标，仅绘制独立当前位置蓝点；center 控制选址相机，手选或拖动不能覆盖 userLocation，组件自身不申请定位权限。
+MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInfo.platform 和 initData.nativeElements；原生未声明扩展时显示提示或拒绝预览，不直接创建未知标签。浏览器入口仍须注册 daisu-ui/web。VideoPreview 内部复用 Video，旧 mediaMode 为兼容别名，hook 按实例隔离；真实原生播放待设备验收。ImgCropper与ImageEditor默认mode="auto"，浏览器注册web后端，App复用ConfigProvider.imageEditorAdapter。ImageEditor提供旋转/翻转/比例/历史，ImgCropper保留头像流程；App导出交给宿主，Flutter优先使用独立image-native仓库的daisu_lynx_image pub Git插件，接线与可选Dart参考见examples/flutter-image-editor。原生设备验收未完成。浏览器Blob URL须按生命周期回收。见 components/video-preview.md、components/img-cropper.md。MapView.userLocation 接收宿主提供的 GCJ-02 坐标，仅绘制独立当前位置蓝点；center 控制选址相机，手选或拖动不能覆盖 userLocation，组件自身不申请定位权限。
 
 浏览器自定义元素通过 NodesRef.invoke 暴露的方法必须同步返回可结构化克隆的值，不能直接返回 Promise。异步操作在方法内部启动，再通过携带请求标识的自定义事件发送结果；QrCode 的浏览器导出采用此方式，组件 ref 层仍可提供 Promise API。
 
@@ -112,7 +114,7 @@ MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInf
 
 弹层标题与关闭：Popup 的 title 为可选左对齐标题栏；Popup、Dialog、ActionSheet、ImagePreview、VideoPreview 和 Curtain 复用 40px 圆形关闭按钮（24px图标、上/侧边距16px）；标题左边距16px，单行标题栏高72px，长标题为按钮预留空间。VideoPreview 默认右上角，显式位置参数保持可用。关闭走原有受控回调，背景采用主题变量，原生交互仍需设备验证。
 
-Liquid Glass：普通 Button 和 Picker、DatetimePicker、SelectPicker、Calendar、Cascader 的确认/取消按钮保持普通样式。Popup、ActionSheet（含 SelectPicker/Calendar/Cascader 的标题关闭按钮）、Dialog、Curtain、ImagePreview、VideoPreview 的内置关闭按钮默认 glass；Popup、ActionSheet、Dialog、Curtain 通过 closeButtonEffect/closeButtonGlass、媒体预览通过 buttonEffect/buttonGlass 调整，closeIconColor 显式控制图标颜色。媒体关闭按钮使用白色图标和深色半透明底，不继承浅色弹窗的灰色图标。ConfigProvider.button.glass 只调整已启用材质，显式 button.effect 才改变效果；参数 blurRadius（默认16逻辑像素）、style（regular/clear）、interactive、autoUpdate（Android 背景自动采样）、backgroundColor、borderColor、borderWidth 按字段合并，组件显式值优先，禁用/加载不启用玻璃交互。autoUpdate 省略保留原生默认；固定不透明背景可关闭，地图、图片和滚动背景保持开启；初始关闭不保证生成模糊缓存，不把采样控制与按压动画混用。共用 GlassSurface/blur-view；ButtonRoot/Parts 保持无样式。iOS26+且宿主支持时为原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。
+Liquid Glass：普通 Button 和 Picker、DatetimePicker、SelectPicker、Calendar、Cascader 的确认/取消按钮保持普通样式。Popup、ActionSheet（含 SelectPicker/Calendar/Cascader 的标题关闭按钮）、Dialog、Curtain、ImagePreview、VideoPreview 的内置关闭按钮默认 glass；Popup、ActionSheet、Dialog、Curtain 通过 closeButtonEffect/closeButtonGlass、媒体预览通过 buttonEffect/buttonGlass 调整，closeIconColor 显式控制图标颜色。媒体关闭按钮使用白色图标和深色半透明底，不继承浅色弹窗的灰色图标。ConfigProvider.button.glass 只调整已启用材质，显式 button.effect 才改变效果；参数 blurRadius（默认16逻辑像素）、style（regular/clear）、interactive（默认 false，关闭原生玻璃触摸高亮，保留点击功能）、autoUpdate（Android 背景自动采样）、backgroundColor、borderColor、borderWidth 按字段合并，组件显式值优先，禁用/加载不启用玻璃交互。autoUpdate 省略保留原生默认；固定不透明背景可关闭，地图、图片和滚动背景保持开启；初始关闭不保证生成模糊缓存，不把采样控制与按压动画混用。共用 GlassSurface/blur-view；ButtonRoot/Parts 保持无样式。iOS26+且宿主支持时为原生材质，Android背景模糊，H5半透明降级，不把网页当成原生材质验证。
 
 
 ## 国际化
@@ -154,3 +156,5 @@ MapLocation 用于只读查看已有 GCJ-02 位置，value 为 MapPlace 或 null
 MapLocation 首次进入及隐藏后重新打开默认 2D。showDimensionControl 默认 true；右侧圆形玻璃按钮在 2D 时显示 3D（目标模式），点击后显示 2D；false 隐藏切换入口。仅改变视野，不修改位置。MapLocation 底图铺满容器，返回按钮浮于地图左上角；右侧“回到定位点”只恢复原 value 的相机中心并保留缩放，不申请设备定位或修改固定标记。地址卡覆盖底图，控件位置随地址卡实际高度调整并保留安全区。
 
 默认主色一致性：普通按钮、选择器勾选、日历选中态/区间底色、Loading、Circle、Tag.primary、Steps、Loadmore 重试及 Notify.primary 使用 ConfigProvider 的 primary/primary-soft/on-primary 等语义变量。Demo 不额外覆盖为固定蓝色；SVG 颜色通过主题解析为实际颜色，不能把 CSS var 字符串直接嵌入 SVG 文档。显式 color、checkedColor、activeColor、loadingColor 等覆盖仍优先。自定义颜色示例、info/lightblue 等明确语义与地图当前位置蓝点保持各自定义。
+
+ImagePreview 原生手势接入必须在消费工程的 pluginLynxConfig 中设置 enableMultiTouch: true（原生默认关闭，Lynx 4.0 支持），仅更新组件包不会改变 Bundle 编译配置。原生 touchend 的 touches 可能包含已抬起指针，按 changedTouches.identifier 排除；使用 pageX/pageY 避免宿主顶栏导致焦点偏移。关闭按钮与页码先从显式 statusBarHeight、Provider 的 --cso-ui-safe-area-top 逻辑 px 值、environment.statusBarHeight 解析出数值再加 16px，不将含未定义 CSS 变量的 calc 回退直接写入原生内联 top。

@@ -2,7 +2,7 @@ import { useDemoLocale } from '../demoLocale.js';
 import { useRef, useState } from '@lynx-js/react';
 import type { NodesRef } from '@lynx-js/types';
 import { Button, ImagePreview, SwiperNav, Upload, Switch, useImagePreview } from '@daisu-ui/ui';
-import type { ImagePreviewOptions, ImageSaveAdapter } from '@daisu-ui/ui';
+import type { ImagePreviewOptions, ImagePreviewRef, ImageSaveAdapter } from '@daisu-ui/ui';
 import redpanda from '../../../assets/demo-red-panda.jpg';
 import capybara from '../../../assets/demo-capybara.jpg';
 import panda from '../../../assets/demo-panda.jpg';
@@ -22,6 +22,7 @@ export function ImagePreviewExample({ statusBarHeight = 0 }: { statusBarHeight?:
  const open=(input:ImagePreviewOptions={})=>{ 'background only';preview.previewImage({images,...input}); };
  return <view className="demo-image-preview-page">
   <ThumbnailPreviewExample statusBarHeight={statusBarHeight} />
+  <GestureConfigExample statusBarHeight={statusBarHeight} />
   <DemoGroup title="组件类型"><ExampleBlock title="基本用法"><Button label={demoText("预览图片")} onTap={()=>open()}/></ExampleBlock><ExampleBlock title="传入图片数组"><Button label={demoText("直接传入数组")} onTap={()=>preview.previewImage(images)}/></ExampleBlock></DemoGroup>
   <DemoGroup title="组件变体"><ExampleBlock title="指定起始位置"><Button label={demoText("从第二张开始")} onTap={()=>open({startPosition:1})}/></ExampleBlock></DemoGroup>
   <DemoGroup title="组件配置"><ExampleBlock title="隐藏页码"><Button label={demoText("不显示页码")} onTap={()=>open({showIndex:false})}/></ExampleBlock><ExampleBlock title="隐藏关闭按钮"><Button label={demoText("不显示关闭按钮")} onTap={()=>open({closeable:false})}/></ExampleBlock><ExampleBlock title="关闭按钮位置"><Button label={demoText("左上角")} onTap={()=>open({closeIconPosition:'top-left'})}/><Button label={demoText("右上角")} onTap={()=>open({closeIconPosition:'top-right'})}/></ExampleBlock><ExampleBlock title="禁用点击关闭"><Button label={demoText("点击不关闭")} onTap={()=>open({closeOnClick:false})}/></ExampleBlock><ExampleBlock title="禁用循环"><Button label={demoText("禁用循环播放")} onTap={()=>open({loop:false})}/></ExampleBlock></DemoGroup>
@@ -31,6 +32,32 @@ export function ImagePreviewExample({ statusBarHeight = 0 }: { statusBarHeight?:
   <ImagePreview {...demoCopy(preview.props)} rootPortal/>
   <ImagePreview {...demoCopy(custom.props)} rootPortal renderIndicator={({current,total})=><SwiperNav current={current} total={total} type="dots-bar" style={{bottom:'112px'}}/>} renderContent={({current,close})=><view className="demo-image-preview-bottom"><text>{demoText(labels[current])}</text><Button size="small" label={demoText('关闭预览')} onTap={close}/></view>}/>
  </view>;
+}
+
+function GestureConfigExample({ statusBarHeight }: { statusBarHeight: number }) {
+  const { text } = useDemoLocale();
+  const ref = useRef<ImagePreviewRef>(null);
+  return <DemoGroup title="手势配置">
+    <ExampleBlock title="初始缩放与分页缓存" description="初始两倍并对齐左上角；用底部按钮切图，返回后保留当前缩放与位置。关闭重开后重置。">
+      <Button label={text('体验缩放与缓存')} onTap={() => { 'background only'; ref.current?.open({ images, maxScale: 4,
+        gestureConfig: { initialScale: 2, initialAlignment: 'top-left', cacheGesture: true, animationMinScale: .8, animationMaxScale: 5 } }); }} />
+    </ExampleBlock>
+    <ExampleBlock title="整页双向退出" description="向上或向下拖动，按钮随图片移动；不足阈值时在240ms内回弹。">
+      <Button label={text('体验整页拖动')} onTap={() => { 'background only'; ref.current?.open({ images,
+        slideConfig: { slideDirection: 'both', slideType: 'wholePage', scaleAnchor: 'center', lockCrossAxis: true,
+          minScale: .6, closeThreshold: .12, resetPageDuration: 240 } }); }} />
+    </ExampleBlock>
+    <ExampleBlock title="横向退出" description="横向拖动优先退出，用底部按钮切图；竖向拖动不退出。">
+      <Button label={text('体验横向退出')} onTap={() => { 'background only'; ref.current?.open({ images,
+        slideConfig: { slideAxis: 'horizontal', slideDirection: 'both', lockCrossAxis: true, closeThreshold: .18 },
+        onSlidingPage: event => { 'background only'; if (event.phase === 'end') console.info('preview slide', event); } }); }} />
+    </ExampleBlock>
+    <ImagePreview ref={ref} statusBarHeight={statusBarHeight} rootPortal closeOnClick={false}
+      renderContent={({ current, total }) => <view className="demo-image-preview-bottom">
+        <Button label={text('上一张')} size="small" onTap={() => { 'background only'; ref.current?.setActive((current + total - 1) % total); }} />
+        <Button label={text('下一张')} size="small" onTap={() => { 'background only'; ref.current?.setActive((current + 1) % total); }} />
+      </view>} />
+  </DemoGroup>;
 }
 
 function ThumbnailPreviewExample({ statusBarHeight }: { statusBarHeight: number }) {

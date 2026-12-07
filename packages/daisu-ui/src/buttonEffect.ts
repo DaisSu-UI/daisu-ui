@@ -5,6 +5,7 @@ export type ButtonGlassOptions = {
   blurRadius?: number;
   /** Native glass material, when available. Defaults to regular. */
   style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
   interactive?: boolean;
   /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
   autoUpdate?: boolean;

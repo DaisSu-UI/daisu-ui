@@ -1,3 +1,4 @@
+import { ImageEditorExample } from './examples/image-editor.js';
 import { KeyboardAvoidanceExample } from './examples/keyboard-avoidance.js';
 import { labelForDemoPage as labelFor } from './demoPageTitle.js';
 import { DemoAboutPage } from './DemoAboutPage.js';
@@ -107,6 +108,7 @@ function CurrentExample({ component, onOpen, onBack, theme, host, statusBarHeigh
   if (component === 'map') return <MapExample theme={theme} onOpen={onOpen} />;
   if (component === 'video') return <VideoExample />;
   if (component === 'video-preview') return <VideoPreviewExample />;
+  if (component === 'image-editor') return <ImageEditorExample />;
   if (component === 'img-cropper') return <ImgCropperExample />;
   if (component === 'image-preview') return <ImagePreviewExample statusBarHeight={statusBarHeight} />;
   if (component === 'qr-code') return <QrCodeExample />;

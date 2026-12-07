@@ -1,4 +1,6 @@
 const special = {
+  "image-editor": ["Lynx交互和Canvas导出", "Lynx交互与宿主适配器，待设备验收", "auto选择平台；浏览器registerDaisuWebComponents；App提供imageEditorAdapter"],
+  "img-cropper": ["选图、裁剪与Canvas导出", "Lynx裁剪与宿主适配器，待设备验收", "默认auto；App与ImageEditor共用imageEditorAdapter"],
   map: ['高德 JSAPI 2.0 浏览器后端；选址与位置详情示例', '已实现原生扩展，待实际宿主验收', 'Web 注册 @daisu-ui/ui/web，需 高德 Web Key/安全配置/域名白名单/网络；原生注册 daisu-map，复用高德 SDK、Key 与隐私状态；统一 GCJ-02 坐标'],
   video: ['HTML5 内嵌播放器', '已实现原生播放器扩展，待实际宿主验收', 'Web 注册 @daisu-ui/ui/web；原生注册 daisu-video；解码、网络、格式和生命周期需各端验证'],
   "rich-text": [

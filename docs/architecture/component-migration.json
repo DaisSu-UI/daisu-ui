@@ -851,6 +851,12 @@
       "status": "implemented",
       "primitiveEntry": "@daisu-ui/ui/primitives",
       "primitive": "KeyboardScrollViewRoot"
+    },
+    {
+      "name": "ImageEditor",
+      "source": "ImageEditor.tsx",
+      "status": "implemented",
+      "primitive": "ImageEditorRoot"
     }
   ],
   "verification": "源码分层完成；以自动化检查和设备验收记录分别确认，implemented 不代表已发布或真机通过。"

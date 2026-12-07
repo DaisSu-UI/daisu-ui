@@ -17,6 +17,9 @@ import type { ReactNode, Ref } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
 
 import type { ImgCropperProps, ImgCropperRef } from '../ImgCropper.js';
+import type { ImageEditorRef } from '../ImageEditor.js';
+import { imageEditorMode } from '../imageEditorAdapter.js';
+import { useConfigProvider } from '../configContext.js';
 function useImgCropperController(
   {
     show,
@@ -33,7 +36,8 @@ function useImgCropperController(
     cancelButtonText,
     confirmButtonText,
     autoChoose = false,
-    mode = 'none',
+    mode: modeInput = 'auto',
+    adapter,
     rootPortal = false,
     topInset = 0,
     zIndex = 1000,
@@ -48,6 +52,10 @@ function useImgCropperController(
   ref: Ref<ImgCropperRef>,
 ) {
   const { locale, t: localeText } = useLocale();
+  const mode = modeInput === 'native' ? 'app' : imageEditorMode(modeInput, typeof SystemInfo === 'undefined' ? '' : String(SystemInfo.platform));
+  const appEditor = useRef<ImageEditorRef>(null);
+  const provider = useConfigProvider();
+  const appAvailable = adapter === undefined ? !!provider.imageEditorAdapter : !!adapter;
   cancelButtonText ??= localeText('common.cancel');
   confirmButtonText ??= localeText('common.done');
   const [innerShow, setShow] = useState(false),
@@ -117,6 +125,19 @@ function useImgCropperController(
   };
   const invoke = (method: string, params: Record<string, unknown> = {}, closed = false) => {
     'background only';
+    if (state.current.mode === 'app') {
+      if (!appEditor.current || (!closed && !state.current.visible)) return false;
+      if (method === 'confirm') return appEditor.current.confirm();
+      if (method === 'chooseImage') return appEditor.current.chooseImage();
+      if (method === 'resetImg') return appEditor.current.reset();
+      if (method === 'setRotate') {
+        const deg = Number(params.deg);
+        if (deg % 90 !== 0) return false;
+        return appEditor.current.setRotate(deg);
+      }
+      if (method === 'revokeResult') appEditor.current.releaseResult({ tempFilePath: String(params.url) });
+      return false;
+    }
     if (state.current.mode !== 'browser' || !node.current || (!closed && !state.current.visible))
       return false;
     node.current.invoke({ method, params }).exec();
@@ -127,7 +148,7 @@ function useImgCropperController(
     () => ({
       open(src) {
         'background only';
-        if (state.current.mode !== 'browser' || state.current.error) {
+        if (state.current.mode === 'none' || (state.current.mode === 'app' && !appAvailable) || state.current.error) {
           state.current.onError?.({
             message: state.current.error || localeText('cropper.unsupported'),
           });
@@ -168,16 +189,23 @@ function useImgCropperController(
         invoke('revokeResult', { url }, true);
       },
     }),
-    [disabledRotate, localeText],
+    [disabledRotate, localeText, appAvailable],
   );
   useEffect(() => {
     if (visible) closing.current = false;
-    if (visible && (error || mode !== 'browser'))
+    if (visible && (error || mode === 'none'))
       state.current.onError?.({
         message: error || localeText('cropper.unsupported'),
         phase: 'config',
       });
   }, [visible, error, mode, localeText]);
+  useEffect(() => {
+    if (!visible || mode !== 'app') return;
+    if (autoChoose && !(override ?? imgSrc)) {
+      const timer = setTimeout(() => appEditor.current?.chooseImage(), 0);
+      return () => clearTimeout(timer);
+    }
+  }, [visible, mode, autoChoose, override, imgSrc]);
   const inset = Math.max(0, Number.isFinite(topInset) ? topInset : 0),
     config: ImgCropperConfig & { topInset: number; autoChoose: boolean } = {
       locale: localeScope(locale, 'cropper.'),
@@ -212,6 +240,7 @@ function useImgCropperController(
     change,
     cancel,
     localeText,
+    appEditor,
   } as const;
 }
 export type ImgCropperRootState = NonNullable<ReturnType<typeof useImgCropperController>>;

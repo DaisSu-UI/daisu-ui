@@ -12,6 +12,7 @@ import navigation from "./guides/navigation.mjs";
 import form from "./guides/form.mjs";
 import feedback from "./guides/feedback.mjs";
 import display from "./guides/display.mjs";
+import imageEditor from "./guides/image-editor.mjs";
 import propertyLabels from "./guides/property-labels.mjs";
 import explanations from "./guides/explanations.mjs";
 
@@ -28,6 +29,7 @@ const guides = {
   ...form,
   ...feedback,
   ...display,
+  ...imageEditor,
   ...supporting,
 };
 const authoredGuideComponents = Object.entries(guides).flatMap(([id, guide]) =>

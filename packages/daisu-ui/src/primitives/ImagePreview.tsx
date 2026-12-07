@@ -32,7 +32,9 @@ function useImagePreviewController(
   const [innerShow, setInnerShow] = useState(false),
     [imperative, setImperative] = useState<ImagePreviewOptions>({}),
     [revision, setRevision] = useState(0);
-  const settings = { ...defaults, ...options, ...imperative },
+  const settings = { ...defaults, ...options, ...imperative,
+    gestureConfig: { ...defaults.gestureConfig, ...options?.gestureConfig, ...imperative.gestureConfig },
+    slideConfig: { ...defaults.slideConfig, ...options?.slideConfig, ...imperative.slideConfig } },
     visible = show ?? innerShow;
   const [active, setActive] = useState(visible);
   const {
@@ -44,7 +46,7 @@ function useImagePreviewController(
     buttonGlass,
     closeIconColor,
     sharedTransition,
-    zoomable = true, maxScale = 3, doubleTapScale = 2, swipeToClose = true, statusBarHeight,
+    zoomable = true, maxScale = 3, doubleTapScale = 2, swipeToClose = true, statusBarHeight, gestureConfig, slideConfig, onSlidingPage,
     closeable = true,
     closeIcon = 'close',
     closeIconPosition = 'top-right',
@@ -145,7 +147,7 @@ function useImagePreviewController(
     closeIcon,
     renderContent,
     sharedTransition,
-    zoomable, maxScale, doubleTapScale, swipeToClose, statusBarHeight,
+    zoomable, maxScale, doubleTapScale, swipeToClose, statusBarHeight, gestureConfig, slideConfig, onSlidingPage,
     buttonEffect,
     buttonGlass,
     closeIconColor,

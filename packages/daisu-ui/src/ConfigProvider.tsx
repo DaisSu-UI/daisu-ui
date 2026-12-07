@@ -1,3 +1,4 @@
+import type { ImageEditorAdapter } from './imageEditorAdapter.js';
 import { ConfigRoot, ConfigFrame } from './primitives/Config.js';
 
 import type { ReactNode } from '@lynx-js/react';
@@ -43,6 +44,8 @@ export type ConfigProviderProps = {
   keyboardAvoidance?: InputKeyboardAvoidance | null;
   /** 图片保存宿主适配器；undefined 继承上层，null 禁用本作用域保存。 */
   imageSaveAdapter?: ImageSaveAdapter | null;
+  /** App image preparation/export; undefined inherits, null disables. */
+  imageEditorAdapter?: ImageEditorAdapter | null;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;

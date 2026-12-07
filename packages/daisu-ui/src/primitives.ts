@@ -280,3 +280,6 @@ export type { MapPickerRootProps, MapPickerRootState } from './primitives/MapPic
 
 export { KeyboardProviderRoot, KeyboardScrollViewRoot, KeyboardScrollViewport, KeyboardScrollSpace, KeyboardScrollCovered } from './primitives/KeyboardAvoidance.js';
 export type { KeyboardProviderRootProps, KeyboardScrollViewRootProps, KeyboardScrollViewRootState } from './primitives/KeyboardAvoidance.js';
+
+export { ImageEditorRoot } from './primitives/ImageEditor.js';
+export type { ImageEditorRootProps, ImageEditorRootState } from './primitives/ImageEditor.js';

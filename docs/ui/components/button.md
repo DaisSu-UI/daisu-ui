@@ -136,14 +136,14 @@ Popup、Dialog、Curtain、ActionSheet（包括 Calendar、SelectPicker、Cascad
 配置优先级为组件显式值、`ConfigProvider.button` 作用域、组件自身默认值；材质参数按字段合并。仅设置 `ConfigProvider.button.glass` 会调整已启用玻璃态的控件，不会把普通按钮切为玻璃态。显式设置全局 `button.effect="glass"` 才会统一启用。
 
 ```tsx
-<ConfigProvider button={{ glass: { blurRadius: 16, style: 'regular', interactive: true, backgroundColor: 'rgba(232,236,239,.35)', borderColor: 'rgba(142,142,147,.24)', borderWidth: 0.5 } }}>
+<ConfigProvider button={{ glass: { blurRadius: 16, style: 'regular', interactive: false, backgroundColor: 'rgba(232,236,239,.35)', borderColor: 'rgba(142,142,147,.24)', borderWidth: 0.5 } }}>
   <Button label="原有普通样式" />
   <Popup closable closeButtonGlass={{ blurRadius: 10, style: 'clear' }} />
   <ImagePreview buttonEffect="default" images={[]} />
 </ConfigProvider>
 ```
 
-`blurRadius` 为逻辑像素，默认 16；`style` 为 regular（默认）或 clear；`interactive` 默认 true，但禁用/加载按钮始终关闭玻璃交互；`backgroundColor`、`borderColor`、`borderWidth` 省略时使用主题 CSS。数字必须有限且非负，非法模糊强度回退 16，非法边框宽度回退主题。背景透明度包含在颜色字符串中。圆角由 Button.round 与主题 buttonRadius 控制，不在材质层重复配置。主题默认背景仍支持 `--cso-ui-glass-background`。
+`blurRadius` 为逻辑像素，默认 16；`style` 为 regular（默认）或 clear；`interactive` 默认 false，统一关闭 Navbar、Button、地图按钮和弹窗/媒体关闭按钮的原生玻璃触摸高亮，保留玻璃材质和点击功能；通过 ConfigProvider.button.glass 或控件的 glass 配置可显式开启，但禁用/加载按钮始终关闭玻璃交互；`backgroundColor`、`borderColor`、`borderWidth` 省略时使用主题 CSS。数字必须有限且非负，非法模糊强度回退 16，非法边框宽度回退主题。背景透明度包含在颜色字符串中。圆角由 Button.round 与主题 buttonRadius 控制，不在材质层重复配置。主题默认背景仍支持 `--cso-ui-glass-background`。
 
 Android 可用 `glass.autoUpdate` 控制背景自动采样。省略时沿用原生默认；固定、不透明背景上的导航控件可设为 `false`，减少持续捕获与重绘。`false` 停止采样，保留已有缓存；初始即关闭时不保证生成背景模糊，半透明底色和边框仍显示。地图、图片或滚动内容上需要实时模糊的控件保留默认或显式设为 `true`。该参数也可通过 `ConfigProvider.button.glass` 统一配置，实例值优先；它不控制按钮按压动画或 iOS 玻璃交互。
 

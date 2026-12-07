@@ -68,6 +68,6 @@ export default defineConfig({
         'text-indent',
       ],
     }),
-    pluginLynxConfig({ enableCSSInlineVariables: true, enableCSSRule: true }),
+    pluginLynxConfig({ enableCSSInlineVariables: true, enableCSSRule: true, enableMultiTouch: true }),
   ],
 });

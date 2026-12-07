@@ -8,7 +8,7 @@ import { measureSharedNode } from './motion/sharedMeasure.js';
 import { resolveSharedEasing } from './motion/sharedEasing.js';
 import type { SharedTransitionEasingConfig } from './motion/sharedEasing.js';
 import type { SharedRect } from './motion/sharedGeometry.js';
-import { previewImageFrame, previewSourceFrame } from './imagePreviewGeometry.js';
+import { previewImageFrame, previewSourceFrame, previewReturnFrame, previewTransformedFrame, previewComposedTransform } from './imagePreviewGeometry.js' with { runtime: 'shared' };
 import type { PreviewGestureBridge } from './ImagePreviewGestures.js';
 
 export type ImagePreviewSharedTransition = {
@@ -18,12 +18,15 @@ export type ImagePreviewSharedTransition = {
   duration?: number | { enter: number; leave: number };
   easing?: SharedTransitionEasingConfig;
 };
-type Frame = { id: number; opening: boolean; src: string; viewport: SharedRect; source: SharedRect; preserve: boolean };
+type Target = { index: number; src: string; viewport: SharedRect; source: SharedRect };
+type Frame = Target & { id: number; opening: boolean; preserve: boolean; returnRect?: SharedRect };
 type Phase = 'preparing' | 'moving' | 'open' | 'closing';
+type Geometry = { from: SharedRect; to: SharedRect; radius: number; preserve: boolean; viewport?: SharedRect; index?: number; imageSize?: { width: number; height: number } };
 
 /** Image-specific composition over the same main-thread Motion engine as SharedTransition. */
-export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, children, gestureBridge, backdropColor }: {
+export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, onAfterLeave, children, gestureBridge, backdropColor }: {
   show: boolean; index: number; src: string; options: ImagePreviewSharedTransition;
+  imageCount?: number;
   onAfterLeave: () => void; children: ReactNode;
   gestureBridge?: PreviewGestureBridge;
   backdropColor?: CSSProperties['backgroundColor'];
@@ -37,6 +40,13 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
   const generation = useRef(0), timer = useRef<ReturnType<typeof setTimeout>>();
   const started = useRef(0);
   const completed = useRef(0);
+  const imageSizes = useRef<Record<string, { width: number; height: number }>>({});
+  const returnTarget = useRef<Target | null>(null);
+  const sourceFrames = useRef<Record<number, Pick<Target, 'viewport' | 'source'>>>({});
+  const fastPending = useRef(false), fastFinished = useRef(false);
+  const fastStarted = useMainThreadRef(false);
+  const fastAfter = useMainThreadRef<(() => void) | null>(null);
+  const fastWatchdog = useMainThreadRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hero = useMainThreadRef<MainThread.Element | null>(null);
   const backdrop = useMainThreadRef<MainThread.Element | null>(null);
   const gallery = useMainThreadRef<MainThread.Element | null>(null);
@@ -52,7 +62,67 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
     if (opening) setPhase('open');
     else latest.current.onAfterLeave();
   }, []);
-  const play = useCallback((id: number, opening: boolean, boxes?: { from: SharedRect; to: SharedRect; radius: number; preserve: boolean }) => {
+  const markFast = useCallback(() => { 'background only'; fastPending.current = true; }, []);
+  const finishFast = useCallback(() => {
+    'background only';
+    fastFinished.current = true;
+    if (!latest.current.show) complete(generation.current, false);
+  }, [complete]);
+  function drive(token: number, entering: boolean, geometry: Geometry | undefined, time: number, ease: ReturnType<typeof resolveSharedEasing>) {
+    'main thread';
+    stops.current.forEach(stop => stop()); stops.current = [];
+    if (!entering) gestureBridge?.current.stop?.();
+    const finish = (value: number, opening: boolean) => {
+      if (value === 0) {
+        const after = fastAfter.current;
+        if (!after) return;
+          fastAfter.current = null; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current);
+        hero.current?.setStyleProperty('opacity', '0');
+        runOnBackground(finishFast)(); after();
+      } else runOnBackground(complete)(value, opening);
+    };
+    const controls: ReturnType<typeof animateStyles>[] = [];
+    const update = (node: MainThread.Element | null, from: MotionStyleSnapshot, to: MotionStyleSnapshot, snapshot: MotionStyleSnapshot, reset: boolean) => {
+      if (!node) return;
+      if (reset) {
+        Object.keys(snapshot).forEach(key => { delete snapshot[key]; }); Object.assign(snapshot, from);
+        node.setStyleProperties(Object.fromEntries(Object.entries(from).map(([key, value]) => [key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`), String(value)])));
+      }
+      if (!time) {
+        node.setStyleProperties(Object.fromEntries(Object.entries(to).map(([key, value]) => [key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`), String(value)])));
+        Object.assign(snapshot, to); return;
+      }
+      controls.push(animateStyles(node, to, { duration: time, ease }, snapshot));
+    };
+    if (geometry) {
+      // Read the actual displayed transform at handoff, on the same thread as
+      // the gesture. No async return-value round trip or image-load gate.
+      const bridge = gestureBridge?.current;
+      const image = bridge?.images.find(item => item.index === geometry.index);
+      const loadedSize = geometry.index === undefined ? undefined : bridge?.sizes[geometry.index];
+      const size = (loadedSize?.imageKey === src ? loadedSize : undefined) ?? geometry.imageSize;
+      const displayed = geometry.viewport && size
+        ? previewTransformedFrame(geometry.viewport, size, previewComposedTransform(image?.snapshot, bridge?.gallerySnapshot)) : undefined;
+      const from = !entering && displayed ? displayed : geometry.from;
+      const to = entering && displayed ? displayed : geometry.to;
+      const style = (rect: SharedRect, radius: number) => ({ transform: `translate(${rect.left}px, ${rect.top}px)`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: `${radius}px`, opacity: 1 });
+      update(hero.current, style(from, entering ? geometry.radius : 0), style(to, entering ? 0 : geometry.radius), heroSnapshot.current, !geometry.preserve);
+      gallery.current?.setStyleProperty('opacity', '0'); gallerySnapshot.current = { opacity: 0 };
+    } else {
+      hero.current?.setStyleProperty('opacity', '0');
+      update(gallery.current, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, gallerySnapshot.current, true);
+    }
+    if (!entering && gestureBridge) {
+      const displayed = Number(gestureBridge.current.opacitySnapshot?.opacity);
+      backdropSnapshot.current.opacity = Number.isFinite(displayed) ? displayed : gestureBridge.current.opacity;
+    }
+    update(backdrop.current, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, backdropSnapshot.current, false);
+    if (!controls.length) { finish(token, entering); return; }
+    stops.current = controls.map(control => () => control.stop());
+    let remaining = controls.length;
+    controls.forEach(control => control.then(() => { remaining--; if (!remaining) finish(token, entering); }));
+  }
+  const play = useCallback((id: number, opening: boolean, boxes?: Geometry) => {
     'background only';
     if (generation.current !== id || started.current === id) return;
     started.current = id;
@@ -65,84 +135,164 @@ export function ImagePreviewMotion({ show, index, src, options, onAfterLeave, ch
     // Lifecycle release is bounded even when the visual driver never resolves.
     timer.current = setTimeout(() => complete(id, opening), seconds * 1000 + 350);
     setPhase(boxes ? 'moving' : opening ? 'preparing' : 'closing');
-    runOnMainThread((token: number, entering: boolean, geometry: typeof boxes, time: number, ease: ReturnType<typeof resolveSharedEasing>) => {
-      'main thread';
-      stops.current.forEach(stop => stop()); stops.current = [];
-      const finish = runOnBackground(complete);
-      const controls: ReturnType<typeof animateStyles>[] = [];
-      const update = (node: MainThread.Element | null, from: MotionStyleSnapshot, to: MotionStyleSnapshot, snapshot: MotionStyleSnapshot, reset: boolean) => {
-        if (!node) return;
-        if (reset) {
-          Object.keys(snapshot).forEach(key => { delete snapshot[key]; }); Object.assign(snapshot, from);
-          node.setStyleProperties(Object.fromEntries(Object.entries(from).map(([key, value]) => [key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`), String(value)])));
-        }
-        if (!time) {
-          node.setStyleProperties(Object.fromEntries(Object.entries(to).map(([key, value]) => [key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`), String(value)])));
-          Object.assign(snapshot, to); return;
-        }
-        controls.push(animateStyles(node, to, { duration: time, ease }, snapshot));
-      };
-      if (geometry) {
-        const style = (rect: SharedRect, radius: number) => ({ transform: `translate(${rect.left}px, ${rect.top}px)`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: `${radius}px`, opacity: 1 });
-        update(hero.current, style(geometry.from, entering ? geometry.radius : 0), style(geometry.to, entering ? 0 : geometry.radius), heroSnapshot.current, !geometry.preserve);
-        gallery.current?.setStyleProperty('opacity', '0'); gallerySnapshot.current = { opacity: 0 };
-      } else {
-        hero.current?.setStyleProperty('opacity', '0');
-        update(gallery.current, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, gallerySnapshot.current, true);
-      }
-      if (!entering && gestureBridge) backdropSnapshot.current.opacity = gestureBridge.current.opacity;
-      update(backdrop.current, { opacity: entering ? 0 : 1 }, { opacity: entering ? 1 : 0 }, backdropSnapshot.current, false);
-      if (!controls.length) { finish(token, entering); return; }
-      stops.current = controls.map(control => () => control.stop());
-      let remaining = controls.length;
-      controls.forEach(control => control.then(() => { remaining--; if (!remaining) finish(token, entering); }));
-    })(id, opening, boxes, seconds, resolveSharedEasing(config.easing, opening ? 'enter' : 'leave'));
+    runOnMainThread(drive)(id, opening, boxes, seconds, resolveSharedEasing(config.easing, opening ? 'enter' : 'leave'));
   }, [motion.enabled, motion.reducedMotion, complete]);
   useEffect(() => {
     const id = ++generation.current, current = latest.current;
     const preserve = current.phase === 'moving';
+    if (!show && fastPending.current) {
+      started.current = id;
+      setPhase('moving');
+      const duration = current.options.duration ?? { enter: 360, leave: 280 };
+      const leave = typeof duration === 'number' ? duration : duration.leave;
+      timer.current = setTimeout(() => complete(id, false), (Number.isFinite(leave) ? Math.max(0, leave) : 0) + 350);
+      if (fastFinished.current) complete(id, false);
+      return () => { generation.current++; clearTimeout(timer.current); };
+    }
+    fastPending.current = false; fastFinished.current = false;
+    runOnMainThread(() => {
+      'main thread'; fastStarted.current = false; fastAfter.current = null;
+      if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current);
+    })();
     setPhase(show ? 'preparing' : 'closing');
     const fallback = () => { 'background only'; play(id, show); };
-    timer.current = setTimeout(fallback, 1200);
+    timer.current = setTimeout(fallback, show ? 1200 : 120);
     if (!motion.enabled || motion.reducedMotion || !current.src) { fallback(); return; }
+    if (!show) {
+      const target = returnTarget.current;
+      if (!target || target.index !== current.index || target.src !== current.src) { fallback(); return; }
+      const returnRect = previewReturnFrame(target.viewport, imageSizes.current[current.src]);
+      if (!returnRect && !gestureBridge) { fallback(); return; }
+      setFrame({ ...target, id, opening: false, preserve, returnRect });
+      return;
+    }
     let source: NodesRef | null | undefined;
     try { source = current.options.getSource(current.index); } catch { fallback(); return; }
-    void Promise.all([measureSharedNode(source ?? null), measureSharedNode(viewport.current)]).then(([sourceRect, bounds]) => {
+    sourceFrames.current = {};
+    const boundsRequest = measureSharedNode(viewport.current);
+    // Capture mounted thumbnails together, before any gallery/frame commit can
+    // change refs. No source measurement is placed on the close critical path.
+    for (let candidateIndex = 0; candidateIndex < imageCount; candidateIndex++) {
+      if (candidateIndex === current.index) continue;
+      let candidate: NodesRef | null | undefined;
+      try { candidate = current.options.getSource(candidateIndex); } catch { continue; }
+      if (!candidate) continue;
+      void Promise.all([measureSharedNode(candidate), boundsRequest]).then(([rect, bounds]) => {
+        'background only';
+        if (generation.current !== id) return;
+        const compact = bounds && previewSourceFrame(rect, bounds);
+        if (bounds && compact) sourceFrames.current[candidateIndex] = { viewport: bounds, source: compact };
+      });
+    }
+    void Promise.all([measureSharedNode(source ?? null), boundsRequest]).then(([sourceRect, bounds]) => {
       'background only';
-      if (generation.current !== id) return;
+      if (generation.current !== id || started.current === id) return;
       const compact = bounds && previewSourceFrame(sourceRect, bounds);
       if (!bounds || !compact) { fallback(); return; }
-      setFrame({ id, opening: show, src: current.src, viewport: bounds, source: compact, preserve });
+      const target = { src: current.src, index: current.index, viewport: bounds, source: compact };
+      sourceFrames.current[current.index] = target;
+      returnTarget.current = target;
+      setFrame({ ...target, id, opening: true, preserve });
     });
     return () => { generation.current++; clearTimeout(timer.current); };
   }, [show, motion.enabled, motion.reducedMotion]);
+  // Prepare the selected thumbnail and decode the shuttle while the gallery is
+  // open. Releasing a drag must never start a new native measurement/load cycle.
+  useEffect(() => {
+    if (!show || phase !== 'open') return;
+    if (returnTarget.current?.index === index && returnTarget.current.src === src) return;
+    returnTarget.current = null;
+    const prepared = sourceFrames.current[index];
+    if (prepared) {
+      const target = { ...prepared, src, index };
+      returnTarget.current = target;
+      setFrame({ ...target, id: generation.current, opening: true, preserve: false });
+      return;
+    }
+    let source: NodesRef | null | undefined, cancelled = false;
+    try { source = options.getSource(index); } catch { return; }
+    void Promise.all([measureSharedNode(source ?? null), measureSharedNode(viewport.current)]).then(([sourceRect, bounds]) => {
+      'background only';
+      if (cancelled || !latest.current.show) return;
+      const compact = bounds && previewSourceFrame(sourceRect, bounds);
+      if (!bounds || !compact) return;
+      const target = { src, index, viewport: bounds, source: compact };
+      returnTarget.current = target;
+      setFrame({ ...target, id: generation.current, opening: true, preserve: false });
+    });
+    return () => { cancelled = true; };
+  }, [show, phase, index, src]);
+  // A close reuses the decoded gallery/hero dimensions. A cached native image
+  // need not emit another load event, so loading must never gate the return.
+  useEffect(() => {
+    if (!frame) return;
+    const rawRadius = latest.current.options.sourceRadius ?? 4;
+    const radius = Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4;
+    if (frame.opening) {
+      const size = imageSizes.current[frame.src], fitted = size && previewImageFrame(frame.viewport, size);
+      if (fitted) play(frame.id, true, { from: frame.source, to: fitted, radius, preserve: frame.preserve, viewport: frame.viewport, index: frame.index, imageSize: size });
+      return;
+    }
+    play(frame.id, false, { from: frame.returnRect ?? frame.source, to: frame.source, viewport: frame.viewport, index: frame.index,
+      radius, preserve: frame.preserve });
+  }, [frame, play]);
+  // Like extended_image's Hero, the release and shuttle handoff share one
+  // main-thread frame. Background rendering only synchronizes visibility.
+  useEffect(() => {
+    if (!gestureBridge || !show || phase !== 'open' || !frame || frame.index !== index || frame.src !== src || !motion.enabled || motion.reducedMotion) return;
+    const duration = options.duration ?? { enter: 360, leave: 280 };
+    const configured = typeof duration === 'number' ? duration : duration.leave;
+    const seconds = Number.isFinite(configured) ? Math.max(0, configured) / 1000 : 0;
+    const radius = Number.isFinite(options.sourceRadius ?? 4) ? Math.max(0, options.sourceRadius ?? 4) : 4;
+    const geometry: Geometry = { from: frame.source, to: frame.source, viewport: frame.viewport, index, radius, preserve: false };
+    const easing = resolveSharedEasing(options.easing, 'leave');
+    runOnMainThread(() => {
+      'main thread';
+      gestureBridge.current.dismiss = onFinished => {
+        if (fastStarted.current || !hero.current || gestureBridge.current.sizes[index]?.imageKey !== src) return false;
+        fastStarted.current = true;
+        fastAfter.current = onFinished;
+        gestureBridge.current.closing = true;
+        gallery.current?.setAttribute('user-interaction-enabled', false);
+        runOnBackground(markFast)();
+        drive(0, false, geometry, seconds, easing);
+        if (fastAfter.current) fastWatchdog.current = setTimeout(() => {
+          const after = fastAfter.current;
+          if (!after) return;
+          fastAfter.current = null; hero.current?.setStyleProperty('opacity', '0'); runOnBackground(finishFast)(); after();
+        }, seconds * 1000 + 150);
+        return true;
+      };
+    })();
+    return () => { runOnMainThread(() => { 'main thread'; gestureBridge.current.dismiss = undefined; })(); };
+  }, [show, phase, frame, index, src, motion.enabled, motion.reducedMotion, options.duration, options.sourceRadius, options.easing]);
   useEffect(() => () => {
     generation.current++; clearTimeout(timer.current);
-    runOnMainThread(() => { 'main thread'; stops.current.forEach(stop => stop()); stops.current = []; })();
+    runOnMainThread(() => { 'main thread'; stops.current.forEach(stop => stop()); stops.current = []; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current); fastAfter.current = null; })();
   }, []);
   const galleryVisible = phase === 'open' || phase === 'closing';
+  const initialRect = frame?.returnRect ?? frame?.source;
   return <>
     <view className="ui-image-preview-motion-viewport" ref={viewport} flatten={false} user-interaction-enabled={false} />
     <view className="ui-image-preview-motion-backdrop" main-thread:ref={node => {
       'main thread'; backdrop.current = node; if (gestureBridge) gestureBridge.current.backdrop = node;
     }} user-interaction-enabled={false} style={{ opacity: 0, backgroundColor: backdropColor }} />
-    <view className="ui-image-preview-motion-gallery" main-thread:ref={gallery} style={{ opacity: galleryVisible ? 1 : 0 }} user-interaction-enabled={show && phase === 'open'}>{children}</view>
+    <view className="ui-image-preview-motion-gallery" main-thread:ref={node => {
+      'main thread'; gallery.current = node; if (gestureBridge) gestureBridge.current.gallery = node;
+    }} style={{ opacity: galleryVisible ? 1 : 0 }} user-interaction-enabled={show && phase === 'open'}>{children}</view>
     {frame ? <view className="ui-image-preview-motion-image" main-thread:ref={hero} flatten={false} user-interaction-enabled={false}
-      style={{ opacity: phase === 'moving' ? undefined : 0, width: `${frame.source.width}px`, height: `${frame.source.height}px`, transform: `translate(${frame.source.left}px, ${frame.source.top}px)` }}>
-      <image key={`${frame.id}:${frame.src}`} src={frame.src} mode="aspectFill" defer-src-invalidation style={{ width: '100%', height: '100%' }}
+      style={{ opacity: phase === 'moving' ? undefined : 0, width: `${initialRect!.width}px`, height: `${initialRect!.height}px`, transform: `translate(${initialRect!.left}px, ${initialRect!.top}px)` }}>
+      <image key={frame.src} src={frame.src} mode="aspectFill" defer-src-invalidation style={{ width: '100%', height: '100%' }}
         bindload={event => {
           'background only';
+          if (!frame.opening) return;
+          imageSizes.current[frame.src] = { width: event.detail.width, height: event.detail.height };
           const fitted = previewImageFrame(frame.viewport, event.detail);
-          if (!fitted) { play(frame.id, frame.opening); return; }
+          if (!fitted) { play(frame.id, true); return; }
           const rawRadius = latest.current.options.sourceRadius ?? 4;
-          const playFrame = (returnRect?: SharedRect | null) => {
-            'background only';
-            const from = returnRect && returnRect.width > 0 && returnRect.height > 0
-              ? { ...returnRect, left: returnRect.left + frame.viewport.left, top: returnRect.top + frame.viewport.top } : fitted;
-            play(frame.id, frame.opening, { from: frame.opening ? frame.source : from, to: frame.opening ? fitted : frame.source, radius: Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4, preserve: frame.preserve });
-          };
-          if (!frame.opening && gestureBridge) runOnMainThread(() => { 'main thread'; return gestureBridge.current.rect; })().then(rect => playFrame(rect as SharedRect | null));
-          else playFrame();
+          play(frame.id, true, { from: frame.source, to: fitted,
+            radius: Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4, preserve: frame.preserve,
+            viewport: frame.viewport, index: frame.index, imageSize: event.detail });
         }} binderror={() => { 'background only'; play(frame.id, frame.opening); }} />
     </view> : null}
   </>;

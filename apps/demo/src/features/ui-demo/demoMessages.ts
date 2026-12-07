@@ -1,5 +1,16 @@
 /** Demo-owned copy. Sample values, code and identifiers remain authored data. */
 export const demoEnglish: Readonly<Record<string, string>> = {
+  '手势配置': 'Gesture configuration',
+  '初始缩放与分页缓存': 'Initial zoom and page cache',
+  '初始两倍并对齐左上角；用底部按钮切图，返回后保留当前缩放与位置。关闭重开后重置。': 'Start at 2×, aligned top left. Use the bottom buttons to switch images and retain zoom/pan. Closing resets the cache.',
+  '体验缩放与缓存': 'Try zoom and cache',
+  '整页双向退出': 'Slide the whole page in either direction',
+  '向上或向下拖动，按钮随图片移动；不足阈值时在240ms内回弹。': 'Drag up or down with controls following the image. Below the threshold, rebound takes 240ms.',
+  '体验整页拖动': 'Try whole-page sliding',
+  '横向退出': 'Horizontal dismissal',
+  '横向拖动优先退出，用底部按钮切图；竖向拖动不退出。': 'Horizontal dragging dismisses; use the bottom buttons to switch images. Vertical dragging does not dismiss.',
+  '体验横向退出': 'Try horizontal dismissal',
+
   '展开曲线': 'Enter easing',
   '收回曲线': 'Leave easing',
   '匀速': 'Linear',
@@ -1366,6 +1377,17 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  '手势配置': '手勢配置',
+  '初始缩放与分页缓存': '初始縮放與分頁快取',
+  '初始两倍并对齐左上角；用底部按钮切图，返回后保留当前缩放与位置。关闭重开后重置。': '初始兩倍並對齊左上角；用底部按鈕切圖，返回後保留目前縮放與位置。關閉重開後重設。',
+  '体验缩放与缓存': '體驗縮放與快取',
+  '整页双向退出': '整頁雙向退出',
+  '向上或向下拖动，按钮随图片移动；不足阈值时在240ms内回弹。': '向上或向下拖動，按鈕隨圖片移動；不足閾值時在240ms內回彈。',
+  '体验整页拖动': '體驗整頁拖動',
+  '横向退出': '橫向退出',
+  '横向拖动优先退出，用底部按钮切图；竖向拖动不退出。': '橫向拖動優先退出，用底部按鈕切圖；豎向拖動不退出。',
+  '体验横向退出': '體驗橫向退出',
+
   '图片保存适配器': '圖片儲存適配器',
   '长按保存（模拟）': '長按儲存（模擬）',
   '模拟，不下载或写入相册；实际保存由宿主适配器提供。': '模擬，不下載或寫入相簿；實際儲存由宿主適配器提供。',
