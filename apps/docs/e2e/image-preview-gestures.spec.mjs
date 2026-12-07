@@ -11,6 +11,7 @@ async function scale(page) {
     const viewport = root.getBoundingClientRect();
     const center = viewport.x + viewport.width / 2;
     const images = Array.from(root.querySelectorAll('.ui-image-preview-image'));
+    if (!images.length) return 0;
     images.sort((a, b) => {
       const first = a.closest('.ui-swiper-item').getBoundingClientRect();
       const second = b.closest('.ui-swiper-item').getBoundingClientRect();
