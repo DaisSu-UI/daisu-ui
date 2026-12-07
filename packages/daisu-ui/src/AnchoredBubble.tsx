@@ -137,6 +137,7 @@ export function BubbleSurface({
       <view
         ref={viewport}
         className="ui-bubble-viewport"
+        user-interaction-enabled={false} native-interaction-enabled={false}
         flatten={false}
         bindlayoutchange={() => updateRef.current()}
       />

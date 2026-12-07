@@ -178,7 +178,7 @@ export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProp
                 {selected >= 0 ? (
                   <TabsLine
                     className={`ui-tabs-line ui-tabs-line-${lineTheme}`}
-                    user-interaction-enabled={false}
+                    user-interaction-enabled={false} native-interaction-enabled={false}
                     style={{
                       left: `${left + activeWidth / 2}px`,
                       width: unit(lineW),

@@ -306,7 +306,7 @@ function SwiperVisual({
       <SwiperMeasure
         className="ui-swiper-measure"
         flatten={false}
-        user-interaction-enabled={false}
+        user-interaction-enabled={false} native-interaction-enabled={false}
         event-through
         bindlayoutchange={(event) => {
           const { width: w, height: h } = event.detail;

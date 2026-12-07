@@ -114,7 +114,7 @@ function TableVisual<T>({
     ) : (
       value
     );
-  const borders = border ? <TableBorders className="ui-table-borders" /> : null;
+  const borders = border ? <TableBorders className="ui-table-borders" user-interaction-enabled={false} native-interaction-enabled={false} /> : null;
   const headers = (pinned: boolean) =>
     cols.map((col, j) =>
       Boolean(col.fixed) === pinned ? (

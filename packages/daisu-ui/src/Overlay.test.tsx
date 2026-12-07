@@ -12,6 +12,7 @@ test('Overlay is controlled, honors content tap boundaries and completes both li
     screen.rerender(<Overlay {...props} show><view catchtap={() => {}}><text>内容</text></view></Overlay>);
     await waitFor(() => expect(events).toEqual(['before-enter', 'enter', 'after-enter']));
     expect(screen.container.querySelector('.ui-overlay-content')!.getAttribute('consume-slide-event')).toBe('[[-180,180]]');
+    expect(screen.container.querySelector('.ui-overlay')!.getAttribute('native-interaction-enabled')).toBe('true');
     fireEvent.tap(screen.container.querySelector('.ui-overlay')!);
     expect(taps).toBe(1);
     screen.rerender(<Overlay {...props} />);
@@ -23,5 +24,9 @@ test('Overlay is controlled, honors content tap boundaries and completes both li
     expect(taps).toBe(1);
     await waitFor(() => expect(events).toEqual(['before-enter', 'enter', 'after-enter', 'before-leave', 'leave', 'after-leave']));
     expect((screen.container.querySelector('.ui-overlay') as HTMLElement).style.display).toBe('none');
+    expect(screen.container.querySelector('.ui-overlay')!.getAttribute('native-interaction-enabled')).toBe('false');
+    screen.rerender(<Overlay {...props} show><text>重新打开</text></Overlay>);
+    await waitFor(() => expect(screen.container.querySelector('.ui-overlay')!.getAttribute('native-interaction-enabled')).toBe('true'));
+    expect(screen.container.querySelector('.ui-overlay-content')!.getAttribute('consume-slide-event')).toBe('[[-180,180]]');
   } finally { cleanup(); }
 });

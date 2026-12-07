@@ -80,7 +80,7 @@ export const Sticky = forwardRef<StickyRef, StickyProps>(function Sticky(props, 
               <StickyContentMeasure
                 className="ui-sticky-content-measure"
                 flatten={false}
-                user-interaction-enabled={false}
+                user-interaction-enabled={false} native-interaction-enabled={false}
                 event-through
                 bindlayoutchange={(event) => {
                   'background only';
@@ -126,7 +126,7 @@ export function StickyBox(props: StickyBoxProps) {
           <StickyBoxMeasure
             className="ui-sticky-box-measure"
             flatten={false}
-            user-interaction-enabled={false}
+            user-interaction-enabled={false} native-interaction-enabled={false}
             event-through
             bindlayoutchange={(event) => {
               'background only';

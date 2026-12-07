@@ -139,7 +139,7 @@ function TourVisual({
         ref={viewport}
         className="ui-tour-viewport"
         flatten={false}
-        user-interaction-enabled={false}
+        user-interaction-enabled={false} native-interaction-enabled={false}
         bindlayoutchange={() => {
           'background only';
           if (show) updatePosition();

@@ -238,3 +238,31 @@ test('packaged scroll boundaries contain elevated children and preserve viewport
     );
   }
 });
+
+test('passive native layers disable both Lynx targeting and UIKit hit testing', () => {
+  const directory = new URL('../packages/daisu-ui/src/', import.meta.url);
+  let checked = 0;
+  const inspect = (folder) => {
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      const file = new URL(entry.name + (entry.isDirectory() ? '/' : ''), folder);
+      if (entry.isDirectory()) { inspect(file); continue; }
+      if (!entry.name.endsWith('.tsx') || entry.name.includes('.test.')) continue;
+      const source = ts.createSourceFile(file.pathname, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+      const disabled = (attribute) => attribute?.initializer && ts.isJsxExpression(attribute.initializer) && attribute.initializer.expression?.kind === ts.SyntaxKind.FalseKeyword;
+      const visit = (node) => {
+        if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+          const attributes = node.attributes.properties.filter(ts.isJsxAttribute);
+          const get = (name) => attributes.find(attribute => attribute.name.getText(source) === name);
+          if (disabled(get('user-interaction-enabled'))) {
+            checked++;
+            assert(disabled(get('native-interaction-enabled')), `${file.pathname}:${source.getLineAndCharacterOfPosition(node.pos).line + 1}: passive Lynx nodes must also disable native hit testing`);
+          }
+        }
+        ts.forEachChild(node, visit);
+      };
+      visit(source);
+    }
+  };
+  inspect(directory);
+  assert(checked > 20, 'the check must cover component layers, not only an isolated fixture');
+});

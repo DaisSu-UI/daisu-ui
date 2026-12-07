@@ -71,6 +71,9 @@ function WatermarkVisual({
       style={{ zIndex: number(zIndex, 1100), opacity: number(opacity, 0.6, 0, 1), ...style }}
       event-through
       user-interaction-enabled={false}
+      // Lynx 事件穿透不会关闭 UIKit UIView 的命中；两层都必须禁用。
+      native-interaction-enabled={false}
+      flatten={false}
       accessibility-element={false}
       bindlayoutchange={(event) => {
         const { width: w, height: h } = event.detail;

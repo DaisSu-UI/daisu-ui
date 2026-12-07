@@ -141,7 +141,7 @@ function NotifyVisual({
           <NotifyMeasure
             className="ui-notify-measure"
             flatten={false}
-            user-interaction-enabled={false}
+            user-interaction-enabled={false} native-interaction-enabled={false}
             event-through
             bindlayoutchange={(event) => {
               'background only';

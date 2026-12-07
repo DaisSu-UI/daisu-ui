@@ -141,7 +141,7 @@ export function Slider(props: SliderProps) {
                     <SliderTooltip
                       className="ui-slider-tooltip"
                       flatten={false}
-                      user-interaction-enabled={false}
+                      user-interaction-enabled={false} native-interaction-enabled={false}
                     >
                       <text>{item}</text>
                       <SliderTooltipArrow className="ui-slider-tooltip-arrow" />

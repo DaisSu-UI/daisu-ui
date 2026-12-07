@@ -76,6 +76,7 @@ function FloatingPanelVisual({
         ref={viewport}
         flatten={false}
         className="ui-floating-panel-viewport"
+        user-interaction-enabled={false} native-interaction-enabled={false}
         bindlayoutchange={(event) => measured(event.detail.height)}
       />
       <FloatingPanelFrame

@@ -87,7 +87,7 @@ export function SharedTransition({
       {source}
     </view>
     {show || frame ? <RootPortal>
-      <view ref={attachViewport} flatten={false} user-interaction-enabled={false}
+      <view ref={attachViewport} flatten={false} user-interaction-enabled={false} native-interaction-enabled={false}
         bindlayoutchange={event => { 'background only'; setViewportSize(`${event.detail.width}:${event.detail.height}`); }}
         style={{ position: 'fixed', left: '0px', top: '0px', right: '0px', bottom: '0px' }} />
       {frame ? <view className="ui-shared-viewport" flatten={false}

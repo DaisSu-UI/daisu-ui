@@ -151,7 +151,7 @@ function TagVisual({
         dynamic ? localeText('tag.add') : typeof content === 'string' ? content : undefined
       }
     >
-      {outlined ? <TagBorder className="ui-tag-border" style={{ borderColor: bgColor }} /> : null}
+      {outlined ? <TagBorder className="ui-tag-border" style={{ borderColor: bgColor }} user-interaction-enabled={false} native-interaction-enabled={false} /> : null}
       {dynamic ? (
         editing ? (
           <TagEditor finish={finish} />

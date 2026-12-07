@@ -124,7 +124,7 @@ export function Upload(props: UploadProps) {
               >
                 <UploadImage src={file.url} mode={imageMode} className="ui-upload-image" />
               </UploadPicture>
-              <UploadBorder className="ui-upload-border" />
+              <UploadBorder className="ui-upload-border" user-interaction-enabled={false} native-interaction-enabled={false} />
               {file.status === 'loading' || file.status === 'fail' ? (
                 <UploadStatus className="ui-upload-status">
                   {file.status === 'loading' ? (

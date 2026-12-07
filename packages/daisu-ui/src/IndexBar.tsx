@@ -287,7 +287,7 @@ function IndexBarContent<T>({
       {sticky && sections[selected] ? (
         <IndexBarSticky
           className="ui-index-bar-sticky"
-          user-interaction-enabled={false}
+          user-interaction-enabled={false} native-interaction-enabled={false}
           style={{ transform: `translateY(${stickyOffset}px)` }}
         >
           <IndexAnchor index={sections[selected]!.index} style={{ height: `${anchorSize}px` }}>
@@ -296,7 +296,7 @@ function IndexBarContent<T>({
         </IndexBarSticky>
       ) : null}
       {touching && sections[selected] ? (
-        <IndexBarCurrent className="ui-index-bar-current" user-interaction-enabled={false}>
+        <IndexBarCurrent className="ui-index-bar-current" user-interaction-enabled={false} native-interaction-enabled={false}>
           <text>{sections[selected]!.index}</text>
         </IndexBarCurrent>
       ) : null}

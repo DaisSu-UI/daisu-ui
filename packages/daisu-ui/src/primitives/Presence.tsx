@@ -221,6 +221,9 @@ export function Presence({
         user-interaction-enabled={
           phase !== 'hidden' && (phase !== 'leaving' || interactiveDuringLeave)
         }
+        native-interaction-enabled={
+          phase !== 'hidden' && (phase !== 'leaving' || interactiveDuringLeave)
+        }
         bindtap={tapMode === 'bind' ? onTap : undefined}
         catchtap={tapMode === 'catch' ? (onTap ?? (() => {})) : undefined}
       >

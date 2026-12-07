@@ -79,7 +79,7 @@ export const Fab = forwardRef<FabRef, FabProps>(function Fab(props, ref) {
           <FabViewport
             className="ui-fab-viewport"
             flatten={false}
-            user-interaction-enabled={false}
+            user-interaction-enabled={false} native-interaction-enabled={false}
             bindlayoutchange={(event) => {
               'background only';
               const { width } = event.detail;
@@ -89,7 +89,7 @@ export const Fab = forwardRef<FabRef, FabProps>(function Fab(props, ref) {
           <FabViewport
             className="ui-fab-viewport ui-fab-viewport-vertical"
             flatten={false}
-            user-interaction-enabled={false}
+            user-interaction-enabled={false} native-interaction-enabled={false}
             bindlayoutchange={(event) => {
               'background only';
               const { height } = event.detail;
@@ -122,7 +122,7 @@ export const Fab = forwardRef<FabRef, FabProps>(function Fab(props, ref) {
               <FabTriggerMeasure
                 className="ui-fab-trigger-measure"
                 flatten={false}
-                user-interaction-enabled={false}
+                user-interaction-enabled={false} native-interaction-enabled={false}
                 event-through
                 bindlayoutchange={(event) => {
                   'background only';

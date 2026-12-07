@@ -77,7 +77,7 @@ export function Button({
       accessibilityLabel={accessibilityLabel ?? label}
     >
       {effect === 'glass' ? <GlassSurface interactive={!inactive} options={glass} /> : null}
-      <view className="ui-button-border" />
+      <view className="ui-button-border" user-interaction-enabled={false} native-interaction-enabled={false} />
       <ButtonLoading className="ui-button-spinner">
         <Loading size={20} color={spinnerColor} />
       </ButtonLoading>

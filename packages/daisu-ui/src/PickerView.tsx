@@ -233,6 +233,7 @@ export const PickerView = forwardRef<PickerViewRef, PickerViewProps>(
           >
             <PickerIndicator
               className="ui-picker-indicator"
+              user-interaction-enabled={false} native-interaction-enabled={false}
               style={{ top: `${padding}px`, height: `${row}px` }}
               pointer-events="none"
             />
@@ -268,11 +269,13 @@ export const PickerView = forwardRef<PickerViewRef, PickerViewProps>(
             </PickerColumnsPart>
             <PickerFade
               className="ui-picker-fade ui-picker-fade-top"
+              user-interaction-enabled={false} native-interaction-enabled={false}
               style={{ height: `${padding}px` }}
               pointer-events="none"
             />
             <PickerFade
               className="ui-picker-fade ui-picker-fade-bottom"
+              user-interaction-enabled={false} native-interaction-enabled={false}
               style={{ height: `${padding}px` }}
               pointer-events="none"
             />

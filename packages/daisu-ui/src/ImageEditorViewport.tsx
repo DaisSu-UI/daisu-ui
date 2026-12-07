@@ -104,8 +104,8 @@ export const ImageEditorViewport = forwardRef<ImageEditorViewportRef, {
     <image className="ui-image-editor-image" src={source.uri} mode="scaleToFill" autoplay={false}
       style={{ width: '1px', height: '1px' }}
       main-thread:ref={(node) => { 'main thread'; driver.current.image = node; paint(); }} />
-    {[0, 1, 2, 3].map(i => <view key={i} className="ui-image-editor-mask" main-thread:ref={(node) => { 'main thread'; driver.current.masks[i] = node; paint(); }} />)}
-    <view className="ui-image-editor-frame" main-thread:ref={(node) => { 'main thread'; driver.current.frame = node; paint(); }}>
+    {[0, 1, 2, 3].map(i => <view key={i} className="ui-image-editor-mask" user-interaction-enabled={false} native-interaction-enabled={false} main-thread:ref={(node) => { 'main thread'; driver.current.masks[i] = node; paint(); }} />)}
+    <view className="ui-image-editor-frame" user-interaction-enabled={false} native-interaction-enabled={false} main-thread:ref={(node) => { 'main thread'; driver.current.frame = node; paint(); }}>
       {[1, 2].map(i => <view key={`x${i}`} className="ui-image-editor-grid-x" style={{ left: `${i * 100 / 3}%` }} />)}
       {[1, 2].map(i => <view key={`y${i}`} className="ui-image-editor-grid-y" style={{ top: `${i * 100 / 3}%` }} />)}
     </view>

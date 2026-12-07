@@ -183,7 +183,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                 {multiline && autoHeight ? (
                   <TextFieldMirror
                     className="ui-textfield-mirror"
-                    user-interaction-enabled={false}
+                    user-interaction-enabled={false} native-interaction-enabled={false}
                     accessibility-elements-hidden
                     bindlayoutchange={(event) => {
                       'background only';

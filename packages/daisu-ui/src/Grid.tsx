@@ -178,9 +178,9 @@ export function GridItem(props: GridItemProps) {
             )}
             {grid?.border && !spacing ? (
               <>
-                {index >= columns ? <GridLineTop className="ui-grid-line-top" /> : null}
+                {index >= columns ? <GridLineTop className="ui-grid-line-top" user-interaction-enabled={false} native-interaction-enabled={false} /> : null}
                 {index % columns !== columns - 1 && index !== grid.count - 1 ? (
-                  <GridLineRight className="ui-grid-line-right" />
+                  <GridLineRight className="ui-grid-line-right" user-interaction-enabled={false} native-interaction-enabled={false} />
                 ) : null}
               </>
             ) : null}

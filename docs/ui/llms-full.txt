@@ -1206,7 +1206,7 @@ Sticky 参数：`offsetTop?:number=0`、`zIndex?:number=1`、`scrollTop?:number`
 
 尺寸至少 1px；间距不小于零；opacity 限制为 0–1；非有限数回退默认。bolder 映射为 bold，数字字重归一到 100–900 的百位。文字保留显式换行并在单元宽度内使用原生换行。原生字体可用性取决于宿主字体，排版可能与 Canvas 字体测量略有差异。SVG 来源使用原生 svg，位图使用 image。
 
-局部水印占满最近的定位容器，不影响其尺寸。全屏水印固定在 Lynx 视口，开启 rootPortal 可脱离裁剪/变换祖先，页面需配置 RootPortalHost。两种模式均不拦截触摸和无障碍焦点。布局尺寸由原生 layoutchange 更新，文字/图片/布局/间距等属性直接驱动渲染。
+局部水印占满最近的定位容器，不影响其尺寸。全屏水印固定在 Lynx 视口，开启 rootPortal 可脱离裁剪/变换祖先，页面需配置 RootPortalHost。两种模式均不拦截触摸和无障碍焦点。原生水印同时关闭 Lynx 事件与平台原生命中（user-interaction-enabled=false、native-interaction-enabled=false）；仅 event-through、CSS pointer-events 或关闭 Lynx 事件不足以保证 iOS 下层 UIScrollView 能滚动。布局尺寸由原生 layoutchange 更新，文字/图片/布局/间距等属性直接驱动渲染。
 
 每实例最多渲染 2048 单元，防止极小单元或极大容器耗尽原生节点；超出时只覆盖前 2048 单元。常规 100px 水印在手机视口约需 36 个单元。纯 UI 水印不提供防篡改或截图防护。
 

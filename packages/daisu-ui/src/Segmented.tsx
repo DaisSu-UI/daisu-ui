@@ -49,7 +49,7 @@ export function Segmented<T = unknown>(props: SegmentedProps<T>) {
             {theme === 'card' && selected >= 0 ? (
               <SegmentedSlider
                 className="ui-segmented-slider"
-                user-interaction-enabled={false}
+                user-interaction-enabled={false} native-interaction-enabled={false}
                 style={{
                   width: `${100 / items.length}%`,
                   transform: `translateX(${selected * 100}%)`,
@@ -80,7 +80,7 @@ export function Segmented<T = unknown>(props: SegmentedProps<T>) {
                   {theme === 'outline' ? (
                     <SegmentedOutlineBorder
                       className="ui-segmented-outline-border"
-                      user-interaction-enabled={false}
+                      user-interaction-enabled={false} native-interaction-enabled={false}
                     />
                   ) : null}
                 </SegmentedItem>

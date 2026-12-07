@@ -368,14 +368,14 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     runOnMainThread(() => { 'main thread'; flightGeneration.current++; stops.current.forEach(stop => stop()); stops.current = []; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current); fastAfter.current = null; if (gestureBridge) gestureBridge.current.imageReady = undefined; })();
   }, []);
   return <>
-    <view className="ui-image-preview-motion-viewport" ref={viewport} flatten={false} user-interaction-enabled={false} />
+    <view className="ui-image-preview-motion-viewport" ref={viewport} flatten={false} user-interaction-enabled={false} native-interaction-enabled={false} />
     <view className="ui-image-preview-motion-backdrop" main-thread:ref={node => {
       'main thread'; backdrop.current = node; if (gestureBridge) gestureBridge.current.backdrop = node;
-    }} user-interaction-enabled={false} style={backdropColor === undefined ? undefined : { backgroundColor: backdropColor }} />
+    }} user-interaction-enabled={false} native-interaction-enabled={false} style={backdropColor === undefined ? undefined : { backgroundColor: backdropColor }} />
     <view className="ui-image-preview-motion-gallery" main-thread:ref={node => {
       'main thread'; gallery.current = node; if (gestureBridge) gestureBridge.current.gallery = node;
     }} user-interaction-enabled={show && phase === 'open'}>{children}</view>
-    {frame ? <view className="ui-image-preview-motion-image" main-thread:ref={hero} flatten={false} user-interaction-enabled={false}>
+    {frame ? <view className="ui-image-preview-motion-image" main-thread:ref={hero} flatten={false} user-interaction-enabled={false} native-interaction-enabled={false}>
       <image key={frame.src} src={frame.src} mode="aspectFill" main-thread:ref={heroImage} defer-src-invalidation style={{ width: '100%', height: '100%', position: 'absolute' }}
         bindload={event => {
           'background only';

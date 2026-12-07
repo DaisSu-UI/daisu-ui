@@ -27,3 +27,9 @@ GitLab 分支镜像仅由本地 `.githooks/pre-push` 执行，首次克隆后运
 ## 工作流与版本升级
 
 私有 apps/demo 通过 @daisu-ui/ui: "*" 使用本地 workspace，不固定为上一个发布版本。升级 UI 时同步根 package.json、组件 package.json 和锁文件的版本元数据；先运行 npm run check:install（npm ci 的无安装预检），再完成现有测试、构建和独立包门禁。已有 node_modules 下构建通过不能代替锁文件验证。UI 与 CLI 仅向已合入 main 的对应版本标签发布，已推送标签不覆盖。GitLab 镜像独立执行，不作为 npm 或 Pages 的前置任务。工作流与排错入口见 docs/ci/github-workflows.md。
+
+## iOS 装饰层与弹层触摸
+
+纯展示的水印、遮罩装饰同时关闭 Lynx 与 UIKit 原生交互：`user-interaction-enabled={false}`、`native-interaction-enabled={false}`；必要时 `flatten={false}` 保留隔离层。`event-through` 或 CSS `pointer-events:none` 不能单独作为原生滚动穿透的验收依据。禁止把不可交互父层包在按钮、输入或可滚动内容外。
+
+弹层优先复用 Presence / Overlay 的统一生命周期；保留的隐藏层必须解除 Lynx/原生命中和 `consume-slide-event`，重新打开时恢复自身交互。不要通过强行启用所有 UIScrollView、重置所有原生识别器或改变全局手势策略来掩盖装饰层命中问题。回归包含打开、关闭、快速重开后底层实际滚动，原生结果与 Web 结果分开记录。

@@ -118,7 +118,7 @@ export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, 
             }}
           >
             {variant === 'plain' ? (
-              <SearchOutline className="ui-search-outline" user-interaction-enabled={false} />
+              <SearchOutline className="ui-search-outline" user-interaction-enabled={false} native-interaction-enabled={false} />
             ) : null}
             {prefix !== undefined ? (
               <SearchPrefix className="ui-search-prefix">{content(prefix)}</SearchPrefix>

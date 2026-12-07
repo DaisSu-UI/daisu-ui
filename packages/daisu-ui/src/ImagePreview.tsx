@@ -356,7 +356,7 @@ function ImagePreviewLayer({ shared, bridge, interactive, ...props }: OverlayPro
 function ImagePreviewStage({ options, active, gestureBridge, backdropColor, ...props }: { active: boolean; options?: ImagePreviewSharedTransition } & Omit<Parameters<typeof ImagePreviewMotion>[0], 'options'> & { gestureBridge: PreviewGestureBridge }) {
   if (options && !active && !props.show) return null;
   return options ? <ImagePreviewMotion options={options} gestureBridge={gestureBridge} backdropColor={backdropColor} {...props} /> : <>
-    <view className="ui-image-preview-backdrop" style={{ backgroundColor: backdropColor }} user-interaction-enabled={false} main-thread:ref={node => {
+    <view className="ui-image-preview-backdrop" style={{ backgroundColor: backdropColor }} user-interaction-enabled={false} native-interaction-enabled={false} main-thread:ref={node => {
       'main thread'; gestureBridge.current.backdrop = node;
     }} />
     <view className="ui-image-preview-gallery ui-image-preview-motion-gallery" main-thread:ref={node => {
