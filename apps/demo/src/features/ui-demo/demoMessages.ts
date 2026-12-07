@@ -1,5 +1,8 @@
 /** Demo-owned copy. Sample values, code and identifiers remain authored data. */
 export const demoEnglish: Readonly<Record<string, string>> = {
+  '布局对齐': 'Layout alignment',
+  '跟随父容器居中': 'Center within the parent',
+
   '手势配置': 'Gesture configuration',
   '初始缩放与分页缓存': 'Initial zoom and page cache',
   '初始两倍并对齐左上角；用底部按钮切图，返回后保留当前缩放与位置。关闭重开后重置。': 'Start at 2×, aligned top left. Use the bottom buttons to switch images and retain zoom/pan. Closing resets the cache.',
@@ -1377,6 +1380,9 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  '布局对齐': '佈局對齊',
+  '跟随父容器居中': '跟隨父容器置中',
+
   '手势配置': '手勢配置',
   '初始缩放与分页缓存': '初始縮放與分頁快取',
   '初始两倍并对齐左上角；用底部按钮切图，返回后保留当前缩放与位置。关闭重开后重置。': '初始兩倍並對齊左上角；用底部按鈕切圖，返回後保留目前縮放與位置。關閉重開後重設。',

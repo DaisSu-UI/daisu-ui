@@ -1600,3 +1600,6 @@ ImagePreview 原生手势接入必须在消费工程的 pluginLynxConfig 中设�
 ## ImageEditor 与 ImgCropper 的 App 适配
 
 ImageEditor为独立图片编辑器，ImgCropper为头像等单次裁剪工具。两者默认auto，根据SystemInfo.platform自动选择浏览器或App。浏览器需注册@daisu-ui/ui/web；App通过ConfigProvider.imageEditorAdapter注入稳定的prepare/export/release能力。原生仅由Lynx处理界面手势，不打开Flutter编辑页。version=1坐标协议为EXIF修正后源图顺时针旋转、在旋转后轴翻转、像素矩形裁剪、缩放和编码。首版为静态首帧、90度倍数旋转，不包含涂鸦/贴纸/滤镜。准备图自动释放，确认结果归调用方。Flutter原生处理位于独立image-native仓库的daisu_lynx_image（Git v0.1.0），接线与可选Dart参考见examples/flutter-image-editor，原生设备性能和权限仍待宿主验收。
+
+
+Loading 布局约定：align-self 默认 auto，跟随父容器 align-items，去除强制 flex-start；父容器有确定高度且 align-items:center、justify-content:center 时，图形与文字组可居中。父容器 stretch 时外层可能填满交叉轴，图形和文案保持原尺寸；显式 style.alignSelf 可覆盖。按钮、上传、列表和弹层由各自容器维护布局。

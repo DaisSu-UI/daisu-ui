@@ -12,5 +12,6 @@
 .ui-image-preview-content > *,.ui-image-preview-custom-indicator > *{pointer-events:auto;}
 .ui-image-preview-motion-viewport,.ui-image-preview-motion-backdrop,.ui-image-preview-motion-gallery{position:absolute;left:0;top:0;width:100%;height:100%;}
 .ui-image-preview-motion-backdrop{background-color:var(--cso-ui-image-preview-bg,rgba(0,0,0,.75));opacity:0;}
-.ui-image-preview-motion-image{position:absolute;left:0;top:0;overflow:hidden;}
+.ui-image-preview-motion-image{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;opacity:0;}
+.ui-image-preview-motion-gallery{opacity:0;}
 .ui-image-preview-motion-viewport,.ui-image-preview-motion-backdrop,.ui-image-preview-motion-image{pointer-events:none;}

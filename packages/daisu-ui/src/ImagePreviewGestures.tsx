@@ -22,8 +22,11 @@ export type PreviewGestureBridge = MainThreadRef<{
   closing?: boolean;
   stop?: () => void;
   gallery?: MainThread.Element | null;
+  layer?: MainThread.Element | null;
   gallerySnapshot?: MotionStyleSnapshot;
   imageLoaded?: (index: number) => void;
+  imageReady?: (index: number) => void;
+  motionActive?: boolean;
   imageTransforms?: Record<number, { x: number; y: number; scale: number }>;
 }>;
 export function usePreviewGestureBridge(): PreviewGestureBridge {
@@ -72,6 +75,7 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
   const cache = useMainThreadRef<Record<number, { imageKey: string; width: number; height: number; x: number; y: number; scale: number }>>({});
   const previous = useMainThreadRef({ session, imageKey, index, configKey });
   const imageInitialized = useMainThreadRef(false);
+  const interactive = useMainThreadRef(enabled);
   const stops = useMainThreadRef<Array<() => void>>([]);
   const lastTouch = useMainThreadRef(0);
   const lastPhysicalTap = useMainThreadRef(0);
@@ -141,7 +145,10 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
         Object.assign(page, target);
       }
     }
-    if (b.backdrop) {
+    // During shared entrance/return the motion driver owns the backdrop.
+    // Geometry initialization (including a late image load) must not flash it to 1.
+    const ownsBackdrop = !b.closing && (plainDismiss || (interactive.current && b.motionActive === false));
+    if (b.backdrop && ownsBackdrop) {
       const snapshot = b.opacitySnapshot ?? (b.opacitySnapshot = { opacity: b.opacity });
       if (animated && time) {
         const control = animateStyles(b.backdrop, { opacity }, { duration: time, ease }, snapshot);
@@ -150,7 +157,7 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
         b.backdrop.setStyleProperty('opacity', String(opacity)); snapshot.opacity = opacity;
       }
     }
-    b.opacity = opacity;
+    if (ownsBackdrop) b.opacity = opacity;
   }
   function resetImages() {
     'main thread';
@@ -354,6 +361,7 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
     if (enabled) {
       runOnMainThread(() => {
         'main thread';
+        interactive.current = true;
         if (!bridge.current.closing) return;
         leaveGeneration.current++;
         if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
@@ -368,6 +376,7 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
     token.current++; cancelPending();
     runOnMainThread(() => {
       'main thread';
+      interactive.current = false;
       stops.current.forEach(stop => stop()); stops.current = [];
       leaveGeneration.current++;
       if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);

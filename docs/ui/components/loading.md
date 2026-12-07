@@ -41,6 +41,26 @@ import { LoadingRoot, LoadingFrame, LoadingSpinner, LoadingCircle, LoadingInner,
 <Loading text="加载中" direction="horizontal" />
 ```
 
+## 布局对齐
+
+### 跟随父容器居中
+
+Loading 的 align-self 默认 auto，跟随父容器的 align-items，不强制靠左；水平居中由父容器 alignItems:center 决定，垂直居中需要父容器有确定高度并设置 justifyContent:center。父容器使用 stretch 时，Loading 外层可能占满交叉轴，图形和文案仍按自身尺寸居中；确需保持靠左、靠右或独立尺寸时，可通过 style.alignSelf 或 className 明确设置。按钮、上传、列表尾部、Toast 和选择弹层继续由各自容器控制布局。
+
+```tsx
+<view
+  style={{
+    height: '160px',
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    justifyContent: 'center',
+  }}
+>
+  <Loading size={32} />
+</view>
+```
+
 ## Attributes 属性
 
 ### Loading

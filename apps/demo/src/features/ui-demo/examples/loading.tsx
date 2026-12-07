@@ -15,5 +15,10 @@ export function LoadingExample() {
       <ExampleBlock title="显示文字"><view className="demo-loading-row"><Loading text={demoText("加载中...")} />{(['circular', 'spinner', 'wave'] as const).map((type, index) => <Loading key={index} type={type}>{demoText("加载中...")}</Loading>)}</view></ExampleBlock>
       <ExampleBlock title="水平方向"><view className="demo-loading-row demo-loading-horizontal"><Loading direction="horizontal" text={demoText("加载中...")} />{(['circular', 'spinner', 'wave'] as const).map((type, index) => <Loading key={index} type={type} direction="horizontal">{demoText("加载中...")}</Loading>)}</view></ExampleBlock>
     </DemoGroup>
+    <DemoGroup title="布局对齐"><ExampleBlock title="跟随父容器居中">
+      <view className="demo-loading-parent-center" style={{ height: '120px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
+        <Loading text={demoText('加载中...')} />
+      </view>
+    </ExampleBlock></DemoGroup>
   </view>;
 }

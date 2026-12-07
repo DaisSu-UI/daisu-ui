@@ -158,3 +158,6 @@ MapLocation 首次进入及隐藏后重新打开默认 2D。showDimensionControl
 默认主色一致性：普通按钮、选择器勾选、日历选中态/区间底色、Loading、Circle、Tag.primary、Steps、Loadmore 重试及 Notify.primary 使用 ConfigProvider 的 primary/primary-soft/on-primary 等语义变量。Demo 不额外覆盖为固定蓝色；SVG 颜色通过主题解析为实际颜色，不能把 CSS var 字符串直接嵌入 SVG 文档。显式 color、checkedColor、activeColor、loadingColor 等覆盖仍优先。自定义颜色示例、info/lightblue 等明确语义与地图当前位置蓝点保持各自定义。
 
 ImagePreview 原生手势接入必须在消费工程的 pluginLynxConfig 中设置 enableMultiTouch: true（原生默认关闭，Lynx 4.0 支持），仅更新组件包不会改变 Bundle 编译配置。原生 touchend 的 touches 可能包含已抬起指针，按 changedTouches.identifier 排除；使用 pageX/pageY 避免宿主顶栏导致焦点偏移。关闭按钮与页码先从显式 statusBarHeight、Provider 的 --cso-ui-safe-area-top 逻辑 px 值、environment.statusBarHeight 解析出数值再加 16px，不将含未定义 CSS 变量的 calc 回退直接写入原生内联 top。
+
+
+Loading 布局：默认 align-self:auto，遵循父容器 align-items；不强制 flex-start。整页加载应由占满可用内容区的容器设置 align-items:center 与 justify-content:center。stretch 父容器可能令 Loading 外层占满交叉轴，需要独立对齐时显式 style.alignSelf。不要把保持标签、Badge、开关等内容尺寸的 flex-start 一概移除。

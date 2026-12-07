@@ -3,6 +3,18 @@ import { cleanup, fireEvent, render } from '@lynx-js/react/testing-library';
 import { Upload } from './Upload.js';
 import type { UploadFile } from './Upload.js';
 afterEach(cleanup);
+test('a thumbnail opens on the first tap even when its parent immediately refreshes the file array', async () => {
+  const files = [{ url: 'one.jpg' }];
+  let previews = 0;
+  const adapter = { chooseAndUpload: async () => null, preview: () => { previews++; } };
+  const screen = render(<Upload fileList={files} adapter={adapter} readonly />);
+  fireEvent.tap(screen.container.querySelector('.ui-upload-picture')!);
+  expect(previews).toBe(1);
+  screen.rerender(<Upload fileList={files.map(file => ({ ...file }))} adapter={adapter} readonly />);
+  await Promise.resolve();
+  fireEvent.tap(screen.container.querySelector('.ui-upload-picture')!);
+  expect(previews).toBe(2);
+});
 test('Upload ignores an outstanding upload after disabling and a removal after unmount', async () => {
   let resolveUpload!: (file: UploadFile) => void, resolveRemove!: (allowed: boolean) => void, changes=0;
   const adapter={chooseAndUpload:()=>new Promise<UploadFile>(resolve=>{resolveUpload=resolve;})};

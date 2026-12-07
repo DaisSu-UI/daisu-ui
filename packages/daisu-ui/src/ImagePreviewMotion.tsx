@@ -3,6 +3,8 @@ import type { ReactNode } from '@lynx-js/react';
 import type { MainThread, NodesRef, CSSProperties } from '@lynx-js/types';
 import { useConfigProvider } from './configContext.js';
 import { animateStyles } from './motion/animateStyles.js';
+import { animate } from '@lynx-js/motion';
+import { ensureMotionRuntime } from './motion/runtime.js';
 import type { MotionStyleSnapshot } from './motion/animateStyles.js';
 import { measureSharedNode } from './motion/sharedMeasure.js';
 import { resolveSharedEasing } from './motion/sharedEasing.js';
@@ -22,6 +24,34 @@ type Target = { index: number; src: string; viewport: SharedRect; source: Shared
 type Frame = Target & { id: number; opening: boolean; preserve: boolean; returnRect?: SharedRect };
 type Phase = 'preparing' | 'moving' | 'open' | 'closing';
 type Geometry = { from: SharedRect; to: SharedRect; radius: number; preserve: boolean; viewport?: SharedRect; index?: number; imageSize?: { width: number; height: number } };
+
+// Keep native image decoding/layout out of the per-frame path. The clip scales
+// to the desired rectangle; its image compensates for that scale, retaining
+// aspectFill cropping without stretching the bitmap or resizing its request.
+function flyImage(node: MainThread.Element, image: MainThread.Element, from: SharedRect, to: SharedRect,
+  size: { width: number; height: number }, fromRadius: number, toRadius: number,
+  duration: number, ease: ReturnType<typeof resolveSharedEasing>, onFrame: (rect: SharedRect) => void) {
+  'main thread';
+  const width = Math.max(from.width, to.width), height = Math.max(from.height, to.height);
+  const bitmap = previewImageFrame({ left: 0, top: 0, width, height }, size)!;
+  node.setStyleProperties({ width: `${width}px`, height: `${height}px`, 'transform-origin': '0 0', opacity: '1' });
+  image.setStyleProperties({ width: `${bitmap.width}px`, height: `${bitmap.height}px`,
+    left: `${(width - bitmap.width) / 2}px`, top: `${(height - bitmap.height) / 2}px` });
+  const draw = (progress: number) => {
+    const rect = { left: from.left + (to.left - from.left) * progress, top: from.top + (to.top - from.top) * progress,
+      width: from.width + (to.width - from.width) * progress, height: from.height + (to.height - from.height) * progress };
+    const sx = rect.width / width, sy = rect.height / height;
+    const cover = Math.max(rect.width / bitmap.width, rect.height / bitmap.height);
+    node.setStyleProperties({ transform: `translate(${rect.left}px, ${rect.top}px) scale(${sx}, ${sy})`,
+      'border-radius': `${(fromRadius + (toRadius - fromRadius) * progress) / Math.min(sx, sy)}px` });
+    image.setStyleProperty('transform', `scale(${cover / sx}, ${cover / sy})`);
+    onFrame(rect);
+  };
+  draw(0);
+  if (!duration) { draw(1); return null; }
+  ensureMotionRuntime();
+  return animate(0, 1, { duration, ease: typeof ease === 'string' ? ease : [...ease] as [number, number, number, number], onUpdate: draw });
+}
 
 /** Image-specific composition over the same main-thread Motion engine as SharedTransition. */
 export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, onAfterLeave, children, gestureBridge, backdropColor }: {
@@ -45,9 +75,12 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
   const sourceFrames = useRef<Record<number, Pick<Target, 'viewport' | 'source'>>>({});
   const fastPending = useRef(false), fastFinished = useRef(false);
   const fastStarted = useMainThreadRef(false);
+  const flightGeneration = useMainThreadRef(0);
   const fastAfter = useMainThreadRef<(() => void) | null>(null);
   const fastWatchdog = useMainThreadRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const hero = useMainThreadRef<MainThread.Element | null>(null);
+  const heroImage = useMainThreadRef<MainThread.Element | null>(null);
+  const heroRect = useMainThreadRef<SharedRect | null>(null);
   const backdrop = useMainThreadRef<MainThread.Element | null>(null);
   const gallery = useMainThreadRef<MainThread.Element | null>(null);
   const stops = useMainThreadRef<Array<() => void>>([]);
@@ -68,18 +101,52 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     fastFinished.current = true;
     if (!latest.current.show) complete(generation.current, false);
   }, [complete]);
-  function drive(token: number, entering: boolean, geometry: Geometry | undefined, time: number, ease: ReturnType<typeof resolveSharedEasing>) {
+  function drive(token: number, entering: boolean, geometry: Geometry | undefined, time: number, ease: ReturnType<typeof resolveSharedEasing>, imageKey: string) {
     'main thread';
+    const flight = ++flightGeneration.current;
+    if (gestureBridge) gestureBridge.current.motionActive = true;
     stops.current.forEach(stop => stop()); stops.current = [];
-    if (!entering) gestureBridge?.current.stop?.();
+    if (gestureBridge) gestureBridge.current.imageReady = undefined;
+    if (!entering) {
+      gestureBridge?.current.stop?.();
+    }
     const finish = (value: number, opening: boolean) => {
+      if (flight !== flightGeneration.current) return;
+      // Release native hit testing in the animation frame, before background
+      // callbacks/rendering can delay removal of an already transparent layer.
+      if (!opening) {
+        gestureBridge?.current.layer?.setStyleProperty('display', 'none');
+        gestureBridge?.current.layer?.setAttribute('user-interaction-enabled', false);
+      }
       if (value === 0) {
         const after = fastAfter.current;
         if (!after) return;
           fastAfter.current = null; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current);
         hero.current?.setStyleProperty('opacity', '0');
         runOnBackground(finishFast)(); after();
-      } else runOnBackground(complete)(value, opening);
+      } else {
+        if (opening && geometry) {
+          const handoff = (readyIndex: number) => {
+            if (readyIndex !== geometry.index) return;
+            gallery.current?.setStyleProperty('opacity', '1'); gallerySnapshot.current.opacity = 1;
+            // A native load event can precede the drawable's first painted
+            // frame. Keep the matching shuttle over it for one paint before
+            // releasing it, rather than exposing an occasional empty frame.
+            requestAnimationFrame(() => { requestAnimationFrame(() => {
+              if (flight !== flightGeneration.current) return;
+              hero.current?.setStyleProperty('opacity', '0'); heroSnapshot.current.opacity = 0;
+            }); });
+            if (gestureBridge) {
+              gestureBridge.current.imageReady = undefined;
+              gestureBridge.current.motionActive = false;
+            }
+          };
+          if (!gestureBridge || gestureBridge.current.sizes[geometry.index!]?.imageKey === imageKey) handoff(geometry.index!);
+          else gestureBridge.current.imageReady = handoff;
+        }
+        if (opening && !geometry && gestureBridge) gestureBridge.current.motionActive = false;
+        runOnBackground(complete)(value, opening);
+      }
     };
     const controls: ReturnType<typeof animateStyles>[] = [];
     const update = (node: MainThread.Element | null, from: MotionStyleSnapshot, to: MotionStyleSnapshot, snapshot: MotionStyleSnapshot, reset: boolean) => {
@@ -100,13 +167,17 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
       const bridge = gestureBridge?.current;
       const image = bridge?.images.find(item => item.index === geometry.index);
       const loadedSize = geometry.index === undefined ? undefined : bridge?.sizes[geometry.index];
-      const size = (loadedSize?.imageKey === src ? loadedSize : undefined) ?? geometry.imageSize;
+      const size = (loadedSize?.imageKey === imageKey ? loadedSize : undefined) ?? geometry.imageSize;
       const displayed = geometry.viewport && size
         ? previewTransformedFrame(geometry.viewport, size, previewComposedTransform(image?.snapshot, bridge?.gallerySnapshot)) : undefined;
       const from = !entering && displayed ? displayed : geometry.from;
       const to = entering && displayed ? displayed : geometry.to;
-      const style = (rect: SharedRect, radius: number) => ({ transform: `translate(${rect.left}px, ${rect.top}px)`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: `${radius}px`, opacity: 1 });
-      update(hero.current, style(from, entering ? geometry.radius : 0), style(to, entering ? 0 : geometry.radius), heroSnapshot.current, !geometry.preserve);
+      if (hero.current && heroImage.current) {
+        const control = flyImage(hero.current, heroImage.current, geometry.preserve && heroRect.current ? heroRect.current : from, to,
+          size ?? { width: entering ? to.width : from.width, height: entering ? to.height : from.height },
+          entering ? geometry.radius : 0, entering ? 0 : geometry.radius, time, ease, rect => { heroRect.current = rect; });
+        if (control) controls.push(control);
+      }
       gallery.current?.setStyleProperty('opacity', '0'); gallerySnapshot.current = { opacity: 0 };
     } else {
       hero.current?.setStyleProperty('opacity', '0');
@@ -135,7 +206,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     // Lifecycle release is bounded even when the visual driver never resolves.
     timer.current = setTimeout(() => complete(id, opening), seconds * 1000 + 350);
     setPhase(boxes ? 'moving' : opening ? 'preparing' : 'closing');
-    runOnMainThread(drive)(id, opening, boxes, seconds, resolveSharedEasing(config.easing, opening ? 'enter' : 'leave'));
+    runOnMainThread(drive)(id, opening, boxes, seconds, resolveSharedEasing(config.easing, opening ? 'enter' : 'leave'), latest.current.src);
   }, [motion.enabled, motion.reducedMotion, complete]);
   useEffect(() => {
     const id = ++generation.current, current = latest.current;
@@ -151,8 +222,20 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     }
     fastPending.current = false; fastFinished.current = false;
     runOnMainThread(() => {
-      'main thread'; fastStarted.current = false; fastAfter.current = null;
+      'main thread'; flightGeneration.current++; fastStarted.current = false; fastAfter.current = null;
+      if (gestureBridge) gestureBridge.current.motionActive = true;
+      if (gestureBridge) gestureBridge.current.imageReady = undefined;
       if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current);
+      if (show && backdrop.current) {
+        gestureBridge?.current.layer?.setStyleProperty('display', 'flex');
+        gestureBridge?.current.layer?.setAttribute('user-interaction-enabled', true);
+        // Respond while source measurement/decoding runs; the flight continues
+        // from this opacity instead of restarting the backdrop.
+        stops.current.forEach(stop => stop());
+        backdropSnapshot.current = { opacity: 0 };
+        const control = animateStyles(backdrop.current, { opacity: 1 }, { duration: motion.enabled && !motion.reducedMotion ? 0.14 : 0, ease: 'easeOut' }, backdropSnapshot.current);
+        stops.current = [() => control.stop()];
+      }
     })();
     setPhase(show ? 'preparing' : 'closing');
     const fallback = () => { 'background only'; play(id, show); };
@@ -170,20 +253,6 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     try { source = current.options.getSource(current.index); } catch { fallback(); return; }
     sourceFrames.current = {};
     const boundsRequest = measureSharedNode(viewport.current);
-    // Capture mounted thumbnails together, before any gallery/frame commit can
-    // change refs. No source measurement is placed on the close critical path.
-    for (let candidateIndex = 0; candidateIndex < imageCount; candidateIndex++) {
-      if (candidateIndex === current.index) continue;
-      let candidate: NodesRef | null | undefined;
-      try { candidate = current.options.getSource(candidateIndex); } catch { continue; }
-      if (!candidate) continue;
-      void Promise.all([measureSharedNode(candidate), boundsRequest]).then(([rect, bounds]) => {
-        'background only';
-        if (generation.current !== id) return;
-        const compact = bounds && previewSourceFrame(rect, bounds);
-        if (bounds && compact) sourceFrames.current[candidateIndex] = { viewport: bounds, source: compact };
-      });
-    }
     void Promise.all([measureSharedNode(source ?? null), boundsRequest]).then(([sourceRect, bounds]) => {
       'background only';
       if (generation.current !== id || started.current === id) return;
@@ -196,6 +265,23 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     });
     return () => { generation.current++; clearTimeout(timer.current); };
   }, [show, motion.enabled, motion.reducedMotion]);
+  // Other return targets are prepared after entrance, outside the click path.
+  useEffect(() => {
+    if (!show || phase !== 'open' || !returnTarget.current) return;
+    const id = generation.current, bounds = returnTarget.current.viewport;
+    for (let candidateIndex = 0; candidateIndex < imageCount; candidateIndex++) {
+      if (sourceFrames.current[candidateIndex]) continue;
+      let candidate: NodesRef | null | undefined;
+      try { candidate = latest.current.options.getSource(candidateIndex); } catch { continue; }
+      if (!candidate) continue;
+      void measureSharedNode(candidate).then(rect => {
+        'background only';
+        if (generation.current !== id) return;
+        const compact = previewSourceFrame(rect, bounds);
+        if (compact) sourceFrames.current[candidateIndex] = { viewport: bounds, source: compact };
+      });
+    }
+  }, [show, phase, imageCount]);
   // Prepare the selected thumbnail and decode the shuttle while the gallery is
   // open. Releasing a drag must never start a new native measurement/load cycle.
   useEffect(() => {
@@ -226,6 +312,14 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
   // need not emit another load event, so loading must never gate the return.
   useEffect(() => {
     if (!frame) return;
+    // Keep preparation out of JSX/ref callbacks: native ref wrappers can be
+    // recreated on a background commit, resetting an already running flight.
+    if (frame.opening && !frame.preserve && started.current !== frame.id) {
+      runOnMainThread((rect: SharedRect) => {
+        'main thread';
+        hero.current?.setStyleProperties({ opacity: '0', width: `${rect.width}px`, height: `${rect.height}px`, transform: `translate(${rect.left}px, ${rect.top}px)` });
+      })(frame.source);
+    }
     const rawRadius = latest.current.options.sourceRadius ?? 4;
     const radius = Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4;
     if (frame.opening) {
@@ -255,11 +349,14 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
         gestureBridge.current.closing = true;
         gallery.current?.setAttribute('user-interaction-enabled', false);
         runOnBackground(markFast)();
-        drive(0, false, geometry, seconds, easing);
+        drive(0, false, geometry, seconds, easing, src);
         if (fastAfter.current) fastWatchdog.current = setTimeout(() => {
           const after = fastAfter.current;
           if (!after) return;
-          fastAfter.current = null; hero.current?.setStyleProperty('opacity', '0'); runOnBackground(finishFast)(); after();
+          fastAfter.current = null; hero.current?.setStyleProperty('opacity', '0');
+          gestureBridge.current.layer?.setStyleProperty('display', 'none');
+          gestureBridge.current.layer?.setAttribute('user-interaction-enabled', false);
+          runOnBackground(finishFast)(); after();
         }, seconds * 1000 + 150);
         return true;
       };
@@ -268,21 +365,18 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
   }, [show, phase, frame, index, src, motion.enabled, motion.reducedMotion, options.duration, options.sourceRadius, options.easing]);
   useEffect(() => () => {
     generation.current++; clearTimeout(timer.current);
-    runOnMainThread(() => { 'main thread'; stops.current.forEach(stop => stop()); stops.current = []; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current); fastAfter.current = null; })();
+    runOnMainThread(() => { 'main thread'; flightGeneration.current++; stops.current.forEach(stop => stop()); stops.current = []; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current); fastAfter.current = null; if (gestureBridge) gestureBridge.current.imageReady = undefined; })();
   }, []);
-  const galleryVisible = phase === 'open' || phase === 'closing';
-  const initialRect = frame?.returnRect ?? frame?.source;
   return <>
     <view className="ui-image-preview-motion-viewport" ref={viewport} flatten={false} user-interaction-enabled={false} />
     <view className="ui-image-preview-motion-backdrop" main-thread:ref={node => {
       'main thread'; backdrop.current = node; if (gestureBridge) gestureBridge.current.backdrop = node;
-    }} user-interaction-enabled={false} style={{ opacity: 0, backgroundColor: backdropColor }} />
+    }} user-interaction-enabled={false} style={backdropColor === undefined ? undefined : { backgroundColor: backdropColor }} />
     <view className="ui-image-preview-motion-gallery" main-thread:ref={node => {
       'main thread'; gallery.current = node; if (gestureBridge) gestureBridge.current.gallery = node;
-    }} style={{ opacity: galleryVisible ? 1 : 0 }} user-interaction-enabled={show && phase === 'open'}>{children}</view>
-    {frame ? <view className="ui-image-preview-motion-image" main-thread:ref={hero} flatten={false} user-interaction-enabled={false}
-      style={{ opacity: phase === 'moving' ? undefined : 0, width: `${initialRect!.width}px`, height: `${initialRect!.height}px`, transform: `translate(${initialRect!.left}px, ${initialRect!.top}px)` }}>
-      <image key={frame.src} src={frame.src} mode="aspectFill" defer-src-invalidation style={{ width: '100%', height: '100%' }}
+    }} user-interaction-enabled={show && phase === 'open'}>{children}</view>
+    {frame ? <view className="ui-image-preview-motion-image" main-thread:ref={hero} flatten={false} user-interaction-enabled={false}>
+      <image key={frame.src} src={frame.src} mode="aspectFill" main-thread:ref={heroImage} defer-src-invalidation style={{ width: '100%', height: '100%', position: 'absolute' }}
         bindload={event => {
           'background only';
           if (!frame.opening) return;

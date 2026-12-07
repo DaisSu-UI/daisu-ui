@@ -128,7 +128,9 @@ function useImagePreviewController(
     style,
     closing,
     setActive,
-    active,
+    // Mount the gallery on the opening render; waiting for the effect adds a
+    // second native commit before measurement and decoding can begin.
+    active: active || visible,
     requestKey,
     revision,
     images,

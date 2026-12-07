@@ -172,7 +172,10 @@ function useUploadController({
     previewing.current = true;
     const ticket = generation.current;
     try {
-      if (!(await (beforePreview?.(file, index) ?? true)) || ticket !== generation.current) return;
+      // A normal thumbnail tap has no asynchronous gate. Yielding here lets an
+      // unrelated parent render invalidate this tap before the preview opens.
+      if (beforePreview && !(await beforePreview(file, index))) return;
+      if (ticket !== generation.current) return;
       const current = latest.current,
         location = current.fileList.indexOf(file);
       if (location < 0) return;

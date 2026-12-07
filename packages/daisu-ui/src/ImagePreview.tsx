@@ -17,6 +17,8 @@ import { useConfigProvider } from './configContext.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
 import { Img } from './Img.js';
 import { Overlay } from './Overlay.js';
+import type { OverlayProps } from './Overlay.js';
+import { RootPortal } from './RootPortal.js';
 import { Swiper } from './Swiper.js';
 import type { SwiperRef } from './Swiper.js';
 import { ActionSheet } from './ActionSheet.js';
@@ -124,6 +126,7 @@ function ImagePreviewSlide({ src, index, bridge, onLongPress }: {
         onLoad={event => { 'background only'; runOnMainThread((size: { width: number; height: number }) => {
           'main thread'; bridge.current.sizes[index] = { ...size, imageKey: src };
           bridge.current.imageLoaded?.(index);
+          bridge.current.imageReady?.(index);
         })({ width: event.detail.width, height: event.detail.height }); }} />
     </ImagePreviewGestureImage>
   </ImagePreviewItem>;
@@ -185,7 +188,10 @@ function ImagePreviewVisual({
     runOnMainThread(() => {
       'main thread';
       if (bridge.current.closing) return;
-      const driven = bridge.current.dismiss?.(() => { runOnBackground(close)(); });
+      // Match swipe-to-close: keep the decoded gallery and controls stable for
+      // the whole native flight. The layer releases hit testing on that thread;
+      // background visibility/cleanup starts only after the flight finishes.
+      const driven = bridge.current.dismiss?.(() => { runOnBackground(closeAfterGesture)(); });
       if (!driven) runOnBackground(close)();
     })();
   };
@@ -205,24 +211,32 @@ function ImagePreviewVisual({
   const controlsTop = `${16 + (Number.isFinite(topInset) ? Math.max(0, topInset) : 0)}px`;
   const slot = (node: ReactNode) =>
     typeof node === 'string' || typeof node === 'number' ? <text>{node}</text> : node;
+  const finishLeave = () => {
+    'background only';
+    // A native leave completion can arrive after the next controlled open.
+    // It must never destroy the new gallery or consume its first click.
+    if (state.current.visible) return;
+    closing.current = false;
+    setActive(false);
+  };
   return (
     <>
-      <Overlay
+      <ImagePreviewLayer bridge={bridge} shared={!!sharedTransition} interactive={visible}
         show={sharedTransition ? visible || active : visible}
         duration={sharedTransition || (!visible && gestureLeaveCompleted.current) ? 0 : duration}
         rootPortal={rootPortal}
         zIndex={zIndex}
         lockScroll={!ios}
         className={`ui-image-preview ${className}`}
-        style={{ ...style, backgroundColor: 'transparent' }}
-        onAfterLeave={() => {
-          'background only';
-          closing.current = false;
-          setActive(false);
-        }}
+        // The shared motion owns fading. Presence must not briefly restore its
+        // hidden opacity while the next controlled session is mounting.
+        style={{ ...style, backgroundColor: 'transparent', ...(sharedTransition ? {
+          opacity: 1,
+        } : {}) }}
+        onAfterLeave={finishLeave}
       >
         <ImagePreviewStage active={active} options={sharedTransition} show={visible} index={index} src={images[index] ?? ''} imageCount={images.length} gestureBridge={bridge} backdropColor={style?.backgroundColor}
-          onAfterLeave={() => { 'background only'; closing.current = false; setActive(false); }}>
+          onAfterLeave={finishLeave}>
         {active ? (
           <ImagePreviewGestures bridge={bridge} index={index} session={`${requestKey}:${revision}`} imageKey={images[index] ?? ''} previewVisible={visible}
             enabled={visible && !closing.current && !saveMenuVisible} zoomable={zoomable} maxScale={maxScale}
@@ -296,7 +310,7 @@ function ImagePreviewVisual({
           </ImagePreviewContent>
         ) : null}
         </ImagePreviewStage>
-      </Overlay>
+      </ImagePreviewLayer>
       {saveEnabled ? <>
         <ActionSheet
           show={visible && saveMenuVisible}
@@ -321,6 +335,22 @@ function ImagePreviewVisual({
       </> : null}
     </>
   );
+}
+
+// Shared motion owns its entire lifetime. A second Presence would add a
+// background-thread leave after the image has already reached its thumbnail.
+function ImagePreviewLayer({ shared, bridge, interactive, ...props }: OverlayProps & { shared: boolean; interactive: boolean; bridge: PreviewGestureBridge }) {
+  if (!shared) return <Overlay {...props} />;
+  const { show, rootPortal, zIndex, style, className, lockScroll, children } = props;
+  const layer = <view className={`ui-overlay ${className}`} flatten={false}
+    user-interaction-enabled={interactive}
+    style={{ zIndex, ...style, display: show ? 'flex' : 'none' }}
+    main-thread:ref={node => { 'main thread'; bridge.current.layer = node; }}>
+    <view className="ui-overlay-content" event-through={false}
+      consume-slide-event={lockScroll && show ? [[-180, 180]] : undefined}
+      catchtouchmove={lockScroll && show ? () => {} : undefined}>{children}</view>
+  </view>;
+  return rootPortal ? <RootPortal>{layer}</RootPortal> : layer;
 }
 
 function ImagePreviewStage({ options, active, gestureBridge, backdropColor, ...props }: { active: boolean; options?: ImagePreviewSharedTransition } & Omit<Parameters<typeof ImagePreviewMotion>[0], 'options'> & { gestureBridge: PreviewGestureBridge }) {

@@ -1,4 +1,4 @@
-.ui-loading-root { display: flex; align-items: center; justify-content: center; align-self: flex-start; }
+.ui-loading-root { display: flex; align-items: center; justify-content: center; align-self: auto; }
 .ui-loading-vertical { flex-direction: column; }
 .ui-loading-horizontal { flex-direction: row; }
 .ui-loading-spinner { position: relative; flex-shrink: 0; padding: 2px; box-sizing: border-box; }
