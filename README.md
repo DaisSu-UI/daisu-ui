@@ -16,7 +16,7 @@
 
 文档与交互示例：[Daisu UI 首页](https://daissu-ui.github.io/)。
 
-> 当前正式版本为 `0.3.15`，修复图片预览共享转场与关闭后的触摸拦截，优化缩略图预览响应及 Loading 对齐；保留统一玻璃材质、图片保存适配器和只读地图能力。从 beta 升级将包含 0.2.0 的破坏性 API 变更；升级前请阅读[组件架构与迁移说明](https://daissu-ui.github.io/#/component-architecture)。
+> 当前正式版本为 `0.3.16`，修复 iOS 水印及测量装饰层对原生滚动的遮挡，统一浮层隐藏后的交互释放；保留统一玻璃材质、图片保存适配器和只读地图能力。从 beta 升级将包含 0.2.0 的破坏性 API 变更；升级前请阅读[组件架构与迁移说明](https://daissu-ui.github.io/#/component-architecture)。
 
 ## ✨ 特性
 
