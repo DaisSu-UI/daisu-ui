@@ -110,6 +110,17 @@ test('Web使用MTS触摸事件完成刷新，不依赖空的NativeGesture注册'
   assert.equal(s.requests(),1);assert.equal(s.transforms.at(-1),'translateY(50px)');
   s.listRef.current.finishRefresh();s.flush();assert.equal(s.transforms.at(-1),'translateY(0px)');
 });
+test('App仅转发实际订阅的触摸回调，不重复注册Web触摸驱动',()=>{
+  const events=[];
+  const move=event=>events.push(event);
+  const s=setup({'main-thread:onTouchMove':move});
+  for(const name of ['start','end','cancel'])assert.equal(s.list.props[`main-thread:bindtouch${name}`],undefined);
+  const event={touches:[{clientX:10,clientY:20}]};
+  s.list.props['main-thread:bindtouchmove'](event);
+  assert.deepEqual(events,[event]);
+  assert.equal(s.frames.size,0);
+  assert.equal(s.requests(),0);
+});
 test('Web取消/多点触摸释放拖动，不触发刷新；原生滚动区域不被接管',()=>{
   const s=setup({},true),e=y=>({touches:[{clientX:0,clientY:y}],stopPropagation(){}});
   s.list.props['main-thread:bindtouchstart'](e(100));s.list.props['main-thread:bindtouchmove'](e(350));s.list.props['main-thread:bindtouchcancel']();s.flush();assert.equal(s.requests(),0);

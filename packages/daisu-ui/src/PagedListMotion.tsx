@@ -251,18 +251,18 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
       style={{ ...state.listStyle, zIndex: 0, transform: 'translateY(0px)',
         ...(browser ? { overscrollBehavior: state.scrollPropagationBehavior === 'propagate' ? 'auto' as const : 'none' as const } : {}) }} bounces={false} update-animation="none"
       scroll-event-throttle={onMainScroll ? 16 : state.scrollEventThrottle} main-thread:gesture={browser ? undefined : composed}
-      main-thread:bindtouchstart={event => { 'main thread'; mainTouchStart?.(event); if (!browser) return; const s = driver.current;
+      main-thread:bindtouchstart={browser ? event => { 'main thread'; mainTouchStart?.(event); const s = driver.current;
         s.lastTouch = Date.now(); s.mouse = false;
         if (event.touches.length !== 1) { end(true); return; }
         beginAt(event.touches[0].clientX, event.touches[0].clientY);
-      }}
-      main-thread:bindtouchmove={event => { 'main thread'; mainTouchMove?.(event); if (!browser) return;
+      } : mainTouchStart}
+      main-thread:bindtouchmove={browser ? event => { 'main thread'; mainTouchMove?.(event);
         if (event.touches.length !== 1) { end(true); return; }
         updateAt(event.touches[0].clientX, event.touches[0].clientY);
         if (driver.current.owned) event.stopPropagation();
-      }}
-      main-thread:bindtouchend={event => { 'main thread'; mainTouchEnd?.(event); if (browser) end(false); }}
-      main-thread:bindtouchcancel={event => { 'main thread'; mainTouchCancel?.(event); if (browser) end(true); }}
+      } : mainTouchMove}
+      main-thread:bindtouchend={browser ? event => { 'main thread'; mainTouchEnd?.(event); end(false); } : mainTouchEnd}
+      main-thread:bindtouchcancel={browser ? event => { 'main thread'; mainTouchCancel?.(event); end(true); } : mainTouchCancel}
       main-thread:bindmousedown={browser ? event => { 'main thread'; const s = driver.current;
         if (event.button !== 0 || Date.now() - s.lastTouch < 700) return;
         s.mouse = true; beginAt(event.clientX, event.clientY);
