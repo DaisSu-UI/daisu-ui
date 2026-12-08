@@ -1,4 +1,5 @@
 import { registerImageEditor } from './imageEditorProcessor.js';
+export { pagedListWebStyleRules } from './pagedListStyles.js';
 export { registerImageEditor };
 /** Browser-only registration, before mounting <lynx-view>. */
 import { registerRichTextMedia } from './richTextMediaElement.js';

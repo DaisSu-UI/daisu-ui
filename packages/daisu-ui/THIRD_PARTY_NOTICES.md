@@ -10,6 +10,10 @@ Upstream: https://github.com/tabler/tabler-icons
 
 本库通过 npm 依赖使用官方 `@lynx-js/lynx-ui` 的 List、FeedList 和 Swiper 等组件。项目：https://github.com/lynx-family/lynx-ui ，许可证为 Apache-2.0，其声明由对应依赖包提供。
 
+## Lynx Gesture Runtime
+
+本库直接依赖 `@lynx-js/gesture-runtime` 2.1.1，为 PagedList 的 MTS 刷新与边缘手势提供运行时。项目：https://github.com/lynx-family/lynx-stack/tree/main/packages/lynx/gesture-runtime ，许可证为 Apache-2.0，其声明由对应依赖包提供。
+
 ## Other runtime dependencies
 
 TanStack Router、abort-controller、fflate、htmlparser2、JsBarcode、qrcode-generator 和 url-search-params-polyfill 均通过 npm 依赖分发，各自版权与许可证以对应安装包中的声明为准。

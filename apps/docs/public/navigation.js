@@ -9,7 +9,6 @@ export const relatedAiPages = [
 ];
 export const relatedGuidePages = [{ id: 'local-runner', label: '本地 GitLab Runner', source: 'docs/ci/local-runner.md' }];
 export const supportingPages = [
-  { id: 'paged-list', label: 'PagedList 分页列表', source: 'docs/ui/components/paged-list.md' },
   { id: 'compact-controls', label: '轻量控件', source: 'docs/ui/components/compact-controls.md' },
   { id: 'utilities', label: '工具与按压反馈', source: 'docs/ui/components/utilities.md' },
   { id: 'web-registration', label: '浏览器能力注册', source: 'docs/ui/components/web-registration.md' },

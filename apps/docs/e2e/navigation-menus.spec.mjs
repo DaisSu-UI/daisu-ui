@@ -4,7 +4,7 @@ test('guides, engineering and tools have separate compact menus on desktop and m
   await page.goto('./#/introduction');
   await expect(page.locator('#guide-pages a')).toHaveCount(5);
   await expect(page.locator('#practice-pages a')).toHaveCount(8);
-  await expect(page.locator('#composition-pages a')).toHaveCount(6);
+  await expect(page.locator('#composition-pages a')).toHaveCount(5);
   await expect(page.locator('#guide-pages')).not.toContainText('工程实践');
   await expect(page.locator('#guide-pages')).not.toContainText('组合与工具');
   for (const width of [360, 768, 1280, 505]) {

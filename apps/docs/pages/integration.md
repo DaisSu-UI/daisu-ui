@@ -41,6 +41,18 @@ import { ConfigProvider, RootPortalHost } from '@daisu-ui/ui';
 
 ## 更新与回归
 
+从 0.3.17 起，PagedList 默认使用自有原生 list；App 保留原生刷新，Web 默认使用 MTS。App 显式选择 `refreshMode="mts"` 时，必须在 `lynx.config.ts` 的 `pluginReactLynx` 中开启手势识别，并重新构建业务 Bundle：
+
+```ts
+pluginReactLynx({
+  engineVersion: '4.0',
+  enableNewGesture: true,
+  // 保留已有的文字继承等配置
+})
+```
+
+App 选择 MTS 但未开启时，原生列表仍能滚动，NativeGesture 不会触发下拉刷新。Android 对照中 MTS 仍有额外慢帧开销，启用前应在目标设备验收；默认原生刷新不需要这个手势开关。Web 使用 MTS 触摸与鼠标输入。
+
 升级后检查类型、应用构建、业务回归与目标平台行为。组件库版本和业务 Bundle/Manifest 版本分别维护。
 
 - [快速上手](#/getting-started)

@@ -119,5 +119,5 @@ test("compatibility matrix covers each documentation entry without inventing nat
   assert.equal(rows.length, 2);
   assert.match(rows[0].android, /待目标设备验收/);
   assert.match(rows[1].ios, /待.*验收/);
-  assert.match(renderCompatibility("1.0", rows), /没有填写虚构/);
+  assert.match(renderCompatibility("1.0", rows), /未列入报告的组件、平台与场景仍待验收/);
 });

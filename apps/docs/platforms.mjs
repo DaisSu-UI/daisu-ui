@@ -24,9 +24,9 @@ const special = {
     "选图、授权、上传、失败/取消均由宿主提供",
   ],
   "paged-list": [
-    "FeedList 组合示例",
-    "官方 FeedList 后端，待设备验收",
-    "原生刷新、唯一 listId、固定高度；性能须真机验证",
+    "单列/多列/瀑布流；MTS触摸/鼠标驱动",
+    "App默认原生刷新；MTS可选且有慢帧开销，须目标设备验收",
+    "默认自有native列表；App原生刷新，Web MTS；App选择MTS须pluginReactLynx.enableNewGesture=true；唯一listId、固定高度；两端手势输入不同，须分别验收",
   ],
   "index-bar": [
     "有浏览器示例",
@@ -100,7 +100,7 @@ export function renderCompatibility(version, rows) {
 - “有浏览器示例”表示提供了实现和入口，不表示所有交互都已逐项自动化验收；浏览器回归的具体场景见 CI 报告。
 - Android / iOS 默认标记“待目标设备验收”。类型检查、网页预览和插件依赖声明均不能代替真机验证，不将源码实现直接标为原生已支持。
 - 当前组件 Bundle 编译目标为 Lynx 4.0，开发类型固定为 @lynx-js/types@4.0.0，组件 peerDependency 接受 ^4.0.0。lynx_view 的 Dart 插件版本不能单独证明实际内置引擎及 XElement 注册已匹配。
-- 本轮未完成 Android / iOS 真机验收，所以没有填写虚构的设备型号、系统版本或测试日期。
+- 真机结果按设备和场景单独记录；未列入报告的组件、平台与场景仍待验收。
 
 ## 组件与公开 API
 
@@ -109,6 +109,8 @@ export function renderCompatibility(version, rows) {
 ${rows.map((row) => `| [${row.label}](./${row.id}.md) · ${row.names.join("、")} | ${row.web} | ${row.android} | ${row.ios} | ${row.requirement} |`).join("\n")}
 
 ## 真机验收记录
+
+PagedList 的 Android 物理下拉、失败回弹与同设备性能对照见 [0.3.17 Android 回归报告](https://github.com/DaisSu-UI/daisu-ui/blob/main/docs/quality/paged-list-android-2026-12-08.md)。这份 Explorer 报告不代表 iOS 或 Flutter 宿主验收通过。
 
 消费项目应记录 UI 精确版本、Bundle 哈希、Lynx 原生引擎版本、lynx_view 与平台插件锁定版本、设备/系统、场景、结果、日期及报告链接。按设备和场景分别记录；已通过的 Android 测试不能自动推广为 iOS 通过。
 

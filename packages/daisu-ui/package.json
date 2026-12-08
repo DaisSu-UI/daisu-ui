@@ -1,6 +1,6 @@
 {
   "name": "@daisu-ui/ui",
-  "version": "0.3.16",
+  "version": "0.3.17",
   "description": "Daisu UI · 袋鼠 UI，面向 ReactLynx 的组件库",
   "license": "MIT",
   "type": "module",
@@ -77,7 +77,8 @@
     "jsbarcode": "3.12.3",
     "qrcode-generator": "2.0.4",
     "url-search-params-polyfill": "8.2.5",
-    "@lynx-js/motion": "0.0.3"
+    "@lynx-js/motion": "0.0.3",
+    "@lynx-js/gesture-runtime": "2.1.1"
   },
   "peerDependencies": {
     "@lynx-js/react": "^0.126.2",

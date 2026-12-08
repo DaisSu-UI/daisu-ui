@@ -812,3 +812,9 @@
 .demo-native-status{margin-top:12px;color:var(--cso-ui-text);font-size:var(--cso-ui-font-14,14px);line-height:var(--cso-ui-length-22,22px);white-space:normal;}
 .demo-native-hint{margin-top:8px;color:var(--cso-ui-text-muted);font-size:var(--cso-ui-font-12,12px);line-height:var(--cso-ui-length-20,20px);white-space:normal;}
 .demo-native-error{margin-top:8px;color:var(--cso-ui-danger);font-size:var(--cso-ui-font-13,13px);line-height:var(--cso-ui-length-20,20px);white-space:normal;}
+
+.demo-paged-list-page{display:flex;flex-direction:column;flex:1;min-height:0;}
+.demo-paged-toolbar{padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
+.demo-paged-row{min-height:64px;margin:0 16px;padding:20px 16px;border-bottom:.5px solid var(--cso-ui-line);background-color:var(--cso-ui-surface);}
+.demo-paged-custom{display:flex;flex-direction:row;justify-content:center;padding:8px;}
+.demo-paged-sticky{width:100%;min-height:40px;padding:10px 16px;background-color:var(--cso-ui-bg);box-sizing:border-box;}

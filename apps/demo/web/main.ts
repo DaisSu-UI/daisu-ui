@@ -1,5 +1,5 @@
 import { connectDocsPreview } from './docsPreview';
-import { registerDaisuWebComponents, resolveBrowserMapLocation } from '@daisu-ui/ui/web';
+import { pagedListWebStyleRules, registerDaisuWebComponents, resolveBrowserMapLocation } from '@daisu-ui/ui/web';
 import '@lynx-js/web-core/plugins/scroll-view-mouse-drag';
 import '@lynx-js/web-core/client';
 import type { LynxViewElement } from '@lynx-js/web-core/client';
@@ -48,7 +48,7 @@ async function mount() {
   observer.observe(view);
   observer.observe(fontProbe);
   window.addEventListener('resize', publishEnvironment);
-  view.injectStyleRules = ['x-input.ui-textfield-native::part(input), x-textarea.ui-textfield-native::part(textarea) { --placeholder-color: var(--ui-textfield-placeholder, var(--cso-ui-text-placeholder, #a9acb8)); }'];
+  view.injectStyleRules = [...pagedListWebStyleRules, 'x-input.ui-textfield-native::part(input), x-textarea.ui-textfield-native::part(textarea) { --placeholder-color: var(--ui-textfield-placeholder, var(--cso-ui-text-placeholder, #a9acb8)); }'];
   view.initData = {
     locale: readDemoLocale(window), browserMedia: true, page: navigation.initialPage, navigation: navigation.initialState,
     theme: query.get('theme') || (scheme.matches ? 'dark' : 'light'), ...environment(),

@@ -56,6 +56,7 @@ export default defineConfig({
   plugins: [
     pluginReactLynx({
       engineVersion: '4.0',
+      enableNewGesture: true,
       enableCSSInheritance: true,
       customCSSInheritanceList: [
         'color',

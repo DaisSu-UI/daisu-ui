@@ -62,6 +62,7 @@ import { DialogExample } from './examples/dialog.js';
 import { ActionSheetExample } from './examples/action-sheet.js';
 import { PopupExample } from './examples/popup.js';
 import { OverlayExample } from './examples/overlay.js';
+import { PagedListExample } from './examples/paged-list.js';
 import { LoadmoreExample } from './examples/loadmore.js';
 import { LoadingExample } from './examples/loading.js';
 import { TagExample } from './examples/tag.js';
@@ -207,6 +208,7 @@ export function UiDemoPage({ page, onOpen, onBack, statusBarHeight = 0, theme = 
   if (page === 'rich-text') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><RichTextExample /></view>;
   if (page === 'sticky') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><StickyExample /></view>;
   if (page === 'tour') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><TourExample /></view>;
+  if (page === 'paged-list') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><PagedListExample /></view>;
   if (page === 'loadmore') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><LoadmoreExample /></view>;
   if (page === 'backtop') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><BacktopExample /></view>;
   if (page === 'index-bar') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><IndexBarExample /></view>;

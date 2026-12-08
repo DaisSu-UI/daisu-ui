@@ -1,57 +1,172 @@
 import { createViewPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
-
-import { useEffect, useRef } from '@lynx-js/react';
+import { useEffect, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
-
 import { PartStateProvider, controllerPartState } from './state.js';
-
-import type { PagedListProps } from '../PagedList.js';
-function usePagedListController({
-  listId,
-  listRef,
-  refreshing,
-  onRefresh,
-  onLoadMore,
-  onLayoutComplete,
-  refreshHeader,
-  footer,
-  children,
-}: PagedListProps) {
+import type { PagedListProps, PagedListRef, PagedListRefreshState, PagedListLoadState } from '../PagedList.js';
+import type { ListScrollEvent, ListScrollToLowerEvent, ListScrollToUpperEvent, ListLayoutCompleteEvent, ListScrollStateChangeEvent } from '@lynx-js/types';
+function usePagedListController(props: PagedListProps) {
   const { t: localeText } = useLocale();
-  const pending = useRef(false);
+  const internalRef = useRef<PagedListRef | null>(null);
+  const listRef = props.listRef ?? internalRef;
+  const { refreshing, loading = false, loadMoreError = false, loadMoreEnabled = true, autoLoadMore = true } = props;
+  const [uncontrolledHasMore, setUncontrolledHasMore] = useState(true);
+  const hasMore = props.hasMore ?? uncontrolledHasMore;
+  const scrollOrientation = props.scrollOrientation ?? 'vertical';
+  const refreshEnabled = props.refreshEnabled !== false && scrollOrientation === 'vertical' && props.enableScroll !== false;
+  const nonnegative = (value: number | undefined, fallback: number) => Number.isFinite(value) ? Math.max(0, value!) : fallback;
+  const pending = useRef(false), morePending = useRef(false), timer = useRef<ReturnType<typeof setTimeout> | undefined>();
+  const latest = useRef(props); latest.current = props;
+  const currentPhase = useRef<PagedListRefreshState>('idle');
+  const offset = useRef({ percent: 0, dragging: false, notified: -Infinity });
+  const [refreshState, setRefreshState] = useState<PagedListRefreshState>('idle');
+  const [refreshFailure, setRefreshFailure] = useState<string | undefined>();
+  const refreshTask = useRef(0), awaitingRefresh = useRef(false);
+  const [refreshInteracted, setRefreshInteracted] = useState(false);
+  const changePhase = (phase: PagedListRefreshState) => {
+    'background only';
+    if (currentPhase.current === phase) return;
+    if (latest.current.debugLog || (latest.current.debugLogLevel ?? 0) >= 2) console.info('[PagedList] refresh', currentPhase.current, phase);
+    if (phase !== 'idle') setRefreshInteracted(true);
+    currentPhase.current = phase; setRefreshState(phase); latest.current.onRefreshStateChange?.(phase);
+  };
+  const finish = () => {
+    'background only';
+    if (timer.current !== undefined) clearTimeout(timer.current);
+    timer.current = undefined; pending.current = false;
+    refreshTask.current++; awaitingRefresh.current = false;
+    listRef.current?.finishRefresh();
+    changePhase('idle');
+  };
+  const completeRefresh = (failed: boolean, message?: string) => {
+    'background only';
+    if (!pending.current || currentPhase.current === 'error' || currentPhase.current === 'success') return;
+    awaitingRefresh.current = false;
+    setRefreshFailure(failed ? message : undefined);
+    changePhase(failed ? 'error' : 'success');
+    // 失败必须有可见反馈；成功沿用立即收起，调用方仍可显式设为 0 或指定时长。
+    const configured = latest.current.refreshCompleteDelay;
+    const delay = Math.min(5000, Math.max(0, configured === undefined ? failed ? 1200 : 0 : Number(configured) || 0));
+    if (delay) timer.current = setTimeout(finish, delay); else finish();
+  };
   useEffect(() => {
-    // Initial data loading is not a refresh gesture. Only finish a refresh
-    // after onStartRefresh has actually fired, matching the official demo.
-    if (!refreshing && pending.current) {
-      pending.current = false;
-      listRef.current?.finishRefresh();
+    // 首次请求或外部数据更新只锁定请求；下拉/命令触发后才展示刷新反馈。
+    if (refreshing && pending.current && currentPhase.current !== 'error' && currentPhase.current !== 'success') changePhase('refreshing');
+    if (!refreshing && pending.current && !awaitingRefresh.current) {
+      completeRefresh(Boolean(props.refreshError));
+    } else if (!refreshing && !pending.current && currentPhase.current === 'refreshing') changePhase('idle');
+  }, [refreshing, props.refreshError]);
+  useEffect(() => { if (!loading) morePending.current = false; }, [loading]);
+  useEffect(() => { if (!refreshEnabled && pending.current) finish(); }, [refreshEnabled]);
+  useEffect(() => () => {
+    if (timer.current !== undefined) clearTimeout(timer.current);
+    refreshTask.current++; pending.current = false; awaitingRefresh.current = false;
+  }, []);
+  const startRefresh = () => {
+    'background only';
+    if (refreshing || pending.current && currentPhase.current !== 'success' && currentPhase.current !== 'error') return;
+    if (timer.current !== undefined) { clearTimeout(timer.current); timer.current = undefined; pending.current = false; }
+    if (!refreshEnabled || loading) { listRef.current?.finishRefresh(); return; }
+    const task = ++refreshTask.current;
+    pending.current = true; awaitingRefresh.current = false; setRefreshFailure(undefined); changePhase('refreshing');
+    try {
+      const result = props.onRefresh();
+      if (result && typeof result.then === 'function') {
+        awaitingRefresh.current = true;
+        void Promise.resolve(result).then(() => {
+          if (task === refreshTask.current) completeRefresh(false);
+        }, reason => {
+          if (task !== refreshTask.current) return;
+          const message = reason instanceof Error ? reason.message : typeof reason === 'string' ? reason : undefined;
+          completeRefresh(true, message || undefined);
+        });
+      }
+    } catch (error) { finish(); throw error; }
+  };
+  const headerOffset = (percent: number, dragging: boolean) => {
+    'background only';
+    if (!Number.isFinite(percent)) return;
+    offset.current.percent = percent; offset.current.dragging = dragging;
+    const now = Date.now(), callback = latest.current.onRefreshOffsetChange;
+    if (callback && now - offset.current.notified >= Math.max(0, latest.current.refreshOffsetThrottle ?? 100)) {
+      offset.current.notified = now;
+      callback({ percent, offset: percent * refreshThreshold, headerSize: refreshThreshold, isDragging: dragging });
     }
-  }, [refreshing, listRef]);
-  return {
-    localeText,
-    listId,
-    listRef: listRef as PagedListProps['listRef'],
-    refreshHeader,
-    pending,
-    refreshing,
-    onRefresh,
-    onLayoutComplete,
-    onLoadMore,
-    children,
-    footer,
-  } as const;
+    if (!refreshEnabled || pending.current || refreshing) return;
+    changePhase(dragging && percent > 0 ? percent >= 1 ? 'ready' : 'pulling' : 'idle');
+  };
+  const nativeRefreshState = (state: number) => {
+    'background only';
+    if (pending.current || refreshing) return;
+    if (state === 0) changePhase('idle'); else if (state === 1) changePhase('ready');
+  };
+  const loadMore = () => {
+    'background only';
+    if (!loadMoreEnabled || props.empty || props.error || refreshing || pending.current || loading || morePending.current || !hasMore || loadMoreError) return;
+    morePending.current = true;
+    try { props.onLoadMore(); } finally {
+      // 合并同一次事件循环的触底通知；异步请求由受控 loading 继续锁定。
+      void Promise.resolve().then(() => { if (!latest.current.loading) morePending.current = false; });
+    }
+  };
+  const reachBottom = (event?: ListScrollToLowerEvent) => {
+    'background only';
+    if (event) { latest.current.listProps?.bindscrolltolower?.(event); latest.current.onScrollToLower?.(event); }
+    if (autoLoadMore) loadMore();
+  };
+  const retry = () => {
+    'background only';
+    if ((!loadMoreEnabled && !props.error) || refreshing || pending.current || loading || morePending.current) return;
+    if (!props.onRetry && props.error) { startRefresh(); return; }
+    morePending.current = true;
+    try { (props.onRetry ?? (props.error ? props.onRefresh : props.onLoadMore))(); } finally {
+      void Promise.resolve().then(() => { if (!latest.current.loading) morePending.current = false; });
+    }
+  };
+  const headerReleased = () => {
+    'background only';
+    latest.current.onHeaderReleased?.({ percent: offset.current.percent, offset: offset.current.percent * refreshThreshold, headerSize: refreshThreshold, isDragging: false });
+  };
+  const scrollStateChange = (event: ListScrollStateChangeEvent) => {
+    'background only';
+    latest.current.listProps?.bindscrollstatechange?.(event);
+    latest.current.onScrollStateChange?.(event);
+    if (event.detail.state === 1) latest.current.onScrollEnd?.(event);
+  };
+  const scroll = (event: ListScrollEvent) => { 'background only'; latest.current.listProps?.bindscroll?.(event); latest.current.onScroll?.(event); };
+  const scrollToUpper = (event: ListScrollToUpperEvent) => { 'background only'; latest.current.listProps?.bindscrolltoupper?.(event); latest.current.onScrollToUpper?.(event); };
+  const layoutComplete = (event: ListLayoutCompleteEvent) => { 'background only'; latest.current.listProps?.bindlayoutcomplete?.(event); latest.current.onLayoutComplete?.(event); };
+  const changeHasMoreStatus = (value: boolean) => { 'background only'; setUncontrolledHasMore(Boolean(value)); };
+  const loadState: PagedListLoadState = loading ? 'loading' : loadMoreError ? 'error' : !hasMore ? 'finished' : 'idle';
+  const threshold = Number(props.refreshThreshold);
+  const refreshThreshold = Number.isFinite(threshold) && threshold >= 24 ? threshold : 50;
+  const mainAxisGap = nonnegative(props.mainAxisGap, 0), crossAxisGap = nonnegative(props.crossAxisGap, 0);
+  // Web list使用这些变量；App仍由对应原生属性处理间距。
+  const listMaxSize = props.listMaxSize && props.listMaxSize > 0 && Number.isFinite(props.listMaxSize) ? props.listMaxSize : undefined;
+  const listStyle = { zIndex: 0, width: scrollOrientation === 'horizontal' && listMaxSize ? `${listMaxSize}px` : '100%',
+    height: scrollOrientation === 'vertical' && listMaxSize ? `${listMaxSize}px` : '100%',
+    listMainAxisGap: `${mainAxisGap}px`, listCrossAxisGap: `${crossAxisGap}px`,
+    '--list-main-axis-gap': `${mainAxisGap}px`, '--list-cross-axis-gap': `${crossAxisGap}px` };
+  const platform = typeof SystemInfo !== 'undefined' ? String(SystemInfo.platform).toLowerCase() : '';
+  const ios = platform === 'ios';
+  // App 保留原生刷新为默认；MTS 经过目标设备性能验收后显式启用。
+  return { ...props, backend: props.backend ?? 'native', refreshMode: props.refreshMode ?? (platform === 'web' || platform === 'web-ssr' ? 'mts' : 'native'), listRef, localeText, pending, refreshing, loading, hasMore, loadMoreError, refreshEnabled, loadMoreEnabled, autoLoadMore,
+    listType: props.listType ?? 'single', spanCount: props.listType === undefined || props.listType === 'single' ? 1 : Math.max(1, Math.floor(nonnegative(props.spanCount, 1))),
+    scrollOrientation, preloadBufferCount: Math.floor(nonnegative(props.preloadBufferCount, 0)),
+    mainAxisGap, crossAxisGap, listStyle, listMaxSize,
+    useRefactorList: ios && props.scrollPropagationBehavior === 'propagate' ? false : props.useRefactorList !== false,
+    onScrollToBounces: props.onScrollToBounces ?? props.bounceOptions?.onScrollToBounces,
+    enableScroll: props.enableScroll !== false, bounces: props.bounceOptions?.enableBounces ?? props.bounces !== false,
+    scrollEventThrottle: nonnegative(props.scrollEventThrottle, 200),
+    lowerThresholdItemCount: props.lowerThresholdItemCount ?? (props.lowerThreshold === undefined ? 1 : undefined),
+    refreshState, refreshFailure, refreshInteracted, loadState, refreshThreshold,
+    startRefresh, headerOffset, headerReleased, scrollStateChange, scroll, scrollToUpper, layoutComplete, changeHasMoreStatus, nativeRefreshState, loadMore, reachBottom, retry };
 }
 export type PagedListRootState = NonNullable<ReturnType<typeof usePagedListController>>;
-export type PagedListRootProps = PagedListProps & {
-  render: (state: PagedListRootState) => ReactNode;
-};
-/** Unstyled state/interaction root. The render callback supplies structure and visuals. */
+export type PagedListRootProps = PagedListProps & { render: (state: PagedListRootState) => ReactNode };
+/** 分页列表状态与交互根；不维护接口、页码或业务记录。 */
 export function PagedListRoot({ render, ...props }: PagedListRootProps) {
   const state = usePagedListController(props);
-  return state == null ? null : (
-    <PartStateProvider state={controllerPartState(state)}>{render(state)}</PartStateProvider>
-  );
+  return <PartStateProvider state={controllerPartState(state)}>{render(state)}</PartStateProvider>;
 }
-
 export const DataListBody = createViewPart('DataListBody');

@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.16；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.17；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -123,9 +123,9 @@
 - [Avatar 头像](./avatar.md): Avatar、AvatarGroup、AvatarGroupRoot、AvatarImagePart、AvatarText、AvatarIcon、AvatarFrame、AvatarGroupFrame、AvatarRoot
 - [Badge 徽标](./badge.md): Badge、BadgeRoot、BadgeFrame、BadgeContent、BadgeLabel
 - [Gap 间隔槽](./gap.md): Gap、GapRoot
+- [PagedList 分页列表](./paged-list.md): PagedList、PagedListItem、PagedListRoot、DataListBody
 - [loadmore 加载更多](./loadmore.md): Loadmore、LoadmoreRoot、LoadmoreText、LoadmoreFrame、LoadmoreRetry
 - [Tag 标签](./tag.md): Tag、TagRoot、TagInput、TagGlyph、TagFrame、TagBorder、TagContent、TagLabel、TagIcon、TagClose
-- [PagedList 分页列表](./paged-list.md): PagedList、PagedListRoot、DataListBody
 - [轻量控件](./compact-controls.md): EmptyState、EmptyStateRoot、EmptyStateFrame、EmptyMark、EmptyMarkLine、EmptyTitle、EmptyDescription、EmptyAction
 - [工具与按压反馈](./utilities.md): usePressState、calendarValues、calendarWeekNumber、datetimeLabel、datetimePad、swiperIndex
 - [浏览器能力注册](./web-registration.md): registerDaisuWebComponents、registerRichTextMedia、registerImgCropper、registerImageEditor、registerQrCodeExport、registerMapElement、registerVideoElement

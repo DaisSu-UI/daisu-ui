@@ -3381,6 +3381,28 @@
     "demo": "apps/demo/src/features/ui-demo/examples/gap.tsx",
     "doc": "docs/ui/components/gap.md"
   },
+  "paged-list": {
+    "components": [
+      {
+        "name": "PagedList",
+        "path": "packages/daisu-ui/src/PagedList.tsx"
+      },
+      {
+        "name": "PagedListItem",
+        "path": "packages/daisu-ui/src/PagedListItem.tsx"
+      },
+      {
+        "name": "PagedListRoot",
+        "path": "packages/daisu-ui/src/primitives/PagedList.tsx"
+      },
+      {
+        "name": "DataListBody",
+        "path": "packages/daisu-ui/src/primitives/PagedList.tsx"
+      }
+    ],
+    "demo": "apps/demo/src/features/ui-demo/examples/paged-list.tsx",
+    "doc": "docs/ui/components/paged-list.md"
+  },
   "loadmore": {
     "components": [
       {
@@ -3452,24 +3474,6 @@
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/tag.tsx",
     "doc": "docs/ui/components/tag.md"
-  },
-  "paged-list": {
-    "components": [
-      {
-        "name": "PagedList",
-        "path": "packages/daisu-ui/src/PagedList.tsx"
-      },
-      {
-        "name": "PagedListRoot",
-        "path": "packages/daisu-ui/src/primitives/PagedList.tsx"
-      },
-      {
-        "name": "DataListBody",
-        "path": "packages/daisu-ui/src/primitives/PagedList.tsx"
-      }
-    ],
-    "demo": null,
-    "doc": "docs/ui/components/paged-list.md"
   },
   "compact-controls": {
     "components": [

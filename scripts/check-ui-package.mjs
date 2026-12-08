@@ -125,7 +125,7 @@ try {
         lynx: {},
         web: { output: { distPath: { root: 'dist-web' } } },
       },
-      plugins: [pluginReactLynx({ engineVersion: '4.0', enableCSSInheritance: true, customCSSInheritanceList: ['color', 'font-size', 'font-weight', 'font-family', 'font-style', 'line-height', 'text-align', 'text-indent'] }), pluginLynxConfig({ enableCSSInlineVariables: true })],
+      plugins: [pluginReactLynx({ engineVersion: '4.0', enableNewGesture: true, enableCSSInheritance: true, customCSSInheritanceList: ['color', 'font-size', 'font-weight', 'font-family', 'font-style', 'line-height', 'text-align', 'text-indent'] }), pluginLynxConfig({ enableCSSInlineVariables: true })],
     },
   });
   await build.build();
@@ -135,6 +135,7 @@ try {
     const decoded = await decode_wasm(readFileSync(join(temporary, `dist/${entry}.lynx.bundle`)));
     assert.equal(decoded['engine-version'], '4.0', `${entry} Bundle must target Lynx 4.0`);
     const config = JSON.parse(decoded['page-config']);
+    assert.equal(config.enableNewGesture, true, 'NativeGesture pull-to-refresh must be enabled in the consumer bundle');
     assert.equal(config.enableCSSInlineVariables, true, 'Scoped/inline theme variables must be enabled');
     assert.equal(config.enableCSSInheritance, true, 'Text descendants must inherit their component styles');
     assert(decoded.css.text.includes('--_daisu-var-'), 'Nested fallbacks must use native-compatible aliases');

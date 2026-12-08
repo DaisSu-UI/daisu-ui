@@ -110,7 +110,7 @@ MapView、Video、VideoPreview 默认 mode="auto"，组件内部读取 SystemInf
 
 ## 补充封装与工具
 
-公开辅助 API 也必须关联使用文档，见 components/paged-list.md、compact-controls.md、utilities.md、web-registration.md 与 router.md。表单使用标准 Input / FormItem / InputNumber / Empty。PagedList 必须有明确高度、唯一 listId 和 FeedListRef，默认刷新头使用本地 Loading，可用 refreshHeader 定制；调用方管理 refreshing 与加载防重，不替换滚动后端。路由 Hook 在正确 Provider / 场景内使用，路由实例保持稳定；usePressState 的 start/end 是后台事件函数。浏览器注册仅在宿主入口运行，不能放进 Lynx Bundle。Hook / 工具函数使用真实调用签名，不把首参展开成组件 Props。
+公开辅助 API 也必须关联使用文档，见 components/paged-list.md、compact-controls.md、utilities.md、web-registration.md 与 router.md。表单使用标准 Input / FormItem / InputNumber / Empty。PagedList 必须有明确高度和唯一listId。默认backend="native"；App默认refreshMode="native"，Web默认"mts"；App显式选择MTS时需验收性能，listRef使用公开PagedListRef；App显式选择MTS时必须在pluginReactLynx中设置enableNewGesture:true并重建Bundle，未启用时列表可滚动但下拉不触发；App使用NativeGesture，Web使用主线程触摸/鼠标，同为MTS驱动；feed-list仅供显式对照。布局、预加载、阈值使用公开属性；曝光优先PagedListItem。滚动方法包含scrollIntoID/autoScroll/getVisibleCells，使用完成或失败回调，不把invoke发出视为成功；ID需在当前条目范围内。平台参数包含itemSnap/scrollPropagationBehavior及iOS/Android配置；iOS传播会选择传统列表，内部定位需useRefactorList。bounceOptions提供甩动、短内容及自定义边缘；惯性不能发起刷新，取消/禁用/卸载必须结束帧循环与UI方法。MTS回调声明main thread，只做即时视觉更新；业务请求留在后台onRefresh/onLoadMore。手势取消、禁用、卸载必须释放拦截，不通过禁用enable-scroll抢占手势。受控refreshing/loading/hasMore/loadMoreError提供标准状态，refreshHeader/renderFooter可定制，footer=null隐藏底部。业务负责请求、页码、刷新替换与按id去重；原生手势和性能须真机验收。路由 Hook 在正确 Provider / 场景内使用，路由实例保持稳定；usePressState 的 start/end 是后台事件函数。浏览器注册仅在宿主入口运行，不能放进 Lynx Bundle。Hook / 工具函数使用真实调用签名，不把首参展开成组件 Props。
 
 弹层标题与关闭：Popup 的 title 为可选左对齐标题栏；Popup、Dialog、ActionSheet、ImagePreview、VideoPreview 和 Curtain 复用 40px 圆形关闭按钮（24px图标、上/侧边距16px）；标题左边距16px，单行标题栏高72px，长标题为按钮预留空间。VideoPreview 默认右上角，显式位置参数保持可用。关闭走原有受控回调，背景采用主题变量，原生交互仍需设备验证。
 
@@ -161,3 +161,9 @@ ImagePreview 原生手势接入必须在消费工程的 pluginLynxConfig 中设�
 
 
 Loading 布局：默认 align-self:auto，遵循父容器 align-items；不强制 flex-start。整页加载应由占满可用内容区的容器设置 align-items:center 与 justify-content:center。stretch 父容器可能令 Loading 外层占满交叉轴，需要独立对齐时显式 style.alignSelf。不要把保持标签、Badge、开关等内容尺寸的 flex-start 一概移除。
+
+PagedList缺省状态：成功空数组传empty；首次请求失败且无记录传error，已有记录请求失败使用loadMoreError保留列表，不另加顶部错误提示。默认空态和错误态复用Empty；emptyProps/errorProps配置默认视觉，emptyContent/errorContent替换内容，错误插槽可接收retry。loading/refreshing期间不闪现缺省页；插槽不包list-item。
+
+PagedList下拉刷新回调推荐返回Promise；失败必须reject，不能catch后吞掉错误或void掉Promise。默认失败反馈在刷新头停留1200ms后回弹，成功默认立即收起；显式refreshCompleteDelay可覆盖。受控refreshError保留兼容；首次请求仍不触发刷新动画。
+
+PagedList默认底部文案：加载中/没有更多数据。业务无自定义需求时不重复传loadingText/finishedText；接口错误直接传loadMoreError字符串，组件负责错误显示及重试入口。
