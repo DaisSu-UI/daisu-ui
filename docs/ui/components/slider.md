@@ -152,6 +152,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-control-surface` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-icon-secondary` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |

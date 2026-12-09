@@ -53,7 +53,7 @@ const notify = useNotify();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| type | primary / success / warning / danger | `NotifyType` | — |
+| type | primary / success / warning / alert / danger | `NotifyType` | — |
 | message | string 或 number；默认内容单行省略，复杂内容使用 children | `string \| number` | — |
 | duration | 显示时长，ms；≤0 或非有限值不自动关闭，不含离场动画时间 | `number` | — |
 | position | top / bottom | `NotifyPosition` | — |
@@ -77,7 +77,7 @@ const notify = useNotify();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| type | primary / success / warning / danger | `NotifyType` | — |
+| type | primary / success / warning / alert / danger | `NotifyType` | — |
 | message | string 或 number；默认内容单行省略，复杂内容使用 children | `string \| number` | — |
 | duration | 显示时长，ms；≤0 或非有限值不自动关闭，不含离场动画时间 | `number` | — |
 | position | top / bottom | `NotifyPosition` | — |
@@ -139,7 +139,7 @@ const notify = useNotify();
 ## 数据类型
 
 ```tsx
-export type NotifyType = 'primary' | 'success' | 'warning' | 'danger';
+export type NotifyType = 'primary' | 'success' | 'warning' | 'alert' | 'danger';
 
 export type NotifyPosition = 'top' | 'bottom';
 
@@ -188,18 +188,24 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-alert` | 共享主题 |
+| `--cso-ui-alert-soft` | 共享主题 |
+| `--cso-ui-alert-text` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
 | `--cso-ui-danger-soft` | 共享主题 |
+| `--cso-ui-danger-text` | 共享主题 |
 | `--cso-ui-font-15` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-soft` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
 | `--cso-ui-success-soft` | 共享主题 |
+| `--cso-ui-success-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
-| `--cso-ui-warning` | 共享主题 |
 | `--cso-ui-warning-soft` | 共享主题 |
+| `--cso-ui-warning-text` | 共享主题 |
 
 ## 源代码
 

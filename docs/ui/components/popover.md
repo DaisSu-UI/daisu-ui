@@ -1,6 +1,6 @@
 # Popover 气泡
 
-气泡用于在触发元素附近展示辅助内容或菜单，支持按钮锚定、边缘避让、方向、箭头和自定义内容；标准菜单项支持禁用与加载状态。
+气泡用于在触发元素附近展示辅助内容或菜单，支持按钮锚定、边缘避让、方向、箭头和自定义内容；标准菜单项支持禁用与加载状态。标准菜单宽224px、圆角20px、正文16px，窄屏不超出左右各16px的边界，长文本换行。
 
 ```tsx
 import { Popover } from '@daisu-ui/ui';
@@ -259,9 +259,13 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
-| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-body-l-font-size` | 共享主题 |
+| `--cso-ui-corner-radius-level10` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
+| `--cso-ui-popover-font-size` | 当前组件 |
+| `--cso-ui-popover-line-height` | 当前组件 |
+| `--cso-ui-popover-radius` | 当前组件 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 

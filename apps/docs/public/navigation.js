@@ -23,6 +23,7 @@ export const documentationGroups = [
   ] },
   { id: 'design', label: '设计系统', section: 'design', pages: [
     { id: 'design', label: '设计', source: 'apps/docs/pages/design.md' },
+    { id: 'visual-guidelines', label: '项目视觉规范', source: 'docs/design/project-visual-guidelines.md' },
     { id: 'theme-customization', label: '定制主题', source: 'apps/docs/pages/theme.md' },
     { id: 'internationalization', label: '国际化', source: 'apps/docs/pages/internationalization.md' },
     { id: 'dark-mode', label: '深色模式', source: 'apps/docs/pages/dark-mode.md' },

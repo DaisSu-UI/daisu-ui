@@ -9,9 +9,10 @@ import { PartStateProvider, controllerPartState } from './state.js';
 export const palette = {
   default: '#4e5369',
   primary: '#f86100',
-  danger: '#f14646',
-  warning: '#f57f00',
-  success: '#12b886',
+  danger: 'var(--cso-ui-danger)',
+  warning: 'var(--cso-ui-warning)',
+  alert: 'var(--cso-ui-alert)',
+  success: 'var(--cso-ui-success)',
   volcano: '#fd5c1c',
   lightblue: '#1cb2fd',
   cyan: '#22b8cf',
@@ -62,15 +63,12 @@ function useTagController({
       : {}),
     ...style,
   };
-  const glyphColor =
-    color ||
-    (effectiveVariant === 'dark'
-      ? '#fff'
-      : effectiveType === 'default'
-        ? 'var(--cso-ui-text-regular)'
-        : effectiveType === 'primary'
-          ? 'var(--cso-ui-primary)'
-          : palette[effectiveType]);
+  const semantic = ['primary', 'success', 'warning', 'alert', 'danger'].includes(effectiveType);
+  const glyphColor = color || (effectiveType === 'default'
+    ? 'var(--cso-ui-font-primary)'
+    : semantic
+      ? `var(--cso-ui-${effectiveVariant === 'dark' ? `on-${effectiveType}` : `${effectiveType}-text`})`
+      : effectiveVariant === 'dark' ? '#fff' : palette[effectiveType]);
   const tap = () => {
     'background only';
     if (dynamic) {

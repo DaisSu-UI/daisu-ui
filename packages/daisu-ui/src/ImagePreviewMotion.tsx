@@ -320,8 +320,8 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
         hero.current?.setStyleProperties({ opacity: '0', width: `${rect.width}px`, height: `${rect.height}px`, transform: `translate(${rect.left}px, ${rect.top}px)` });
       })(frame.source);
     }
-    const rawRadius = latest.current.options.sourceRadius ?? 4;
-    const radius = Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4;
+    const rawRadius = latest.current.options.sourceRadius ?? 8;
+    const radius = Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 8;
     if (frame.opening) {
       const size = imageSizes.current[frame.src], fitted = size && previewImageFrame(frame.viewport, size);
       if (fitted) play(frame.id, true, { from: frame.source, to: fitted, radius, preserve: frame.preserve, viewport: frame.viewport, index: frame.index, imageSize: size });
@@ -337,7 +337,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     const duration = options.duration ?? { enter: 360, leave: 280 };
     const configured = typeof duration === 'number' ? duration : duration.leave;
     const seconds = Number.isFinite(configured) ? Math.max(0, configured) / 1000 : 0;
-    const radius = Number.isFinite(options.sourceRadius ?? 4) ? Math.max(0, options.sourceRadius ?? 4) : 4;
+    const radius = Number.isFinite(options.sourceRadius ?? 8) ? Math.max(0, options.sourceRadius ?? 8) : 8;
     const geometry: Geometry = { from: frame.source, to: frame.source, viewport: frame.viewport, index, radius, preserve: false };
     const easing = resolveSharedEasing(options.easing, 'leave');
     runOnMainThread(() => {
@@ -383,7 +383,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
           imageSizes.current[frame.src] = { width: event.detail.width, height: event.detail.height };
           const fitted = previewImageFrame(frame.viewport, event.detail);
           if (!fitted) { play(frame.id, true); return; }
-          const rawRadius = latest.current.options.sourceRadius ?? 4;
+          const rawRadius = latest.current.options.sourceRadius ?? 8;
           play(frame.id, true, { from: frame.source, to: fitted,
             radius: Number.isFinite(rawRadius) ? Math.max(0, rawRadius) : 4, preserve: frame.preserve,
             viewport: frame.viewport, index: frame.index, imageSize: event.detail });

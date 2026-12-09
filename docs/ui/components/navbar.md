@@ -1,6 +1,6 @@
 # Navbar 导航栏
 
-导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。
+导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。两种外观的内容区基准高56px、标题 Title_S（20/Bold）；内容区与占位跟随系统字号，状态栏安全区单独相加且不缩放。
 
 ```tsx
 import { Navbar, NavbarCapsule } from '@daisu-ui/ui';
@@ -57,7 +57,7 @@ import { NavbarRoot, NavbarCapsuleRoot, NavbarPlaceholder, NavbarFrame, NavbarCo
 
 ### Liquid Glass 返回按钮
 
-内置返回箭头默认使用 backButtonEffect="glass"，设置 backButtonEffect="default" 可关闭效果。业务导航保留44px返回按钮，标准导航的返回箭头使用32px玻璃按钮；未启用 leftArrow 的标准导航不额外显示返回箭头。iOS 26+ 且宿主支持时呈现原生 Liquid Glass；Android 使用背景模糊，H5 保留半透明圆形按钮。left 或 capsule 自定义内容优先，leftArrow=false 时不显示；H5预览不代表原生材质验收。
+内置返回箭头默认使用 backButtonEffect="glass"，设置 backButtonEffect="default" 可关闭效果。业务导航保留44px返回按钮，标准导航的返回箭头使用40px玻璃按钮；未启用 leftArrow 的标准导航不额外显示返回箭头。iOS 26+ 且宿主支持时呈现原生 Liquid Glass；Android 使用背景模糊，H5 保留半透明圆形按钮。left 或 capsule 自定义内容优先，leftArrow=false 时不显示；H5预览不代表原生材质验收。
 
 ```tsx
 <Navbar
@@ -77,7 +77,7 @@ import { NavbarRoot, NavbarCapsuleRoot, NavbarPlaceholder, NavbarFrame, NavbarCo
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | title | 字符串标题单行省略，节点对应 title 插槽 | `ReactNode` | `''` |
-| variant | business沿用56px左对齐标题和圆形返回；standard为44px居中标题 | `'business' \| 'standard'` | `'business'` |
+| variant | business为左对齐标题和圆形返回；standard为居中标题；内容区基准均为56px | `'business' \| 'standard'` | `'business'` |
 | rightLabel | 保持兼容；新参数onLeftTap/onRightTap、rightText/right优先 | `string` | — |
 | rightDisabled | 两侧降低透明度并禁止事件 | `boolean` | `false` |
 | rightContent | 保持兼容；新参数onLeftTap/onRightTap、rightText/right优先 | `ReactNode` | — |
@@ -109,7 +109,7 @@ import { NavbarRoot, NavbarCapsuleRoot, NavbarPlaceholder, NavbarFrame, NavbarCo
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | title | 字符串标题单行省略，节点对应 title 插槽 | `ReactNode` | `''` |
-| variant | business沿用56px左对齐标题和圆形返回；standard为44px居中标题 | `'business' \| 'standard'` | `'business'` |
+| variant | business为左对齐标题和圆形返回；standard为居中标题；内容区基准均为56px | `'business' \| 'standard'` | `'business'` |
 | rightLabel | 保持兼容；新参数onLeftTap/onRightTap、rightText/right优先 | `string` | — |
 | rightDisabled | 两侧降低透明度并禁止事件 | `boolean` | `false` |
 | rightContent | 保持兼容；新参数onLeftTap/onRightTap、rightText/right优先 | `ReactNode` | — |
@@ -223,9 +223,10 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-font-18` | 共享主题 |
 | `--cso-ui-length-24` | 共享主题 |
-| `--cso-ui-length-26` | 共享主题 |
-| `--cso-ui-length-44` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
+| `--cso-ui-navbar-title-font-size` | 当前组件 |
+| `--cso-ui-navbar-title-font-weight` | 当前组件 |
+| `--cso-ui-navbar-title-line-height` | 当前组件 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |

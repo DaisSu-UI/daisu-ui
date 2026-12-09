@@ -166,9 +166,14 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-corner-radius-level16` | 共享主题 |
 | `--cso-ui-font-20` | 共享主题 |
 | `--cso-ui-layer-close-bg` | 共享主题 |
-| `--cso-ui-length-28` | 共享主题 |
+| `--cso-ui-popup-center-radius` | 当前组件 |
+| `--cso-ui-popup-title-font-size` | 当前组件 |
+| `--cso-ui-popup-title-font-weight` | 当前组件 |
+| `--cso-ui-popup-title-line-height` | 当前组件 |
+| `--cso-ui-safe-area-top` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 

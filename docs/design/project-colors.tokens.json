@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "title": "Daisu 项目状态色选择",
+  "decisionDate": "2026-12-09",
+  "decision": "用户确认：品牌橙保留；其余状态色统一采用Wot明暗基础色，所有组件消费同一Token。按钮白字不足3:1仅派生背景，正文仍按4.5:1派生。",
+  "referenceUrl": "https://wot-ui.cn/demo/?timestamp=1796608856806#/subPages/button/Index",
+  "sources": [
+    {
+      "url": "https://wot-ui.cn/demo/assets/index-DMDZoL5X.css",
+      "accessedAt": "2026-12-09",
+      "sha256": "e5ebbabe9d9f1fa394204164c521ed76ed45971f90e1cf7aca8d922a9eb3baf0"
+    },
+    {
+      "url": "https://wot-ui.cn/demo/assets/wd-button-DI9vJoFS.css",
+      "accessedAt": "2026-12-09",
+      "sha256": "97c1f2dcf2e86e23b7f74eee7b621c1f86f35d870f72eb7937421160859b278c"
+    }
+  ],
+  "tokens": [
+    {
+      "key": "--cso-ui-confirm",
+      "wotRole": "success-main",
+      "light": "#12b886ff",
+      "dark": "#59cdaaff",
+      "lightSource": "--wot-green-6",
+      "darkSource": "--wot-green-5",
+      "aliases": [
+        "success"
+      ]
+    },
+    {
+      "key": "--cso-ui-warning",
+      "wotRole": "danger-main",
+      "light": "#f14646ff",
+      "dark": "#fb7c7cff",
+      "lightSource": "--wot-red-6",
+      "darkSource": "--wot-red-5",
+      "aliases": [
+        "danger"
+      ],
+      "reason": "保留本项目warning为一级红色警示的既定语义"
+    },
+    {
+      "key": "--cso-ui-alert",
+      "wotRole": "warning-main",
+      "light": "#f57f00ff",
+      "dark": "#ffa94dff",
+      "lightSource": "--wot-orange-6",
+      "darkSource": "--wot-orange-5",
+      "aliases": [],
+      "reason": "保留本项目alert为二级橙色提醒的既定语义"
+    }
+  ]
+}

@@ -7,6 +7,19 @@ import { ConfigProvider, useLocale, useUiEnvironment } from '@daisu-ui/ui';
 import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
 ```
 
+## 警示色迁移
+
+### 一级与二级警示
+
+用户确认全局状态色采用 Wot 项目配色：success/confirm #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C（以上均为浅色/深色）；品牌橙保留，文字和背景继续采用已确认华为角色。状态色由 project-colors.tokens.json 集中生成，非 Button 私有基础色，也不是华为原表值。themeVars 支持 brand/alert/onAlert；所有语义浅底统一为主色在当前容器上的12%混色，浅底按压再叠加同一交互遮罩；浅底文字按正文4.5:1校验。实心彩色按钮用 font_on_primary 白字，项目按钮按3:1校验，不足时仅派生按钮背景，同时检查普通和按压态，项目品牌及全局状态基色不变，华为原始快照单独保留。info 映射强调色并跟随品牌，danger 兼容 warning。以上派生规则是项目适配，不是官网原表值；显式 themeVars 优先，嵌套 Provider 与 RootPortal 一致继承。
+
+```tsx
+import { Button } from '@daisu-ui/ui';
+
+<Button tone="warning" label="一级警示" />
+<Button tone="alert" label="二级警示" />
+```
+
 ## 主题模式
 
 ### 明暗切换
@@ -15,8 +28,6 @@ import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
 
 ```tsx
 import { useState } from '@lynx-js/react';
-
-import { Button } from '@daisu-ui/ui';
 
 const [dark, setDark] = useState(false);
 
@@ -48,6 +59,42 @@ const [dark, setDark] = useState(false);
   }}
 >
   <Button label="主题按钮" />
+</ConfigProvider>
+```
+
+### 局部排版与浮层
+
+组件主题参数均为可选，未设置时使用当前统一主题。行高、控件高度等保留的实现值不作为官网参数。通过 themeVars 下发的 --cso-ui-* 参数会由 RootPortal 继承；只写祖先选择器不会带入根弹层。字号、行高传设计基准 px 时由 Provider 跟随系统字号；也可引用 --cso-ui-font-N / --cso-ui-length-N，避免重复缩放。公开参数：
+
+| 参数 | 默认值 | 作用 |
+| --- | --- | --- |
+| --cso-ui-button-font-weight | Body_L（500） | 按钮文字字重 |
+| --cso-ui-navbar-title-font-size / line-height / font-weight | Title_S（20px / 700），行高 normal | 导航标题；每个后缀均需完整前缀 |
+| --cso-ui-popup-title-font-size / line-height / font-weight | 20px / normal / 700 | Popup 标题；字重同时作用于 Dialog 标题 |
+| --cso-ui-popup-center-radius | 32px | 居中圆角 Popup |
+| --cso-ui-dialog-width / max-width / radius | calc(100vw - 32px) / 400px / 32px | Dialog 宽度、上限与圆角 |
+| --cso-ui-dialog-message-font-size / line-height / color / align | 16px / 20px / font-secondary / center | Dialog 消息排版 |
+| --cso-ui-popover-radius / font-size / line-height | 20px / 16px / 22px | Popover 菜单 |
+| --cso-ui-textfield-font-size / line-height | 16px / 20px | 原生输入、文本镜像与 Search 占位 |
+| --cso-ui-choice-font-size / line-height | 16px / 20px | 单选与多选文字 |
+| --cso-ui-form-font-size / line-height | 16px / 20px | FormItem 值和占位 |
+
+表中斜杠后的名称沿用同一完整前缀，例如 --cso-ui-dialog-radius。自定义正文颜色不能替代禁用、错误和业务状态语义。
+
+```tsx
+<ConfigProvider
+  themeVars={{
+    '--cso-ui-button-font-weight': '500',
+    '--cso-ui-navbar-title-font-size': '20px',
+    '--cso-ui-navbar-title-line-height': '28px',
+    '--cso-ui-popup-title-font-weight': '500',
+    '--cso-ui-dialog-radius': '32px',
+    '--cso-ui-popover-radius': '20px',
+    '--cso-ui-textfield-font-size': '16px',
+    '--cso-ui-textfield-line-height': '24px',
+  }}
+>
+  <Button label="局部主题按钮" />
 </ConfigProvider>
 ```
 
@@ -162,12 +209,15 @@ export type ConfigProviderTheme = 'light' | 'dark';
 
 export type ConfigProviderThemeVars = Partial<
   Record<
+    | 'brand'
     | 'primary'
     | 'onPrimary'
     | 'success'
     | 'onSuccess'
     | 'warning'
     | 'onWarning'
+    | 'alert'
+    | 'onAlert'
     | 'danger'
     | 'onDanger'
     | 'info'

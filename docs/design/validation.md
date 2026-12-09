@@ -1,0 +1,51 @@
+# 视觉规范调整验证记录
+
+日期：2026-12-09。视觉实现验收基于0.3.17工作树完成，发布版本为0.3.18，Lynx 4.0基线不变；独立 UI 仓库运行，`DAISU_UI_AUTO_SYNC=0`。历史验收不等同于 npm 发布或业务工程验收。
+
+## 自动检查
+
+| 检查 | 结果 |
+| --- | --- |
+| `npm test` | 603项组件测试、152项Node脚本测试、15项文档契约检查通过 |
+| `npm run test:types` | 通过，包含 Demo 公开 API 消费 |
+| `npm run build` | 通过，包含原生 Demo、H5 Demo和文档站；121个文档页面、94篇生成指南、266个消费示例 |
+| `node scripts/generate-design-tokens.mjs --check` | 通过，库内来源快照、控件几何、动效曲线与生成数据一致 |
+| `node apps/docs/generate.mjs --check` | 通过 |
+| `git diff --check` | 通过 |
+
+视觉规范阶段覆盖按钮白色反色文字、普通及按压态背景派生、主题显式覆盖、命名颜色兼容、密码输入计数规则及控件热区；保留Slider真实拖动行为断言。测试环境模拟缺失的原生接口，不删除真实运行时逻辑。完整测试后仅调整了样板标题容器和说明文案，随后完成最新构建与定向浏览器复核。
+
+## 视觉规范阶段浏览器复核
+
+Chromium，明暗两主题；覆盖390标准宽度、240窄屏、800宽屏及100/150/200%字号组合。
+
+| 范围 | 实测结果 |
+| --- | --- |
+| 80组主题、按钮、热区和样板检查 | 全部通过，0 pageerror；五种彩色语义的solid/soft/plain及真实按压、紧凑按钮可见尺寸与实际热区、Slider拖动和七种视口/字号组合 |
+| 按钮对比度 | 彩色solid采用白字，普通和按压背景均大于项目3:1底线；soft/plain可阅读文字按4.5:1检查。该政策不自动适用于任意实心标签、徽标或自定义颜色 |
+| 样板修复后14组复测 | 两主题、长标题、状态、元信息及表单操作自然换行；卡片与画布区分，未发生横向内容溢出 |
+| Slider最终复核 | 两主题1px二级图标色边界可辨；拖动30→70，松开提示消失 |
+| 文档与导航 | 场景字号/间距表可读；目录滚动后间距标题y=96；Text链接和侧栏往返正常，0 pageerror |
+
+人工截图复核发现并修复：窄屏大字号标题被状态挤压、元信息列过窄、样板缺少画布与卡片层次、深色滑块轮廓偏弱，以及分区标题未与内容起点对齐。最后标题容器定向复核确认390px/100%下左起点x=16，与页面内容边距对齐，0 pageerror。
+
+前一阶段曾完成103个入口、202个公共主题框架和4个全屏地图挂载检查，以及42组控件与10组文字/Portal检查；它们是历史基线，本轮没有重新执行全入口验收。历史产物保留在 `artifacts/visual-norm-completed/`，不能据此宣称本轮所有入口和原生端均已验证。
+
+本轮脚本、报告及截图保存在本仓库忽略的 `artifacts/visual-norm-phase2/`；统计摘要见 [validation-summary.json](./validation-summary.json)。测试日志为 `/tmp/ui-visual-final-test.log`、`/tmp/ui-visual-final-test-types.log`，最新构建日志为 `/tmp/ui-visual-build.log`。这些文件不是生产或构建依赖。
+
+## Wot 全局状态色复核
+
+在上述视觉规范基础上，用户确认保留品牌橙，将全局confirm/success、alert及warning/danger改用Wot明暗状态色。来源和值集中维护在 `project-colors.tokens.json`，华为原始快照不改写；中性文字/背景继续使用已确认角色，info继续跟随品牌。
+
+浏览器定向检查原40组通过，发现中性info的soft/plain按压态灰字对比不足；修复为既有font_secondary后，6组定向复测全部通过，0 pageerror。原4处按压对比分别提升为浅色5.565/5.560、深色6.046/6.935；彩色实心normal/pressed白字均大于3:1，彩色浅底/描边文字大于4.5:1。Tag、Progress和Text明暗各一处全局Token消费已取色核对。初轮报告保留在report-before-info-fix.json，最终修复报告为report-info-fixed.json。
+
+Wot官网Demo的实际computed颜色与下载CSS相互核对，明暗截图和取色报告保存在 `artifacts/wot-button-review/`。本轮完整 `npm test`（603项组件、152项Node、15项文档契约）、类型检查与完整构建通过；新增全局uiThemes/uiTokens、SVG消费及局部覆盖隔离检查。日志为 `/tmp/daisu-wot-test.log`、`/tmp/daisu-wot-test-types.log`、`/tmp/daisu-wot-build.log`。这组结果覆盖本次新配色，前述80组检查和14组样板复测仍是前一配色阶段记录。
+
+## 查看效果
+
+- 项目规范：`http://127.0.0.1:3095/#/visual-guidelines`
+- 真实内容样板：`http://127.0.0.1:3094/?theme=light&locale=zh-CN#/ui-demo/text`，下滑到“项目视觉样板”分组。
+- 按钮：`http://127.0.0.1:3094/?theme=light&locale=zh-CN#/ui-demo/button`
+- 将`theme=light`改为`theme=dark`查看深色。预览读取本次构建产物并禁用HTTP缓存。
+
+本轮未进行Android/iOS真机验收。原生Bundle编译、浏览器及单元测试不能替代真机对系统字体、材质和触摸的验收。自定义尺寸/配色/动效保留公开API能力；官网原值与项目派生规则分别记录在 [visual-standard.md](./visual-standard.md)，场景选用规则见 [project-visual-guidelines.md](./project-visual-guidelines.md)。

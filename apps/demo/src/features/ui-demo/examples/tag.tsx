@@ -4,7 +4,7 @@ import { Icon, Tag } from '@daisu-ui/ui';
 import type { TagProps, TagType } from '@daisu-ui/ui';
 import { DemoGroup, ExampleBlock } from './shared.js';
 
-const types: readonly TagType[] = ['default', 'primary', 'danger', 'warning', 'success'];
+const types: readonly TagType[] = ['default', 'primary', 'danger', 'alert', 'success'];
 const labels = ['标签', '常用标签', '危险标签', '警告标签', '成功标签'];
 function Tags({ named = false, ...props }: TagProps & { named?: boolean }) {
   const { copy: demoCopy } = useDemoLocale();

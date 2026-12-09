@@ -29,7 +29,7 @@ export function TabbarExample({ theme }: { theme: 'light' | 'dark' }) {
   const danger = theme === 'dark' ? '#ff7875' : '#fa4350';
   const placeholder = theme === 'dark' ? '#696b70' : '#bfbfbf';
   const raised: readonly TabbarItem[] = [fixed[0]!, fixed[1]!, { children: <view className="demo-tabbar-raised"><Icon name="plus" size={32} color={activeColor} /></view> }, fixed[3]!, fixed[4]!];
-  const render = (index: number, items: readonly TabbarItem[], props: Partial<Parameters<typeof Tabbar>[0]> = {}) => <Tabbar items={demoCopy(items)} value={values[index]} onChange={event => { 'background only'; change(index, event.value); }} activeColor={activeColor} {...demoCopy(props)} />;
+  const render = (index: number, items: readonly TabbarItem[], props: Partial<Parameters<typeof Tabbar>[0]> = {}) => <Tabbar items={demoCopy(items)} value={values[index]} onChange={event => { 'background only'; change(index, event.value); }} {...demoCopy(props)} />;
   return <view className="demo-tabbar-page">
     <DemoGroup title="组件类型">
       <ExampleBlock title="基础用法" noPadding>{render(0, basic, { bordered: true })}</ExampleBlock>

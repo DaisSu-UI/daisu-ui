@@ -94,9 +94,11 @@ function InputNumberVisual({
       bindmouseup={stop}
       global-bindmouseup={pressDirection === direction ? stop : undefined}
     >
+      <view className="ui-input-number-action-visual">
       <InputNumberHorizontal className="ui-input-number-horizontal" />
       {direction > 0 ? <InputNumberVertical className="ui-input-number-vertical" /> : null}
       <InputNumberDivider className="ui-input-number-divider" />
+      </view>
     </InputNumberAction>
   );
   return (

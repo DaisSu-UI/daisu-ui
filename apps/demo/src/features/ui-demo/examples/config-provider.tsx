@@ -7,7 +7,7 @@ import { ComplexFormExample } from './form-complex.js';
 import { DemoGroup } from './shared.js';
 
 const options = {
-  buttonSize:['unset','mini','small','medium','large'], buttonVariant:['unset','solid','plain','dashed','soft','text'], buttonType:['unset','primary','success','info','warning','danger'],
+  buttonSize:['unset','mini','small','medium','large'], buttonVariant:['unset','solid','plain','dashed','soft','text'], buttonType:['unset','primary','success','info','alert','danger'],
   buttonEffect:['unset','glass','default'], glassStyle:['regular','clear'],
   tagSize:['unset','small','medium','large','extra-large','default'], tagVariant:['unset','light','dark','plain','dashed','text'],
 } as const;

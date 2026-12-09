@@ -84,7 +84,7 @@ ImagePreview配置：gestureConfig公开minScale/initialScale、animationMinScal
 
 ImagePreview 的自定义内容和指示器允许交互，必须显式使用 event-through={false}，避免原生事件穿透的继承使插槽按钮失效；全屏插槽容器使用 pointer-events:none、实际内容使用 auto，保留图片区域的滑动。自定义按钮可调用 renderContent 提供的 close，不能依赖图片点击关闭间接触发。
 
-ImagePreview.sharedTransition 可选启用缩略图展开/返回；getSource(index) 提供当前相册索引对应、同一 LynxView 中仍挂载的 NodesRef。保持源图挂载；分页后按当前索引返回，不能固定首次索引。sourceRadius 默认4px，duration 默认 {enter:360,leave:280} 毫秒，easing 复用 SharedTransitionEasingConfig。源图缺失/越界、测量失败、图片失败/超时、reducedMotion 回退淡入淡出；motion.enabled=false 立即完成。复用库内 Motion，不在业务另写预览动画。
+ImagePreview.sharedTransition 可选启用缩略图展开/返回；getSource(index) 提供当前相册索引对应、同一 LynxView 中仍挂载的 NodesRef。保持源图挂载；分页后按当前索引返回，不能固定首次索引。sourceRadius 默认8px，duration 默认 {enter:360,leave:280} 毫秒，easing 复用 SharedTransitionEasingConfig。源图缺失/越界、测量失败、图片失败/超时、reducedMotion 回退淡入淡出；motion.enabled=false 立即完成。复用库内 Motion，不在业务另写预览动画。
 
 SwiperNav 轮播指示器：公共三指示器/八位置/导航按钮；Swiper与ImagePreview复用，见 components/swiper.md 中的 SwiperNav API。
 

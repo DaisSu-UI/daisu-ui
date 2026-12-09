@@ -1,7 +1,8 @@
 import { useDemoLocale } from '../demoLocale.js';
 import { useEffect, useState } from '@lynx-js/react';
 import { Switch, SwitchThumb, SwitchTrack } from '@lynx-js/lynx-ui';
-import { Button, Cell, CellGroup, Slider, useConfigProvider } from '@daisu-ui/ui';
+import { Button, Cell, CellGroup, Slider } from '@daisu-ui/ui';
+import { IconRoot } from '@daisu-ui/ui/primitives';
 import { usePressState } from '@daisu-ui/ui/utils';
 import { DemoGroup, ExampleBlock } from './shared.js';
 
@@ -12,13 +13,12 @@ const settingsPath = '<path d="m9 3-.7 2.2-2 .8-2.1-1-2 3.4L4 10v2l-1.8 1.6 2 3.
 function SettingsIcon() {
   const { text: demoText } = useDemoLocale();
   const markup = (color: string) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 22" fill="none" stroke="${color}" stroke-width="1.7" stroke-linejoin="round">${settingsPath}</svg>`;
-  return <view className="demo-cell-settings"><svg className="ui-demo-icon-light" content={demoText(markup('#4e5369'))} /><svg className="ui-demo-icon-dark" content={demoText(markup('#e5e6eb'))} /></view>;
+  return <view className="demo-cell-settings"><IconRoot name="settings" color="var(--cso-ui-icon-primary)" render={({ paint }) => <svg content={demoText(markup(paint))} />} /></view>;
 }
 
 function DemoRatingStar({ label, score, selected, onSelect }: { label: string; score: number; selected: boolean; onSelect: (score: number) => void }) {
   const press = usePressState(true);
-  const primary = useConfigProvider().tokens['--cso-ui-primary'] ?? '#f86100';
-  return <view className={`demo-cell-star ${selected ? 'demo-cell-star-selected' : ''} ${press.pressed ? 'demo-cell-star-pressed' : ''}`} accessibility-element accessibility-traits="button" accessibility-label={`${label}：${score} 星`} {...press.events} bindtap={() => { 'background only'; onSelect(score); }}><svg content={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${starPath}" fill="${selected ? primary : '#c9cbd4'}" stroke="${selected ? primary : '#c9cbd4'}" stroke-linejoin="round"/></svg>`} /></view>;
+  return <view className={`demo-cell-star ${selected ? 'demo-cell-star-selected' : ''} ${press.pressed ? 'demo-cell-star-pressed' : ''}`} accessibility-element accessibility-traits="button" accessibility-label={`${label}：${score} 星`} {...press.events} bindtap={() => { 'background only'; onSelect(score); }}><IconRoot name="star" color={selected ? "var(--cso-ui-primary)" : "var(--cso-ui-icon-tertiary)"} render={({ paint }) => <svg content={`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="${starPath}" fill="${paint}" stroke="${paint}" stroke-linejoin="round"/></svg>`} />} /></view>;
 }
 function DemoRating({ label }: { label: string }) {
   const { text: demoText } = useDemoLocale();

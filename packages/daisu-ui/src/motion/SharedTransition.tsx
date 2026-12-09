@@ -38,7 +38,7 @@ type Frame = { viewport: SharedRect; from: ReturnType<typeof sharedFrame>; to: R
 /** Same-Lynx-view shared card transition. Requires RootPortalHost at the page root. */
 export function SharedTransition({
   show, onShowChange, source, children, sourceClassName = '', className = '', sourceStyle,
-  sourceRadius = 20, waitForReady = false, duration = { enter: 400, leave: 300 }, zIndex = 100,
+  sourceRadius = 16, waitForReady = false, duration = { enter: 400, leave: 300 }, zIndex = 100,
   easing, onAfterEnter, onAfterLeave,
 }: SharedTransitionProps) {
   const sourceNode = useRef<NodesRef | null>(null);

@@ -10,15 +10,17 @@
 .ui-popup-safe-area { width: 100%; flex-shrink: 0; }
 .ui-popup-header { width: 100%; min-height: 72px; padding: 20px 16px; display: flex; flex-direction: column; justify-content: center; flex-shrink: 0; }
 .ui-popup-header-closable { padding-right: 72px; }
-.ui-popup-title { width: 100%; min-width: 0; font-size: var(--cso-ui-font-20, 20px); line-height: var(--cso-ui-length-28, 28px); font-weight: 600; text-align: left; color: var(--cso-ui-text); }
+.ui-popup-title { width: 100%; min-width: 0; font-size: var(--cso-ui-popup-title-font-size, var(--cso-ui-font-20, 20px)); line-height: var(--cso-ui-popup-title-line-height, normal); font-weight: var(--cso-ui-popup-title-font-weight, 600); text-align: left; color: var(--cso-ui-text); }
 .ui-layer-close { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background-color: var(--ui-popup-close-background, var(--cso-ui-layer-close-bg, #e8ecef)); color: var(--cso-ui-text); }
 .ui-layer-close-pressed { opacity: .65; }
 .ui-layer-close-glass { position: relative; background-color: transparent; }
 .ui-layer-close-glass .ui-glass-surface { border-radius: 20px; }
 .ui-popup-close { position: absolute; top: 16px; right: 16px; }
 .ui-popup-round { overflow: hidden; }
-.ui-popup-center.ui-popup-round { border-radius: 16px; }
+.ui-popup-center.ui-popup-round { border-radius: var(--cso-ui-popup-center-radius, var(--cso-ui-corner-radius-level16, 32px)); }
 .ui-popup-bottom.ui-popup-round { border-radius: var(--ui-popup-sheet-radius, 32px) var(--ui-popup-sheet-radius, 32px) 0 0; }
 .ui-popup-top.ui-popup-round { border-radius: 0 0 var(--ui-popup-sheet-radius, 32px) var(--ui-popup-sheet-radius, 32px); }
-.ui-popup-left.ui-popup-round { border-radius: 0 16px 16px 0; }
-.ui-popup-right.ui-popup-round { border-radius: 16px 0 0 16px; }
+.ui-popup-left.ui-popup-round { border-radius: 0 var(--cso-ui-corner-radius-level16, 32px) var(--cso-ui-corner-radius-level16, 32px) 0; }
+.ui-popup-right.ui-popup-round { border-radius: var(--cso-ui-corner-radius-level16, 32px) 0 0 var(--cso-ui-corner-radius-level16, 32px); }
+
+.ui-popup-bottom { max-height:calc(100vh - var(--cso-ui-safe-area-top,0px) - 8px); }

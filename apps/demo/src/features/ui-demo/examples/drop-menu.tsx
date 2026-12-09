@@ -1,3 +1,4 @@
+import { useConfigProvider } from '@daisu-ui/ui';
 import { useDemoLocale } from '../demoLocale.js';
 import { useRef } from '@lynx-js/react';
 import { Button, Cell, Dialog, DropMenu, DropMenuItem, Slider, SortButton, useDialog } from '@daisu-ui/ui';
@@ -8,6 +9,8 @@ const goods = [{ label: '全部商品', value: 0 }, { label: '新款商品', val
 const sorts = [{ label: '综合', value: 0 }, { label: '销量', value: 1 }, { label: '上架时间', value: 2 }];
 
 export function DropMenuExample({ theme }: { theme: 'light' | 'dark' }) {
+ const { environment } = useConfigProvider();
+ const navbarOffset = 56 * environment.fontScale + (environment.statusBarHeight ?? 0);
   const { text: demoText, copy: demoCopy } = useDemoLocale();
   const filter = useRef<DropMenuItemRef>(null);
   const dialog = useDialog();
@@ -21,8 +24,8 @@ export function DropMenuExample({ theme }: { theme: 'light' | 'dark' }) {
       <ExampleBlock title="自定义菜单图标" noPadding><DropMenu><DropMenuItem {...demoCopy(common)} title={demoText("地图")} icon="location" iconSize={14} defaultValue={0} options={demoCopy([{ label: '北京', value: 0 }, { label: '上海', value: 1 }, { label: '广州', value: 2 }])} /></DropMenu></ExampleBlock>
     </DemoGroup>
     <DemoGroup title="特殊样式">
-      <ExampleBlock title="向上弹出" noPadding><DropMenu direction="up" topOffset={44}><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(goods)} /><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(sorts)} /></DropMenu></ExampleBlock>
-      <ExampleBlock title="自定义菜单内容" noPadding><DropMenu direction="up" topOffset={44}><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(goods)} /><DropMenuItem {...demoCopy(common)} ref={filter} title={demoText("筛选")}>
+      <ExampleBlock title="向上弹出" noPadding><DropMenu direction="up" topOffset={navbarOffset}><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(goods)} /><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(sorts)} /></DropMenu></ExampleBlock>
+      <ExampleBlock title="自定义菜单内容" noPadding><DropMenu direction="up" topOffset={navbarOffset}><DropMenuItem {...demoCopy(common)} defaultValue={0} options={demoCopy(goods)} /><DropMenuItem {...demoCopy(common)} ref={filter} title={demoText("筛选")}>
         <view className="demo-drop-menu-slider"><Slider defaultValue={30} /></view>
         <Cell title={demoText("标题文字")} value="内容" /><Cell title={demoText("标题文字")} description={demoText("描述信息")} value="内容" />
         <view className="demo-drop-menu-confirm"><Button label={demoText("主要按钮")} block size="large" onTap={() => filter.current?.close()} /></view>

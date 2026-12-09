@@ -1,13 +1,13 @@
 /* Six columns must leave room for a selected four-digit year. */
 .ui-datetime-picker-view .ui-picker-option{padding:0 2px;}
-.ui-popup.ui-datetime-picker{border-radius:8px 8px 0 0;}
+.ui-popup.ui-datetime-picker{border-radius:var(--cso-ui-corner-radius-level16,32px) var(--cso-ui-corner-radius-level16,32px) 0 0;}
 .ui-datetime-picker-toolbar{height:56px;padding:0 12px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;}
-.ui-datetime-picker-cancel,.ui-datetime-picker-confirm text{font-size:var(--cso-ui-font-15, 15px);line-height:var(--cso-ui-length-22, 22px);color:var(--cso-ui-primary);}
-.ui-datetime-picker-title{font-size:var(--cso-ui-font-18, 18px);line-height:var(--cso-ui-length-26, 26px);font-weight:600;color:var(--cso-ui-text);}
+.ui-datetime-picker-cancel,.ui-datetime-picker-confirm text{font-size:var(--cso-ui-font-15, 15px);line-height:var(--cso-ui-length-22, 22px);color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
+.ui-datetime-picker-title{font-size:var(--cso-ui-title-s-font-size,20px);line-height:normal;font-weight:var(--cso-ui-title-s-font-weight,700);color:var(--cso-ui-text);}
 .ui-datetime-picker-range{padding:0 12px 16px;display:flex;flex-direction:row;align-items:center;}
 .ui-datetime-picker-range-item{position:relative;flex:1;min-width:0;padding:12px 0;}
-.ui-datetime-picker-range-item text{font-family:var(--cso-ui-font-family, "San Francisco",Roboto,Arial,"PingFang SC","Microsoft YaHei",sans-serif);font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);font-weight:600;text-align:center;color:var(--cso-ui-text-placeholder,#a9acb8);}
-.ui-datetime-picker-range-active text{color:var(--cso-ui-primary);}
+.ui-datetime-picker-range-item text{font-family:var(--cso-ui-font-family, "San Francisco",Roboto,Arial,"PingFang SC","Microsoft YaHei",sans-serif);font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);font-weight:var(--cso-ui-body-l-font-weight,500);text-align:center;color:var(--cso-ui-text-placeholder,#a9acb8);}
+.ui-datetime-picker-range-active text{color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
 .ui-datetime-picker-range-line{position:absolute;left:0;right:0;bottom:0;height:1px;background-color:var(--cso-ui-line);}
 .ui-datetime-picker-range-active .ui-datetime-picker-range-line{background-color:var(--cso-ui-primary);}
 .ui-datetime-picker-range-separator{width:8px;height:1px;margin:0 8px;background-color:var(--cso-ui-text-auxiliary,var(--cso-ui-text-muted));}

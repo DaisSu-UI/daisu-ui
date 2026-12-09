@@ -1,13 +1,13 @@
-.ui-toast-position { position: fixed; left: 0; width: 100%; display: flex; flex-direction: row; justify-content: center; pointer-events: none; }
+.ui-toast-position { position: fixed; left: 0; width: 100%; padding: 0 16px; box-sizing: border-box; display: flex; flex-direction: row; justify-content: center; pointer-events: none; }
 .ui-toast-position-middle { top: 50%; transform: translateY(-50%); }
 .ui-toast-position-top { top: 10%; }
 .ui-toast-position-middle-top { top: 31.2%; }
-.ui-toast-position-bottom { top: 90%; }
-.ui-toast { max-width: 300px; padding: 16px; box-sizing: border-box; border-radius: 8px; background-color: rgba(0, 0, 0, .75); display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+.ui-toast-position-bottom { top: auto; bottom: calc(80px + var(--cso-ui-safe-area-bottom, 0px)); }
+.ui-toast { max-width: 400px; min-height: var(--cso-ui-length-36,36px); padding: 6px 16px; box-sizing: border-box; border-radius: 8px; background-color: rgba(0, 0, 0, .75); display: flex; align-items: center; justify-content: center; pointer-events: auto; }
 .ui-toast-horizontal { flex-direction: row; }
 .ui-toast-vertical { flex-direction: column; }
 .ui-toast-icon { display: flex; flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; }
 .ui-toast-icon .ui-loading-root { align-self: center; }
-.ui-toast-msg { color: #fff; font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); text-align: left; word-break: break-all; flex-shrink: 1; font-family:var(--cso-ui-font-family,  Arial, sans-serif); }
+.ui-toast-msg { color: #fff; font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); text-align: left; word-break: break-all; flex-shrink: 1; font-family:var(--cso-ui-font-family, sans-serif);font-weight:var(--cso-ui-body-l-font-weight,500);white-space:normal; }
 .ui-toast-horizontal .ui-toast-icon + .ui-toast-msg { margin-left: 8px; }
 .ui-toast-vertical .ui-toast-icon + .ui-toast-msg { margin-top: 6px; }

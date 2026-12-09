@@ -59,7 +59,7 @@ setShow(false);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| type | default、primary、danger、warning、success、volcano、lightblue、cyan、pink、purple | `TagType` | — |
+| type | default、primary、danger、warning、alert、success、volcano、lightblue、cyan、pink、purple | `TagType` | — |
 | size | small、medium、default、large、extra-large；字体11/12/12/14/14px，行高16/18/18/18/20px | `TagSize` | — |
 | variant | dark实色、light浅色、plain镂空、dashed虚线、text纯文本 | `TagVariant` | — |
 | tone | info映射primary、neutral映射default，其余tone映射同名type；plain映射variant=plain；显式type与variant优先 | `TagTone` | — |
@@ -82,7 +82,7 @@ setShow(false);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
-| type | default、primary、danger、warning、success、volcano、lightblue、cyan、pink、purple | `TagType` | — |
+| type | default、primary、danger、warning、alert、success、volcano、lightblue、cyan、pink、purple | `TagType` | — |
 | size | small、medium、default、large、extra-large；字体11/12/12/14/14px，行高16/18/18/18/20px | `TagSize` | — |
 | variant | dark实色、light浅色、plain镂空、dashed虚线、text纯文本 | `TagVariant` | — |
 | tone | info映射primary、neutral映射default，其余tone映射同名type；plain映射variant=plain；显式type与variant优先 | `TagTone` | — |
@@ -147,6 +147,7 @@ export type TagType =
   | 'primary'
   | 'success'
   | 'warning'
+  | 'alert'
   | 'danger'
   | 'volcano'
   | 'lightblue'
@@ -163,6 +164,7 @@ export type TagTone =
   | 'success'
   | 'info'
   | 'warning'
+  | 'alert'
   | 'danger'
   | 'neutral';
 
@@ -187,17 +189,34 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-alert` | 共享主题 |
+| `--cso-ui-alert-text` | 共享主题 |
+| `--cso-ui-caption-l-font-weight` | 共享主题 |
+| `--cso-ui-comp-background-tertiary` | 共享主题 |
+| `--cso-ui-corner-radius-level2` | 共享主题 |
+| `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-danger-text` | 共享主题 |
 | `--cso-ui-dark-display` | 共享主题 |
 | `--cso-ui-font-11` | 共享主题 |
 | `--cso-ui-font-12` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-primary` | 共享主题 |
 | `--cso-ui-length-16` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
+| `--cso-ui-on-alert` | 共享主题 |
+| `--cso-ui-on-danger` | 共享主题 |
+| `--cso-ui-on-primary` | 共享主题 |
+| `--cso-ui-on-success` | 共享主题 |
+| `--cso-ui-on-warning` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-soft` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
+| `--cso-ui-success` | 共享主题 |
+| `--cso-ui-success-text` | 共享主题 |
 | `--cso-ui-tag-default-color` | 当前组件 |
+| `--cso-ui-tag-light-alert-bg` | 当前组件 |
 | `--cso-ui-tag-light-cyan-bg` | 当前组件 |
 | `--cso-ui-tag-light-danger-bg` | 当前组件 |
 | `--cso-ui-tag-light-default-bg` | 当前组件 |
@@ -208,6 +227,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-tag-light-success-bg` | 当前组件 |
 | `--cso-ui-tag-light-volcano-bg` | 当前组件 |
 | `--cso-ui-tag-light-warning-bg` | 当前组件 |
+| `--cso-ui-warning` | 共享主题 |
+| `--cso-ui-warning-soft` | 共享主题 |
+| `--cso-ui-warning-text` | 共享主题 |
 
 ## 源代码
 

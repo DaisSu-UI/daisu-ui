@@ -1,6 +1,6 @@
 # Tabbar 标签栏
 
-标签栏用于切换应用中的主要页面，支持图标、徽标、异步切换校验和底部安全区。
+标签栏用于切换应用中的主要页面，支持图标、徽标、异步切换校验和底部安全区。平铺内容区基准48px，悬浮56px，系统底部安全区另计；内容区和占位同步跟随系统字号。悬浮栏按视口600px分界：2项168/184px、3项248/272px、4项上限328px、5项起上限360px，并受视口左右各16px限制。
 
 ```tsx
 import { Tabbar } from '@daisu-ui/ui';
@@ -162,10 +162,11 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-dark-display` | 共享主题 |
 | `--cso-ui-font-10` | 共享主题 |
 | `--cso-ui-length-16` | 共享主题 |
-| `--cso-ui-length-50` | 共享主题 |
+| `--cso-ui-length-48` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 

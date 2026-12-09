@@ -34,7 +34,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 - `Pagination`：value/onChange(number)或defaultValue；total优先于totalPage，pageSize默认10，边界禁用；支持prevText/nextText、showIcon/showMessage、hideIfOnePage、buttonVariant(text/plain/dashed/base)、四个render插槽和className。渲染状态提供prev/next方法。空数据按1页处理，默认隐藏；详见 `docs/ui/components/pagination.md`。
 - `Tabbar`：items数据包含title/name/icon/value(徽标)/isDot/max/badgeProps/renderIcon({active})/children/className；value/defaultValue默认0，onChange({value})，名称严格匹配、无名称用索引。支持fixed/placeholder/bordered(默认false)、shape(default/round)、safeAreaInsetBottom/bottomSafeAreaHeight(宿主数值)、activeColor/inactiveColor(内置SVG用实际色值)、zIndex默认10。beforeChange支持boolean/Promise，拒绝/异常取消、仅最新点击可生效；切换value、改名称及卸载取消待确认。五组十例，示例弹窗/提示为私有组合；已复用公共Badge并支持完整badgeProps。详见 `docs/ui/components/tabbar.md`。
 
-- `Navbar` / `NavbarCapsule`：统一导航组件，默认variant=business保留原56px样式、onBack/rightLabel/onRight/rightContent及statusBarHeight行为；variant=standard显式启用44px样式。title支持ReactNode；leftText/rightText/leftArrow、bordered、fixed/placeholder、zIndex、safeAreaInsetTop/statusBarHeight、两侧disabled、left/right/capsule、onLeftTap/onRightTap。backButtonEffect默认default；glass仅作用于内置业务圆形返回按钮，使用原生blur-view；iOS26+且宿主支持时呈现Liquid Glass，Android为背景模糊，H5为普通圆形按钮，不能替代真机验收。主题由ConfigProvider传入原生材质，leftDisabled同时关闭玻璃交互。胶囊支持onBack/onBackHome。不内置路由；详情额外展示不传variant的“原有默认样式”，详见 `docs/ui/components/navbar.md`。
+- `Navbar` / `NavbarCapsule`：统一导航组件，默认variant=business保留原56px样式、onBack/rightLabel/onRight/rightContent及statusBarHeight行为；variant=standard显式启用标准外观，内容区同为56px，随系统字号同步调整占位，状态栏安全区另计。title支持ReactNode；leftText/rightText/leftArrow、bordered、fixed/placeholder、zIndex、safeAreaInsetTop/statusBarHeight、两侧disabled、left/right/capsule、onLeftTap/onRightTap。backButtonEffect默认default；glass仅作用于内置业务圆形返回按钮，使用原生blur-view；iOS26+且宿主支持时呈现Liquid Glass，Android为背景模糊，H5为普通圆形按钮，不能替代真机验收。主题由ConfigProvider传入原生材质，leftDisabled同时关闭玻璃交互。胶囊支持onBack/onBackHome。不内置路由；详情额外展示不传variant的“原有默认样式”，详见 `docs/ui/components/navbar.md`。
 
 - `Fab`：受控 active/onActiveChange 或 defaultActive；type、八种 position、四种 direction、disabled、draggable、expandable、inactiveIcon/activeIcon、zIndex、gap、className、children、trigger（节点或状态渲染函数）、onTap。FabRef 提供 open/close。60px默认触发器，300ms菜单过渡；触发器独立测量并固定锚点宽高，菜单内容通过独立节点测量宽高，并用明确的 top/left 和宽高定位；切换方向显式清除 right/bottom，避免原生自动高度或残留坐标造成重叠。触摸/鼠标拖动后吸边、菜单朝内，拖动不触发展开。外部关闭由页面接入，H5宿主已适配拖动滚动拦截。详见 `docs/ui/components/fab.md`，示例 `?demo=ui&component=fab`。
 
@@ -48,9 +48,9 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `Row` / `Col`：24 栅格布局，Row 支持 `gutter`、`justify: start | center | end | space-between | space-around | space-evenly`、`align: top | middle | bottom`；Col 支持 `span`（默认24）和 `offset`（默认0）。支持 `className` / `children`，嵌套 Row 独立传递间距。详见 `docs/ui/components/layout.md`，独立示例 `?demo=ui&component=layout`。
 
-- `Text`：必填 `text`，支持 `type`、`mode: text | date | phone | name | price`、`format` 脱敏、`color`、`size`、`bold`、`lines`（1–5）、`lineHeight`、`decoration: none | underline | line-through`、ReactNode `prefix` / `suffix`、`onTap`、`className`。日期用毫秒时间戳与本地时区，价格保留两位小数与千分位；不内置拨号。完整映射见 `docs/ui/components/text.md`，示例 `?demo=ui&component=text`。
+- `Text`：必填 `text`，支持 `typography`（Display/Title/Subtitle/Body/Caption 的 L/M/S 官网角色名；Caption_S=8 为项目手机扩展），显式 size/bold/lineHeight 优先，角色不改颜色、使用自然行高并跟随系统字号。支持 `type`、`mode: text | date | phone | name | price`、`format` 脱敏、`color`、`size`、`bold`、`lines`（1–5）、`lineHeight`、`decoration: none | underline | line-through`、ReactNode `prefix` / `suffix`、`onTap`、`className`。日期用毫秒时间戳与本地时区，价格保留两位小数与千分位；不内置拨号。完整映射见 `docs/ui/components/text.md`，示例 `?demo=ui&component=text`。
 
-- `Button`: `tone` 为 `primary | success | info | warning | danger | neutral`；`variant` 为 `solid | plain | dashed | soft | subtle | text`；`size` 为 `mini | small | medium | large`，高度分别为 28、32、40、44px。支持 `label`、`block`、`loading`、`disabled`、`round`、`hairline`、`className`、`accessibilityLabel` 和 `onTap`。`icon` 支持文本或 ReactNode，省略 `label` 可展示纯图标按钮；加载时保留原文案并拦截点击。
+- `Button`: `tone` 为 `primary | success | info | warning | alert | danger | neutral`；`variant` 为 `solid | plain | dashed | soft | subtle | text`；`size` 为 `mini | small | medium | large`，可见高度分别为 28、32、40、44px，实际点击占位至少40×40px。支持 `label`、`block`、`loading`、`disabled`、`round`、`hairline`、`className`、`accessibilityLabel` 和 `onTap`。`icon` 支持文本或 ReactNode，省略 `label` 可展示纯图标按钮；加载时保留原文案并拦截点击。
 - 基础：`Button`、`Card`、`Cell`、`CellGroup`、`Divider`。
 - `Cell`：`title` / `icon` 支持 ReactNode，`description` 为描述，`value` 为右侧文字，`children` 为自定义右侧内容。支持 `placeholder`、`valueAlign: left | center | right`、`size: medium | large`、`arrow`、`arrowDirection: right | left | up | down`、`center`、`required`、`markerSide: before | after`、`vertical`、`titleWidth`、`ellipsis`、`border`、`className`、`clickable` / `onTap`；`arrow` 自动开启点击反馈。导航通过 `onTap` 交由页面处理。
 - `CellGroup`：支持 `title`、右侧标题 `value`、`border`（组内分隔线）、`insert`（圆角卡片）、`className`、`children`。默认无外框和分隔线；单项 `border` 覆盖分组设置。Cell 详情涵盖五组展示，评分、开关、滑块可交互；滑块复用公共 `Slider`，开关基于官方 Lynx UI 原语。
@@ -69,7 +69,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 在 UI 独立仓库运行 `npm run ui:demo:dev`，访问 http://localhost:3091/#/ui-demo/index。使用 `?component=button`、collapse、cell、input、tag 等参数直达组件详情。分组由折叠面板展开，详情页独立展示，返回时保留首页分组状态。`npm run ui:docs:dev` 在 http://localhost:3090 提供文档与内嵌 Demo；源码或文档变更后需重新构建。浏览器预览不代表 Flutter 或原生宿主能力已验收。
 
-示例页使用 44px 居中导航栏和 `DemoGroup` / `ExampleBlock` 分组，以实际控件展示各项能力；Button 示例覆盖类型、状态、变体、尺寸、图标与块级布局。Cell 展示页面使用灰色分组背景；Slider 展示默认、管道、刻度与纵向布局。示例样式位于 `apps/demo/src/features/ui-demo/styles.css`，颜色与尺寸由 Daisu UI 组件设计定义。公共组件入口自动加载 `@daisu-ui/ui/styles.css`，应用无需手动导入（内部引入 `button.css`、`cell.css` 和 `slider.css`），示例页蓝色主题仅作用于 `.ui-demo-page`。
+示例页使用 56px 居中导航栏（Title_S 20/Bold）和 `DemoGroup` / `ExampleBlock` 分组，以实际控件展示各项能力；Button 示例覆盖类型、状态、变体、尺寸、图标与块级布局。Cell 展示页面使用灰色分组背景；Slider 展示默认、管道、刻度与纵向布局。示例样式位于 `apps/demo/src/features/ui-demo/styles.css`，颜色与尺寸由 Daisu UI 组件设计定义。公共组件入口自动加载 `@daisu-ui/ui/styles.css`，应用无需手动导入（内部引入 `button.css`、`cell.css` 和 `slider.css`），示例默认消费 ConfigProvider 统一主题，品牌色与官网命名色彩 Token 经 RootPortal 继承；自定义配色仅用于明确标注的能力示例。
 
 ## ReactLynx rules
 
@@ -107,7 +107,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `Tooltip`：show/defaultShow/onShowChange(bool)/onChange({show})、onOpen/onClose、content字符串/contentNode ReactNode、children触发器、placement默认bottom共12向、offset数字主轴或[x,y]/{x,y}坐标、visibleArrow/disabled/showClose、duration200/zIndex20/rootPortalfalse、className/style/arrowClassName/popClassName/popStyle；ref open/close/updatePosition。原生测量自然尺寸与视口，背景与定位外壳显式使用内容实测宽高；重新打开或动态更新先释放旧尺寸后重测，14px间距与16×8箭头，边界换向/夹取；绝对定位默认跟随触发器，复杂内容变化后主动updatePosition。根view bindtap+refs.close处理外部关闭与互斥，组件不强制遮罩，无Vue use-content-slot或DOM。详情tooltip.md，示例/ui-demo/tooltip。
 
-- `Toast`/`useToast`：hook返回props与show/success/error/warning/info/loading(string|ToastOptions)/close，绑定具体<Toast {...toast.props}/>，无selector；重复调用替换并取消旧计时。msg/duration2000(0持久，loading默认0)、direction horizontal|vertical、iconName五类型、iconSize24、loadingType circular|spinner|dots、loadingColor白/loadingSize24/iconColor白、position top|middle-top|middle|bottom、zIndex100/coverfalse、iconClass公共Icon名或图片/iconNode、opened/closed。组件提供同名默认参数，options优先，再加show/onChange/requestKey/rootPortal/className/style。复用Icon/Loading/Overlay/Transition，200ms淡入淡出，24px图标与16px文案，局部Loading居中；无classPrefix/cssIcon。19例、浅深与计时/多实例验证，详情toast.md，示例/ui-demo/toast。
+- `Toast`/`useToast`：hook返回props与show/success/error/warning/alert/info/loading(string|ToastOptions)/close，绑定具体<Toast {...toast.props}/>，无selector；重复调用替换并取消旧计时。msg/duration2000(0持久，loading默认0)、direction horizontal|vertical、iconName五类型、iconSize24、loadingType circular|spinner|dots、loadingColor白/loadingSize24/iconColor白、position top|middle-top|middle|bottom（默认bottom，底部80px加安全区）、zIndex100/coverfalse、iconClass公共Icon名或图片/iconNode、opened/closed。组件提供同名默认参数，options优先，再加show/onChange/requestKey/rootPortal/className/style。复用Icon/Loading/Overlay/Transition，200ms淡入淡出，24px图标与16px文案，单行最小高36px、最大宽400px且保留左右16px边距，局部Loading居中；无classPrefix/cssIcon。19例、浅深与计时/多实例验证，详情toast.md，示例/ui-demo/toast。
 
 - `Popover`：mode normal|menu，content字符串或readonly PopoverMenuItem[]{content,iconClass?,disabled?,loading?,...业务字段}；0.3.6起disabled/loading默认false，禁用项降低透明度，加载图标替换iconClass并保留文案，两种状态不关闭也不选择、不锁住其他项，更新为false后恢复选择（0.3.5无此能力），contentNode优先，onMenuClick({item原始对象,index})；选择请求关闭后回调并阻止重复提交。其余参数及ref与Tooltip一致，共用原生定位/12向/换向/动态尺寸/200ms淡入淡出。菜单14px图标、12px间距及46px行，原生半像素分隔，浅深Token；根view外部点击refs.close。示例布局复用RadioGroup与Toast，普通/菜单/12向/嵌套/关闭/动态150→250，详情popover.md，示例/ui-demo/popover。
 
@@ -574,7 +574,7 @@ focused 默认为 true，调用方可显式控制焦点状态。
 
 ## themeVars
 
-- 语义键：primary、onPrimary、success、warning、danger、info、canvas、surface、surfaceMuted、text、textMuted、line；colorTheme 为 primary 别名。
+- 语义键：primary、onPrimary、success、warning、alert、danger、info、canvas、surface、surfaceMuted、text、textMuted、line；colorTheme 为 primary 别名。
 - Button：buttonPrimaryBg（兼容 buttonPrimaryBgColor）、buttonPrimaryColor、buttonHeight、buttonRadius、buttonFontSize。
 - Cell：cellTitleColor。
 - 支持直接传 --cso-ui-* 自定义变量；数值尺寸键自动加 px，原始变量数值按字面量使用。未知的主题变量不会被转换为无效参数；使用组件已经读取的 Token。
@@ -699,7 +699,7 @@ const [value, setValue] = useState<CalendarValue>([null, null]);
 | --- | --- | --- |
 | percentage | 0 | 百分比；有限值裁剪至 0–100，NaN/Infinity 按 0 处理 |
 | hideText | false | 隐藏百分比；指定 status 时显示状态图标 |
-| status | — | success / danger / warning，使用公共 Icon 和语义颜色 |
+| status | — | success / danger / warning / alert，使用公共 Icon 和语义颜色 |
 | color | — | 字符串、只读字符串数组或 `{ color, percentage }[]`，覆盖状态的进度条颜色 |
 | duration | 30 | 每变化 1% 的毫秒数；0 立即更新，非法值回退 30 |
 | percentPosition | outer / right | `{ type?: 'inner' \| 'outer', align?: 'left' \| 'center' \| 'right' }`；align 用于内部文本 |
@@ -775,7 +775,7 @@ function Page() {
 | 参数 | 默认值 | 说明 |
 | --- | --- | --- |
 | visible / onChange | false / — | 受控显隐；自动到时或关闭按钮调用 onChange(false)，调用方应回写状态 |
-| type | danger | primary / success / warning / danger |
+| type | danger | primary / success / warning / alert / danger |
 | message | 空字符串 | string 或 number；默认内容单行省略，复杂内容使用 children |
 | duration | 3000 | 显示时长，ms；≤0 或非有限值不自动关闭，不含离场动画时间 |
 | position | top | top / bottom |
@@ -812,7 +812,7 @@ function Page() {
 
 ## 示例及能力边界
 
-官网当前四组、14入口已复刻：基础、颜色/位置/时长/关闭、四类型、四悬浮和自定义内容。H5 已核对全部行几何、38px 高度、顶部44px/底部0px偏移、悬浮12px间距、入退场中间帧、真实触屏关闭及浅深截图；测试覆盖实例隔离、续期、默认值重置、重复关闭和快速重开。
+官网当前四组、14入口已复刻：基础、颜色/位置/时长/关闭、四类型、四悬浮和自定义内容。H5 已核对全部行几何、38px 高度、顶部使用56px乘系统字号加状态栏高度/底部0px偏移、悬浮12px间距、入退场中间帧、真实触屏关闭及浅深截图；测试覆盖实例隔离、续期、默认值重置、重复关闭和快速重开。
 
 普通通知使用浅色背景和类型前缀，message 默认为单行；多行内容请使用 children。onOpened/onClosed 明确在动画完成后触发，与本地 Toast 一致。
 
@@ -934,7 +934,7 @@ Ref：`start()` 继续当前剩余时间，运行中重复调用不重置；`pau
 | decimals / decimal / separator | 0 / . / , | 小数位数（裁剪为0–20整数）、小数分隔符、千分位分隔符，空separator关闭分组 |
 | prefix / suffix | — | 前后缀ReactNode；原始string/number使用12px/18px文字，其余作为插槽渲染 |
 | useEasing | true | 指数缓出，false线性；结束时精确落到endVal |
-| type | default | default / primary / error / success / warning / info，使用语义Token |
+| type | default | default / primary / error / success / warning / alert / info，使用语义Token |
 | color | — | 显式覆盖主题颜色，含默认前后缀 |
 | fontSize | 18 | 可选主数字字号px，配套行高为字号+8；不设置时使用18px/26px Token默认值 |
 | children | — | 替换主数字，ReactNode或 `(value:number,formatted:string)=>ReactNode` |
@@ -1039,7 +1039,7 @@ const ref = useRef<NoticeBarRef>(null);
 | 参数 | 默认 | 行为 |
 | --- | --- | --- |
 | text | 空 | string或readonly string[]，按数组顺序循环 |
-| type | warning | warning/info/danger，浅深配色 |
+| type | alert | alert | warning/alert/info/danger，浅深配色 |
 | scrollable | true | 水平滚动开关；即使文本短也滚动 |
 | delay | 1 | 每轮停留秒数，负值归0，非有限值回退1 |
 | speed | 50 | px/s，非正数/非有限值回退50 |
@@ -1086,7 +1086,7 @@ CSS兼容核对：安装的 `@lynx-js/css-defines@0.0.18` 数据声明width:max-
 | customTitleClass / customContentClass / customFooterClass | 空 | 三个区域的类名 |
 | className / style | 无 | 根节点样式 |
 
-默认business不改变既有边框、间距和字号。standard为8px圆角、16px横边距/下边距和轻阴影，标题18px/20px，内容10px 12px，Footer 8px 12px且右对齐；矩形内容顶部与Footer使用原生半像素分隔线，无伪元素。连续卡片的最后一项下边距由调用者按容器布局控制，示例移除每组末项间距。
+默认business不改变既有边框、间距和字号。standard为16px圆角、16px横边距/下边距和轻阴影，标题Subtitle_L 18px/500、自然行高，内容10px 12px，Footer 8px 12px且右对齐；矩形内容顶部与Footer使用原生半像素分隔线，无伪元素。连续卡片的最后一项下边距由调用者按容器布局控制，示例移除每组末项间距。
 
 通过公共Token适配深色模式；调用者可使用className/style及区域类名定制。standard与business合并为同一个Card导出，SectionTitle保持原接口。
 
@@ -1151,15 +1151,15 @@ Step 参数：`title/description/icon?:ReactNode`、`status?:'finished'|'process
 从 `packages/daisu-ui/src/index.ts` 导入 `Sticky`、`StickyBox`。使用 Lynx 原生 IntersectionObserver、NodesRef 测量与定位，无 DOM、window、全局滚动监听或轮询。观察器保留原生默认阈值 `[0]`，不能传空 `thresholds: []`，否则 Android 不会发送后续滚动阈值通知。
 
 ```tsx
-<Sticky offsetTop={44}><Button label="吸顶内容" /></Sticky>
+<Sticky offsetTop={56}><Button label="吸顶内容" /></Sticky>
 <StickyBox>
   <view style={{ height:'160px', width:'100vw' }}>
-    <Sticky offsetTop={44}><Button label="容器内吸顶" /></Sticky>
+    <Sticky offsetTop={56}><Button label="容器内吸顶" /></Sticky>
   </view>
 </StickyBox>
 ```
 
-Sticky 参数：`offsetTop?:number=0`、`zIndex?:number=1`、`scrollTop?:number`、`children/className/style`。scrollTop 接入所属 scroll-view 的 bindscroll 可在观察回调遗漏时重新测量并恢复吸顶/原位；不重建观察器，不轮询。offsetTop 是 Lynx 视口内的实际像素距离，不暗中添加导航高度；H5 示例显式传入 44/94/194 保留示例导航栏高度。支持负偏移，非有限数退回默认值。StickyBox 支持 `children/className/style`，最近一层 Box 约束内容不越过容器底部。
+Sticky 参数：`offsetTop?:number=0`、`zIndex?:number=1`、`scrollTop?:number`、`children/className/style`。scrollTop 接入所属 scroll-view 的 bindscroll 可在观察回调遗漏时重新测量并恢复吸顶/原位；不重建观察器，不轮询。offsetTop 是 Lynx 视口内的实际像素距离，不暗中添加导航高度；H5 示例以56px乘系统字号加状态栏高度为基准，再叠加0/50/150px偏移。支持负偏移，非有限数退回默认值。StickyBox 支持 `children/className/style`，最近一层 Box 约束内容不越过容器底部。
 
 正常占位节点固定为 z-index:0，内容普通状态为零层级，仅在吸顶/容器末尾时使用传入层级；正常状态使用自动宽高，不锁定首次空内容的尺寸；通过独立测量节点获取内容宽高，避免后代 layoutchange 覆盖尺寸。吸顶时使用 fixed，原位置保留实测宽高；到容器末尾使用相对原占位的 absolute。所有状态保留同一内容节点，不通过重新挂载切换位置。容器比内容矮时不吸顶。内容/容器尺寸变化会重新测量并更新观察器，卸载和参数变化会断开旧观察器并丢弃过期测量。
 
@@ -1287,7 +1287,7 @@ onSlidingPage报告{index,phase:'start'|'move'|'end',offset,slideOffset,viewport
 
 React 控制参数：`show?:boolean`、`onShowChange(show)`、`options?:ImagePreviewOptions`（覆盖直接传入的默认属性）、`requestKey?:number=0`、`rootPortal?:boolean=false`、`duration?:number=300`、`className/style`。注意 onChange 是索引事件，显示状态回填使用 onShowChange。启用 rootPortal 时页面必须有 RootPortalHost。
 
-可选 `sharedTransition?:ImagePreviewSharedTransition`：`getSource(index)` 返回同一 LynxView 内当前相册索引对应且仍挂载的缩略图 NodesRef，图片数组与节点索引保持一致。缩略图展开为居中完整图片，分页后按当前图片重新测量并缩回；源节点保持挂载。`sourceRadius?:number=4`，`duration?:number|{enter:number,leave:number}={enter:360,leave:280}`（毫秒），`easing?:SharedTransitionEasingConfig` 沿用共享转场进出曲线。源图缺失/超出视口、测量失败、图片加载失败或超时回退淡入淡出；ConfigProvider.motion.enabled=false 立即完成，reducedMotion 使用短淡入淡出。未配置保持原有预览。根 portal 需要 RootPortalHost，业务只提供源图节点，不复制动画状态机。
+可选 `sharedTransition?:ImagePreviewSharedTransition`：`getSource(index)` 返回同一 LynxView 内当前相册索引对应且仍挂载的缩略图 NodesRef，图片数组与节点索引保持一致。缩略图展开为居中完整图片，分页后按当前图片重新测量并缩回；源节点保持挂载。`sourceRadius?:number=8`，`duration?:number|{enter:number,leave:number}={enter:360,leave:280}`（毫秒），`easing?:SharedTransitionEasingConfig` 沿用共享转场进出曲线。源图缺失/超出视口、测量失败、图片加载失败或超时回退淡入淡出；ConfigProvider.motion.enabled=false 立即完成，reducedMotion 使用短淡入淡出。未配置保持原有预览。根 portal 需要 RootPortalHost，业务只提供源图节点，不复制动画状态机。
 
 `useImagePreview(defaults?)` 返回 `{props,previewImage,closeImagePreview}`。previewImage 接受图片数组或 ImagePreviewOptions，每次调用都会替换本次选项并重置起点；上一次的隐藏页码等选项不会泄漏到下一次。不同 hook 完全独立。挂载组件后再调用，关闭使用 closeImagePreview。
 
@@ -1532,11 +1532,11 @@ const [show, setShow] = useState(false);
 | quality | 1 | 0–1，JPEG压缩质量；PNG由浏览器无损编码 |
 | fileType | png | png / jpg / jpeg；jpeg归一为jpg |
 | cancelButtonText / confirmButtonText | 取消 / 完成 | 底部操作文案 |
-| topInset / zIndex | 0 / 1000 | 顶部保留区域及公共Overlay层级；示例保留44px导航栏 |
+| topInset / zIndex | 0 / 1000 | 顶部保留区域及公共Overlay层级；示例保留56px乘系统字号加状态栏的导航区域 |
 | rootPortal | false | 根部已有RootPortalHost时可启用 |
 | className / style | 无 | 编辑器外层样式 |
 
-交互：单指/鼠标拖动，双指缩放，鼠标滚轮以指针位置缩放；旋转按钮每次顺时针90°。边界在旋转后的图像坐标中约束四个裁剪角，任意setRotate角度都不会露空。默认裁剪框距左右20px，最多占可用高度85%；示例390×844视口保留44px导航栏后，框位于(20,165)，尺寸350×350。
+交互：单指/鼠标拖动，双指缩放，鼠标滚轮以指针位置缩放；旋转按钮每次顺时针90°。边界在旋转后的图像坐标中约束四个裁剪角，任意setRotate角度都不会露空。默认裁剪框距左右20px，最多占可用高度85%；示例裁剪位置依据实际导航高度和可用视口计算。
 
 事件：`onConfirm({tempFilePath,width,height,fileType})` 来自真实Canvas编码；`onCancel()`；`onImgLoaded({res:{width,height}})`；`onImgLoadError({err})`；`onError({message,phase?})` 为配置/加载/导出错误。确认、取消会请求关闭；加载/导出失败保持编辑器以便重试。切换内容、取消或关闭后，迟到的图片加载和Canvas结果不会提交。
 
@@ -1607,3 +1607,17 @@ Loading 布局约定：align-self 默认 auto，跟随父容器 align-items，�
 PagedList缺省状态：成功空数组传empty；首次请求失败且无记录传error，已有记录请求失败使用loadMoreError保留列表，不另加顶部错误提示。默认空态和错误态复用Empty；emptyProps/errorProps配置默认视觉，emptyContent/errorContent替换内容，错误插槽可接收retry。loading/refreshing期间不闪现缺省页；插槽不包list-item。
 
 PagedList.onRefresh可返回请求Promise；reject自动展示失败原因（默认1200ms），resolve成功（默认0ms）；不要用void丢弃Promise或在业务catch中吞掉失败。refreshCompleteDelay显式0可立即收起。离线快速失败、重试、卸载和过期请求必须保留受控状态及计时清理。
+
+
+## 当前视觉规范默认值
+
+规范原值、官网链接和项目适配分别记录在 docs/design/official-foundations.tokens.json、component-geometry.json 与 visual-standard.md。所有默认主题（含嵌套 Provider / RootPortal）共用数据；brand 可通过 themeVars 设置，并保持品牌相关官网角色的透明度。全局状态色使用用户确认的Wot项目配色：success/confirm #12B886/#59CDAA，alert（Wot warning）#F57F00/#FFA94D，warning/danger（Wot danger）#F14646/#FB7C7C（以上均为浅色/深色）；品牌橙保留，info仍随font_emphasize；文字/背景保持已确认华为角色。这些状态色集中维护于docs/design/project-colors.tokens.json，非Button私有基础色，非华为原表值；warning soft=12%主色与容器混色，pressed=25/255官方交互遮罩，soft-pressed在浅底再叠遮罩；实心 on-* 使用 font_on_primary 白字；按钮普通/按压态按项目3:1底线分别检查，不足时派生 button-<tone>-bg / button-<tone>-pressed-bg，项目品牌及全局状态基色保持，华为原始快照单独保留。浅底 *-text 保留色相并调整明度至4.5:1。3:1是项目按钮政策，不冒称官网独立按钮标准。以上派生色为项目规则，显式覆盖优先，不改官网 font_on_primary。
+
+Navbar内容基准56；平铺Tabbar48、悬浮56；安全区不随字号缩放。Popover菜单224且受窗口边距约束。Toast默认bottom，底部80加安全区，单行36、宽上限400。Dialog宽窗口减32且上限400、半径32，高度上限为可用视口90%，长内容滚动，3个以上操作默认纵向排列，显式actionLayout优先。图片默认半径8，Card/通用共享转场半径16，Button/Menu20，顶层Popup32，Tag4。完整可配置能力仍见逐组件文档。
+
+
+## 项目视觉规范的场景选用
+
+后续页面和组件使用 docs/design/project-visual-guidelines.md 作为场景规则入口，不机械复制官网参数。页面/弹层标题20/700；分区18/500；列表标题与字段主标签16/500；常规正文16/24；摘要14/20；元信息12。10/8仅用于非关键极小内容，Caption_S8是用户扩展。关键文本使用font_primary，需要阅读的说明使用font_secondary；tertiary不承载唯一关键说明。项目组合间距：左右16、卡内16、同层卡12、分区24、分区标题到内容8、标题到摘要4、段落12、字段组16、标签到输入8、横排标签到值8、正文到说明8、按钮间12、主内容到操作区24。现有紧凑控件与专属业务外观保持兼容，不宣称全部默认值等于组合样板。样板位于/ui-demo/text的“项目视觉样板”分组。
+
+通用Presence使用标准曲线[0.4,0,0.2,1]；时长与专门手势弹簧继续按场景维护，不把官网示例值设为全库默认。密码输入不显示字数计数器。明暗、大字号、长文、窄屏和交互状态均需视觉复核，原生材质与手势另验收。

@@ -178,6 +178,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-font-18` | 共享主题 |
 | `--cso-ui-font-24` | 共享主题 |
@@ -188,6 +189,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-on-primary` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-pressed` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |

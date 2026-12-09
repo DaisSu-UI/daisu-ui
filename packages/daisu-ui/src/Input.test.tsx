@@ -72,3 +72,23 @@ test('Input focus-only clear handles blur-before-tap, respects focusWhenClear an
     expect(calls.some(x => (x as unknown[])[0] === 'focus')).toBe(false);
   } finally { cleanup(); mock.mockRestore(); }
 });
+
+test('password fields hide word counts even after revealing the password; ordinary fields keep their count', () => {
+  const { mock } = nativeMethods();
+  try {
+    const screen = render(<Input defaultValue="123456" type="password" maxlength={10} showWordLimit />);
+    expect(screen.container.querySelector('input')?.getAttribute('type')).toBe('password');
+    expect(screen.container.querySelector('.ui-textfield-count')).toBeNull();
+
+    screen.rerender(<Input defaultValue="123456" showPassword maxlength={10} showWordLimit />);
+    expect(screen.container.querySelector('.ui-textfield-count')).toBeNull();
+    const editor = screen.container.querySelector('input');
+    fireEvent.tap(screen.container.querySelector('.ui-textfield-eye')!, { eventType: 'catchEvent' });
+    expect(screen.container.querySelector('input')).toBe(editor);
+    expect(editor?.getAttribute('type')).toBe('text');
+    expect(screen.container.querySelector('.ui-textfield-count')).toBeNull();
+
+    screen.rerender(<Input defaultValue="123456" maxlength={10} showWordLimit />);
+    expect(screen.container.querySelector('.ui-textfield-count')?.textContent).toBe('6/10');
+  } finally { cleanup(); mock.mockRestore(); }
+});

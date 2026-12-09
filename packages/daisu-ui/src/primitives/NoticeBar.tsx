@@ -1,3 +1,4 @@
+import { designColors } from '../designTokens.js';
 import { createViewPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { forwardRef, useImperativeHandle, useRef, useState } from '@lynx-js/react';
@@ -8,7 +9,8 @@ import { useThemeColor } from '../themeColor.js';
 import type { Ref } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
 export const colors = {
-  warning: ['#f57f00', '#ffa94d'],
+  warning: [designColors.light['--cso-ui-warning'], designColors.dark['--cso-ui-warning']],
+  alert: [designColors.light['--cso-ui-alert'], designColors.dark['--cso-ui-alert']],
   danger: ['#f14646', '#ff6b6b'],
   info: ['#1c64fd', '#5b90ff'],
 };
@@ -16,7 +18,7 @@ import type { NoticeBarProps, NoticeBarRef } from '../NoticeBar.js';
 function useNoticeBarController(
   {
     text = '',
-    type = 'warning',
+    type = 'alert',
     scrollable = true,
     delay = 1,
     speed = 50,
@@ -40,7 +42,7 @@ function useNoticeBarController(
   const [closed, setClosed] = useState(false),
     [revision, setRevision] = useState(0),
     closedRef = useRef(false);
-  const foreground = useThemeColor(color, `--cso-ui-${type}`);
+  const foreground = useThemeColor(color, `--cso-ui-${type === 'warning' ? 'warning-text' : type}`);
   useImperativeHandle(
     ref,
     () => ({

@@ -1,0 +1,383 @@
+{
+  "sourcePolicy": "仅华为设计官网；保留场景与单位。运行时key是Daisu内部索引，不是官网Token名。",
+  "tokens": [
+    {
+      "name": "control.titlebar.height.regular",
+      "type": "dimension",
+      "value": 56,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "普通单行标题栏",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/titlebar-0000001929628982",
+        "section": "如何使用",
+        "excerpt": "默认单行高度为 56vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "navbarHeight"
+    },
+    {
+      "name": "control.bottomTab.flat.height",
+      "type": "dimension",
+      "value": 48,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "平铺式页签内容高度，系统导航条另计",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "如何使用",
+        "excerpt": "平铺式底部页签默认高度为 48vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "tabbarHeight"
+    },
+    {
+      "name": "control.bottomTab.floating.height",
+      "type": "dimension",
+      "value": 56,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "悬浮式页签容器",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "如何使用 / 悬浮式页签",
+        "excerpt": "悬浮式底部页签默认高度为56vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "原文指明HarmonyOS 6.1之后新增悬浮式形态；不代表Lynx4.0自动具备材质/跟手能力。",
+      "key": "floatingTabbarHeight"
+    },
+    {
+      "name": "control.bottomTab.floating.width.2.narrow",
+      "type": "dimension",
+      "value": 168,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "2个Tabs，窗口宽度<600vp",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "布局规则 / 悬浮式页签 / 居中布局",
+        "excerpt": "2 个 Tabs 固定宽度 168 vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "tabbarTwoNarrow"
+    },
+    {
+      "name": "control.bottomTab.floating.width.2.wide",
+      "type": "dimension",
+      "value": 184,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "2个Tabs，窗口宽度≥600vp",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "布局规则 / 悬浮式页签 / 居中布局",
+        "excerpt": "2 个 Tabs 固定宽度 184 vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "tabbarTwoWide"
+    },
+    {
+      "name": "control.bottomTab.floating.width.3.narrow",
+      "type": "dimension",
+      "value": 248,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "3个Tabs，窗口宽度<600vp",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "布局规则 / 悬浮式页签 / 居中布局",
+        "excerpt": "3 个 Tabs 固定宽度 248 vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "tabbarThreeNarrow"
+    },
+    {
+      "name": "control.bottomTab.floating.width.3.wide",
+      "type": "dimension",
+      "value": 272,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "3个Tabs，窗口宽度≥600vp",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "布局规则 / 悬浮式页签 / 居中布局",
+        "excerpt": "3 个 Tabs 固定宽度 272 vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "tabbarThreeWide"
+    },
+    {
+      "name": "control.bottomTab.floating.width.max.four",
+      "type": "dimension",
+      "value": 328,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "4个Tabs最大宽度",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "布局规则 / 悬浮式页签 / 居中布局",
+        "excerpt": "最大值限制为 328 vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "tabbarFourMax"
+    },
+    {
+      "name": "control.bottomTab.floating.width.max.fiveOrMore",
+      "type": "dimension",
+      "value": 360,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "Tabs数量≥5时最大宽度",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/bottomtab-0000001956787789",
+        "section": "布局规则 / 悬浮式页签 / 居中布局",
+        "excerpt": "最大值限制为 360 vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "tabbarManyMax"
+    },
+    {
+      "name": "control.menu.phone.width",
+      "type": "dimension",
+      "value": 224,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "泛手机菜单固定宽度",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/menu-0000001957001877",
+        "section": "响应式布局 / 手机",
+        "excerpt": "泛手机统一宽度为固定 224vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "menuWidth"
+    },
+    {
+      "name": "control.toast.singleLine.height",
+      "type": "dimension",
+      "value": 36,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "手机单行Toast",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toast-0000001929656648",
+        "section": "布局规则 / 手机 / 距离窗口底部默认高度",
+        "excerpt": "单行情况高度为 36vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "toastHeight"
+    },
+    {
+      "name": "control.toast.width.max",
+      "type": "dimension",
+      "value": 400,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "min(文本宽度,窗口宽度-两侧Margin,400vp)",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toast-0000001929656648",
+        "section": "布局规则 / 手机 / 响应式布局",
+        "excerpt": "最大拉伸到 400 vp 宽度"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "toastWidthMax"
+    },
+    {
+      "name": "control.toast.bottomOffset",
+      "type": "dimension",
+      "value": 80,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "有系统导航条时从导航条顶部计",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toast-0000001929656648",
+        "section": "布局规则 / 手机 / 距离窗口底部默认高度",
+        "excerpt": "弹出位置距离底部 80vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "toastBottom"
+    },
+    {
+      "name": "control.toast.duration.max",
+      "type": "duration",
+      "value": 3,
+      "unit": "s",
+      "device": "手机/折叠屏/平板",
+      "scenario": "单次显示时长上限",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toast-0000001929656648",
+        "section": "如何使用",
+        "excerpt": "单次显示时长不要超过 3 秒钟"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "toastDurationMax"
+    },
+    {
+      "name": "control.dialog.width.max",
+      "type": "dimension",
+      "value": 400,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "min(窗口宽度-两侧Margin,400vp)",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/dialog-0000001957012569",
+        "section": "布局规则 / 响应式布局 / 手机设备",
+        "excerpt": "最大宽度达到 400vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "dialogWidthMax"
+    },
+    {
+      "name": "control.dialog.height.maxRatio",
+      "type": "ratio",
+      "value": 0.9,
+      "unit": "ratio",
+      "device": "手机/折叠屏/平板",
+      "scenario": "相对屏幕高度扣除信号栏与导航栏后的可用高度",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/dialog-0000001957012569",
+        "section": "布局规则",
+        "excerpt": "弹出框最大高度= 0.9*(屏幕高度-信号栏-导航栏)"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "dialogHeightRatio"
+    },
+    {
+      "name": "control.button.width.max",
+      "type": "dimension",
+      "value": 448,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "单按钮或双按钮组总体宽度上限",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/button-0000001929683228",
+        "section": "响应式布局 / 手机横屏、折叠屏及平板",
+        "excerpt": "最大扩展到 448vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "buttonWidthMax"
+    },
+    {
+      "name": "control.button.group.gap",
+      "type": "dimension",
+      "value": 12,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "横向双按钮间距；3个以上纵排间隔",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/button-0000001929683228",
+        "section": "响应式布局 / 手机横屏",
+        "excerpt": "两者间距 12vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "=",
+      "notes": "",
+      "key": "buttonGap"
+    },
+    {
+      "name": "ux.touchTarget.required",
+      "type": "dimension",
+      "value": 40,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "主要可交互元素；宽与高分别满足",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-general-0000001760708152",
+        "section": "2.1.3.3 点击热区",
+        "excerpt": "不得小于40vp×40vp（必须）"
+      },
+      "status": "verified-official-text",
+      "level": "必须",
+      "relation": ">=",
+      "notes": "为主要交互目标的通用要求；专用滚动条另有32vp热区规格，不能当成普通按钮最小热区。",
+      "key": "touchTargetMin"
+    },
+    {
+      "name": "ux.touchTarget.recommended",
+      "type": "dimension",
+      "value": 48,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "主要可交互元素；宽与高分别满足",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-general-0000001760708152",
+        "section": "2.1.3.3 点击热区",
+        "excerpt": "至少为48vp×48vp（推荐）"
+      },
+      "status": "verified-official-text",
+      "level": "推荐",
+      "relation": ">=",
+      "notes": "",
+      "key": "touchTargetRecommended"
+    },
+    {
+      "name": "control.segmentButton.width.max",
+      "type": "dimension",
+      "value": 448,
+      "unit": "vp",
+      "device": "手机/折叠屏/平板",
+      "scenario": "横屏及更大屏幕最大扩展宽度",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/segmentbutton-0000001929853292",
+        "section": "布局规则 / 手机横屏 / 平板",
+        "excerpt": "横屏时最大扩展到 448vp"
+      },
+      "status": "verified-official-text",
+      "level": "官方默认/规格",
+      "relation": "<=",
+      "notes": "",
+      "key": "segmentedWidthMax"
+    }
+  ]
+}

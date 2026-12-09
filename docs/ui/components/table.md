@@ -204,6 +204,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-table-stripe-bg` | 当前组件 |
 | `--cso-ui-text` | 共享主题 |

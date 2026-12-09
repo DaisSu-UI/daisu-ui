@@ -1,6 +1,6 @@
 # Toast 轻提示
 
-轻提示用于短暂反馈操作结果，支持文字、成功、失败和持续加载等状态。
+轻提示用于短暂反馈操作结果，支持文字、成功、失败和持续加载等状态。默认在底部安全区上方80px显示；单行最小高36px，宽度不超过400px和窗口减左右各16px，长文本自然增高；默认持续2000ms，加载可持续显示。
 
 ```tsx
 import { Toast } from '@daisu-ui/ui';
@@ -151,6 +151,7 @@ export type ToastIconType =
   | 'success'
   | 'error'
   | 'warning'
+  | 'alert'
   | 'loading'
   | 'info';
 
@@ -199,9 +200,12 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-font-family` | 共享主题 |
 | `--cso-ui-length-24` | 共享主题 |
+| `--cso-ui-length-36` | 共享主题 |
+| `--cso-ui-safe-area-bottom` | 共享主题 |
 
 ## 源代码
 

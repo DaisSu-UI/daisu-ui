@@ -95,8 +95,8 @@ export function typographyTokens(
   tokens['--cso-ui-font-family'] = environment.fontFamily || 'sans-serif';
   // Shared by default CSS typography and text-bearing control dimensions.
   for (const size of [
-    10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32,
-    34, 36, 40, 44, 48, 50, 54, 60, 80, 100,
+    8, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25, 26, 28, 30, 32,
+    34, 36, 40, 44, 48, 50, 54, 56, 60, 80, 100,
   ]) {
     tokens[`--cso-ui-font-${size}`] =
       `${scaledFontPixels(size, environment)}px`;

@@ -36,7 +36,7 @@ import { ProgressRoot, ProgressIcon, ProgressLabel, ProgressFrame, ProgressTrack
 | percentage | 百分比；有限值裁剪至 0–100，NaN/Infinity 按 0 处理 | `number` | `0` |
 | hideText | 隐藏百分比；指定 status 时显示状态图标 | `boolean` | `false` |
 | color | 字符串、只读字符串数组或 `{ color, percentage }[]`，覆盖状态的进度条颜色 | `ProgressColor` | — |
-| status | success / danger / warning，使用公共 Icon 和语义颜色 | `'success' \| 'danger' \| 'warning'` | — |
+| status | success / danger / warning / alert，使用公共 Icon 和语义颜色 | `'success' \| 'danger' \| 'warning' \| 'alert'` | — |
 | duration | 每变化 1% 的毫秒数；0 立即更新，非法值回退 30 | `number` | `30` |
 | percentPosition | `{ type?: 'inner' \| 'outer', align?: 'left' \| 'center' \| 'right' }`；align 用于内部文本 | `PercentPosition` | — |
 | className | 根节点样式；可用 style.height 调整组件高度，内部模式轨道占满高度 | `string` | `''` |
@@ -49,7 +49,7 @@ import { ProgressRoot, ProgressIcon, ProgressLabel, ProgressFrame, ProgressTrack
 | percentage | 百分比；有限值裁剪至 0–100，NaN/Infinity 按 0 处理 | `number` | `0` |
 | hideText | 隐藏百分比；指定 status 时显示状态图标 | `boolean` | `false` |
 | color | 字符串、只读字符串数组或 `{ color, percentage }[]`，覆盖状态的进度条颜色 | `ProgressColor` | — |
-| status | success / danger / warning，使用公共 Icon 和语义颜色 | `'success' \| 'danger' \| 'warning'` | — |
+| status | success / danger / warning / alert，使用公共 Icon 和语义颜色 | `'success' \| 'danger' \| 'warning' \| 'alert'` | — |
 | duration | 每变化 1% 的毫秒数；0 立即更新，非法值回退 30 | `number` | `30` |
 | percentPosition | `{ type?: 'inner' \| 'outer', align?: 'left' \| 'center' \| 'right' }`；align 用于内部文本 | `PercentPosition` | — |
 | className | 根节点样式；可用 style.height 调整组件高度，内部模式轨道占满高度 | `string` | `''` |

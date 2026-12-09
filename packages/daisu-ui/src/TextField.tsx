@@ -150,7 +150,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                 <TextFieldPrefix className="ui-textfield-prefix">{node(prefix)}</TextFieldPrefix>
               ) : prefixIcon ? (
                 <TextFieldPrefix
-                  className="ui-textfield-prefix"
+                  className={`ui-textfield-prefix ${onClickPrefixIcon ? "ui-textfield-icon-action" : ""}`}
                   bindtap={() => {
                     'background only';
                     if (!disabled) onClickPrefixIcon?.();
@@ -235,7 +235,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                 <TextFieldSuffix className="ui-textfield-suffix">{node(suffix)}</TextFieldSuffix>
               ) : suffixIcon ? (
                 <TextFieldSuffix
-                  className="ui-textfield-suffix"
+                  className={`ui-textfield-suffix ${onClickSuffixIcon ? "ui-textfield-icon-action" : ""}`}
                   bindtap={() => {
                     'background only';
                     if (!disabled) onClickSuffixIcon?.();

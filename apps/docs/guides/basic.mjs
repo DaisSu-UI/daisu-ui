@@ -26,6 +26,12 @@ export default {
     "文本用于展示普通文字、语义状态、格式化金额和脱敏信息，支持多行截断与前后内容。",
     "Text",
     e(
+      "文字角色",
+      "统一排版层级",
+      'return <><Text text="页面标题" typography="Title_S" color="var(--cso-ui-font-primary)" /><Text text="分组标题" typography="Subtitle_L" /><Text text="正文内容" typography="Body_L" /><Text text="辅助正文" typography="Body_M" /><Text text="极小说明" typography="Caption_S" /></>;',
+      "typography 支持 Display_L/M/S、Title_L/M/S、Subtitle_L/M/S、Body_L/M/S、Caption_L/M/S（分别传完整角色名）。字号/字重来自统一主题，显式 size、bold、lineHeight 优先；角色不改变 type/color。角色使用自然行高，不伪造官网固定行高表。Caption_S=8px/Medium 是项目确认的手机扩展，官网手机表未定义；其余角色沿用官网手机值。跟随系统字号，使用宿主字体，不强制加载 HarmonyOS Sans。",
+    ),
+    e(
       "组件类型",
       "普通文本与语义颜色",
       'return <><Text text="这是一段正文" /><Text text="操作成功" type="success" /><Text text="请检查输入" type="error" /></>;',
@@ -185,6 +191,7 @@ export default {
   "config-provider": g(
     "全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。imageSaveAdapter 可一次注入图片保存宿主能力，ImagePreview 自动继承；嵌套 Provider 的 undefined 继承、null 禁用。详见 ImagePreview 保存适配器示例。",
     "ConfigProvider useLocale useUiEnvironment",
+    e("警示色迁移", "一级与二级警示", 'return <><Button tone="warning" label="一级警示" /><Button tone="alert" label="二级警示" /></>;', "用户确认全局状态色采用 Wot 项目配色：success/confirm #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C（以上均为浅色/深色）；品牌橙保留，文字和背景继续采用已确认华为角色。状态色由 project-colors.tokens.json 集中生成，非 Button 私有基础色，也不是华为原表值。themeVars 支持 brand/alert/onAlert；所有语义浅底统一为主色在当前容器上的12%混色，浅底按压再叠加同一交互遮罩；浅底文字按正文4.5:1校验。实心彩色按钮用 font_on_primary 白字，项目按钮按3:1校验，不足时仅派生按钮背景，同时检查普通和按压态，项目品牌及全局状态基色不变，华为原始快照单独保留。info 映射强调色并跟随品牌，danger 兼容 warning。以上派生规则是项目适配，不是官网原表值；显式 themeVars 优先，嵌套 Provider 与 RootPortal 一致继承。"),
     e(
       "主题模式",
       "明暗切换",
@@ -194,6 +201,12 @@ export default {
       "组件样式",
       "颜色与组件默认值",
       'return <ConfigProvider themeVars={{ primary: "#7c3aed", buttonRadius: 8 }} button={{ round: true, size: "large", effect: "glass", glass: { blurRadius: 12, style: "regular", borderWidth: 0.5 } }}><Button label="主题按钮" /></ConfigProvider>;',
+    ),
+    e(
+      "组件样式",
+      "局部排版与浮层",
+      'return <ConfigProvider themeVars={{ "--cso-ui-button-font-weight": "500", "--cso-ui-navbar-title-font-size": "20px", "--cso-ui-navbar-title-line-height": "28px", "--cso-ui-popup-title-font-weight": "500", "--cso-ui-dialog-radius": "32px", "--cso-ui-popover-radius": "20px", "--cso-ui-textfield-font-size": "16px", "--cso-ui-textfield-line-height": "24px" }}><Button label="局部主题按钮" /></ConfigProvider>;',
+      "组件主题参数均为可选，未设置时使用当前统一主题。行高、控件高度等保留的实现值不作为官网参数。通过 themeVars 下发的 --cso-ui-* 参数会由 RootPortal 继承；只写祖先选择器不会带入根弹层。字号、行高传设计基准 px 时由 Provider 跟随系统字号；也可引用 --cso-ui-font-N / --cso-ui-length-N，避免重复缩放。公开参数：\n\n| 参数 | 默认值 | 作用 |\n| --- | --- | --- |\n| --cso-ui-button-font-weight | Body_L（500） | 按钮文字字重 |\n| --cso-ui-navbar-title-font-size / line-height / font-weight | Title_S（20px / 700），行高 normal | 导航标题；每个后缀均需完整前缀 |\n| --cso-ui-popup-title-font-size / line-height / font-weight | 20px / normal / 700 | Popup 标题；字重同时作用于 Dialog 标题 |\n| --cso-ui-popup-center-radius | 32px | 居中圆角 Popup |\n| --cso-ui-dialog-width / max-width / radius | calc(100vw - 32px) / 400px / 32px | Dialog 宽度、上限与圆角 |\n| --cso-ui-dialog-message-font-size / line-height / color / align | 16px / 20px / font-secondary / center | Dialog 消息排版 |\n| --cso-ui-popover-radius / font-size / line-height | 20px / 16px / 22px | Popover 菜单 |\n| --cso-ui-textfield-font-size / line-height | 16px / 20px | 原生输入、文本镜像与 Search 占位 |\n| --cso-ui-choice-font-size / line-height | 16px / 20px | 单选与多选文字 |\n| --cso-ui-form-font-size / line-height | 16px / 20px | FormItem 值和占位 |\n\n表中斜杠后的名称沿用同一完整前缀，例如 --cso-ui-dialog-radius。自定义正文颜色不能替代禁用、错误和业务状态语义。",
     ),
     e(
       "国际化",

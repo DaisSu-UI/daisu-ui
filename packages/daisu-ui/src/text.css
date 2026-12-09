@@ -1,7 +1,9 @@
 .ui-text { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); text-overflow: ellipsis; }
-.ui-text-default { color: var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); }
-.ui-text-primary { color: var(--cso-ui-primary); }
-.ui-text-error { color: var(--cso-ui-danger); }
-.ui-text-success { color: var(--cso-ui-success); }
-.ui-text-warning { color: var(--cso-ui-warning); }
+.ui-text-default { color: var(--cso-ui-font-primary); }
+.ui-text-primary { color:var(--cso-ui-primary-text,var(--cso-ui-primary)); }
+.ui-text-error { color:var(--cso-ui-danger-text,var(--cso-ui-danger)); }
+.ui-text-success { color:var(--cso-ui-success-text,var(--cso-ui-success)); }
+.ui-text-warning { color: var(--cso-ui-warning-text,var(--cso-ui-warning)); }
+.ui-text-alert { color:var(--cso-ui-alert-text,var(--cso-ui-alert)); }
 .ui-text-bold { font-weight: 700; }
+.ui-text-typography { font-weight: var(--ui-text-role-font-weight); }

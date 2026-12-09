@@ -16,9 +16,11 @@ export const uiTokens = {
     success: light('success'),
     info: light('info'),
     warning: light('warning'),
+    alert: light('alert'),
     danger: light('danger'),
   },
-  radius: { small: 6, medium: 8, large: 12 },
+  /** Container levels: image/small container, card/content, top-level panel. */
+  radius: { small: 8, medium: 16, large: 32 },
   spacing: { xs: 4, small: 8, medium: 12, large: 16, xl: 24 },
   control: { mini: 28, small: 32, medium: 40, large: 44 },
 } as const;

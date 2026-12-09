@@ -27,12 +27,15 @@ export type ConfigButtonDefaults = Pick<
 export type ConfigTagDefaults = Pick<TagProps, 'size' | 'variant' | 'round'>;
 export type ConfigProviderThemeVars = Partial<
   Record<
+    | 'brand'
     | 'primary'
     | 'onPrimary'
     | 'success'
     | 'onSuccess'
     | 'warning'
     | 'onWarning'
+    | 'alert'
+    | 'onAlert'
     | 'danger'
     | 'onDanger'
     | 'info'
@@ -108,12 +111,15 @@ const aliases: Record<string, string> = {
   cellTitleColor: 'cell-title-color',
 };
 const semantics = new Set([
+  'brand',
   'primary',
   'onPrimary',
   'success',
   'onSuccess',
   'warning',
   'onWarning',
+  'alert',
+  'onAlert',
   'danger',
   'onDanger',
   'info',
@@ -159,5 +165,7 @@ export function configThemeVars(
         ? `${value}px`
         : String(value);
   }
+  if (output['--cso-ui-brand'] !== undefined) output['--cso-ui-primary'] = 'var(--cso-ui-brand)';
+  else if (output['--cso-ui-primary'] && !output['--cso-ui-primary'].startsWith('var(')) output['--cso-ui-brand'] = output['--cso-ui-primary'];
   return output;
 }

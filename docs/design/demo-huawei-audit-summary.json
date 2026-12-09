@@ -1,0 +1,17 @@
+{
+  "entryCount": 103,
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "frameworkLoads": 206,
+  "frameworkFailures": 0,
+  "pageErrors": 0,
+  "detailMeasurements": 26,
+  "scope": "首屏公共框架及代表控件；不是全部交互、原生或UX认证",
+  "evidence": "artifacts/visual-norm-audit/report.json"
+}

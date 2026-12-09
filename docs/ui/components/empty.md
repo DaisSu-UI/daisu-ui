@@ -118,6 +118,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-empty-padding-bottom` | 当前组件 |
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-length-24` | 共享主题 |

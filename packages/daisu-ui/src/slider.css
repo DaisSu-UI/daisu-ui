@@ -45,3 +45,20 @@
 .ui-slider-vertical.ui-slider-capsule.ui-slider-marked { width: 48px; padding-left: 24px; }
 .ui-slider-vertical.ui-slider-capsule .ui-slider-mark { left: -3px; width: 24px; height: 2px; transform: translateY(-50%); }
 .ui-slider-vertical.ui-slider-capsule .ui-slider-mark-label { right: 28px; }
+
+/* Reserve a real 40px rail hit area; draw the thin/capsule paint independently. */
+.ui-slider-horizontal .ui-slider-rail{height:40px;}
+.ui-slider-horizontal .ui-slider-track{top:50%;transform:translateY(-50%);}
+.ui-slider-horizontal.ui-slider-capsule .ui-slider-rail{background-color:transparent;}
+.ui-slider-capsule-backdrop{position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:24px;border-radius:9999px;background-color:var(--cso-ui-line);}
+.ui-slider-vertical{min-width:40px;}
+.ui-slider-vertical .ui-slider-rail{width:40px;margin-left:0;margin-right:0;}
+.ui-slider-vertical .ui-slider-track{left:50%;right:auto;width:2px;transform:translateX(-50%);}
+.ui-slider-vertical.ui-slider-capsule .ui-slider-rail{width:40px;background-color:transparent;}
+.ui-slider-vertical.ui-slider-capsule .ui-slider-track{width:18px;left:50%;right:auto;}
+.ui-slider-vertical .ui-slider-capsule-backdrop{left:50%;top:0;transform:translateX(-50%);width:24px;height:100%;}
+.ui-slider-vertical.ui-slider-marked{width:60px;}
+.ui-slider-vertical.ui-slider-capsule.ui-slider-marked{width:64px;}
+
+/* The thumb needs a visible boundary on dark card surfaces as well as canvas. */
+.ui-slider-handle{box-sizing:border-box;border:1px solid var(--cso-ui-icon-secondary);}

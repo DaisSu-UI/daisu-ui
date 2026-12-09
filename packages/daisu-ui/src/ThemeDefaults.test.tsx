@@ -21,10 +21,12 @@ test('default primary SVG controls follow live theme overrides while explicit co
   </>;
   const tree = (primary: string) => <ConfigProvider themeVars={{ primary }}>{content}</ConfigProvider>;
   const screen = render(tree('#7c3aed'));
-  for (const color of ['#7c3aed', '#cf4500']) {
+  for (const [color, readableLabel] of [['#7c3aed', '#6f34d4'], ['#cf4500', '#a63700']] as const) {
     screen.rerender(tree(color));
-    for (const selector of ['.ui-loading-circle', '.ui-circle-svg', '.ui-tag-glyph svg', '.ui-step svg', '.ui-loadmore svg', '.ui-notify-prefix svg'])
+    for (const selector of ['.ui-loading-circle', '.ui-circle-svg', '.ui-step svg', '.ui-loadmore svg', '.ui-notify-prefix svg'])
       expect(screen.container.querySelector(selector)!.getAttribute('content')).toContain(color);
+    // Label glyphs share the readable text role; decorative indicators retain the brand base.
+    expect(screen.container.querySelector('.ui-tag-glyph svg')!.getAttribute('content')).toContain(readableLabel);
   }
   screen.rerender(<ConfigProvider themeVars={{ primary: '#7c3aed' }}><Loading color="#0083ff" /><Circle value={50} color="#0083ff" speed={0} /></ConfigProvider>);
   for (const selector of ['.ui-loading-circle', '.ui-circle-svg'])

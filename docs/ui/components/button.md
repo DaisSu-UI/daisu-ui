@@ -16,7 +16,8 @@ import { Button } from '@daisu-ui/ui';
 <Button label="主要按钮" />
 <Button label="成功按钮" tone="success" />
 <Button label="信息按钮" tone="info" />
-<Button label="警告按钮" tone="warning" />
+<Button label="一级警示" tone="warning" />
+<Button label="二级警示" tone="alert" />
 <Button label="危险按钮" tone="danger" />
 <Button label="中性按钮" tone="neutral" />
 ```
@@ -216,7 +217,7 @@ import { Button, Icon } from '@daisu-ui/ui';
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | label | 按钮文本 | `string` | — |
-| tone | 语义颜色 | `primary` / `success` / `info` / `warning` / `danger` / `neutral` | `primary` |
+| tone | 语义颜色 | `primary` / `success` / `info` / `warning` / `alert` / `danger` / `neutral` | `primary` |
 | variant | 按钮外观 | `solid` / `plain` / `dashed` / `soft` / `subtle` / `text` | `solid` |
 | effect | 按钮材质效果，显式值优先于全局配置 | `default` / `glass` | `default` |
 | glass | 玻璃材质参数，按字段覆盖 ConfigProvider.button.glass | `ButtonGlassOptions` | 继承作用域 |
@@ -278,16 +279,24 @@ import { Button, ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| --cso-ui-button-primary-bg | 跟随 `--cso-ui-primary` | 主要按钮背景色 |
-| --cso-ui-button-primary-color | 跟随 `--cso-ui-on-primary` | 主要按钮文字与加载指示器颜色 |
+| --cso-ui-button-primary-bg | 品牌色，必要时派生更深背景以满足项目3:1按钮底线 | 主要实心按钮背景；原始品牌Token不变 |
+| --cso-ui-button-primary-color | 跟随 `--cso-ui-on-primary` / `font_on_primary`（白色） | 主要按钮文字与加载指示器颜色 |
+| --cso-ui-button-primary-pressed-bg | 按钮底色叠加按压遮罩，必要时调整底色以保证普通与按压态均超过3:1 | 主要实心按钮按压背景 |
 | --cso-ui-button-height | `40px` | 默认尺寸的高度 |
 | --cso-ui-button-font-size | `16px` | 默认尺寸的字号 |
-| --cso-ui-button-radius | `4px` | 默认圆角 |
-| --cso-ui-button-pressed-opacity | `0.85` | 实心按钮按压透明度 |
+| --cso-ui-button-font-weight | `500`（Body_L） | 按钮文字字重，可通过 ConfigProvider.themeVars 局部设置；根弹层继承 |
+| --cso-ui-button-radius | `20px` | 默认圆角 |
+| --cso-ui-button-pressed-opacity | `1` | 实心按钮按压透明度（已通过按压色反馈） |
 | --cso-ui-glass-background | 浅色 `rgba(232,236,239,.35)` / 深色 `rgba(58,58,60,.35)` | 玻璃表面的半透明背景，供 Button、Popup 关闭和 Navbar 返回按钮共用 |
 
-语义颜色跟随 `ConfigProvider` 的明暗主题；`mini`、`small`、`large` 会使用各自的高度与内边距。
+语义颜色跟随 `ConfigProvider` 的明暗主题；`mini`、`small`、`large` 使用各自的可见高度与内边距。mini/small的可见高度仍为28/32px，实际点击占位至少40×40px；相邻热区不重叠。`success/warning/alert/danger` 的实心按钮背景也使用对应的 `--cso-ui-button-<tone>-bg` / `--cso-ui-button-<tone>-pressed-bg` 派生角色。中性`info/neutral`外观保留深字浅底。
 
 ## 源代码
 
 [组件源码](./sources/Button.tsx.txt) · [示例源码](./sources/button-demo.tsx.txt) · [文档源码](./sources/button.md.txt)
+
+`primary`保留本项目品牌橙；全局状态色按用户确认采用 Wot 配色（浅色/深色）：success/confirm 为青绿 #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C。它们由全局语义 Token 提供，其他状态消费者同样使用；不是 Button 私有基础色，也不是华为原表值。Wot 中性按钮示例不用于替换全局文字和背景角色，info/neutral 的中性外观保持深字浅底。
+
+所有语义浅底统一采用项目主色在容器底色上的12%混色，浅底按压再叠加官网交互遮罩；浅底文字按4.5:1校验。实心彩色按钮使用 font_on_primary 白字，普通与按压态按项目3:1底线分别检查，不足时仅派生更深的按钮背景，全局项目基色保持不变。显式主题覆盖优先。3:1是项目按钮决策，官网UX该段只分别列出图标/标题3:1、正文4.5:1。按钮最大宽448px，组间距12px。
+
+来源、全局配色选择及派生规则分别记录于 `docs/design/official-foundations.tokens.json`、`project-colors.tokens.json` 与 `project-visual-guidelines.md`。

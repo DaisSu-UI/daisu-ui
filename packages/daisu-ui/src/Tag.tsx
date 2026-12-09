@@ -19,12 +19,13 @@ import type { CSSProperties, NodesRef } from '@lynx-js/types';
 import { Icon } from './Icon.js';
 import { nativeTextMaxLength } from './nativeTextInput.js';
 
-export type TagTone = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral';
+export type TagTone = 'primary' | 'success' | 'info' | 'warning' | 'alert' | 'danger' | 'neutral';
 export type TagType =
   | 'default'
   | 'primary'
   | 'success'
   | 'warning'
+  | 'alert'
   | 'danger'
   | 'volcano'
   | 'lightblue'

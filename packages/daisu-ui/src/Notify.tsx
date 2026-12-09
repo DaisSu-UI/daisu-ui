@@ -16,7 +16,7 @@ import { Icon } from './Icon.js';
 import { RootPortal } from './RootPortal.js';
 import { Transition } from './Transition.js';
 
-export type NotifyType = 'primary' | 'success' | 'warning' | 'danger';
+export type NotifyType = 'primary' | 'success' | 'warning' | 'alert' | 'danger';
 export type NotifyPosition = 'top' | 'bottom';
 export type NotifyVariant = 'filled' | 'floating';
 export type NotifyOptions = {
@@ -58,6 +58,7 @@ const icons = {
   primary: 'info-circle-fill',
   success: 'check-circle-fill',
   danger: 'close-circle-fill',
+  alert: 'exclamation-circle-fill',
   warning: 'exclamation-circle-fill',
 };
 

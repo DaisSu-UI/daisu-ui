@@ -9,6 +9,9 @@ import type { TabbarValue } from '../tabbarModel.js';
 import { PartStateProvider, controllerPartState } from './state.js';
 
 import type { TabbarProps } from '../Tabbar.js';
+import { useConfigProvider } from '../configContext.js';
+import { scaledLineLength } from '../environmentModel.js';
+import { controlGeometry } from '../designTokens.js';
 function useTabbarController({
   items,
   value,
@@ -27,6 +30,14 @@ function useTabbarController({
   className = '',
 }: TabbarProps) {
   const { t: localeText } = useLocale();
+  const { environment } = useConfigProvider();
+  const contentHeight = Number.parseFloat(scaledLineLength(shape === 'round' ? controlGeometry.floatingTabbarHeight : controlGeometry.tabbarHeight, environment)!);
+  const narrow = !environment.viewportWidth || environment.viewportWidth < 600;
+  const floatingWidth = items.length <= 2
+    ? narrow ? controlGeometry.tabbarTwoNarrow : controlGeometry.tabbarTwoWide
+    : items.length === 3
+      ? narrow ? controlGeometry.tabbarThreeNarrow : controlGeometry.tabbarThreeWide
+      : items.length === 4 ? controlGeometry.tabbarFourMax : controlGeometry.tabbarManyMax;
   const [inner, setInner] = useState(defaultValue);
   const selected = value ?? inner;
   const guard = useRef(createTabbarGuard());
@@ -53,6 +64,8 @@ function useTabbarController({
       : 0;
   return {
     shape,
+    contentHeight,
+    floatingWidth,
     bordered,
     fixed,
     className,

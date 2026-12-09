@@ -4,10 +4,15 @@ import { formatUiText } from './textModel.js';
 import type { TextMode } from './textModel.js';
 import { useConfigProvider } from './configContext.js';
 import { scaledFontLength, scaledLineLength } from './environmentModel.js';
+import { designTypography } from './designTokens.js';
+
+/** Phone roles; Caption_S=8 is an explicit project extension. */
+export type TextTypography = keyof typeof designTypography;
 
 export type TextProps = {
   text: string | number;
-  type?: 'primary' | 'error' | 'warning' | 'success' | 'default';
+  typography?: TextTypography;
+  type?: 'primary' | 'error' | 'warning' | 'alert' | 'success' | 'default';
   mode?: TextMode;
   format?: boolean;
   color?: string;
@@ -24,12 +29,13 @@ export type TextProps = {
 
 export function Text({
   text,
+  typography,
   type = 'default',
   mode = 'text',
   format = false,
   color,
   size,
-  bold = false,
+  bold,
   lines,
   lineHeight,
   decoration,
@@ -39,16 +45,22 @@ export function Text({
   onTap,
 }: TextProps) {
   const { environment } = useConfigProvider();
+  const role = typography && designTypography[typography];
   return (
     <TextRoot
-      className={`ui-text ui-text-${type} ${bold ? 'ui-text-bold' : ''} ${className}`}
+      className={`ui-text ui-text-${type} ${role ? 'ui-text-typography' : ''} ${bold ? 'ui-text-bold' : ''} ${className}`}
       text-maxline={
         lines === undefined ? undefined : String(Math.max(1, Math.min(5, Math.floor(lines) || 1)))
       }
       style={{
         color,
-        fontSize: scaledFontLength(size, environment),
-        lineHeight: scaledLineLength(lineHeight, environment),
+        fontSize: size === undefined && role
+          ? `var(${role.token}-font-size, ${scaledFontLength(role.fontSize, environment)})`
+          : scaledFontLength(size, environment),
+        ...(role ? { '--ui-text-role-font-weight': `var(${role.token}-font-weight, ${role.fontWeight})` } : {}),
+        fontWeight: bold === undefined ? undefined : bold ? '700' : '400',
+        // Natural metrics avoid clipping large roles; no invented fixed role line heights.
+        lineHeight: lineHeight === undefined && role ? 'normal' : scaledLineLength(lineHeight, environment),
         textDecoration: decoration,
       }}
       bindtap={onTap}

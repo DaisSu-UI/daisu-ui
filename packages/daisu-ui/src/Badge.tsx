@@ -11,7 +11,7 @@ export type BadgeProps = {
   right?: string | number;
   isDot?: boolean;
   hidden?: boolean;
-  type?: 'primary' | 'success' | 'warning' | 'danger' | 'info';
+  type?: 'primary' | 'success' | 'warning' | 'alert' | 'danger' | 'info';
   bgColor?: string;
   showZero?: boolean;
   shape?: 'circle' | 'square' | 'bubble';

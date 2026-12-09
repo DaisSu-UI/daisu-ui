@@ -4,6 +4,9 @@ import { useLocale } from '../useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
 
 import type { NavbarProps, NavbarCapsuleProps } from '../Navbar.js';
+import { useConfigProvider } from '../configContext.js';
+import { scaledLineLength } from '../environmentModel.js';
+import { controlGeometry } from '../designTokens.js';
 function useNavbarController({
   title = '',
   variant = 'business',
@@ -37,7 +40,9 @@ function useNavbarController({
     (safeAreaInsetTop ?? !standard) && Number.isFinite(statusBarHeight)
       ? Math.max(0, statusBarHeight)
       : 0;
-  const height = (standard ? 44 : 56) + topInset;
+  const { environment } = useConfigProvider();
+  const contentHeight = Number.parseFloat(scaledLineLength(controlGeometry.navbarHeight, environment)!);
+  const height = contentHeight + topInset;
   const label = rightText ?? rightLabel;
   const rightNode = right ?? rightContent;
   const handleLeft = () => {
@@ -53,6 +58,7 @@ function useNavbarController({
     fixed,
     placeholder,
     height,
+    contentHeight,
     standard,
     bordered,
     className,

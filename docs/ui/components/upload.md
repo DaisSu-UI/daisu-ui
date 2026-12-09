@@ -178,6 +178,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-corner-radius-level4` | 共享主题 |
 | `--cso-ui-font-12` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |

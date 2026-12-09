@@ -17,5 +17,5 @@ export function useToast() {
     show({ ...(iconName === 'loading' ? { duration: 0 } : {}), ...next, iconName });
   };
   const props: ToastProps = { show: visible, options, requestKey, onChange: setVisible };
-  return { props, show, close, success: (input: string | ToastOptions) => withIcon('success', input), error: (input: string | ToastOptions) => withIcon('error', input), warning: (input: string | ToastOptions) => withIcon('warning', input), info: (input: string | ToastOptions) => withIcon('info', input), loading: (input: string | ToastOptions) => withIcon('loading', input) };
+  return { props, show, close, success: (input: string | ToastOptions) => withIcon('success', input), error: (input: string | ToastOptions) => withIcon('error', input), alert: (input: string | ToastOptions) => withIcon('alert', input), warning: (input: string | ToastOptions) => withIcon('warning', input), info: (input: string | ToastOptions) => withIcon('info', input), loading: (input: string | ToastOptions) => withIcon('loading', input) };
 }

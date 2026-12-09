@@ -25,7 +25,7 @@ export { iconNames } from './icons/paths.js';
 export type { IconName } from './icons/paths.js';
 export { Row, Col } from './Layout.js';
 export type { RowProps, ColProps } from './Layout.js';
-export type { TextProps } from './Text.js';
+export type { TextProps, TextTypography } from './Text.js';
 export type { TextMode } from './textModel.js';
 export type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant, ButtonEffect, ButtonGlassOptions } from './Button.js';
 export { Card, SectionTitle } from './Card.js';

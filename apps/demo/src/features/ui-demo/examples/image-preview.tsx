@@ -75,6 +75,6 @@ function ThumbnailPreviewExample({ statusBarHeight }: { statusBarHeight: number 
         style={{ position: 'absolute', left: '0px', top: '0px', width: '100%', height: '100%', pointerEvents: 'none' }} />} />
     <ImagePreview statusBarHeight={statusBarHeight} zoomable={zoomable} swipeToClose={swipeToClose} show={selected >= 0} images={images} startPosition={Math.max(0, selected)} rootPortal
       onShowChange={show => { 'background only'; if (!show) setSelected(-1); }}
-      sharedTransition={enabled ? { getSource: index => nodes.current[index], sourceRadius: 4, duration: { enter: 360, leave: 280 } } : undefined} />
+      sharedTransition={enabled ? { getSource: index => nodes.current[index], sourceRadius: 8, duration: { enter: 360, leave: 280 } } : undefined} />
   </ExampleBlock></DemoGroup>;
 }

@@ -340,7 +340,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-danger-text` | 共享主题 |
 | `--cso-ui-disabled-text` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
@@ -350,6 +352,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-text-auxiliary` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
 | `--cso-ui-text-placeholder` | 共享主题 |
+| `--cso-ui-textfield-font-size` | 共享主题 |
+| `--cso-ui-textfield-line-height` | 共享主题 |
 
 ## 源代码
 

@@ -34,7 +34,7 @@ import { NoticeBarRoot, NoticeBarFrame, NoticeBarPrefix, NoticeBarSuffix, Notice
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | text | string或readonly string[]，按数组顺序循环 | `string \| readonly string[]` | `''` |
-| type | warning/info/danger，浅深配色 | `'warning' \| 'info' \| 'danger'` | `'warning'` |
+| type | warning/alert/info/danger，浅深配色 | `'warning' \| 'alert' \| 'info' \| 'danger'` | `'alert'` |
 | scrollable | 水平滚动开关；即使文本短也滚动 | `boolean` | `true` |
 | delay | 每轮停留秒数，负值归0，非有限值回退1 | `number` | `1` |
 | speed | px/s，非正数/非有限值回退50 | `number` | `50` |
@@ -54,7 +54,7 @@ import { NoticeBarRoot, NoticeBarFrame, NoticeBarPrefix, NoticeBarSuffix, Notice
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | text | string或readonly string[]，按数组顺序循环 | `string \| readonly string[]` | `''` |
-| type | warning/info/danger，浅深配色 | `'warning' \| 'info' \| 'danger'` | `'warning'` |
+| type | warning/alert/info/danger，浅深配色 | `'warning' \| 'alert' \| 'info' \| 'danger'` | `'alert'` |
 | scrollable | 水平滚动开关；即使文本短也滚动 | `boolean` | `true` |
 | delay | 每轮停留秒数，负值归0，非有限值回退1 | `number` | `1` |
 | speed | px/s，非正数/非有限值回退50 | `number` | `50` |
@@ -143,10 +143,12 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-notice-bar-alert-bg` | 当前组件 |
 | `--cso-ui-notice-bar-danger-bg` | 当前组件 |
 | `--cso-ui-notice-bar-info-bg` | 当前组件 |
 | `--cso-ui-notice-bar-radius` | 当前组件 |
 | `--cso-ui-notice-bar-warning-bg` | 当前组件 |
+| `--cso-ui-warning-soft` | 共享主题 |
 
 ## 源代码
 

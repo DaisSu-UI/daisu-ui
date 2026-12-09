@@ -6,7 +6,8 @@
 
 | 内容 | 唯一维护位置 |
 | --- | --- |
-| 主题变量 | `packages/daisu-ui/src/configTheme.ts`；构建生成 `styles.css` 的默认主题区块 |
+| 主题变量 | `packages/daisu-ui/src/configTheme.ts` 维护组件映射/兼容别名；华为规范原值见 `docs/design/official-foundations.tokens.json`，Wot状态色项目选择唯一来源为 `docs/design/project-colors.tokens.json`；项目适配见 `docs/design/visual-standard.md`；构建生成 `styles.css` 的默认主题区块 |
+| 项目视觉规范及来源记录 | `docs/design/project-visual-guidelines.md` 维护场景选用；`visual-standard.md` 维护映射与边界，原始数据与项目派生规则分开 |
 | 组件、样式、公开类型与测试 | `packages/daisu-ui/src/` |
 | Demo 与示例 | `apps/demo/src/`、`apps/demo/web/`；生成媒体见下表 |
 | 演示媒体生成规则 | `scripts/generate-demo-assets.mjs` |
@@ -23,6 +24,7 @@
 
 | 生成结果 | 来源与更新方式 |
 | --- | --- |
+| `packages/daisu-ui/src/designTokens.ts` | 库内 `docs/design/official-foundations.tokens.json`、`docs/design/project-colors.tokens.json`、`docs/design/component-geometry.json`、`docs/design/motion-curves.json` 与生成器中明确记录的项目扩展；`node scripts/generate-design-tokens.mjs`，`--check` 只读校验 |
 | `packages/daisu-ui/README.md`、`LICENSE` | 根目录同名文件；`npm run ui:build` 自动复制 |
 | `docs/ui/components/*.md`（Button 定板除外）、`component-sources.json`、`llms.txt`、`apps/docs/pages/compatibility.md` | 公开类型、Demo、`apps/docs/guides/`、导航和平台清单；`node apps/docs/generate.mjs` |
 | `apps/docs/ai/{overview,cli,mcp,skills}.md`、`cli-manifest.json` | CLI 的 `src/site-docs.ts` 与命令/客户端注册；在 CLI 构建后运行 `node dist/index.js docs export --ui-dir <UI仓库>` |

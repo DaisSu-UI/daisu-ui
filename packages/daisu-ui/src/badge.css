@@ -10,6 +10,12 @@
 .ui-badge-primary { background-color: var(--cso-ui-primary); }
 .ui-badge-success { background-color: var(--cso-ui-success); }
 .ui-badge-warning { background-color: var(--cso-ui-warning); }
+.ui-badge-alert { background-color: var(--cso-ui-alert); }
 .ui-badge-danger { background-color: var(--cso-ui-danger); }
 .ui-badge-info { background-color: var(--cso-ui-surface-muted); }
 .ui-badge-info .ui-badge-label { color: var(--cso-ui-text-muted); }
+.ui-badge-primary { color: var(--cso-ui-on-primary); }
+.ui-badge-success { color: var(--cso-ui-on-success); }
+.ui-badge-warning { color: var(--cso-ui-on-warning); }
+.ui-badge-alert { color: var(--cso-ui-on-alert); }
+.ui-badge-danger { color: var(--cso-ui-on-danger); }

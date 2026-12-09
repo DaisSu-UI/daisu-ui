@@ -22,7 +22,7 @@ export type CountToProps = {
   useEasing?: boolean;
   fontSize?: number;
   color?: string;
-  type?: 'default' | 'primary' | 'error' | 'warning' | 'success' | 'info';
+  type?: 'default' | 'primary' | 'error' | 'warning' | 'alert' | 'success' | 'info';
   onMounted?: () => void;
   onFinish?: () => void;
   children?: ReactNode | ((value: number, formatted: string) => ReactNode);

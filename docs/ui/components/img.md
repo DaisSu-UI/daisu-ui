@@ -166,6 +166,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-background-secondary` | 共享主题 |
+| `--cso-ui-corner-radius-level4` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-img-loading-bg` | 当前组件 |
 | `--cso-ui-text-muted` | 共享主题 |

@@ -17,7 +17,7 @@ export type ProgressProps = {
   percentage?: number;
   hideText?: boolean;
   color?: ProgressColor;
-  status?: 'success' | 'danger' | 'warning';
+  status?: 'success' | 'danger' | 'warning' | 'alert';
   duration?: number;
   percentPosition?: PercentPosition;
   className?: string;

@@ -52,9 +52,9 @@ test('nested configuration carries its theme selector and tokens across a native
     const tree = (theme: 'light' | 'dark') => <ConfigProvider theme="light"><RootPortalHost><ConfigProvider theme={theme}><RootPortal><Snapshot /></RootPortal></ConfigProvider></RootPortalHost></ConfigProvider>;
     const screen = render(tree('dark'));
     await waitFor(() => expect(screen.container.querySelector('.ui-config-portal.theme-dark')).toBeTruthy());
-    expect(JSON.parse(screen.container.querySelector('.config-snapshot')!.textContent!).tokens['--cso-ui-text']).toBe('#e6e8eb');
+    expect(JSON.parse(screen.container.querySelector('.config-snapshot')!.textContent!).tokens['--cso-ui-font-primary']).toBe('#ffffffe5');
     screen.rerender(tree('light'));
     await waitFor(() => expect(screen.container.querySelector('.ui-config-portal.theme-light')).toBeTruthy());
-    expect(JSON.parse(screen.container.querySelector('.config-snapshot')!.textContent!).tokens['--cso-ui-text']).toBe('#303133');
+    expect(JSON.parse(screen.container.querySelector('.config-snapshot')!.textContent!).tokens['--cso-ui-font-primary']).toBe('#000000e5');
   } finally { cleanup(); }
 });

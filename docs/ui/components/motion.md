@@ -169,7 +169,7 @@ const [show, setShow] = useState(true);
 | sourceClassName | sourceClassName 配置 | `string` | `''` |
 | className | 根节点自定义类名 | `string` | `''` |
 | sourceStyle | sourceStyle 配置 | `CSSProperties` | — |
-| sourceRadius | sourceRadius 配置 | `number` | `20` |
+| sourceRadius | sourceRadius 配置 | `number` | `16` |
 | waitForReady | Call children.onReady from the hero image load/error event before taking over the source. | `boolean` | `false` |
 | duration | 动画或显示时长，单位 ms | `number \| { enter: number; leave: number }` | — |
 | easing | One curve for both directions, or independent overrides. Bezier coordinates must be in [0, 1]. | `SharedTransitionEasingConfig` | — |

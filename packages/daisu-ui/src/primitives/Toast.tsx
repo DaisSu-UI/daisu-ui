@@ -28,7 +28,7 @@ function useToastController({
     loadingColor = '#ffffff',
     loadingSize = 24,
     iconColor = '#ffffff',
-    position = 'middle',
+    position = 'bottom',
     zIndex = 100,
     cover = false,
     opened,

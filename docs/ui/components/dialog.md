@@ -1,6 +1,6 @@
 # Dialog 对话框
 
-对话框用于确认操作、展示提醒或收集简单输入，支持异步确认与自定义内容。prompt 的草稿不会因父组件重新创建校验函数而清空；等待异步确认时继续编辑会取消旧确认，保留新草稿并需要再次确认。关闭、重开、卸载、外部输入或校验规则替换后，旧异步结果不提交。
+对话框用于确认操作、展示提醒或收集简单输入，支持异步确认与自定义内容。默认宽度为窗口减32px、上限400px，圆角32px；高度上限为扣除状态栏与底部安全区后的90%，长内容通过原生 scroll-view 滚动。3个及以上操作默认纵向排列，显式 actionLayout 优先，操作顺序和回调下标保持传入顺序。prompt 的草稿不会因父组件重新创建校验函数而清空；等待异步确认时继续编辑会取消旧确认，保留新草稿并需要再次确认。关闭、重开、卸载、外部输入或校验规则替换后，旧异步结果不提交。
 
 ```tsx
 import { Dialog } from '@daisu-ui/ui';
@@ -90,9 +90,9 @@ const dialog = useDialog();
 | inputError | 校验提示 | `string` | — |
 | showErr | 校验提示 | `boolean` | — |
 | beforeConfirm | (string)=>boolean或Promise<boolean>；false拦截，异常显示可重试错误 | `(value: string) => boolean \| Promise<boolean>` | — |
-| icon | 公共Icon名称/语义success、danger、warning、info / 颜色 / 头图地址 | `string` | — |
-| iconColor | 公共Icon名称/语义success、danger、warning、info / 颜色 / 头图地址 | `string` | — |
-| headerImage | 公共Icon名称/语义success、danger、warning、info / 颜色 / 头图地址 | `string` | — |
+| icon | 公共Icon名称/语义success、danger、warning、alert、info / 颜色 / 头图地址 | `string` | — |
+| iconColor | 公共Icon名称/语义success、danger、warning、alert、info / 颜色 / 头图地址 | `string` | — |
+| headerImage | 公共Icon名称/语义success、danger、warning、alert、info / 颜色 / 头图地址 | `string` | — |
 | closeOnClickModal | 遮罩关闭 / 关闭按钮 | `boolean` | — |
 | showClose | 遮罩关闭 / 关闭按钮 | `boolean` | — |
 | zIndex | 层级 / 懒挂载 | `number` | — |
@@ -182,21 +182,32 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-size` | 共享主题 |
+| `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-canvas` | 共享主题 |
+| `--cso-ui-corner-radius-level16` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-danger-text` | 共享主题 |
+| `--cso-ui-dialog-max-height` | 当前组件 |
+| `--cso-ui-dialog-max-width` | 当前组件 |
+| `--cso-ui-dialog-message-align` | 当前组件 |
+| `--cso-ui-dialog-message-color` | 当前组件 |
+| `--cso-ui-dialog-message-font-size` | 当前组件 |
+| `--cso-ui-dialog-message-line-height` | 当前组件 |
+| `--cso-ui-dialog-radius` | 当前组件 |
+| `--cso-ui-dialog-width` | 当前组件 |
 | `--cso-ui-font-12` | 共享主题 |
-| `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-font-20` | 共享主题 |
+| `--cso-ui-font-secondary` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
-| `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-length-40` | 共享主题 |
 | `--cso-ui-length-48` | 共享主题 |
 | `--cso-ui-length-80` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
+| `--cso-ui-popup-title-font-weight` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
-| `--cso-ui-text-muted` | 共享主题 |
 
 ## 源代码
 

@@ -10,7 +10,7 @@ import { Overlay } from './Overlay.js';
 import { RootPortal } from './RootPortal.js';
 import { Transition } from './Transition.js';
 
-export type ToastIconType = 'success' | 'error' | 'warning' | 'loading' | 'info';
+export type ToastIconType = 'success' | 'error' | 'warning' | 'alert' | 'loading' | 'info';
 export type ToastDirection = 'horizontal' | 'vertical';
 export type ToastPosition = 'top' | 'middle-top' | 'middle' | 'bottom';
 export type ToastLoadingType = 'circular' | 'spinner' | 'dots';
@@ -47,6 +47,7 @@ export type ToastProps = ToastOptions & {
 const icons: Record<Exclude<ToastIconType, 'loading'>, string> = {
   success: 'check-circle',
   error: 'close-circle',
+  alert: 'exclamation-circle',
   warning: 'exclamation-circle',
   info: 'info-circle',
 };

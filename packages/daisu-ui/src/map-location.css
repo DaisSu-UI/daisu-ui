@@ -8,4 +8,4 @@
 .ui-map-location-detail { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-22, 22px); color: var(--cso-ui-text-regular); white-space: normal; }
 .ui-map-location-coordinate { font-size: var(--cso-ui-font-12, 12px); line-height: var(--cso-ui-length-18, 18px); color: var(--cso-ui-text-muted); }
 .ui-map-location-empty { padding: 24px; text-align: center; color: var(--cso-ui-text-muted); }
-.ui-map-location-error { position: absolute; top: 16px; left: 16px; right: 16px; padding: 12px; border-radius: 8px; background-color: var(--cso-ui-surface); color: var(--cso-ui-danger); white-space: normal; }
+.ui-map-location-error { position: absolute; top: 16px; left: 16px; right: 16px; padding: 12px; border-radius: 8px; background-color: var(--cso-ui-surface); color:var(--cso-ui-danger-text,var(--cso-ui-danger)); white-space: normal; }

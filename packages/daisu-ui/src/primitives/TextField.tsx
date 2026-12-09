@@ -170,7 +170,7 @@ function useTextFieldController(
   };
   const showClear =
     clearable && !blocked && text.length > 0 && (clearTrigger === 'always' || focused);
-  const count = showWordLimit && Number.isFinite(maxlength) && maxlength >= 0;
+  const count = showWordLimit && !showPassword && type !== 'password' && Number.isFinite(maxlength) && maxlength >= 0;
   const textareaHeight = autoHeight
     ? Math.min(
         maxHeight === undefined ? Infinity : nonnegative(maxHeight, Infinity),

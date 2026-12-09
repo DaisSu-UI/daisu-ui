@@ -1,47 +1,46 @@
 import type { ConfigProviderTheme } from './configContext.js';
+import { brandColorRoles, designColors, designDimensions } from './designTokens.js';
+import { semanticThemeTokens } from './semanticTheme.js';
+import { colorChannels, colorHex, resolveThemeColor } from './colorModel.js';
 
-/** Neutral colors match Flutter core/theme/design_tokens.dart and AppColors. */
+/** Legacy component aliases. Canonical roles are defined by designTokens.ts. */
 const colors = {
   light: {
-    canvas: '#f1f5f8',
-    surface: '#fff',
-    'surface-muted': '#f1f5f8',
-    text: '#303133',
-    'text-regular': '#606266',
-    'text-muted': '#909399',
-    'text-placeholder': '#a8abb2',
-    line: '#e5eaee',
-    'line-strong': '#dddbdb',
-    'divider-line-color': 'rgba(126,134,142,0.08)',
-    disclosure: '#aeaeb2',
-    primary: '#f86100',
-    'on-primary': '#fff',
-    success: '#1f9d67',
-    info: '#236fd4',
-    warning: '#b86b00',
-    danger: '#d63b47',
+    canvas: 'var(--cso-ui-background-secondary)',
+    surface: 'var(--cso-ui-comp-background-primary)',
+    'surface-muted': 'var(--cso-ui-comp-background-tertiary)',
+    text: 'var(--cso-ui-font-primary)',
+    'text-regular': 'var(--cso-ui-font-secondary)',
+    'text-muted': 'var(--cso-ui-font-tertiary)',
+    'text-placeholder': 'var(--cso-ui-font-fourth)',
+    line: 'var(--cso-ui-comp-divider)',
+    'line-strong': 'var(--cso-ui-comp-divider)',
+    'divider-line-color': 'var(--cso-ui-comp-divider)',
+    disclosure: 'var(--cso-ui-icon-tertiary)',
+    primary: 'var(--cso-ui-brand)',
+    success: 'var(--cso-ui-confirm)',
+    info: 'var(--cso-ui-font-emphasize)',
+    danger: 'var(--cso-ui-warning)',
     hero: '#17212e',
     'hero-text': '#fff',
     'hero-muted': '#d5dbe4',
   },
   dark: {
-    canvas: '#0f1418',
-    surface: '#1c2126',
-    'surface-muted': '#12171b',
-    text: '#e6e8eb',
-    'text-regular': '#babec5',
-    'text-muted': '#8a8f99',
-    'text-placeholder': '#6b7280',
-    line: '#2a2f35',
-    'line-strong': '#494a4a',
-    'divider-line-color': 'rgba(126,134,142,0.16)',
-    disclosure: '#636366',
-    primary: '#ff812e',
-    'on-primary': '#16110d',
-    success: '#56c891',
-    info: '#78aeff',
-    warning: '#f0b450',
-    danger: '#ff7f8a',
+    canvas: 'var(--cso-ui-background-secondary)',
+    surface: 'var(--cso-ui-comp-background-primary)',
+    'surface-muted': 'var(--cso-ui-comp-background-tertiary)',
+    text: 'var(--cso-ui-font-primary)',
+    'text-regular': 'var(--cso-ui-font-secondary)',
+    'text-muted': 'var(--cso-ui-font-tertiary)',
+    'text-placeholder': 'var(--cso-ui-font-fourth)',
+    line: 'var(--cso-ui-comp-divider)',
+    'line-strong': 'var(--cso-ui-comp-divider)',
+    'divider-line-color': 'var(--cso-ui-comp-divider)',
+    disclosure: 'var(--cso-ui-icon-tertiary)',
+    primary: 'var(--cso-ui-brand)',
+    success: 'var(--cso-ui-confirm)',
+    info: 'var(--cso-ui-font-emphasize)',
+    danger: 'var(--cso-ui-warning)',
     hero: '#0c1117',
     'hero-text': '#f7f9fc',
     'hero-muted': '#b4c0d0',
@@ -51,60 +50,31 @@ const colors = {
 const roles = {
   light: {
     'canvas-ambient': '#e9eef3',
-    'surface-raised': '#fff',
+    'surface-raised': 'var(--cso-ui-comp-background-primary)',
     'surface-veil': 'rgba(255,255,255,.72)',
     'surface-film': 'rgba(255,255,255,.4)',
-    'text-faint': '#c0c4cc',
-    'on-success': '#fff',
-    'on-warning': '#fff',
-    'on-danger': '#fff',
-    'on-info': '#fff',
-    'primary-pressed': '#db5500',
-    'primary-soft': '#fff3eb',
-    'primary-soft-pressed': '#ffe6d5',
-    'success-pressed': '#198458',
-    'success-soft': '#f3fbf9',
-    'success-soft-pressed': '#e2f5ed',
-    'warning-pressed': '#9e5c00',
-    'warning-soft': '#fff6eb',
-    'warning-soft-pressed': '#ffecd2',
-    'danger-pressed': '#bd2d3a',
-    'danger-soft': '#fff5f5',
-    'danger-soft-pressed': '#ffe4e6',
+    'text-faint': 'var(--cso-ui-font-fourth)',
     'backdrop-subtle': 'rgba(0,0,0,.2)',
     backdrop: 'rgba(0,0,0,.5)',
     'backdrop-heavy': 'rgba(0,0,0,.8)',
-    rule: 'rgba(126,134,142,.16)',
+    rule: 'var(--cso-ui-comp-divider)',
   },
   dark: {
     'canvas-ambient': '#090d10',
-    'surface-raised': '#282e35',
+    'surface-raised': 'var(--cso-ui-background-fourth)',
     'surface-veil': 'rgba(28,33,38,.72)',
     'surface-film': 'rgba(28,33,38,.4)',
-    'text-faint': '#4b5563',
-    'on-success': '#10251b',
-    'on-warning': '#2b1d09',
-    'on-danger': '#300f15',
-    'on-info': '#0d1c31',
-    'primary-pressed': '#ff9a57',
-    'primary-soft': '#342319',
-    'primary-soft-pressed': '#463022',
-    'success-pressed': '#79d7a8',
-    'success-soft': '#182d24',
-    'success-soft-pressed': '#203c30',
-    'warning-pressed': '#f5c879',
-    'warning-soft': '#302719',
-    'warning-soft-pressed': '#423521',
-    'danger-pressed': '#ff9ca4',
-    'danger-soft': '#321d23',
-    'danger-soft-pressed': '#45262e',
+    'text-faint': 'var(--cso-ui-font-fourth)',
     'backdrop-subtle': 'rgba(0,0,0,.3)',
     backdrop: 'rgba(0,0,0,.6)',
     'backdrop-heavy': 'rgba(0,0,0,.85)',
-    rule: 'rgba(126,134,142,.24)',
+    rule: 'var(--cso-ui-comp-divider)',
   },
 } as const;
-export type SemanticToken = keyof typeof colors.light | keyof typeof roles.light;
+type SemanticTone = 'primary' | 'success' | 'warning' | 'alert' | 'danger' | 'info';
+export type SemanticToken = keyof typeof colors.light | keyof typeof roles.light | SemanticTone
+  | `${SemanticTone}-${'pressed' | 'soft' | 'soft-pressed' | 'text'}`
+  | `on-${SemanticTone}` | `on-${SemanticTone}-pressed`;
 export const semanticTokenGroups = {
   surface: [
     'canvas',
@@ -126,6 +96,8 @@ export const semanticTokenGroups = {
     'on-success',
     'warning',
     'on-warning',
+    'alert',
+    'on-alert',
     'danger',
     'on-danger',
     'info',
@@ -134,8 +106,10 @@ export const semanticTokenGroups = {
   structure: ['line', 'line-strong', 'rule'],
   backdrop: ['backdrop-subtle', 'backdrop', 'backdrop-heavy'],
 } as const satisfies Record<string, readonly SemanticToken[]>;
-export function configThemeTokens(theme: ConfigProviderTheme): Record<string, string> {
-  return {
+export function configThemeTokens(theme: ConfigProviderTheme, overrides: Record<string, string> = {}): Record<string, string> {
+  const defaults = {
+    ...designDimensions,
+    ...designColors[theme],
     ...Object.fromEntries(
       Object.entries({ ...colors[theme], ...roles[theme] }).map(([key, value]) => [
         `--cso-ui-${key}`,
@@ -144,15 +118,32 @@ export function configThemeTokens(theme: ConfigProviderTheme): Record<string, st
     ),
     ...configThemeAppearance(theme),
   };
+  const brand = colorChannels(resolveThemeColor('var(--cso-ui-brand)', { ...defaults, ...overrides }) ?? '');
+  const palette: Record<string, string> = { ...defaults };
+  if (brand) {
+    for (const [key, alpha] of Object.entries(brandColorRoles)) {
+      palette[key] = colorHex(brand) + alpha[theme].toString(16).padStart(2, '0');
+    }
+  }
+  return { ...palette, ...semanticThemeTokens(theme, { ...palette, ...overrides }), ...overrides };
 }
 export function configThemeAppearance(theme: ConfigProviderTheme): Record<string, string> {
   return {
+    '--cso-ui-navbar-title-font-size': 'var(--cso-ui-title-s-font-size)',
+    '--cso-ui-navbar-title-font-weight': 'var(--cso-ui-title-s-font-weight)',
+    '--cso-ui-popup-title-font-size': 'var(--cso-ui-title-s-font-size)',
+    '--cso-ui-popup-title-font-weight': 'var(--cso-ui-title-s-font-weight)',
+    '--cso-ui-button-pressed-opacity': '1',
+    '--cso-ui-button-font-weight': 'var(--cso-ui-body-l-font-weight)',
+    '--cso-ui-textfield-font-size': 'var(--cso-ui-body-l-font-size)',
+    '--cso-ui-choice-font-size': 'var(--cso-ui-body-l-font-size)',
+    '--cso-ui-form-font-size': 'var(--cso-ui-body-l-font-size)',
     '--cso-ui-light-display': theme === 'light' ? 'flex' : 'none',
     '--cso-ui-dark-display': theme === 'dark' ? 'flex' : 'none',
     '--cso-ui-layer-close-bg': theme === 'dark' ? '#3a3a3c' : '#e5e5ea',
     '--cso-ui-layer-close-color': theme === 'dark' ? '#fff' : '#8e8e93',
     '--cso-ui-glass-background': theme === 'dark' ? 'rgba(58,58,60,.35)' : 'rgba(232,236,239,.35)',
-    '--cso-ui-disabled-text': theme === 'dark' ? '#4b5563' : '#c0c4cc',
+    '--cso-ui-disabled-text': 'var(--cso-ui-font-fourth)',
     '--cso-ui-avatar-bg': theme === 'dark' ? 'var(--cso-ui-surface-muted)' : 'var(--cso-ui-line)',
     '--cso-ui-avatar-text':
       theme === 'dark'
@@ -160,14 +151,15 @@ export function configThemeAppearance(theme: ConfigProviderTheme): Record<string
         : 'var(--cso-ui-text-auxiliary,var(--cso-ui-text-muted))',
     '--cso-ui-avatar-collapse-bg': theme === 'dark' ? 'var(--cso-ui-surface-muted)' : '#ebedf0',
     '--cso-ui-avatar-collapse-color': 'var(--cso-ui-text-muted)',
-    '--cso-ui-tag-default-color': theme === 'dark' ? '#babec5' : '#606266',
+    '--cso-ui-tag-default-color': 'var(--cso-ui-font-secondary)',
     ...Object.fromEntries(
       Object.entries({
         default: '#f2f3f5',
         primary: 'var(--cso-ui-primary-soft)',
-        danger: '#fff5f5',
-        warning: '#fff6eb',
-        success: '#f3fbf9',
+        danger: 'var(--cso-ui-danger-soft)',
+        warning: 'var(--cso-ui-warning-soft)',
+        alert: 'var(--cso-ui-alert-soft)',
+        success: 'var(--cso-ui-success-soft)',
         volcano: '#fff2e8',
         lightblue: '#e8fbff',
         cyan: '#f4fbfd',
@@ -175,7 +167,7 @@ export function configThemeAppearance(theme: ConfigProviderTheme): Record<string
         purple: '#f9f5ff',
       }).map(([key, value]) => [
         `--cso-ui-tag-light-${key}-bg`,
-        theme === 'dark' ? 'var(--cso-ui-surface-muted)' : value,
+        theme === 'dark' && !['primary', 'danger', 'warning', 'alert', 'success'].includes(key) ? 'var(--cso-ui-surface-muted)' : value,
       ]),
     ),
     '--cso-ui-picker-fade-top':

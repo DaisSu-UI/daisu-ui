@@ -11,7 +11,10 @@ import {
 } from './primitives/Dialog.js';
 import { useLocale } from './useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
-import type { CSSProperties } from '@lynx-js/types';
+import { useRef, useState } from '@lynx-js/react';
+import { useConfigProvider } from './configContext.js';
+import { controlGeometry } from './designTokens.js';
+import type { CSSProperties, NodesRef } from '@lynx-js/types';
 import { Popup } from './Popup.js';
 import type { PopupProps } from './Popup.js';
 import { Button } from './Button.js';
@@ -93,7 +96,7 @@ function DialogVisual({
   msg,
   type = 'alert',
   theme = 'button',
-  actionLayout = 'horizontal',
+  actionLayout,
   actions,
   showCancelButton = type !== 'alert',
   confirmButtonText,
@@ -125,6 +128,21 @@ function DialogVisual({
   renderActions,
 }: DialogProps) {
   const { t: localeText } = useLocale();
+  const { environment, tokens } = useConfigProvider();
+  const [contentHeight, setContentHeight] = useState(0);
+  const container = useRef<NodesRef>(null);
+  const visible = useRef(show);
+  visible.current = show;
+  const measureHeight = (height: number) => {
+    'background only';
+    if (Number.isFinite(height) && height > 0) setContentHeight(previous => Math.abs(previous - height) > 0.5 ? height : previous);
+  };
+  const windowHeight = environment.viewportHeight || environment.screenHeight;
+  const bottom = tokens['--cso-ui-safe-area-bottom'];
+  const safeBottom = bottom && /^\d+(?:\.\d+)?px$/.test(bottom) ? Number.parseFloat(bottom) : 0;
+  const maximumHeight = windowHeight > 0
+    ? Math.max(0, windowHeight - (environment.statusBarHeight ?? 0) - safeBottom) * controlGeometry.dialogHeightRatio
+    : 0;
   confirmButtonText ??= localeText('common.confirm');
   cancelButtonText ??= localeText('common.cancel');
   inputError ??= localeText('dialog.invalid');
@@ -160,6 +178,7 @@ function DialogVisual({
     success: 'check-circle-fill',
     danger: 'close-circle-fill',
     warning: 'exclamation-circle-fill',
+    alert: 'exclamation-circle-fill',
     info: 'info-circle-fill',
   };
   const iconName = iconNames[icon ?? ''] ?? icon;
@@ -171,6 +190,17 @@ function DialogVisual({
       position="center"
       transition="zoom-in"
       duration={200}
+      onAfterEnter={() => {
+        'background only';
+        const node = container.current;
+        // Web layout events during zoom can report a transformed rectangle.
+        // Measure the settled container once, without replacing inputs or actions.
+        if (!visible.current || !node) return;
+        node.invoke({ method: 'boundingClientRect', success: (value: { height: number }) => {
+          'background only';
+          if (visible.current && container.current === node) measureHeight(value.height);
+        } }).exec();
+      }}
       modal
       zIndex={zIndex}
       lazyRender={lazyRender}
@@ -183,7 +213,21 @@ function DialogVisual({
       className={`ui-dialog ${className}`}
       style={{ backgroundColor: 'transparent', ...style }}
     >
-      <DialogContainer className={`ui-dialog-container ui-dialog-theme-${theme}`}>
+      <scroll-view
+        className="ui-dialog-scroll"
+        scroll-orientation="vertical"
+        scroll-bar-enable={false}
+        scroll-top={show ? 0 : undefined}
+        style={{
+          zIndex: 0,
+          height: contentHeight > 0 ? `${maximumHeight > 0 ? Math.min(contentHeight, maximumHeight) : contentHeight}px` : undefined,
+          maxHeight: maximumHeight > 0 ? `${maximumHeight}px` : undefined,
+        }}
+      >
+      <DialogContainer ref={container} className={`ui-dialog-container ui-dialog-theme-${theme}`} bindlayoutchange={(event) => {
+        'background only';
+        measureHeight(event.detail.height);
+      }}>
         {header ??
           (headerImage ? (
             <image className="ui-dialog-header-image" src={headerImage} mode="aspectFill" />
@@ -239,7 +283,7 @@ function DialogVisual({
             pending,
           })
         ) : buttons.length ? (
-          <DialogActions className={`ui-dialog-actions ui-dialog-actions-${actionLayout}`}>
+          <DialogActions className={`ui-dialog-actions ui-dialog-actions-${actionLayout ?? (buttons.length >= 3 ? 'vertical' : 'horizontal')}`}>
             {buttons.map(({ text, action = 'action', ...props }, index) => (
               <DialogAction key={index} className="ui-dialog-action">
                 <Button
@@ -260,6 +304,7 @@ function DialogVisual({
           </DialogActions>
         ) : null}
       </DialogContainer>
+      </scroll-view>
     </Popup>
   );
 }

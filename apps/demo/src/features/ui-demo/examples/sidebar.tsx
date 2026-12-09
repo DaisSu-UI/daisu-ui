@@ -10,7 +10,7 @@ import { sidebarCategories, sidebarHeaderIndexes, sidebarRowCounts, sidebarSecti
 import type { sidebarExamplePages } from '../catalog.js';
 export type SidebarExamplePage = typeof sidebarExamplePages[number]['id'];
 const basicItems: readonly SidebarItem[] = [0, 1, 2].map(value => ({ value, label: '标签名称' }));
-const badgeItems: readonly SidebarItem[] = basicItems.map((item, index) => ({ ...item, ...(index === 0 ? { isDot: true } : index === 1 ? { badge: 5 } : { badgeProps: { value: 55, type: 'warning' as const } }) }));
+const badgeItems: readonly SidebarItem[] = basicItems.map((item, index) => ({ ...item, ...(index === 0 ? { isDot: true } : index === 1 ? { badge: 5 } : { badgeProps: { value: 55, type: 'alert' as const } }) }));
 const disabledItems: readonly SidebarItem[] = basicItems.map((item, index) => ({ ...item, disabled: index === 1 }));
 
 export function SidebarExample({ onOpen }: { onOpen: (page: SidebarExamplePage) => void }) {

@@ -45,7 +45,7 @@ import { CountToRoot, CountToAffix, CountToFrame, CountToValue } from '@daisu-ui
 | useEasing | 指数缓出，false线性；结束时精确落到endVal | `boolean` | `true` |
 | fontSize | 可选主数字字号px，配套行高为字号+8；不设置时使用18px/26px Token默认值 | `number` | — |
 | color | 显式覆盖主题颜色，含默认前后缀 | `string` | — |
-| type | default / primary / error / success / warning / info，使用语义Token | `'default' \| 'primary' \| 'error' \| 'warning' \| 'success' \| 'info'` | `'default'` |
+| type | default / primary / error / success / warning / alert / info，使用语义Token | `'default' \| 'primary' \| 'error' \| 'warning' \| 'alert' \| 'success' \| 'info'` | `'default'` |
 | children | 替换主数字，ReactNode或 `(value:number,formatted:string)=>ReactNode` | `ReactNode \| ((value: number, formatted: string) => ReactNode)` | — |
 | className | 根节点样式 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -66,7 +66,7 @@ import { CountToRoot, CountToAffix, CountToFrame, CountToValue } from '@daisu-ui
 | useEasing | 指数缓出，false线性；结束时精确落到endVal | `boolean` | `true` |
 | fontSize | 可选主数字字号px，配套行高为字号+8；不设置时使用18px/26px Token默认值 | `number` | — |
 | color | 显式覆盖主题颜色，含默认前后缀 | `string` | — |
-| type | default / primary / error / success / warning / info，使用语义Token | `'default' \| 'primary' \| 'error' \| 'warning' \| 'success' \| 'info'` | `'default'` |
+| type | default / primary / error / success / warning / alert / info，使用语义Token | `'default' \| 'primary' \| 'error' \| 'warning' \| 'alert' \| 'success' \| 'info'` | `'default'` |
 | children | 替换主数字，ReactNode或 `(value:number,formatted:string)=>ReactNode` | `ReactNode \| ((value: number, formatted: string) => ReactNode)` | — |
 | className | 根节点样式 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -138,18 +138,25 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-alert` | 共享主题 |
+| `--cso-ui-alert-text` | 共享主题 |
 | `--cso-ui-count-to-font-size` | 当前组件 |
 | `--cso-ui-count-to-line-height` | 当前组件 |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-danger-text` | 共享主题 |
 | `--cso-ui-font-12` | 共享主题 |
 | `--cso-ui-font-18` | 共享主题 |
 | `--cso-ui-info` | 共享主题 |
+| `--cso-ui-info-text` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-26` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
+| `--cso-ui-success-text` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-warning` | 共享主题 |
+| `--cso-ui-warning-text` | 共享主题 |
 
 ## 源代码
 

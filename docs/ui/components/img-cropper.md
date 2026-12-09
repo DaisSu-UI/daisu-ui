@@ -74,8 +74,8 @@ const [show, setShow] = useState(false);
 | mode | 默认auto：浏览器Canvas；App使用imageEditorAdapter，native为app别名 | `'auto' \| 'browser' \| 'app' \| 'native' \| 'none'` | `'auto'` |
 | adapter | adapter 配置 | `ImageEditorAdapter \| null` | — |
 | rootPortal | 根部已有RootPortalHost时可启用 | `boolean` | `false` |
-| topInset | 顶部保留区域及公共Overlay层级；示例保留44px导航栏 | `number` | `0` |
-| zIndex | 顶部保留区域及公共Overlay层级；示例保留44px导航栏 | `number` | `1000` |
+| topInset | 顶部保留区域及公共Overlay层级；示例按56px乘系统字号加状态栏高度预留导航区域 | `number` | `0` |
+| zIndex | 顶部保留区域及公共Overlay层级；示例按56px乘系统字号加状态栏高度预留导航区域 | `number` | `1000` |
 | className | 编辑器外层样式 | `string` | `''` |
 | style | 编辑器外层样式 | `CSSProperties` | — |
 
@@ -99,8 +99,8 @@ const [show, setShow] = useState(false);
 | mode | 默认auto：浏览器Canvas；App使用imageEditorAdapter，native为app别名 | `'auto' \| 'browser' \| 'app' \| 'native' \| 'none'` | `'auto'` |
 | adapter | adapter 配置 | `ImageEditorAdapter \| null` | — |
 | rootPortal | 根部已有RootPortalHost时可启用 | `boolean` | `false` |
-| topInset | 顶部保留区域及公共Overlay层级；示例保留44px导航栏 | `number` | `0` |
-| zIndex | 顶部保留区域及公共Overlay层级；示例保留44px导航栏 | `number` | `1000` |
+| topInset | 顶部保留区域及公共Overlay层级；示例按56px乘系统字号加状态栏高度预留导航区域 | `number` | `0` |
+| zIndex | 顶部保留区域及公共Overlay层级；示例按56px乘系统字号加状态栏高度预留导航区域 | `number` | `1000` |
 | className | 编辑器外层样式 | `string` | `''` |
 | style | 编辑器外层样式 | `CSSProperties` | — |
 

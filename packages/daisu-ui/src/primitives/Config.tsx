@@ -15,7 +15,8 @@ import type {
   ConfigTagDefaults,
   MotionConfig,
 } from '../configContext.js';
-import { configThemeAppearance, configThemeTokens } from '../configTheme.js';
+import { configThemeTokens } from '../configTheme.js';
+import { designDimensions } from '../designTokens.js';
 import { useUiEnvironment } from '../useUiEnvironment.js';
 import { resolveUiEnvironment, scaledFontLength, scaledLineLength, typographyTokens } from '../environmentModel.js';
 export { useConfigProvider } from '../configContext.js';
@@ -66,21 +67,18 @@ export function ConfigRoot({
       ? source : resolveUiEnvironment({ fontScale, fontSizes: {} }, source);
   }, [host, environmentInput, fontScale]);
   const { config, scope } = useMemo(() => {
-    const own = {
-      ...configThemeVars(themeVars),
+    const own = configThemeVars({
+      ...themeVars,
       ...Object.fromEntries(
         Object.entries(style ?? {})
           .filter(([key, value]) => key.startsWith('--cso-ui-') && value !== undefined)
           .map(([key, value]) => [key, String(value)]),
       ),
-    };
+    });
     const variables = { ...parent?.themeVars, ...own };
-    const themeScope =
-      theme === undefined
-        ? { ...configThemeAppearance(parent?.theme ?? 'light'), ...variables }
-        : { ...configThemeTokens(theme), ...variables };
-    const scope = { ...typographyTokens(environment), ...Object.fromEntries(
-      Object.entries(themeScope).map(([key, value]) => [key,
+    const themeScope = configThemeTokens(theme ?? parent?.theme ?? 'light', variables);
+    const scope = { ...typographyTokens(environment), '--cso-ui-safe-area-top': `${environment.statusBarHeight ?? 0}px`, ...Object.fromEntries(
+      Object.entries({ ...designDimensions, ...themeScope }).map(([key, value]) => [key,
         key.endsWith('font-size') ? scaledFontLength(value, environment)!
           : /(?:line-height|button-height)$/.test(key) ? scaledLineLength(value, environment)! : value,
       ]),

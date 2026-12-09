@@ -144,7 +144,7 @@ function Key({
         }}
       >
         {loading ? (
-          <Loading size={20} color="#fff" />
+          <Loading size={20} color="var(--cso-ui-on-primary)" />
         ) : item.type === 'delete' && !item.text ? (
           <Icon name="del" size={22} />
         ) : item.type === 'extra' && !item.text ? (

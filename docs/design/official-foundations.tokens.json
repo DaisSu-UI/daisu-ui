@@ -1,0 +1,4400 @@
+{
+  "schemaVersion": 1,
+  "title": "华为官网视觉基础蒸馏",
+  "referenceDate": "2026-12-09",
+  "sourcePolicy": "仅华为开发者官网应用设计；未使用OpenHarmony实现资源或第三方数值补全",
+  "sources": [
+    {
+      "id": "color",
+      "title": "色彩",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "font",
+      "title": "鸿蒙黑体",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "typography",
+      "title": "文本排版",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "application-icon",
+      "title": "应用图标",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "symbol",
+      "title": "HarmonyOS Symbol",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "immersive-light",
+      "title": "沉浸光感",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "radius",
+      "title": "圆角参数",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    },
+    {
+      "id": "spacing",
+      "title": "间隔参数",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+      "markdownUrl": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161.md",
+      "accessedAt": "2026-12-09",
+      "scope": "应用设计 / 通用设计基础 / 视觉基础"
+    }
+  ],
+  "tokens": [
+    {
+      "name": "brand",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "品牌色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "warning",
+      "type": "color",
+      "value": {
+        "light": "#e84026ff",
+        "dark": "#d94838ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "一级警示色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffe84026",
+        "dark": "#ffd94838"
+      },
+      "css": {
+        "light": {
+          "hex": "#e84026ff",
+          "rgba": "rgba(232, 64, 38, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#d94838ff",
+          "rgba": "rgba(217, 72, 56, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "alert",
+      "type": "color",
+      "value": {
+        "light": "#ed6f21ff",
+        "dark": "#db6b42ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级警示色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffed6f21",
+        "dark": "#ffdb6b42"
+      },
+      "css": {
+        "light": {
+          "hex": "#ed6f21ff",
+          "rgba": "rgba(237, 111, 33, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#db6b42ff",
+          "rgba": "rgba(219, 107, 66, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "confirm",
+      "type": "color",
+      "value": {
+        "light": "#64bb5cff",
+        "dark": "#5ba854ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "确认色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff64bb5c",
+        "dark": "#ff5ba854"
+      },
+      "css": {
+        "light": {
+          "hex": "#64bb5cff",
+          "rgba": "rgba(100, 187, 92, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#5ba854ff",
+          "rgba": "rgba(91, 168, 84, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "font_primary",
+      "type": "color",
+      "value": {
+        "light": "#000000e5",
+        "dark": "#ffffffe5"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "一级文本",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#e5000000",
+        "dark": "#e5ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#000000e5",
+          "rgba": "rgba(0, 0, 0, 0.898039216)",
+          "alphaByte": 229,
+          "alpha": 0.8980392156862745
+        },
+        "dark": {
+          "hex": "#ffffffe5",
+          "rgba": "rgba(255, 255, 255, 0.898039216)",
+          "alphaByte": 229,
+          "alpha": 0.8980392156862745
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "font_secondary",
+      "type": "color",
+      "value": {
+        "light": "#00000099",
+        "dark": "#ffffff99"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级文本",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#99000000",
+        "dark": "#99ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000099",
+          "rgba": "rgba(0, 0, 0, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        },
+        "dark": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "font_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#00000066",
+        "dark": "#ffffff66"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "三级文本",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#66000000",
+        "dark": "#66ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000066",
+          "rgba": "rgba(0, 0, 0, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        },
+        "dark": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "font_fourth",
+      "type": "color",
+      "value": {
+        "light": "#00000033",
+        "dark": "#ffffff33"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "四级文本",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#33000000",
+        "dark": "#33ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000033",
+          "rgba": "rgba(0, 0, 0, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "font_emphasize",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "高亮文本",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "font_on_primary",
+      "type": "color",
+      "value": {
+        "light": "#ffffffff",
+        "dark": "#ffffffff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "一级文本反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffffffff",
+        "dark": "#ffffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "font_on_secondary",
+      "type": "color",
+      "value": {
+        "light": "#ffffff99",
+        "dark": "#ffffff99"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级文本反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#99ffffff",
+        "dark": "#99ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        },
+        "dark": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "font_on_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#ffffff66",
+        "dark": "#ffffff66"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "三级文本反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#66ffffff",
+        "dark": "#66ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        },
+        "dark": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "font_on_fourth",
+      "type": "color",
+      "value": {
+        "light": "#ffffff33",
+        "dark": "#ffffff33"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "四级文本反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#33ffffff",
+        "dark": "#33ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "icon_primary",
+      "type": "color",
+      "value": {
+        "light": "#000000e5",
+        "dark": "#ffffffe5"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "一级图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#e5000000",
+        "dark": "#e5ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#000000e5",
+          "rgba": "rgba(0, 0, 0, 0.898039216)",
+          "alphaByte": 229,
+          "alpha": 0.8980392156862745
+        },
+        "dark": {
+          "hex": "#ffffffe5",
+          "rgba": "rgba(255, 255, 255, 0.898039216)",
+          "alphaByte": 229,
+          "alpha": 0.8980392156862745
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "icon_secondary",
+      "type": "color",
+      "value": {
+        "light": "#00000099",
+        "dark": "#ffffff99"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#99000000",
+        "dark": "#99ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000099",
+          "rgba": "rgba(0, 0, 0, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        },
+        "dark": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "icon_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#00000066",
+        "dark": "#ffffff66"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "三级图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#66000000",
+        "dark": "#66ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000066",
+          "rgba": "rgba(0, 0, 0, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        },
+        "dark": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "icon_fourth",
+      "type": "color",
+      "value": {
+        "light": "#00000033",
+        "dark": "#ffffff33"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "四级图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#33000000",
+        "dark": "#33ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000033",
+          "rgba": "rgba(0, 0, 0, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "icon_emphasize",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "高亮图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "icon_sub_emphasize",
+      "type": "color",
+      "value": {
+        "light": "#0a59f766",
+        "dark": "#317af766"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "高亮辅助图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#660a59f7",
+        "dark": "#66317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f766",
+          "rgba": "rgba(10, 89, 247, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        },
+        "dark": {
+          "hex": "#317af766",
+          "rgba": "rgba(49, 122, 247, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#66F86100",
+            "css": {
+              "hex": "#F8610066",
+              "rgba": "rgba(248, 97, 0, 0.4)",
+              "alphaByte": 102,
+              "alpha": 0.4
+            }
+          },
+          "dark": {
+            "argb": "#66FF812E",
+            "css": {
+              "hex": "#FF812E66",
+              "rgba": "rgba(255, 129, 46, 0.4)",
+              "alphaByte": 102,
+              "alpha": 0.4
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "icon_on_primary",
+      "type": "color",
+      "value": {
+        "light": "#ffffffff",
+        "dark": "#ffffffff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "一级图标反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffffffff",
+        "dark": "#ffffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "icon_on_secondary",
+      "type": "color",
+      "value": {
+        "light": "#ffffff99",
+        "dark": "#ffffff99"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级图标反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#99ffffff",
+        "dark": "#99ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        },
+        "dark": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "icon_on_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#ffffff66",
+        "dark": "#ffffff66"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "三级图标反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#66ffffff",
+        "dark": "#66ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        },
+        "dark": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "icon_on_fourth",
+      "type": "color",
+      "value": {
+        "light": "#ffffff33",
+        "dark": "#ffffff33"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "四级图标反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#33ffffff",
+        "dark": "#33ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "preserve-official",
+      "usageConstraint": "用于强调色或图片上反色显示，不在常规一级背景上直接使用。"
+    },
+    {
+      "name": "background_primary",
+      "type": "color",
+      "value": {
+        "light": "#ffffffff",
+        "dark": "#e5e5e5ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "一级背景（实色/不透明色）",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffffffff",
+        "dark": "#ffe5e5e5"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#e5e5e5ff",
+          "rgba": "rgba(229, 229, 229, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official",
+      "sourceConflict": "正文“界面背景色”称深色一级与二级默认都为黑色，与本表 Dark #ffe5e5e5 不一致。原表保留，不推定黑色替代。"
+    },
+    {
+      "name": "background_secondary",
+      "type": "color",
+      "value": {
+        "light": "#f1f3f5ff",
+        "dark": "#191a1cff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级背景（实色/不透明色）",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#fff1f3f5",
+        "dark": "#ff191a1c"
+      },
+      "css": {
+        "light": {
+          "hex": "#f1f3f5ff",
+          "rgba": "rgba(241, 243, 245, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#191a1cff",
+          "rgba": "rgba(25, 26, 28, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "background_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#e5e5eaff",
+        "dark": "#202224ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "三级背景（实色/不透明色）",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffe5e5ea",
+        "dark": "#ff202224"
+      },
+      "css": {
+        "light": {
+          "hex": "#e5e5eaff",
+          "rgba": "rgba(229, 229, 234, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#202224ff",
+          "rgba": "rgba(32, 34, 36, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "background_fourth",
+      "type": "color",
+      "value": {
+        "light": "#d1d1d6ff",
+        "dark": "#2e3033ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "四级背景（实色/不透明色）",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffd1d1d6",
+        "dark": "#ff2e3033"
+      },
+      "css": {
+        "light": {
+          "hex": "#d1d1d6ff",
+          "rgba": "rgba(209, 209, 214, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#2e3033ff",
+          "rgba": "rgba(46, 48, 51, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "background_emphasize",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "高亮背景（实色/不透明色）",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "comp_foreground_primary",
+      "type": "color",
+      "value": {
+        "light": "#000000ff",
+        "dark": "#e5e5e5ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "前背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff000000",
+        "dark": "#ffe5e5e5"
+      },
+      "css": {
+        "light": {
+          "hex": "#000000ff",
+          "rgba": "rgba(0, 0, 0, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#e5e5e5ff",
+          "rgba": "rgba(229, 229, 229, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_primary",
+      "type": "color",
+      "value": {
+        "light": "#ffffffff",
+        "dark": "#202224ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "白色背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffffffff",
+        "dark": "#ff202224"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#202224ff",
+          "rgba": "rgba(32, 34, 36, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_primary_contrary",
+      "type": "color",
+      "value": {
+        "light": "#ffffffff",
+        "dark": "#e5e5e5ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "常亮背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffffffff",
+        "dark": "#ffe5e5e5"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#e5e5e5ff",
+          "rgba": "rgba(229, 229, 229, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_gray",
+      "type": "color",
+      "value": {
+        "light": "#f1f3f5ff",
+        "dark": "#e5e5eaff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "灰色背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#fff1f3f5",
+        "dark": "#ffe5e5ea"
+      },
+      "css": {
+        "light": {
+          "hex": "#f1f3f5ff",
+          "rgba": "rgba(241, 243, 245, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#e5e5eaff",
+          "rgba": "rgba(229, 229, 234, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_secondary",
+      "type": "color",
+      "value": {
+        "light": "#00000019",
+        "dark": "#ffffff19"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "二级背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#19000000",
+        "dark": "#19ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000019",
+          "rgba": "rgba(0, 0, 0, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        },
+        "dark": {
+          "hex": "#ffffff19",
+          "rgba": "rgba(255, 255, 255, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#0000000c",
+        "dark": "#ffffff0c"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "三级背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#0c000000",
+        "dark": "#0cffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#0000000c",
+          "rgba": "rgba(0, 0, 0, 0.047058824)",
+          "alphaByte": 12,
+          "alpha": 0.047058823529411764
+        },
+        "dark": {
+          "hex": "#ffffff0c",
+          "rgba": "rgba(255, 255, 255, 0.047058824)",
+          "alphaByte": 12,
+          "alpha": 0.047058823529411764
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_emphasize",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "高亮背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "comp_background_neutral",
+      "type": "color",
+      "value": {
+        "light": "#000000ff",
+        "dark": "#ffffffff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "黑色中性高亮背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff000000",
+        "dark": "#ffffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#000000ff",
+          "rgba": "rgba(0, 0, 0, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_emphasize_secondary",
+      "type": "color",
+      "value": {
+        "light": "#0a59f733",
+        "dark": "#317af733"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "20%高亮背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#330a59f7",
+        "dark": "#33317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f733",
+          "rgba": "rgba(10, 89, 247, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#317af733",
+          "rgba": "rgba(49, 122, 247, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#33F86100",
+            "css": {
+              "hex": "#F8610033",
+              "rgba": "rgba(248, 97, 0, 0.2)",
+              "alphaByte": 51,
+              "alpha": 0.2
+            }
+          },
+          "dark": {
+            "argb": "#33FF812E",
+            "css": {
+              "hex": "#FF812E33",
+              "rgba": "rgba(255, 129, 46, 0.2)",
+              "alphaByte": 51,
+              "alpha": 0.2
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "comp_emphasize_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#0a59f719",
+        "dark": "#317af719"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "10%高亮背景",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#190a59f7",
+        "dark": "#19317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f719",
+          "rgba": "rgba(10, 89, 247, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        },
+        "dark": {
+          "hex": "#317af719",
+          "rgba": "rgba(49, 122, 247, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#19F86100",
+            "css": {
+              "hex": "#F8610019",
+              "rgba": "rgba(248, 97, 0, 0.098039216)",
+              "alphaByte": 25,
+              "alpha": 0.09803921568627451
+            }
+          },
+          "dark": {
+            "argb": "#19FF812E",
+            "css": {
+              "hex": "#FF812E19",
+              "rgba": "rgba(255, 129, 46, 0.098039216)",
+              "alphaByte": 25,
+              "alpha": 0.09803921568627451
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "comp_divider",
+      "type": "color",
+      "value": {
+        "light": "#00000033",
+        "dark": "#ffffff33"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "分割线颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#33000000",
+        "dark": "#33ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000033",
+          "rgba": "rgba(0, 0, 0, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#ffffff33",
+          "rgba": "rgba(255, 255, 255, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_common_contrary",
+      "type": "color",
+      "value": {
+        "light": "#ffffffff",
+        "dark": "#000000ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ffffffff",
+        "dark": "#ff000000"
+      },
+      "css": {
+        "light": {
+          "hex": "#ffffffff",
+          "rgba": "rgba(255, 255, 255, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#000000ff",
+          "rgba": "rgba(0, 0, 0, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_background_focus",
+      "type": "color",
+      "value": {
+        "light": "#f1f3f5ff",
+        "dark": "#000000ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "获焦态背景色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#fff1f3f5",
+        "dark": "#ff000000"
+      },
+      "css": {
+        "light": {
+          "hex": "#f1f3f5ff",
+          "rgba": "rgba(241, 243, 245, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#000000ff",
+          "rgba": "rgba(0, 0, 0, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_focused_primary",
+      "type": "color",
+      "value": {
+        "light": "#000000e5",
+        "dark": "#ffffffe5"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "获焦态一级反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#e5000000",
+        "dark": "#e5ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#000000e5",
+          "rgba": "rgba(0, 0, 0, 0.898039216)",
+          "alphaByte": 229,
+          "alpha": 0.8980392156862745
+        },
+        "dark": {
+          "hex": "#ffffffe5",
+          "rgba": "rgba(255, 255, 255, 0.898039216)",
+          "alphaByte": 229,
+          "alpha": 0.8980392156862745
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_focused_secondary",
+      "type": "color",
+      "value": {
+        "light": "#00000099",
+        "dark": "#ffffff99"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "获焦态二级反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#99000000",
+        "dark": "#99ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000099",
+          "rgba": "rgba(0, 0, 0, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        },
+        "dark": {
+          "hex": "#ffffff99",
+          "rgba": "rgba(255, 255, 255, 0.6)",
+          "alphaByte": 153,
+          "alpha": 0.6
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "comp_focused_tertiary",
+      "type": "color",
+      "value": {
+        "light": "#00000066",
+        "dark": "#ffffff66"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "获焦态三级反色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#66000000",
+        "dark": "#66ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000066",
+          "rgba": "rgba(0, 0, 0, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        },
+        "dark": {
+          "hex": "#ffffff66",
+          "rgba": "rgba(255, 255, 255, 0.4)",
+          "alphaByte": 102,
+          "alpha": 0.4
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "interactive_hover",
+      "type": "color",
+      "value": {
+        "light": "#0000000c",
+        "dark": "#ffffff0c"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用悬停交互式颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#0c000000",
+        "dark": "#0cffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#0000000c",
+          "rgba": "rgba(0, 0, 0, 0.047058824)",
+          "alphaByte": 12,
+          "alpha": 0.047058823529411764
+        },
+        "dark": {
+          "hex": "#ffffff0c",
+          "rgba": "rgba(255, 255, 255, 0.047058824)",
+          "alphaByte": 12,
+          "alpha": 0.047058823529411764
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "interactive_pressed",
+      "type": "color",
+      "value": {
+        "light": "#00000019",
+        "dark": "#ffffff19"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用按压交互式颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#19000000",
+        "dark": "#19ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000019",
+          "rgba": "rgba(0, 0, 0, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        },
+        "dark": {
+          "hex": "#ffffff19",
+          "rgba": "rgba(255, 255, 255, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "interactive_focus",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用获焦交互式颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "interactive_active",
+      "type": "color",
+      "value": {
+        "light": "#0a59f7ff",
+        "dark": "#317af7ff"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用激活交互式颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#ff0a59f7",
+        "dark": "#ff317af7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0a59f7ff",
+          "rgba": "rgba(10, 89, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        },
+        "dark": {
+          "hex": "#317af7ff",
+          "rgba": "rgba(49, 122, 247, 1)",
+          "alphaByte": 255,
+          "alpha": 1.0
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#ffF86100",
+            "css": {
+              "hex": "#F86100ff",
+              "rgba": "rgba(248, 97, 0, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          },
+          "dark": {
+            "argb": "#ffFF812E",
+            "css": {
+              "hex": "#FF812Eff",
+              "rgba": "rgba(255, 129, 46, 1)",
+              "alphaByte": 255,
+              "alpha": 1.0
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "interactive_select",
+      "type": "color",
+      "value": {
+        "light": "#0A59F733",
+        "dark": "#317AF733"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用选择交互式颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#330A59F7",
+        "dark": "#33317AF7"
+      },
+      "css": {
+        "light": {
+          "hex": "#0A59F733",
+          "rgba": "rgba(10, 89, 247, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        },
+        "dark": {
+          "hex": "#317AF733",
+          "rgba": "rgba(49, 122, 247, 0.2)",
+          "alphaByte": 51,
+          "alpha": 0.2
+        }
+      },
+      "brandMapping": "brand-rgb-preserve-alpha",
+      "projectOverride": {
+        "status": "project-brand",
+        "value": {
+          "light": {
+            "argb": "#33F86100",
+            "css": {
+              "hex": "#F8610033",
+              "rgba": "rgba(248, 97, 0, 0.2)",
+              "alphaByte": 51,
+              "alpha": 0.2
+            }
+          },
+          "dark": {
+            "argb": "#33FF812E",
+            "css": {
+              "hex": "#FF812E33",
+              "rgba": "rgba(255, 129, 46, 0.2)",
+              "alphaByte": 51,
+              "alpha": 0.2
+            }
+          }
+        },
+        "rule": "brand RGB + original alpha"
+      }
+    },
+    {
+      "name": "interactive_click",
+      "type": "color",
+      "value": {
+        "light": "#00000019",
+        "dark": "#ffffff19"
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "通用点击交互式颜色",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "系统基础与语义 Token 全量表"
+      },
+      "status": "official",
+      "original": {
+        "format": "ARGB #AARRGGBB",
+        "light": "#19000000",
+        "dark": "#19ffffff"
+      },
+      "css": {
+        "light": {
+          "hex": "#00000019",
+          "rgba": "rgba(0, 0, 0, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        },
+        "dark": {
+          "hex": "#ffffff19",
+          "rgba": "rgba(255, 255, 255, 0.098039216)",
+          "alphaByte": 25,
+          "alpha": 0.09803921568627451
+        }
+      },
+      "brandMapping": "preserve-official"
+    },
+    {
+      "name": "Display_L",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Light",
+        "fontSize": 56,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "展示性文本 Display",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 56,
+        "pc": 54,
+        "watch": 56
+      },
+      "officialTokenName": "Display_L",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Display_M",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Light",
+        "fontSize": 48,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "展示性文本 Display",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 48,
+        "pc": 46,
+        "watch": 48
+      },
+      "officialTokenName": "Display_M",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Display_S",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Light",
+        "fontSize": 38,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "展示性文本 Display",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 38,
+        "pc": 36,
+        "watch": 38
+      },
+      "officialTokenName": "Display_S",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Title_L",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Bold",
+        "fontSize": 30,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "标题文本 Title",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 30,
+        "pc": 28,
+        "watch": 30
+      },
+      "officialTokenName": "Title_L",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Title_M",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Bold",
+        "fontSize": 24,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "标题文本 Title",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 24,
+        "pc": 22,
+        "watch": 24
+      },
+      "officialTokenName": "Title_M",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Title_S",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Bold",
+        "fontSize": 20,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "标题文本 Title",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 20,
+        "pc": 18,
+        "watch": 20
+      },
+      "officialTokenName": "Title_S",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Subtitle_L",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": 18,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "副标题文本 Subtitle",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 18,
+        "pc": 16,
+        "watch": 18
+      },
+      "officialTokenName": "Subtitle_L",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Subtitle_M",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": 16,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "副标题文本 Subtitle",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 16,
+        "pc": 14,
+        "watch": 16
+      },
+      "officialTokenName": "Subtitle_M",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Subtitle_S",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": 14,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "副标题文本 Subtitle",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 14,
+        "pc": 12,
+        "watch": 14
+      },
+      "officialTokenName": "Subtitle_S",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Body_L",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": 16,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "正文文本 Body",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 16,
+        "pc": 14,
+        "watch": 16
+      },
+      "officialTokenName": "Body_L",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Body_M",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Regular",
+        "fontSize": 14,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "正文文本 Body",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 14,
+        "pc": 14,
+        "watch": 14
+      },
+      "officialTokenName": "Body_M",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Body_S",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Regular",
+        "fontSize": 12,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "正文文本 Body",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 12,
+        "pc": 14,
+        "watch": 12
+      },
+      "officialTokenName": "Body_S",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Caption_L",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": 12,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "说明文本 Caption",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 12,
+        "pc": 12,
+        "watch": 12
+      },
+      "officialTokenName": "Caption_L",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Caption_M",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": 10,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "说明文本 Caption",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": 10,
+        "pc": 9,
+        "watch": 10
+      },
+      "officialTokenName": "Caption_M",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": true
+    },
+    {
+      "name": "Caption_S",
+      "type": "typography",
+      "value": {
+        "fontFamily": "HarmonyOS Sans",
+        "fontWeight": "Medium",
+        "fontSize": null,
+        "lineHeight": null,
+        "letterSpacing": null
+      },
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "说明文本 Caption",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+        "section": "文本应用"
+      },
+      "status": "official",
+      "deviceSizes": {
+        "phone": null,
+        "pc": null,
+        "watch": 8
+      },
+      "officialTokenName": "Caption_S",
+      "unprovided": [
+        "lineHeight",
+        "letterSpacing"
+      ],
+      "phoneAvailable": false
+    },
+    {
+      "name": "系统默认字体",
+      "type": "fontFamily",
+      "value": "HarmonyOS Sans",
+      "unit": null,
+      "device": "phone",
+      "scenario": "HarmonyOS 系统默认字体；简繁中文及多语种",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001",
+        "section": "系统默认字体"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "丰富的字体样式",
+      "type": "fontWeight",
+      "value": [
+        "Thin",
+        "UltraLight",
+        "Light",
+        "Regular",
+        "Medium",
+        "SemiBold",
+        "Bold",
+        "Heavy",
+        "Black"
+      ],
+      "unit": null,
+      "device": "phone",
+      "scenario": "信息层级的粗细表达；支持可变字重",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001",
+        "section": "系统默认字体"
+      },
+      "status": "official",
+      "officialTokenName": null,
+      "numericWeightValues": null
+    },
+    {
+      "name": "corner_radius_none",
+      "type": "dimension",
+      "value": 0,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_none",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level1",
+      "type": "dimension",
+      "value": 2,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level1",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level2",
+      "type": "dimension",
+      "value": 4,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level2",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level3",
+      "type": "dimension",
+      "value": 6,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level3",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level4",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level4",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level5",
+      "type": "dimension",
+      "value": 10,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level5",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level6",
+      "type": "dimension",
+      "value": 12,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level6",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level7",
+      "type": "dimension",
+      "value": 14,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level7",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level8",
+      "type": "dimension",
+      "value": 16,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level8",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level9",
+      "type": "dimension",
+      "value": 18,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level9",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level10",
+      "type": "dimension",
+      "value": 20,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level10",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level11",
+      "type": "dimension",
+      "value": 22,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level11",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level12",
+      "type": "dimension",
+      "value": 24,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level12",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level13",
+      "type": "dimension",
+      "value": 26,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level13",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level16",
+      "type": "dimension",
+      "value": 32,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level16",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "corner_radius_level18",
+      "type": "dimension",
+      "value": 36,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统圆角层级；具体组件按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "系统圆角Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "corner_radius_level18",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level0",
+      "type": "dimension",
+      "value": 0,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level0",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level1",
+      "type": "dimension",
+      "value": 2,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level1",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level2",
+      "type": "dimension",
+      "value": 4,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level2",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level3",
+      "type": "dimension",
+      "value": 6,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level3",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level4",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level4",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level5",
+      "type": "dimension",
+      "value": 10,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level5",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level6",
+      "type": "dimension",
+      "value": 12,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level6",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level7",
+      "type": "dimension",
+      "value": 14,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level7",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level8",
+      "type": "dimension",
+      "value": 16,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level8",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level9",
+      "type": "dimension",
+      "value": 18,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level9",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level10",
+      "type": "dimension",
+      "value": 20,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level10",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level11",
+      "type": "dimension",
+      "value": 22,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level11",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level12",
+      "type": "dimension",
+      "value": 24,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level12",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level13",
+      "type": "dimension",
+      "value": 26,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level13",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level16",
+      "type": "dimension",
+      "value": 32,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level16",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level17",
+      "type": "dimension",
+      "value": 34,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level17",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level18",
+      "type": "dimension",
+      "value": 36,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level18",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level19",
+      "type": "dimension",
+      "value": 38,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level19",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level20",
+      "type": "dimension",
+      "value": 40,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level20",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level21",
+      "type": "dimension",
+      "value": 42,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level21",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level22",
+      "type": "dimension",
+      "value": 44,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level22",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level23",
+      "type": "dimension",
+      "value": 46,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level23",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level25",
+      "type": "dimension",
+      "value": 50,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level25",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level26",
+      "type": "dimension",
+      "value": 52,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level26",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level27",
+      "type": "dimension",
+      "value": 54,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level27",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level28",
+      "type": "dimension",
+      "value": 56,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level28",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level29",
+      "type": "dimension",
+      "value": 58,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level29",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level30",
+      "type": "dimension",
+      "value": 60,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level30",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level32",
+      "type": "dimension",
+      "value": 64,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level32",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level33",
+      "type": "dimension",
+      "value": 66,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level33",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level34",
+      "type": "dimension",
+      "value": 68,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level34",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level35",
+      "type": "dimension",
+      "value": 70,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level35",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "Padding_level36",
+      "type": "dimension",
+      "value": 72,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "系统间隔层级；具体布局按场景选择",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "系统间隔Token全量表"
+      },
+      "status": "official",
+      "officialTokenName": "Padding_level36",
+      "unitBasis": "正文通用尺寸/场景以vp表示；全量表数值列未重复标注单位"
+    },
+    {
+      "name": "系统通用超小圆角",
+      "type": "dimension",
+      "value": 4,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "标签、角标、小型状态标识、迷你图标背景、细小型控件",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "通用圆角使用场景示例 / 系统通用超小圆角"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "系统通用小圆角",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "图片、图标、小尺寸容器、列表内模块、基础功能控件",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "通用圆角使用场景示例 / 系统通用小圆角"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "系统通用圆角",
+      "type": "dimension",
+      "value": 16,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "通知卡片、普通卡片、内容容器、中型功能面板",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "通用圆角使用场景示例 / 系统通用圆角"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "系统通用大圆角",
+      "type": "dimension",
+      "value": 20,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "按钮、菜单、选项卡、功能入口、常用交互控件",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "通用圆角使用场景示例 / 系统通用大圆角"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "系统通用超大圆角",
+      "type": "dimension",
+      "value": 32,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "半模态弹窗、大型弹出框、顶层浮层、重点展示容器",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+        "section": "通用圆角使用场景示例 / 系统通用超大圆角"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "手机屏幕左右边距",
+      "type": "dimension",
+      "value": 16,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "屏幕左右两侧边距",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备屏幕边缘间隔尺寸"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "手机屏幕顶部边距",
+      "type": "dimension",
+      "value": 36,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "手机屏幕顶部边距；需结合系统安全区",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备屏幕边缘间隔尺寸"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "手机屏幕底部边距",
+      "type": "dimension",
+      "value": 28,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "手机屏幕底部边距；需结合系统安全区",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备屏幕边缘间隔尺寸"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "卡片之间的间隔",
+      "type": "dimension",
+      "value": 12,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "泛手机卡片之间",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 元素间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "控件间上下方向较大间隔",
+      "type": "dimension",
+      "value": 16,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "有明显边界元素之间",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 元素间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "控件间上下方向普通间隔",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "无明显边界元素之间",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 元素间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "控件间左右方向较大间隔",
+      "type": "dimension",
+      "value": 16,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "有明显边界元素之间",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 元素间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "控件间左右方向普通间隔",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "无明显边界元素之间",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 元素间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "主次文本上下间隔",
+      "type": "dimension",
+      "value": 2,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "主次文本上下",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 文本间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "主次文本左右间隔",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "主次文本左右",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+        "section": "多设备间隔使用场景示例 / 泛手机 / 文本间间隔"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "图标资源尺寸",
+      "type": "dimension",
+      "value": 1024,
+      "unit": "px",
+      "device": "phone",
+      "scenario": "正方形资源宽与高均为1024px",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+        "section": "图标资源规范 / 多平台图标资源规格"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "资源分层",
+      "type": "enum",
+      "value": "双层",
+      "unit": null,
+      "device": "phone",
+      "scenario": "前景与背景两层",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+        "section": "图标资源规范 / 多平台图标资源规格"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "资源形状",
+      "type": "enum",
+      "value": "正方形",
+      "unit": null,
+      "device": "phone",
+      "scenario": "无需预制圆角，由系统遮罩裁切",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+        "section": "图标资源规范 / 多平台图标资源规格"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "资源格式",
+      "type": "enum",
+      "value": "PNG",
+      "unit": null,
+      "device": "phone",
+      "scenario": "分层图标资源",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+        "section": "图标资源规范 / 多平台图标资源规格"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "背景透明像素",
+      "type": "boolean",
+      "value": false,
+      "unit": null,
+      "device": "phone",
+      "scenario": "背景图不允许透明像素",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+        "section": "图标资源规范 / 多平台图标资源规格"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/图标大小",
+      "type": "dimension",
+      "value": 24,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "标准图标宽高",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/图标主体物",
+      "type": "dimension",
+      "value": 22,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "标准网格蓝色主体区宽高；允许按视觉体量突破",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/描边粗细",
+      "type": "dimension",
+      "value": 1.5,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "常规图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/断口宽度",
+      "type": "dimension",
+      "value": 1.3,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "常规图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/外圆角",
+      "type": "dimension",
+      "value": 3,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "常规图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/内圆角",
+      "type": "dimension",
+      "value": 1.5,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "常规图标",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/复杂形状描边粗细",
+      "type": "dimension",
+      "value": 1.3,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "复杂细节图标允许视觉校正",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 基础图标设计原则"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/角标绘制规范大小",
+      "type": "dimension",
+      "value": 8,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "角标图形",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 图标扩展一致性"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/切断规则/端口宽度",
+      "type": "dimension",
+      "value": 1.3,
+      "unit": "vp",
+      "device": "phone",
+      "scenario": "切断效果",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 图标扩展一致性"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "HarmonyOS Symbol/切断规则/斜线角度",
+      "type": "dimension",
+      "value": 45,
+      "unit": "degree",
+      "device": "phone",
+      "scenario": "左上至右下",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "图标设计 / 图标扩展一致性"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "SINGLE",
+      "type": "enum",
+      "value": "用户指定一种颜色",
+      "unit": null,
+      "device": "phone",
+      "scenario": "多个输入颜色仅首个生效",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "颜色渲染 / 单色"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "MULTIPLE_OPACITY",
+      "type": "opacity",
+      "value": {
+        "firstLayer": 1,
+        "secondLayer": 0.5
+      },
+      "unit": null,
+      "device": "phone",
+      "scenario": "默认黑色；单颜色；多个输入颜色仅首个生效",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "颜色渲染 / 分层"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "MULTIPLE_COLOR",
+      "type": "enum",
+      "value": "用户指定两种颜色",
+      "unit": null,
+      "device": "phone",
+      "scenario": "按图层顺序；只设一种时仅第一层变化；多余颜色无效",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "颜色渲染 / 多色"
+      },
+      "status": "official",
+      "officialTokenName": null
+    },
+    {
+      "name": "ULTRA_THIN",
+      "type": "enum",
+      "value": "ULTRA_THIN",
+      "unit": null,
+      "device": "phone",
+      "scenario": "顶部悬浮组件，结合渐变模糊",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+        "section": "设计与开发 / 场景规范"
+      },
+      "status": "official",
+      "officialTokenName": null,
+      "blurRadius": null,
+      "opacity": null,
+      "refraction": null
+    },
+    {
+      "name": "THIN",
+      "type": "enum",
+      "value": "THIN",
+      "unit": null,
+      "device": "phone",
+      "scenario": "底部悬浮组件，结合渐变颜色蒙层",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+        "section": "设计与开发 / 场景规范"
+      },
+      "status": "official",
+      "officialTokenName": null,
+      "blurRadius": null,
+      "opacity": null,
+      "refraction": null
+    },
+    {
+      "name": "THICK",
+      "type": "enum",
+      "value": "THICK",
+      "unit": null,
+      "device": "phone",
+      "scenario": "非常驻、任意位置弹出的组件",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+        "section": "设计与开发 / 场景规范"
+      },
+      "status": "official",
+      "officialTokenName": null,
+      "blurRadius": null,
+      "opacity": null,
+      "refraction": null
+    },
+    {
+      "name": "ULTRA_THICK",
+      "type": "enum",
+      "value": "ULTRA_THICK",
+      "unit": null,
+      "device": "phone",
+      "scenario": "半模态、弹出框等大面积丰富内容",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+        "section": "设计与开发 / 场景规范"
+      },
+      "status": "official",
+      "officialTokenName": null,
+      "blurRadius": null,
+      "opacity": null,
+      "refraction": null
+    },
+    {
+      "name": "沉浸光感/系统默认强度",
+      "type": "enum",
+      "value": "均衡档",
+      "unit": null,
+      "device": "phone",
+      "scenario": "三档为强档、均衡档（默认）、弱档；底层自动映射",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+        "section": "用户体验与个性定义"
+      },
+      "status": "official",
+      "officialTokenName": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "color",
+      "title": "色彩",
+      "summary": "按官网手机系统基础与语义全量表保留50个原名及浅深ARGB值；品牌覆盖独立。",
+      "rules": [
+        "Primary是文本/图标前景基色，不等于brand。",
+        "语义Token名称定义固定场景，不可随意重命名或混用。",
+        "onPrimary仅用于强调色、图片上；普通背景不用反色Token。",
+        "基础层、语义层、控件私有层分开；本表不是控件私有参数全集。",
+        "文本/图标常规四层与高亮分开；容器色与界面背景分开。",
+        "浅深模式使用同名Token但数值可变化；不从浅色灰度推导深色。",
+        "官网手机表与智能穿戴表严格分开。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164"
+      ],
+      "tokenNames": [
+        "brand",
+        "warning",
+        "alert",
+        "confirm",
+        "font_primary",
+        "font_secondary",
+        "font_tertiary",
+        "font_fourth",
+        "font_emphasize",
+        "font_on_primary",
+        "font_on_secondary",
+        "font_on_tertiary",
+        "font_on_fourth",
+        "icon_primary",
+        "icon_secondary",
+        "icon_tertiary",
+        "icon_fourth",
+        "icon_emphasize",
+        "icon_sub_emphasize",
+        "icon_on_primary",
+        "icon_on_secondary",
+        "icon_on_tertiary",
+        "icon_on_fourth",
+        "background_primary",
+        "background_secondary",
+        "background_tertiary",
+        "background_fourth",
+        "background_emphasize",
+        "comp_foreground_primary",
+        "comp_background_primary",
+        "comp_background_primary_contrary",
+        "comp_background_gray",
+        "comp_background_secondary",
+        "comp_background_tertiary",
+        "comp_background_emphasize",
+        "comp_background_neutral",
+        "comp_emphasize_secondary",
+        "comp_emphasize_tertiary",
+        "comp_divider",
+        "comp_common_contrary",
+        "comp_background_focus",
+        "comp_focused_primary",
+        "comp_focused_secondary",
+        "comp_focused_tertiary",
+        "interactive_hover",
+        "interactive_pressed",
+        "interactive_focus",
+        "interactive_active",
+        "interactive_select",
+        "interactive_click"
+      ]
+    },
+    {
+      "id": "font",
+      "title": "鸿蒙黑体",
+      "summary": "以HarmonyOS Sans及其多语种、可变字重和字体特性为官方视觉字体依据。",
+      "rules": [
+        "字重命名完整保留，正文未给CSS数值字重映射。",
+        "字体资源需单独核实授权与各宿主加载；规范采集不等于当前已集成。",
+        "字体特性含sups/subs/sinf/numr/dnom/tnum/pnum/case/frac/ordn/liga/fwid/hwid/vert；支持需宿主核验。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001"
+      ],
+      "tokenNames": [
+        "系统默认字体",
+        "丰富的字体样式"
+      ]
+    },
+    {
+      "id": "typography",
+      "title": "文本排版",
+      "summary": "完整保留15个排版角色及phone/PC/watch列，手机Caption_S未规定。",
+      "rules": [
+        "手机Title_S=20vp Bold，Subtitle_L=18vp Medium，Body_L=16vp Medium，Body_M=14vp Regular。",
+        "行高、字距没有统一数值；不发明固定倍率。",
+        "必须支持系统大字体、保持同类层级一致。",
+        "标点、混排、孤字、缩进、两端对齐等规则须结合官网图例核验；不能声称Lynx排版引擎自动具备。",
+        "快速扫读的手机弹窗/标语/指示禁止按音节断词，保持完整单词并左对齐；长文本窄栏是另一适用场景。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363"
+      ],
+      "tokenNames": [
+        "Display_L",
+        "Display_M",
+        "Display_S",
+        "Title_L",
+        "Title_M",
+        "Title_S",
+        "Subtitle_L",
+        "Subtitle_M",
+        "Subtitle_S",
+        "Body_L",
+        "Body_M",
+        "Body_S",
+        "Caption_L",
+        "Caption_M",
+        "Caption_S"
+      ]
+    },
+    {
+      "id": "application-icon",
+      "title": "应用图标",
+      "summary": "应用品牌资源；与页面内功能Symbol分离。",
+      "rules": [
+        "资源1024×1024px、PNG、正方形、前后景双层，背景不得透明。",
+        "不预裁圆角；系统自动遮罩，前景避免四角。",
+        "光源自上而下、上浅下深；渐变变化适度，不使用斜向或上深下浅渐变。",
+        "9种推荐色彩方向在图例中；未从图片猜测色值。",
+        "网格作为视觉体量参考；中心内容避免系统裁切。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009"
+      ],
+      "tokenNames": [
+        "图标资源尺寸",
+        "资源分层",
+        "资源形状",
+        "资源格式",
+        "背景透明像素"
+      ]
+    },
+    {
+      "id": "symbol",
+      "title": "HarmonyOS Symbol",
+      "summary": "系统功能图标；字体属性、基线、渲染策略和几何绘制规范均有明确依据。",
+      "rules": [
+        "标准24×24vp，主体22×22vp，常规1.5vp描边、复杂1.3vp；圆头端点。",
+        "导出SVG且包含外框线条作为字库化尺寸标准。",
+        "SymbolGlyph用于独立图标、SymbolSpan用于图文混排；均为HarmonyOS平台概念，不视为ReactLynx已有API。",
+        "正文一处称7种动态效果，后文列9种策略；不补造时长、曲线等参数。",
+        "图标资源通过官网Symbol库按形状名称查询，不凭emoji或第三方图标冒充官方Symbol。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962"
+      ],
+      "tokenNames": [
+        "HarmonyOS Symbol/图标大小",
+        "HarmonyOS Symbol/图标主体物",
+        "HarmonyOS Symbol/描边粗细",
+        "HarmonyOS Symbol/断口宽度",
+        "HarmonyOS Symbol/外圆角",
+        "HarmonyOS Symbol/内圆角",
+        "HarmonyOS Symbol/复杂形状描边粗细",
+        "HarmonyOS Symbol/角标绘制规范大小",
+        "HarmonyOS Symbol/切断规则/端口宽度",
+        "HarmonyOS Symbol/切断规则/斜线角度",
+        "SINGLE",
+        "MULTIPLE_OPACITY",
+        "MULTIPLE_COLOR"
+      ]
+    },
+    {
+      "id": "immersive-light",
+      "title": "沉浸光感",
+      "summary": "以交互内容重叠场景、材质层级与用户强度设置为核心，不等同任意毛玻璃。",
+      "rules": [
+        "顶部ULTRA_THIN，底部THIN，随机弹出THICK，大型弹出/半模态ULTRA_THICK。",
+        "正文声明5个枚举层级，但已读场景规范仅明确4个名称；未命名层级不补造。",
+        "强/均衡/弱三档，默认均衡；系统底层自动完成参数映射。",
+        "没有公开统一的模糊半径、透明度、折射、阴影、描边参数，不用自拟CSS参数充官方。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053"
+      ],
+      "tokenNames": [
+        "ULTRA_THIN",
+        "THIN",
+        "THICK",
+        "ULTRA_THICK",
+        "沉浸光感/系统默认强度"
+      ]
+    },
+    {
+      "id": "radius",
+      "title": "圆角参数",
+      "summary": "完整保留16个系统圆角Token，并区分常用场景推荐。",
+      "rules": [
+        "图片8vp、普通卡片16vp、按钮菜单20vp、顶层半模态32vp。",
+        "4vp适于标签角标；同层同类统一、层级越高圆角通常越大。",
+        "全量表没有level14/15/17等行，保持缺项，不自行补齐。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705"
+      ],
+      "tokenNames": [
+        "corner_radius_none",
+        "corner_radius_level1",
+        "corner_radius_level2",
+        "corner_radius_level3",
+        "corner_radius_level4",
+        "corner_radius_level5",
+        "corner_radius_level6",
+        "corner_radius_level7",
+        "corner_radius_level8",
+        "corner_radius_level9",
+        "corner_radius_level10",
+        "corner_radius_level11",
+        "corner_radius_level12",
+        "corner_radius_level13",
+        "corner_radius_level16",
+        "corner_radius_level18",
+        "系统通用超小圆角",
+        "系统通用小圆角",
+        "系统通用圆角",
+        "系统通用大圆角",
+        "系统通用超大圆角"
+      ]
+    },
+    {
+      "id": "spacing",
+      "title": "间隔参数",
+      "summary": "完整保留33个系统间隔Token及手机场景值。",
+      "rules": [
+        "卡片间12vp；控件较大16vp、普通8vp；主次文本上下2vp、左右8vp。",
+        "手机屏幕左右16vp、顶部36vp、底部28vp；以系统安全区规则落地，不直接叠加固定高度。",
+        "正文建议4/8vp基数，完整Token表同时包含2/6/10等值；按场景而非统一取8倍数。",
+        "Padding_level14/15/24/31等缺项按原表保留，不从数字序列补值。",
+        "本文只将泛手机场景用于业务目标；智慧屏、穿戴不混入手机间距。"
+      ],
+      "sources": [
+        "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161"
+      ],
+      "tokenNames": [
+        "Padding_level0",
+        "Padding_level1",
+        "Padding_level2",
+        "Padding_level3",
+        "Padding_level4",
+        "Padding_level5",
+        "Padding_level6",
+        "Padding_level7",
+        "Padding_level8",
+        "Padding_level9",
+        "Padding_level10",
+        "Padding_level11",
+        "Padding_level12",
+        "Padding_level13",
+        "Padding_level16",
+        "Padding_level17",
+        "Padding_level18",
+        "Padding_level19",
+        "Padding_level20",
+        "Padding_level21",
+        "Padding_level22",
+        "Padding_level23",
+        "Padding_level25",
+        "Padding_level26",
+        "Padding_level27",
+        "Padding_level28",
+        "Padding_level29",
+        "Padding_level30",
+        "Padding_level32",
+        "Padding_level33",
+        "Padding_level34",
+        "Padding_level35",
+        "Padding_level36",
+        "手机屏幕左右边距",
+        "手机屏幕顶部边距",
+        "手机屏幕底部边距",
+        "卡片之间的间隔",
+        "控件间上下方向较大间隔",
+        "控件间上下方向普通间隔",
+        "控件间左右方向较大间隔",
+        "控件间左右方向普通间隔",
+        "主次文本上下间隔",
+        "主次文本左右间隔"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "color",
+      "title": "色彩",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+      "tokenCount": 50,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "font",
+      "title": "鸿蒙黑体",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/font-0000001828772001",
+      "tokenCount": 2,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "typography",
+      "title": "文本排版",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363",
+      "tokenCount": 15,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "application-icon",
+      "title": "应用图标",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/application-icon-0000001953444009",
+      "tokenCount": 5,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "symbol",
+      "title": "HarmonyOS Symbol",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+      "tokenCount": 13,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "immersive-light",
+      "title": "沉浸光感",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/immersivelight-0000002612101053",
+      "tokenCount": 5,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "radius",
+      "title": "圆角参数",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/corner-radius-parameter-0000002556468705",
+      "tokenCount": 21,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    },
+    {
+      "id": "spacing",
+      "title": "间隔参数",
+      "status": "read-and-extracted",
+      "source": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161",
+      "tokenCount": 43,
+      "limits": "正文与可解析数值已采集；图例中的未文字化数值不猜测。"
+    }
+  ],
+  "roleMappings": {
+    "status": "project-mapping",
+    "note": "以下是本项目采用角色，不是华为官网新增Token。仅提供文档对齐，不代表实现已迁移。",
+    "brand": {
+      "originalSource": "color/brand",
+      "projectValue": {
+        "light": "#F86100",
+        "dark": "#FF812E"
+      },
+      "valueSource": "项目已确认品牌约定；docs/business-visual-spec.md，非华为官网值",
+      "strategy": "只替换品牌关联Token的RGB，保留各Token原始alpha；明暗品牌各自使用已确认值。",
+      "tokenNames": [
+        "brand",
+        "font_emphasize",
+        "icon_emphasize",
+        "icon_sub_emphasize",
+        "background_emphasize",
+        "comp_background_emphasize",
+        "comp_emphasize_secondary",
+        "comp_emphasize_tertiary",
+        "interactive_focus",
+        "interactive_active",
+        "interactive_select"
+      ],
+      "doNotBlindlyReplace": [
+        "warning",
+        "alert",
+        "confirm",
+        "font_primary",
+        "font_secondary",
+        "font_tertiary",
+        "font_fourth",
+        "font_on_primary",
+        "icon_primary",
+        "background_primary",
+        "background_secondary",
+        "comp_background_primary",
+        "comp_background_neutral",
+        "comp_divider",
+        "interactive_hover",
+        "interactive_pressed",
+        "interactive_click"
+      ],
+      "contrastValidation": "橙色与白色/浅深背景的可读性须按实际组合验收；原官网蓝色组合的对比度不能自动转移到橙色。"
+    },
+    "typography": {
+      "pageTitle": "Title_S",
+      "sheetTitle": "Title_S",
+      "listTitle": "Subtitle_L",
+      "sectionTitle": "Subtitle_L",
+      "body": "Body_L",
+      "detailField": "Body_L",
+      "summary": "Body_M",
+      "auxiliary": "Body_M",
+      "lineHeight": null,
+      "lineHeightReason": "官网当前表未规定统一数值。"
+    },
+    "surfaces": {
+      "pageCanvas": "background_secondary",
+      "ordinaryCard": "comp_background_primary",
+      "primaryText": "font_primary",
+      "secondaryText": "font_secondary",
+      "tertiaryText": "font_tertiary",
+      "divider": "comp_divider"
+    },
+    "radius": {
+      "image": "corner_radius_level4",
+      "ordinaryCard": "corner_radius_level8",
+      "buttonOrMenu": "corner_radius_level10",
+      "topLevelPanel": "corner_radius_level16"
+    },
+    "spacing": {
+      "pageHorizontal": "Padding_level8",
+      "cardGap": "Padding_level6",
+      "controlGapLarge": "Padding_level8",
+      "controlGapNormal": "Padding_level4",
+      "primarySecondaryTextVertical": "Padding_level1",
+      "primarySecondaryTextHorizontal": "Padding_level4"
+    },
+    "unitAdaptation": "官网保留vp，不将vp=CSS px作为官网规则。Lynx/Flutter的逻辑尺寸与系统字体倍率由既有统一适配链路实现、另行验收。"
+  },
+  "sourceConflicts": [
+    {
+      "token": "background_primary",
+      "tableDark": "#ffe5e5e5",
+      "prose": "深色模式下Primary与Secondary背景默认都为黑色",
+      "resolution": "保留官网原表；普通业务画布采用background_secondary，不擅自修正此Token。",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+        "section": "界面背景色；系统基础与语义 Token 全量表"
+      }
+    },
+    {
+      "subject": "HarmonyOS Symbol动效数量",
+      "proseValues": [
+        "7种动态效果",
+        "9种动效策略"
+      ],
+      "resolution": "记录冲突；不把策略数量当可执行宿主能力。",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/system-icons-0000001929854962",
+        "section": "动效策略"
+      }
+    }
+  ],
+  "unprovided": [
+    {
+      "subject": "primary/on_primary/container原始基础色",
+      "reason": "正文讲解概念；手机全量表未单列这些名称及数值，不能从OpenHarmony另补同名Token。"
+    },
+    {
+      "subject": "comp_background_list_card/interactive_disable",
+      "reason": "色彩前文提及，但本页手机全量表未提供对应浅深数值，故不制造值。"
+    },
+    {
+      "subject": "统一行高/字距/CSS数值字重",
+      "reason": "已读官网文字未给对应统一数值。"
+    },
+    {
+      "subject": "沉浸光感精确渲染参数及第五个枚举名称",
+      "reason": "正文未给出数值；只提取明确场景的四个枚举。"
+    },
+    {
+      "subject": "应用图标九种推荐色彩方向具体HEX",
+      "reason": "为图示，未以文字表提供可核对色值。"
+    }
+  ]
+}

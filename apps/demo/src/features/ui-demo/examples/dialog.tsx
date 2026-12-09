@@ -10,11 +10,12 @@ type Sample = { label: string; options: DialogOptions; tone?: ButtonTone; conten
 const base: DialogOptions = { title: '提示', msg: '这是一条消息提示' };
 const confirm: DialogOptions = { title: '提示', msg: '确认执行此操作吗？', type: 'confirm' };
 const prompt: DialogOptions = { title: '请输入内容', type: 'prompt', inputProps: { placeholder: '请输入' } };
+const longMessage = Array.from({ length: 24 }, (_, index) => `${index + 1}. 长内容会在可用视口范围内滚动，底部操作可以滚动到达。`).join('\n');
 const sample = (label: string, options: DialogOptions, extra?: Omit<Sample, 'label' | 'options'>): Sample => ({ label, options, ...extra });
 const groups: { title: string; blocks: { title: string; samples: Sample[] }[] }[] = [
   { title: '组件类型', blocks: [
     { title: '基础用法', samples: [sample('Alert 弹窗', base), sample('Confirm 弹窗', confirm), sample('Prompt 输入框', prompt), sample('标题 + 内容', { title: '操作提示', msg: '您的请求已经提交，我们会尽快处理。' })] },
-    { title: '弹窗类型', samples: [sample('Alert 类型', base, { tone: 'success' }), sample('Confirm 类型', confirm), sample('Prompt 类型', prompt, { tone: 'warning' })] },
+    { title: '弹窗类型', samples: [sample('Alert 类型', base, { tone: 'success' }), sample('Confirm 类型', confirm), sample('Prompt 类型', prompt, { tone: 'alert' }), sample('长内容滚动', { title: '长内容', msg: longMessage, showClose: true })] },
   ] },
   { title: '组件状态', blocks: [
     { title: '输入配置（Prompt）', samples: [sample('带占位符', { ...prompt, inputProps: { placeholder: '请输入内容' } }), sample('带默认值', { ...prompt, inputValue: '默认内容' }), sample('多行文本输入', { ...prompt, inputProps: { multiline: true, placeholder: '请输入详细内容' } }), sample('限制输入长度', { ...prompt, inputProps: { maxlength: 10, placeholder: '最多输入10个字' } }), sample('正则校验', { ...prompt, title: '请输入邮箱', inputPattern: /.+@.+\..+/i, inputError: '邮箱格式不正确' }), sample('函数校验', { ...prompt, title: '请输入手机号', inputValidate: value => /^1[3-9]\d{9}$/.test(value), inputError: '手机号格式不正确' }), sample('数字输入', { ...prompt, inputProps: { type: 'number' } }), sample('密码输入', { ...prompt, inputProps: { type: 'password' } })] },
@@ -23,10 +24,10 @@ const groups: { title: string; blocks: { title: string; samples: Sample[] }[] }[
   ] },
   { title: '组件变体', blocks: [
     { title: '弹窗风格', samples: [sample('Button 风格（默认）', confirm), sample('Text 风格（iOS 风格）', { ...confirm, theme: 'text' }), sample('Text 风格 + 垂直布局', { ...confirm, theme: 'text', actionLayout: 'vertical' })] },
-    { title: '操作按钮配置', samples: [sample('自定义按钮文本', { ...confirm, confirmButtonText: '立即前往', cancelButtonText: '再想想' }), sample('自定义按钮样式', { ...confirm, confirmButtonProps: { tone: 'success' }, cancelButtonProps: { tone: 'danger' } }), sample('垂直排列按钮', { ...confirm, actionLayout: 'vertical' }), sample('单个按钮', { ...confirm, cancelButtonProps: null }), sample('多个按钮（Actions）', { title: '选择支付方式', actionLayout: 'vertical', actions: [{ text: '微信支付', tone: 'success' }, { text: '支付宝', tone: 'primary' }, { text: '取消', tone: 'neutral', action: 'cancel' }] })] },
+    { title: '操作按钮配置', samples: [sample('自定义按钮文本', { ...confirm, confirmButtonText: '立即前往', cancelButtonText: '再想想' }), sample('自定义按钮样式', { ...confirm, confirmButtonProps: { tone: 'success' }, cancelButtonProps: { tone: 'danger' } }), sample('垂直排列按钮', { ...confirm, actionLayout: 'vertical' }), sample('单个按钮', { ...confirm, cancelButtonProps: null }), sample('多个按钮（Actions）', { title: '选择支付方式', actions: [{ text: '微信支付', tone: 'success' }, { text: '支付宝', tone: 'primary' }, { text: '取消', tone: 'neutral', action: 'cancel' }] })] },
   ] },
   { title: '组件样式', blocks: [{ title: '图标与头图', samples: [
-    sample('成功图标', { ...base, icon: 'success', iconColor: '#12b886' }), sample('危险图标', { ...base, icon: 'danger', iconColor: '#f14646' }), sample('警告图标', { ...base, icon: 'warning', iconColor: '#f57f00' }), sample('信息图标', { ...base, icon: 'info', iconColor: '#1c64fd' }), sample('自定义图标', { ...base, icon: 'star-fill', iconColor: '#f57f00' }), sample('顶部图片（完整）', { ...base, headerImage: banner }), sample('顶部图片 + 标题', { title: '活动通知', headerImage: banner }), sample('顶部图片 + 内容', { msg: '恭喜您获得专属权益', headerImage: banner }), sample('顶部图片（纯图片）', { headerImage: banner, showClose: true, confirmButtonProps: null }), sample('自定义按钮配色', { ...base, confirmButtonProps: { tone: 'success' } }),
+    sample('成功图标', { ...base, icon: 'success', iconColor: '#12b886' }), sample('危险图标', { ...base, icon: 'danger', iconColor: '#f14646' }), sample('警告图标', { ...base, icon: 'alert', iconColor: 'var(--cso-ui-alert)' }), sample('信息图标', { ...base, icon: 'info', iconColor: '#1c64fd' }), sample('自定义图标', { ...base, icon: 'star-fill', iconColor: '#f57f00' }), sample('顶部图片（完整）', { ...base, headerImage: banner }), sample('顶部图片 + 标题', { title: '活动通知', headerImage: banner }), sample('顶部图片 + 内容', { msg: '恭喜您获得专属权益', headerImage: banner }), sample('顶部图片（纯图片）', { headerImage: banner, showClose: true, confirmButtonProps: null }), sample('自定义按钮配色', { ...base, confirmButtonProps: { tone: 'success' } }),
   ] }] },
   { title: '特殊样式', blocks: [
     { title: '插槽能力', samples: [sample('默认插槽：自定义内容', { title: '请为我们评分', type: 'confirm' }, { content: 'rating' }), sample('Header 插槽：顶部图片', base, { header: true }), sample('Title 插槽：自定义标题', base, { customTitle: true }), sample('Actions 插槽：多支付方式', { title: '请选择支付方式' }, { customActions: true })] },

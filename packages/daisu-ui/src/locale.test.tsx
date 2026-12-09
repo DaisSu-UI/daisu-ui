@@ -51,6 +51,18 @@ test('live language changes update defaults and accessibility while preserving i
 
 test('portaled overlays inherit and react to the source locale without being reopened', async () => {
   rstest.useFakeTimers();
+  const original = lynx.createSelectorQuery.bind(lynx);
+  rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => {
+    const query = original(), select = query.select.bind(query);
+    query.select = selector => {
+      const node = select(selector), invoke = node.invoke.bind(node);
+      node.invoke = options => options.method === 'boundingClientRect'
+        ? { exec() { options.success?.({ height: 180 }); } } as ReturnType<typeof invoke>
+        : invoke(options);
+      return node;
+    };
+    return query;
+  });
   const tree = (locale: 'en-US' | 'zh-TW') => <ConfigProvider><RootPortalHost><ConfigProvider locale={locale}><Dialog show type="confirm" msg="Business text" rootPortal /><Popup show rootPortal closable><Copy /></Popup></ConfigProvider></RootPortalHost></ConfigProvider>;
   const screen = render(tree('en-US'));
   await rstest.advanceTimersByTimeAsync(400);

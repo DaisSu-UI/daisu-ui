@@ -1,0 +1,47 @@
+{
+  "sourcePolicy": "仅华为设计官网的曲线指导；时长示例、弹簧参数示例不升级为全库默认。key是Daisu内部索引。",
+  "tokens": [
+    {
+      "name": "reference.motion.easing.standard",
+      "type": "cubicBezier",
+      "value": [
+        0.4,
+        0,
+        0.2,
+        1
+      ],
+      "unit": "无量纲",
+      "device": "多设备；以当前应用窗口为准",
+      "scenario": "运动前后始终在视线内：图片缩放、Tab切换、Switch开关",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/animation-attributes-0000001797117229",
+        "section": "曲线／贝塞尔曲线"
+      },
+      "status": "official",
+      "applicability": "guideline",
+      "officialTokenName": false,
+      "key": "standard"
+    },
+    {
+      "name": "reference.motion.easing.decelerate",
+      "type": "cubicBezier",
+      "value": [
+        0,
+        0,
+        0.4,
+        1
+      ],
+      "unit": "无量纲",
+      "device": "多设备；以当前应用窗口为准",
+      "scenario": "视线中新出现的物体，如弹框出现",
+      "source": {
+        "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/animation-attributes-0000001797117229",
+        "section": "曲线／贝塞尔曲线"
+      },
+      "status": "official",
+      "applicability": "guideline",
+      "officialTokenName": false,
+      "key": "decelerate"
+    }
+  ]
+}

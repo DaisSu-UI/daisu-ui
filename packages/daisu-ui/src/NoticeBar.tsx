@@ -17,7 +17,7 @@ export type NoticeBarClick = { index: number; text: string };
 export type NoticeBarRef = { reset: () => void };
 export type NoticeBarProps = {
   text?: string | readonly string[];
-  type?: 'warning' | 'info' | 'danger';
+  type?: 'warning' | 'alert' | 'info' | 'danger';
   scrollable?: boolean;
   delay?: number;
   speed?: number;

@@ -185,6 +185,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-avatar-collapse-bg` | 当前组件 |
 | `--cso-ui-avatar-collapse-color` | 当前组件 |
 | `--cso-ui-avatar-text` | 当前组件 |
+| `--cso-ui-corner-radius-level4` | 共享主题 |
 | `--cso-ui-dark-display` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |

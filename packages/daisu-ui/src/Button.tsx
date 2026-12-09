@@ -8,7 +8,7 @@ import { useThemeColor } from './themeColor.js';
 import type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
 export type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
 
-export type ButtonTone = 'primary' | 'success' | 'info' | 'warning' | 'danger' | 'neutral';
+export type ButtonTone = 'primary' | 'success' | 'info' | 'warning' | 'alert' | 'danger' | 'neutral';
 export type ButtonVariant = 'solid' | 'plain' | 'dashed' | 'soft' | 'subtle' | 'text';
 export type ButtonSize = 'mini' | 'small' | 'medium' | 'large';
 
@@ -56,26 +56,16 @@ export function Button({
     round = roundProp ?? config.round ?? false;
   const effect = effectProp ?? config.effect ?? 'default';
   const inactive = disabled || loading;
-  const spinnerPaint = tone === 'info'
+  const spinnerPaint = tone === 'info' || tone === 'neutral'
     ? 'var(--cso-ui-text)'
     : variant === 'solid' && effect !== 'glass'
-      ? tone === 'primary' || tone === 'neutral'
+      ? tone === 'primary'
         ? 'var(--cso-ui-button-primary-color, var(--cso-ui-on-primary))'
         : `var(--cso-ui-on-${tone})`
-      : `var(--cso-ui-${tone === 'neutral' ? 'text-muted' : tone})`;
+      : `var(--cso-ui-${tone}-text)`;
   const spinnerColor = useThemeColor(spinnerPaint);
   const pressMotion = usePressMotion(!inactive);
-  return (
-    <ButtonRoot
-      disabled={disabled}
-      loading={loading}
-      onTap={onTap}
-      viewProps={pressMotion}
-      className={({ pressed }) =>
-        `ui-button ui-button-${tone} ui-button-${variant} ui-button-${size} ${effect === 'glass' ? 'ui-button-glass' : ''} ${block ? 'ui-button-block' : ''} ${disabled ? 'ui-button-disabled' : ''} ${inactive ? '' : 'ui-button-interactive'} ${pressed ? 'ui-button-pressed' : ''} ${round ? 'ui-button-round' : ''} ${hairline ? 'ui-button-hairline' : ''} ${!label && icon ? 'ui-button-icon-only' : ''} ${className}`
-      }
-      accessibilityLabel={accessibilityLabel ?? label}
-    >
+  const visual = (<>
       {effect === 'glass' ? <GlassSurface interactive={!inactive} options={glass} /> : null}
       <view className="ui-button-border" user-interaction-enabled={false} native-interaction-enabled={false} />
       <ButtonLoading className="ui-button-spinner">
@@ -87,6 +77,19 @@ export function Button({
         </ButtonIcon>
       ) : null}
       {label ? <ButtonLabel className="ui-button-label">{label}</ButtonLabel> : null}
+  </>);
+  return (
+    <ButtonRoot
+      disabled={disabled}
+      loading={loading}
+      onTap={onTap}
+      viewProps={pressMotion}
+      className={({ pressed }) =>
+        `ui-button ui-button-${tone} ui-button-${variant} ui-button-${size} ${effect === 'glass' ? 'ui-button-glass' : ''} ${block ? 'ui-button-block' : ''} ${disabled ? 'ui-button-disabled' : ''} ${inactive ? '' : 'ui-button-interactive'} ${pressed ? 'ui-button-pressed' : ''} ${round ? 'ui-button-round' : ''} ${hairline ? 'ui-button-hairline' : ''} ${!label && icon ? 'ui-button-icon-only' : ''} ${className}`
+      }
+      accessibilityLabel={accessibilityLabel ?? label}
+    >
+      {size === 'mini' || size === 'small' ? <view className="ui-button-visual">{visual}</view> : visual}
     </ButtonRoot>
   );
 }

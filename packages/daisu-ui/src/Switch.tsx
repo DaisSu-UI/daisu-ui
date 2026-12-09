@@ -95,6 +95,8 @@ export function Switch({
   accessibilityLabel,
   ...props
 }: SwitchProps) {
+  const dimension = loadingDimension(size);
+  const pixels = /^\d+(?:\.\d+)?px$/.test(dimension) ? Number.parseFloat(dimension) : undefined;
   const field = useContext(FormFieldContext),
     { t } = useLocale();
   return (
@@ -105,7 +107,7 @@ export function Switch({
       className={({ checked, disabled }) =>
         `ui-switch ui-switch-${shape} ${checked ? 'ui-switch-active' : ''} ${disabled ? 'ui-switch-disabled' : ''} ${className}`
       }
-      style={{ '--ui-switch-size': loadingDimension(size), ...style }}
+      style={{ '--ui-switch-size': dimension, ...(pixels === undefined ? {} : { minWidth: `${Math.max(40, pixels * 1.8 + 4)}px` }), ...style }}
     >
       <SwitchVisual {...props} />
     </SwitchRoot>

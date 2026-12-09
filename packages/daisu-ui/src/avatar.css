@@ -1,6 +1,6 @@
 .ui-avatar { display: flex; align-items: center; justify-content: center; flex-shrink: 0; align-self: flex-start; overflow: hidden; background-color: var(--cso-ui-avatar-bg,var(--cso-ui-line)); }
 .ui-avatar-round { border-radius: 9999px; }
-.ui-avatar-square { border-radius: 4px; }
+.ui-avatar-square { border-radius: var(--cso-ui-corner-radius-level4, 8px); }
 .ui-avatar-text { max-width: 100%; font-weight: 500; color: var(--cso-ui-avatar-text,var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted))); text-align: center; white-space: nowrap; }
 .ui-avatar-image { width: 100%; height: 100%; }
 .ui-avatar-icon { display: flex; align-items: center; justify-content: center; }

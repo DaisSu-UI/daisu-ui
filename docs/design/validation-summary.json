@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-09",
+  "uiVersion": "0.3.18",
+  "lynxBaseline": "4.0",
+  "checks": {
+    "components": 603,
+    "node": 152,
+    "docs": 15,
+    "types": "passed",
+    "build": "passed",
+    "tokens": "passed",
+    "generatedDocs": "passed",
+    "diff": "passed"
+  },
+  "browser": {
+    "phase": "scene-and-component-review",
+    "groups": 80,
+    "specimenRechecks": 14,
+    "sliderFinalThemes": 2,
+    "docsNavigation": "passed",
+    "pageErrors": 0,
+    "solidButtonContrastPolicy": ">3:1 white label, normal and pressed",
+    "readableTonedTextContrastPolicy": ">4.5:1",
+    "sectionTitleFinal": {
+      "viewportWidth": 390,
+      "fontScale": 1,
+      "x": 16,
+      "pageErrors": 0
+    }
+  },
+  "historicalBrowserBaseline": {
+    "routes": 103,
+    "commonThemeFrames": 202,
+    "fullscreenMapFrames": 4,
+    "focusedGroups": 42,
+    "typographyAndPortalGroups": 10,
+    "rerunThisPhase": false
+  },
+  "nativeDevicesVerified": false,
+  "artifacts": "artifacts/visual-norm-phase2",
+  "notes": [
+    "官网原值、项目派生规则和兼容值分别记录",
+    "按钮3:1为经用户确认的项目政策，不是官网统一按钮阈值，也不适用于全部标签或自定义配色",
+    "视觉实现验证始于0.3.17工作树；发布准备升至0.3.18，业务消费另行验证"
+  ],
+  "wotPaletteReview": {
+    "globalTokens": true,
+    "brandPreserved": true,
+    "officialSnapshotPreserved": true,
+    "colorSource": "docs/design/project-colors.tokens.json",
+    "referenceComputedColors": "passed",
+    "tests": {
+      "components": 603,
+      "node": 152,
+      "docs": 15,
+      "types": "passed",
+      "build": "passed"
+    },
+    "artifacts": "artifacts/wot-button-review",
+    "browser": {
+      "unaffectedPassedGroups": 40,
+      "infoFinalRechecks": 6,
+      "globalConsumptionChecks": 6,
+      "pageErrors": 0,
+      "originalFailures": 4,
+      "remainingFailures": 0,
+      "finalInfoPressedContrasts": [
+        5.565,
+        5.56,
+        6.046,
+        6.935
+      ]
+    }
+  }
+}

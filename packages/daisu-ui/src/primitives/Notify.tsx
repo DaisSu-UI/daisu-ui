@@ -1,8 +1,10 @@
+import { designColors } from '../designTokens.js';
 import { createViewPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { useEffect, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 
+import { useThemeColor } from '../themeColor.js';
 import { useConfigProvider } from '../configContext.js';
 
 import { PartStateProvider, controllerPartState } from './state.js';
@@ -10,7 +12,8 @@ export const palette = {
   primary: ['#f86100', '#ff812e'],
   success: ['#12b886', '#20c997'],
   danger: ['#f14646', '#ff6b6b'],
-  warning: ['#f57f00', '#ffa94d'],
+  warning: [designColors.light['--cso-ui-warning'], designColors.dark['--cso-ui-warning']],
+  alert: [designColors.light['--cso-ui-alert'], designColors.dark['--cso-ui-alert']],
 };
 import type { NotifyProps } from '../Notify.js';
 function useNotifyController({
@@ -67,8 +70,7 @@ function useNotifyController({
     const timer = setTimeout(close, duration);
     return () => clearTimeout(timer);
   }, [visible, requestKey, duration]);
-  const statusColor =
-    config.tokens[`--cso-ui-${type}`] ?? palette[type][config.theme === 'dark' ? 1 : 0]!;
+  const statusColor = useThemeColor(undefined, `--cso-ui-${type === 'success' ? 'success-text' : type}`);
   const foreground =
     color ??
     (variant === 'floating'

@@ -127,6 +127,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-font-14` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
 
 ## 源代码

@@ -8,5 +8,5 @@
 .ui-sort-button-caret-down { top: 4px; border-top: 5px solid var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); }
 .ui-sort-button-arrow-active .ui-sort-button-caret-up { border-bottom-color: var(--cso-ui-primary); }
 .ui-sort-button-arrow-active .ui-sort-button-caret-down { border-top-color: var(--cso-ui-primary); }
-.ui-sort-button-active .ui-sort-button-title { color: var(--cso-ui-primary); }
+.ui-sort-button-active .ui-sort-button-title { color:var(--cso-ui-primary-text,var(--cso-ui-primary)); }
 .ui-sort-button-indicator { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background-color: var(--cso-ui-primary); }

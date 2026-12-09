@@ -56,6 +56,7 @@ export function Navbar(props: NavbarProps) {
         fixed,
         placeholder,
         height,
+        contentHeight,
         standard,
         bordered,
         className,
@@ -97,7 +98,7 @@ export function Navbar(props: NavbarProps) {
           >
             <NavbarContent
               className={standard ? 'ui-navbar-content' : 'navbar-content'}
-              style={standard ? undefined : { top: `${topInset}px` }}
+              style={{ height: `${contentHeight}px`, ...(standard ? {} : { top: `${topInset}px` }) }}
             >
               <NavbarTitle className={standard ? 'ui-navbar-title' : 'nav-center'}>
                 {typeof title === 'string' || typeof title === 'number' ? (

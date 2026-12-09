@@ -68,12 +68,8 @@ function useProgressController({
         ? 'close-circle-fill'
         : 'exclamation-circle-fill';
   const statusColor = status ? `var(--cso-ui-${status})` : 'var(--cso-ui-primary)';
-  const iconColors =
-    status === 'success'
-      ? ['#12b886', '#20c997']
-      : status === 'warning'
-        ? ['#f57f00', '#ffa94d']
-        : ['#f14646', '#ff6b6b'];
+  const iconPaint = status === 'success' ? 'var(--cso-ui-success-text)' : statusColor;
+  const iconColors = [iconPaint, iconPaint];
   return {
     hideText,
     status,

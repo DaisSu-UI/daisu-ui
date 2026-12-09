@@ -168,8 +168,8 @@ function SelectedIcon({ name, size, color }: { name: string; size: number; color
     <Icon name={name} size={size} color={color} />
   ) : (
     <>
-      <Icon name={name} size={size} color="#f86100" className="ui-drop-menu-primary-light" />
-      <Icon name={name} size={size} color="#ff812e" className="ui-drop-menu-primary-dark" />
+      <Icon name={name} size={size} color="var(--cso-ui-primary)" className="ui-drop-menu-primary-light" />
+      <Icon name={name} size={size} color="var(--cso-ui-primary)" className="ui-drop-menu-primary-dark" />
     </>
   );
 }

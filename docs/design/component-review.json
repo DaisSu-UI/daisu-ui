@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-09",
+  "sources": [
+    {
+      "id": "color",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164",
+      "retrievedAt": "2026-12-09",
+      "sha256": "c517bf6f7d564aae6fcd681ba53dc7bb9427e7e8a8470d71d43b27531948dc1d",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "button",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/button-0000001929683228",
+      "retrievedAt": "2026-12-09",
+      "sha256": "1f8caa94b937bfb1133eb54bcdeb840114a8d50c8f87043d4160e1def4affad8",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "input",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/component_input-0000001956762929",
+      "retrievedAt": "2026-12-09",
+      "sha256": "987c7e2ac4a069c00b7b948fbb5885bb19182249bce2c783f90fa71b3ff200a8",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "textinput",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/textinput-0000001957012557",
+      "retrievedAt": "2026-12-09",
+      "sha256": "c51dd90d71c39b11cd62ecd851608d3eb91e98a707496fbfcc141971d28c9a40",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "switch",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/toggleswitch-0000001956852745",
+      "retrievedAt": "2026-12-09",
+      "sha256": "49c47b420f707b6e9e0d7497710fb79e86720c8399ba833830d3b9ee2bd4bef8",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "radio",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/radio-0000001929853288",
+      "retrievedAt": "2026-12-09",
+      "sha256": "873cdc9706c8c23ba87b07a4e4caa07a2e2d509f91308fe32d60b04f3a92f2af",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "segment",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/segmentbutton-0000001929853292",
+      "retrievedAt": "2026-12-09",
+      "sha256": "c8032134504b1023ea84cebf69c338671f3a06712616d4990fa67203ab67a04f",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "search",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/search-0000001956852741",
+      "retrievedAt": "2026-12-09",
+      "sha256": "952792cdc9dd8c57c66fd30af3e51762e2089d3cc2603eab4859371b4dc8ee5e",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "slider",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/slider-0000001957012565",
+      "retrievedAt": "2026-12-09",
+      "sha256": "83ada63c4cd1501fd53cb10832773d3d7200fa351eb38856ca194d7a87f0ef5b",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "picker",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/picker-0000001956852749",
+      "retrievedAt": "2026-12-09",
+      "sha256": "1f1320b948af1f2e20a0e96946d4062484f67ffa5cf565039df3842d69c9ed10",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    },
+    {
+      "id": "ux",
+      "url": "https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-general-0000001760708152",
+      "retrievedAt": "2026-12-09",
+      "sha256": "96207089ce580cd3b0da30f9aeb58b7d9ecddc3fdc310c213cd98917ec3816b6",
+      "scope": "正文核对；没有标注的图片尺寸不作数值推导"
+    }
+  ],
+  "officialImagesReviewed": [
+    "zh-cn_image_0000001956849985.png",
+    "zh-cn_image_0000001929950286.png",
+    "zh-cn_image_0000001957104761.png"
+  ],
+  "decisions": [
+    "品牌与官网基色保留，按项目按钮3:1派生按钮背景并保持白字",
+    "正文与需要阅读说明按4.5:1单独校验，不给所有按钮机械套正文阈值",
+    "真实热区40，与小控件可见尺寸分离；48为推荐而非一律强制",
+    "组件正文未给统一尺寸表时保留场景实现，项目组合另规定字号及间距",
+    "通用Presence采用标准指导曲线，专门手势与示例时长不机械替换"
+  ],
+  "nativeVisualVerification": "not-performed"
+}

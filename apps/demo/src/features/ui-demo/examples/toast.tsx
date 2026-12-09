@@ -21,7 +21,7 @@ export function ToastExample() {
   return <view className="demo-toast-page">
     <DemoGroup title="组件类型">
       <ExampleBlock title="基本用法"><view className="demo-toast-buttons"><Button label="toast" onTap={() => run(() => toast.show('提示信息'))} /><Button label={demoText("长文案")} onTap={() => run(() => toast.show(longText))} /></view></ExampleBlock>
-      <ExampleBlock title="类型toast"><view className="demo-toast-buttons"><Button label={demoText("成功toast")} onTap={() => run(() => toast.success('操作成功'))} /><Button label={demoText("错误toast")} onTap={() => run(() => toast.error('手机验证码输入错误，请重新输入'))} /><Button label={demoText("警告toast")} onTap={() => run(() => toast.warning('提示信息'))} /><Button label={demoText("常规toast")} onTap={() => run(() => toast.info('常规提示信息'))} /></view></ExampleBlock>
+      <ExampleBlock title="类型toast"><view className="demo-toast-buttons"><Button label={demoText("成功toast")} onTap={() => run(() => toast.success('操作成功'))} /><Button label={demoText("错误toast")} onTap={() => run(() => toast.error('手机验证码输入错误，请重新输入'))} /><Button label={demoText("警告toast")} onTap={() => run(() => toast.alert('提示信息'))} /><Button label={demoText("常规toast")} onTap={() => run(() => toast.info('常规提示信息'))} /></view></ExampleBlock>
     </DemoGroup>
     <DemoGroup title="组件状态">
       <ExampleBlock title="Loading"><view className="demo-toast-buttons">{(['circular', 'spinner', 'dots'] as const).map(type => <Button key={type} label={demoText(type === 'circular' ? 'circular (默认)' : type)} onTap={() => loading(type)} />)}</view></ExampleBlock>

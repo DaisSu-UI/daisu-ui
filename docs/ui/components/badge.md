@@ -60,7 +60,7 @@ import { Icon } from '@daisu-ui/ui';
 | right | 相对默认锚点偏移；正top向下、正right向左，数值/纯数字字符串为px，rpx转换vw | `string \| number` | — |
 | isDot | 6px点状标记，优先于value与showZero | `boolean` | `false` |
 | hidden | 隐藏标记，保留包裹内容，优先于isDot | `boolean` | `false` |
-| type | info使用浅底深字，其余使用主题颜色与白字 | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'danger'` |
+| type | info使用浅底深字，其余使用主题颜色与白字 | `'primary' \| 'success' \| 'warning' \| 'alert' \| 'danger' \| 'info'` | `'danger'` |
 | bgColor | 覆盖标记背景 | `string` | — |
 | showZero | 显示数值0或字符串0 | `boolean` | `false` |
 | shape | 胶囊、4px圆角、左下角无圆角的气泡 | `'circle' \| 'square' \| 'bubble'` | `'circle'` |
@@ -79,7 +79,7 @@ import { Icon } from '@daisu-ui/ui';
 | right | 相对默认锚点偏移；正top向下、正right向左，数值/纯数字字符串为px，rpx转换vw | `string \| number` | — |
 | isDot | 6px点状标记，优先于value与showZero | `boolean` | `false` |
 | hidden | 隐藏标记，保留包裹内容，优先于isDot | `boolean` | `false` |
-| type | info使用浅底深字，其余使用主题颜色与白字 | `'primary' \| 'success' \| 'warning' \| 'danger' \| 'info'` | `'danger'` |
+| type | info使用浅底深字，其余使用主题颜色与白字 | `'primary' \| 'success' \| 'warning' \| 'alert' \| 'danger' \| 'info'` | `'danger'` |
 | bgColor | 覆盖标记背景 | `string` | — |
 | showZero | 显示数值0或字符串0 | `boolean` | `false` |
 | shape | 胶囊、4px圆角、左下角无圆角的气泡 | `'circle' \| 'square' \| 'bubble'` | `'circle'` |
@@ -130,9 +130,15 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-alert` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
 | `--cso-ui-font-10` | 共享主题 |
 | `--cso-ui-length-16` | 共享主题 |
+| `--cso-ui-on-alert` | 共享主题 |
+| `--cso-ui-on-danger` | 共享主题 |
+| `--cso-ui-on-primary` | 共享主题 |
+| `--cso-ui-on-success` | 共享主题 |
+| `--cso-ui-on-warning` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |

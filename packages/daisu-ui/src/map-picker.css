@@ -51,7 +51,7 @@
 }
 .ui-map-picker-dimension text {
   font-size: var(--cso-ui-font-13, 13px);
-  font-weight: 600;
+  font-weight:var(--cso-ui-body-l-font-weight,500);
 }
 .ui-map-picker-panel {
   color: var(--cso-ui-text);
@@ -143,7 +143,7 @@
 .ui-map-picker-address-title {
   font-size: var(--cso-ui-font-15, 15px);
   line-height: var(--cso-ui-length-22, 22px);
-  font-weight: 600;
+  font-weight:var(--cso-ui-body-l-font-weight,500);
   white-space: normal;
 }
 .ui-map-picker-help,
@@ -170,7 +170,7 @@
   flex-shrink: 0;
 }
 .ui-map-picker-query-error {
-  color: var(--cso-ui-danger);
+  color:var(--cso-ui-danger-text,var(--cso-ui-danger));
 }
 .ui-map-picker-error {
   position: absolute;
@@ -182,7 +182,7 @@
   border-radius: 12px;
 }
 .ui-map-picker-error text {
-  color: var(--cso-ui-danger);
+  color:var(--cso-ui-danger-text,var(--cso-ui-danger));
   font-size: var(--cso-ui-font-12, 12px);
   line-height: var(--cso-ui-length-18, 18px);
   white-space: normal;

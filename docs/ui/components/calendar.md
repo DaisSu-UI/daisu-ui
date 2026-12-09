@@ -254,6 +254,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-calendar-range-bg` | 当前组件 |
 | `--cso-ui-disabled-text` | 共享主题 |
 | `--cso-ui-font-10` | 共享主题 |
@@ -270,6 +271,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-on-primary` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-soft` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |

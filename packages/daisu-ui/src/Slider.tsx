@@ -81,6 +81,7 @@ export function Slider(props: SliderProps) {
         <SliderFrame
           className={`ui-slider ui-slider-${vertical ? 'vertical' : 'horizontal'} ui-slider-${theme} ${disabled ? 'ui-slider-disabled' : ''} ${ticks.length ? 'ui-slider-marked' : ''} ${showExtremes ? 'ui-slider-extremes' : ''} ${className}`}
           style={vertical ? { height: `${height}px` } : undefined}
+
         >
           {showExtremes ? <SliderExtreme className="ui-slider-extreme">{min}</SliderExtreme> : null}
           <SliderRail
@@ -100,7 +101,9 @@ export function Slider(props: SliderProps) {
                     ]
             }
             {...gestures}
+
           >
+            {theme === 'capsule' ? <view className="ui-slider-capsule-backdrop" user-interaction-enabled={false} native-interaction-enabled={false} /> : null}
             <SliderTrack className="ui-slider-track" ref={trackRef} flatten={false}>
               <SliderFill
                 className="ui-slider-fill"

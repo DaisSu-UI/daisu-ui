@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.17；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.18；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -12,6 +12,7 @@
 - [快速上手](./getting-started.md)
 - [常见问题](./faq.md)
 - [设计](./design.md)
+- [项目视觉规范](./visual-guidelines.md)
 - [定制主题](./theme-customization.md)
 - [国际化](./internationalization.md)
 - [深色模式](./dark-mode.md)

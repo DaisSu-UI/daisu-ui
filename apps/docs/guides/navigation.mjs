@@ -23,7 +23,7 @@ export default {
     ),
   ),
   navbar: g(
-    "导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。",
+    "导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。两种外观的内容区基准高56px、标题 Title_S（20/Bold）；内容区与占位跟随系统字号，状态栏安全区单独相加且不缩放。",
     "Navbar NavbarCapsule",
     e(
       "组件类型",
@@ -46,11 +46,11 @@ export default {
       "内容形态",
       "Liquid Glass 返回按钮",
       'return <Navbar title="医疗机构备案" backButtonEffect="glass" onBack={() => { \'background only\'; console.log("返回"); }} />;',
-      '内置返回箭头默认使用 backButtonEffect="glass"，设置 backButtonEffect="default" 可关闭效果。业务导航保留44px返回按钮，标准导航的返回箭头使用32px玻璃按钮；未启用 leftArrow 的标准导航不额外显示返回箭头。iOS 26+ 且宿主支持时呈现原生 Liquid Glass；Android 使用背景模糊，H5 保留半透明圆形按钮。left 或 capsule 自定义内容优先，leftArrow=false 时不显示；H5预览不代表原生材质验收。',
+      '内置返回箭头默认使用 backButtonEffect="glass"，设置 backButtonEffect="default" 可关闭效果。业务导航保留44px返回按钮，标准导航的返回箭头使用40px玻璃按钮；未启用 leftArrow 的标准导航不额外显示返回箭头。iOS 26+ 且宿主支持时呈现原生 Liquid Glass；Android 使用背景模糊，H5 保留半透明圆形按钮。left 或 capsule 自定义内容优先，leftArrow=false 时不显示；H5预览不代表原生材质验收。',
     ),
   ),
   tabbar: g(
-    "标签栏用于切换应用中的主要页面，支持图标、徽标、异步切换校验和底部安全区。",
+    "标签栏用于切换应用中的主要页面，支持图标、徽标、异步切换校验和底部安全区。平铺内容区基准48px，悬浮56px，系统底部安全区另计；内容区和占位同步跟随系统字号。悬浮栏按视口600px分界：2项168/184px、3项248/272px、4项上限328px、5项起上限360px，并受视口左右各16px限制。",
     "Tabbar",
     e(
       "组件类型",

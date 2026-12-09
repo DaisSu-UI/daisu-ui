@@ -2,7 +2,7 @@ import { useDemoLocale } from '../demoLocale.js';
 import { runOnMainThread, useEffect, useMainThreadRef, useState } from '@lynx-js/react';
 import type { MainThread } from '@lynx-js/types';
 import { Button, Icon, ConfigProvider, Switch, useConfigProvider } from '@daisu-ui/ui';
-import { ButtonRoot, ButtonLabel } from '@daisu-ui/ui/primitives';
+import { ButtonRoot, ButtonLabel, IconRoot } from '@daisu-ui/ui/primitives';
 import { animateStyles } from '@daisu-ui/ui/motion';
 import type { MotionStyleSnapshot } from '@daisu-ui/ui/motion';
 import type { ButtonProps, ButtonSize, ButtonTone, ButtonVariant } from '@daisu-ui/ui';
@@ -12,7 +12,8 @@ const types = [
   { tone: 'primary', label: '主要按钮' },
   { tone: 'success', label: '成功按钮' },
   { tone: 'info', label: '信息按钮' },
-  { tone: 'warning', label: '警告按钮' },
+  { tone: 'warning', label: '一级警示' },
+  { tone: 'alert', label: '二级警示' },
   { tone: 'danger', label: '危险按钮' },
 ] as const;
 
@@ -22,12 +23,6 @@ const glyphPaths = {
   settings:
     '<path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 2 1 3h4l1-3 3-1 2-3-2-2 1-3-3-2-1-3H9Z"/><circle cx="10" cy="11" r="3"/>',
   recycle: '<path d="m8 6 4-4 5 8M3 14l3-5 4 1M7 21H2l2-8m17-1 1 6h-9m5-8 4 2-1 5M7 18l-1 3 7 1"/>',
-};
-const colors: Record<string, [string, string]> = {
-  success: ['#12b886', '#20c997'],
-  info: ['#1d1f29', '#f7f8fa'],
-  warning: ['#f57f00', '#ffa94d'],
-  danger: ['#f14646', '#ff6b6b'],
 };
 
 function FullMotionButton() {
@@ -88,19 +83,16 @@ function ButtonGlyph({
   variant?: ButtonVariant;
 }) {
   const { text: demoText } = useDemoLocale();
-  const { tokens } = useConfigProvider();
-  const primary = tokens['--cso-ui-primary'] ?? '#f86100';
-  const onPrimary = tokens['--cso-ui-on-primary'] ?? '#fff';
-  const [light, dark] =
-    variant === 'solid' && tone !== 'info'
-      ? tone === 'primary' ? [onPrimary, onPrimary] : ['#ffffff', '#ffffff']
-      : (colors[tone] ?? [primary, primary]);
+  const paint = variant === 'solid' && tone !== 'info'
+    ? `var(--cso-ui-on-${tone})`
+    : tone === 'info' ? 'var(--cso-ui-font-primary)' : `var(--cso-ui-${tone === 'warning' ? 'warning-text' : tone})`;
+  const [light, dark] = [paint, paint];
   const markup = (color: string) =>
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${glyphPaths[name]}</svg>`;
   return (
     <view className="demo-button-glyph">
-      <svg className="ui-demo-icon-light" content={demoText(markup(light!))} />
-      <svg className="ui-demo-icon-dark" content={demoText(markup(dark!))} />
+      <IconRoot name="delete" color={light} render={({ paint }) => <svg className="ui-demo-icon-light" content={demoText(markup(paint))} />} />
+      <IconRoot name="delete" color={dark} render={({ paint }) => <svg className="ui-demo-icon-dark" content={demoText(markup(paint))} />} />
     </view>
   );
 }
@@ -133,6 +125,14 @@ export function ButtonExample() {
   const [reducedMotion, setReducedMotion] = useState(false);
   return (
     <view className="demo-button-page">
+      <DemoGroup title="警示色与交互">
+        <ExampleBlock title="按住查看按压色" description="按住查看反馈。一级警示使用红色，二级警示使用橙色；文字和浅底配色跟随明暗主题。">
+          <view className="demo-button-row demo-warning-trial">
+            <Button tone="warning" label="一级警示 warning" />
+            <Button tone="alert" label="二级警示 alert" />
+          </view>
+        </ExampleBlock>
+      </DemoGroup>
       <DemoGroup title="组件类型">
         <ExampleBlock title="类型">
           <TypeRow />
@@ -148,7 +148,7 @@ export function ButtonExample() {
           </view>
           <view className="demo-button-subrow">
             <view className="demo-button-row">
-              {(['success', 'warning', 'danger', 'info'] as const).map((tone) => (
+              {(['success', 'warning', 'alert', 'danger', 'info'] as const).map((tone) => (
                 <Button key={tone} tone={tone} variant="plain" loading label={demoText('加载中')} />
               ))}
             </view>

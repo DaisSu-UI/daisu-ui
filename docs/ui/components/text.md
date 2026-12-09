@@ -7,6 +7,24 @@ import { Text } from '@daisu-ui/ui';
 import { TextRoot } from '@daisu-ui/ui/primitives';
 ```
 
+## 文字角色
+
+### 统一排版层级
+
+typography 支持 Display_L/M/S、Title_L/M/S、Subtitle_L/M/S、Body_L/M/S、Caption_L/M/S（分别传完整角色名）。字号/字重来自统一主题，显式 size、bold、lineHeight 优先；角色不改变 type/color。角色使用自然行高，不伪造官网固定行高表。Caption_S=8px/Medium 是项目确认的手机扩展，官网手机表未定义；其余角色沿用官网手机值。跟随系统字号，使用宿主字体，不强制加载 HarmonyOS Sans。
+
+```tsx
+<Text
+  text="页面标题"
+  typography="Title_S"
+  color="var(--cso-ui-font-primary)"
+/>
+<Text text="分组标题" typography="Subtitle_L" />
+<Text text="正文内容" typography="Body_L" />
+<Text text="辅助正文" typography="Body_M" />
+<Text text="极小说明" typography="Caption_S" />
+```
+
 ## 组件类型
 
 ### 普通文本与语义颜色
@@ -53,12 +71,13 @@ import { TextRoot } from '@daisu-ui/ui/primitives';
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | text | 文本内容 | `string \| number` | 必填 |
-| type | 语义主题 | `'primary' \| 'error' \| 'warning' \| 'success' \| 'default'` | `'default'` |
+| typography | typography 配置 | `TextTypography` | — |
+| type | 语义主题 | `'primary' \| 'error' \| 'warning' \| 'alert' \| 'success' \| 'default'` | `'default'` |
 | mode | date 为毫秒时间戳、本地时区 YYYY-MM-DD；price 为千分位、两位小数 | `TextMode` | `'text'` |
 | format | phone 保留前三后四位；name 保留首尾字，中间 ** | `boolean` | `false` |
 | color | 自定义文字样式 | `string` | — |
 | size | 自定义文字样式 | `string \| number` | — |
-| bold | 粗体、1–5 行截断；使用 Lynx text-maxline | `boolean` | `false` |
+| bold | 粗体、1–5 行截断；使用 Lynx text-maxline | `boolean` | — |
 | lines | 粗体、1–5 行截断；使用 Lynx text-maxline | `number` | — |
 | lineHeight | 自定义文字样式 | `string \| number` | — |
 | decoration | 文字装饰 | `'none' \| 'underline' \| 'line-through'` | — |
@@ -90,6 +109,8 @@ import { TextRoot } from '@daisu-ui/ui/primitives';
 ## 数据类型
 
 ```tsx
+export type TextTypography = keyof typeof designTypography;
+
 export type TextMode = 'text' | 'date' | 'phone' | 'name' | 'price';
 ```
 
@@ -111,14 +132,19 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-alert` | 共享主题 |
+| `--cso-ui-alert-text` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
+| `--cso-ui-danger-text` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-font-primary` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
+| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
-| `--cso-ui-text-auxiliary` | 当前组件 |
-| `--cso-ui-text-muted` | 当前组件 |
+| `--cso-ui-success-text` | 共享主题 |
 | `--cso-ui-warning` | 共享主题 |
+| `--cso-ui-warning-text` | 共享主题 |
 
 ## 源代码
 

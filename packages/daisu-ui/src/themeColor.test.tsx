@@ -9,24 +9,24 @@ test('SVG colors follow scoped overrides, live theme changes and nested fallback
   try {
     const screen = render(<ConfigProvider theme="light"><Icon name="close" /></ConfigProvider>);
     const paint = () => screen.container.querySelector('svg')!.getAttribute('content');
-    expect(paint()).toContain('#606266');
+    expect(paint()).toContain('#000000e5');
     screen.rerender(<ConfigProvider theme="dark"><Icon name="close" /></ConfigProvider>);
-    expect(paint()).toContain('#babec5');
+    expect(paint()).toContain('#ffffffe5');
     screen.rerender(<ConfigProvider theme="dark" themeVars={{ '--cso-ui-layer-close-color': '#123456' }}><Icon name="close" color="var(--cso-ui-layer-close-color)" /></ConfigProvider>);
     expect(paint()).toContain('#123456');
     expect(paint()).not.toContain('var(');
     screen.rerender(<ConfigProvider theme="dark"><Icon name="close" color="#abcdef" /></ConfigProvider>);
     expect(paint()).toContain('#abcdef');
     screen.rerender(<ConfigProvider theme="light" themeVars={{ '--cso-ui-text-regular': 'var(--cso-ui-text-regular)' }}><Icon name="close" /></ConfigProvider>);
-    expect(paint()).toContain('#606266');
+    expect(paint()).toContain('#000000e5');
   } finally { cleanup(); }
 });
 
-test('theme colors preserve Flutter title/body/secondary levels and handle missing or cyclic SVG tokens', () => {
+test('theme colors resolve canonical text levels and legacy aliases and handle missing or cyclic SVG tokens', () => {
   const light = configThemeTokens('light'), dark = configThemeTokens('dark');
-  expect([light['--cso-ui-text'],light['--cso-ui-text-regular'],light['--cso-ui-text-muted']]).toEqual(['#303133','#606266','#909399']);
-  expect([dark['--cso-ui-text'],dark['--cso-ui-text-regular'],dark['--cso-ui-text-muted']]).toEqual(['#e6e8eb','#babec5','#8a8f99']);
-  expect(resolveThemeColor('var(--missing,var(--cso-ui-text-muted))',light)).toBe('#909399');
+  expect(['text','text-regular','text-muted'].map(key => resolveThemeColor(`var(--cso-ui-${key})`,light))).toEqual(['#000000e5','#00000099','#00000066']);
+  expect(['text','text-regular','text-muted'].map(key => resolveThemeColor(`var(--cso-ui-${key})`,dark))).toEqual(['#ffffffe5','#ffffff99','#ffffff66']);
+  expect(resolveThemeColor('var(--missing,var(--cso-ui-text-muted))',light)).toBe('#00000066');
   expect(resolveThemeColor('var(--a,#777)',{'--a':'var(--b)','--b':'var(--a)'})).toBe('#777');
   expect(resolveThemeColor('var(--missing)',{})).toBeUndefined();
 });

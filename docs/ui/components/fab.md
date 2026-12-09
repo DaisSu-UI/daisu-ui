@@ -138,6 +138,7 @@ export type ButtonTone =
   | 'success'
   | 'info'
   | 'warning'
+  | 'alert'
   | 'danger'
   | 'neutral';
 

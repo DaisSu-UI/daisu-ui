@@ -3,14 +3,14 @@
 .ui-keyboard-title{display:flex;align-items:center;justify-content:center;}
 .ui-keyboard-title text{font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);font-weight:400;color:var(--cso-ui-text-muted);}
 .ui-keyboard-close{position:absolute;right:0;top:0;bottom:0;padding:0 12px;display:flex;align-items:center;justify-content:center;}
-.ui-keyboard-close text{font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);color:var(--cso-ui-primary);}
+.ui-keyboard-close text{font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
 .ui-keyboard-body{display:flex;flex-direction:row;padding-top:8px;padding-left:8px;}
 .ui-keyboard-body-with-header{padding-top:0;}
 .ui-keyboard-keys{display:flex;flex-direction:row;flex:3;flex-wrap:wrap;min-width:0;}
 .ui-keyboard-key-wrap{position:relative;flex:1 0 33%;padding:0 8px 8px 0;}
 .ui-keyboard-key-wider{flex:1 0 66%;}
 .ui-keyboard-key{display:flex;flex-direction:row;align-items:center;justify-content:center;height:48px;min-width:0;border-radius:4px;background-color:var(--cso-ui-surface);}
-.ui-keyboard-key text{font-size:var(--cso-ui-font-24, 24px);line-height:var(--cso-ui-length-34, 34px);font-weight:600;color:var(--cso-ui-text);}
+.ui-keyboard-key text{font-size:var(--cso-ui-font-24, 24px);line-height:var(--cso-ui-length-34, 34px);font-weight:var(--cso-ui-body-l-font-weight,500);color:var(--cso-ui-text);}
 .ui-keyboard-key-pressed{background-color:var(--cso-ui-line);}
 .ui-keyboard-sidebar{display:flex;flex-direction:column;flex:1;min-width:0;}
 .ui-keyboard-key-large-wrap{flex:1;flex-basis:auto;}

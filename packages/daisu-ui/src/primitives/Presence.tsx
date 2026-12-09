@@ -9,6 +9,7 @@ import {
 } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties, MainThread } from '@lynx-js/types';
+import { designMotionCurves } from '../designTokens.js';
 import { animateStyles } from '../motion/animateStyles.js';
 import type { MotionStyleSnapshot } from '../motion/animateStyles.js';
 import { useConfigProvider } from '../configContext.js';
@@ -179,7 +180,7 @@ export function Presence({
         const control = animateStyles(
           node,
           frames,
-          { duration: time, ease: 'easeInOut' },
+          { duration: time, ease: designMotionCurves.standard },
           snapshot.current,
         );
         animation.current = control;

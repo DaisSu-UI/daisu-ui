@@ -50,6 +50,8 @@ export function Tabbar(props: TabbarProps) {
 }
 function TabbarVisual({
   shape,
+  contentHeight,
+  floatingWidth,
   bordered,
   fixed,
   className,
@@ -67,12 +69,14 @@ function TabbarVisual({
     <TabbarFrame
       className={`ui-tabbar ${shape === 'round' ? 'ui-tabbar-round' : bordered ? 'ui-tabbar-bordered' : ''} ${fixed ? 'ui-tabbar-fixed' : ''} ${className}`}
       style={{
-        height: `${50 + (fixed && shape === 'default' ? safe : 0)}px`,
+        height: `${contentHeight + (fixed && shape === 'default' ? safe : 0)}px`,
         paddingBottom: `${fixed && shape === 'default' ? safe : 0}px`,
         position: fixed ? 'fixed' : 'relative',
         top: 'auto',
-        left: fixed ? '0px' : 'auto',
-        right: fixed ? '0px' : 'auto',
+        width: shape === 'round' ? `${floatingWidth}px` : '100%',
+        left: fixed ? shape === 'round' ? '50%' : '0px' : 'auto',
+        right: fixed && shape !== 'round' ? '0px' : 'auto',
+        transform: fixed && shape === 'round' ? 'translateX(-50%)' : 'none',
         bottom: fixed ? `${shape === 'round' ? safe : 0}px` : 'auto',
         zIndex: fixed ? zIndex : 0,
       }}
@@ -86,6 +90,7 @@ function TabbarVisual({
           <TabbarItemPart
             key={`${typeof name}:${name}`}
             className={`ui-tabbar-item ${active ? 'ui-tabbar-item-active' : ''} ${item.className ?? ''}`}
+            style={{ height: `${contentHeight}px` }}
             accessibility-element
             accessibility-traits="button"
             accessibility-label={`${item.title ?? localeText('tabbar.label')}${active ? localeText('common.selected') : ''}`}
@@ -115,13 +120,13 @@ function TabbarVisual({
                           className="ui-tabbar-icon-light"
                           name={item.icon}
                           size={24}
-                          color="#f86100"
+                          color="var(--cso-ui-primary)"
                         />
                         <Icon
                           className="ui-tabbar-icon-dark"
                           name={item.icon}
                           size={24}
-                          color="#ff812e"
+                          color="var(--cso-ui-primary)"
                         />
                       </>
                     ) : (
@@ -147,7 +152,7 @@ function TabbarVisual({
   return (
     <>
       {fixed && placeholder ? (
-        <TabbarPlaceholder className="ui-tabbar-placeholder" style={{ height: `${50 + safe}px` }} />
+        <TabbarPlaceholder className="ui-tabbar-placeholder" style={{ height: `${contentHeight + safe}px` }} />
       ) : null}
       {bar}
     </>
