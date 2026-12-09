@@ -128,8 +128,8 @@ export function ButtonExample() {
       <DemoGroup title="警示色与交互">
         <ExampleBlock title="按住查看按压色" description="按住查看反馈。一级警示使用红色，二级警示使用橙色；文字和浅底配色跟随明暗主题。">
           <view className="demo-button-row demo-warning-trial">
-            <Button tone="warning" label="一级警示 warning" />
-            <Button tone="alert" label="二级警示 alert" />
+            <Button tone="warning" label={demoText('一级警示 warning')} />
+            <Button tone="alert" label={demoText('二级警示 alert')} />
           </view>
         </ExampleBlock>
       </DemoGroup>

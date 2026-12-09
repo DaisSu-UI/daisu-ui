@@ -1,7 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+async function navbarBottom(page) {
+  const navbar = page.locator('.ui-demo-navbar:visible');
+  await expect(navbar).toBeVisible();
+  const bounds = await navbar.boundingBox();
+  expect(bounds.height).toBeGreaterThan(0);
+  return bounds.y + bounds.height;
+}
+
 test('Sticky dynamic insertion keeps intrinsic button width and restores after scrolling', async ({ page }, testInfo) => {
   await page.goto('demo/#/ui-demo/sticky');
+  const top = await navbarBottom(page);
   const scroll = page.locator('.ui-demo-component-scroll');
   const content = page.locator('.demo-sticky-dynamic .ui-sticky-content');
   await page.locator('.demo-sticky-dynamic .ui-button').first().click();
@@ -25,7 +34,7 @@ test('Sticky dynamic insertion keeps intrinsic button width and restores after s
   await expect(firstContainer).toHaveCSS('position', 'relative');
   const original = await first.boundingBox();
   await scroll.evaluate(node => node.scrollTo({ top: 180, behavior: 'instant' }));
-  await expect.poll(async () => (await firstContainer.boundingBox())?.y ?? 1000).toBeCloseTo(44, 0);
+  await expect.poll(async () => (await firstContainer.boundingBox())?.y ?? 1000).toBeCloseTo(top, 0);
   await scroll.evaluate(node => node.scrollTo({ top: 0, behavior: 'instant' }));
   await expect.poll(async () => (await firstContainer.boundingBox())?.y ?? 1000).toBeCloseTo(original.y, 0);
   await expect(firstContainer).toHaveCSS('position', 'relative');
@@ -58,6 +67,7 @@ test('Fab keeps every upward action above the trigger and clears offsets when ch
 
 test('Sticky respects the box bottom and offset then returns to natural flow', async ({ page }) => {
   await page.goto('demo/#/ui-demo/sticky');
+  const top = await navbarBottom(page);
   const scroll = page.locator('.ui-demo-component-scroll');
   const sticky = page.locator('.ui-sticky').nth(1);
   const box = page.locator('.ui-sticky-box').first();
@@ -66,7 +76,7 @@ test('Sticky respects the box bottom and offset then returns to natural flow', a
   const anchor = await sticky.boundingBox();
   await scroll.evaluate((node, top) => node.scrollTo({ top, behavior: 'instant' }), anchor.y - 24);
   await expect(container).toHaveCSS('position', 'fixed');
-  await expect.poll(async () => (await container.boundingBox()).y).toBeCloseTo(44, 0);
+  await expect.poll(async () => (await container.boundingBox()).y).toBeCloseTo(top, 0);
   await scroll.evaluate((node, top) => node.scrollTo({ top, behavior: 'instant' }), anchor.y + 80);
   await expect(container).toHaveCSS('position', 'absolute');
   await expect.poll(async () => {
@@ -77,9 +87,9 @@ test('Sticky respects the box bottom and offset then returns to natural flow', a
   await expect(container).toHaveCSS('position', 'relative');
   const offsetSticky = page.locator('.ui-sticky').nth(2);
   const offsetAnchor = await offsetSticky.boundingBox();
-  await scroll.evaluate((node, top) => node.scrollTo({ top, behavior: 'instant' }), offsetAnchor.y - 74);
+  await scroll.evaluate((node, top) => node.scrollTo({ top, behavior: 'instant' }), offsetAnchor.y - top - 30);
   await expect(offsetSticky.locator('.ui-sticky-container')).toHaveCSS('position', 'fixed');
-  await expect.poll(async () => (await offsetSticky.locator('.ui-sticky-container').boundingBox()).y).toBeCloseTo(94, 0);
+  await expect.poll(async () => (await offsetSticky.locator('.ui-sticky-container').boundingBox()).y).toBeCloseTo(top + 50, 0);
 });
 
 // Read the real built Demo geometry, including descendants with their own layer.
