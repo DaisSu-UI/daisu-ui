@@ -191,11 +191,12 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-alert` | 共享主题 |
 | `--cso-ui-alert-soft` | 共享主题 |
 | `--cso-ui-alert-text` | 共享主题 |
+| `--cso-ui-body-m-font-size` | 共享主题 |
+| `--cso-ui-body-m-font-weight` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
 | `--cso-ui-danger-soft` | 共享主题 |
 | `--cso-ui-danger-text` | 共享主题 |
-| `--cso-ui-font-15` | 共享主题 |
-| `--cso-ui-length-22` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-soft` | 共享主题 |
 | `--cso-ui-primary-text` | 共享主题 |

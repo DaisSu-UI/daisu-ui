@@ -8,6 +8,12 @@
 
 页面根部使用 ConfigProvider；默认从 initData、GlobalProps 和 daisu.environment.changed 事件读取宿主环境。environment 支持 screenWidth/screenHeight、viewportWidth/viewportHeight、fontScale、fontSizes，所有尺寸是逻辑像素；fontSizes 可保留非线性系统字号。Provider 的 fontScale={1} 固定局部设计字号，省略则继承；Portal 携带来源字体变量，不能重新应用缩放。不要同时开启原生引擎字体缩放而重复放大。宿主必须单独更新原生 viewport；仅发环境事件不等于完成引擎尺寸更新，rpx 还依赖 screen metrics。默认排版使用可伸缩宽度，业务固定宽高和自定义绘图另行适配。详见 Flutter 完整接入。
 
+## 场景字号与示例审查
+
+按docs/design/project-visual-guidelines.md选用既有文字角色：顶层标题20/700、外置分区18/500、列表及Card内部标题16/500、连续阅读正文16/24、400（Text Body_L配合bold={false}，原角色16/Medium不变）、摘要14/20、元信息12。用户确认密集表单标签、字段值、Input/Textarea/InputNumber、单多选与普通Cell采用Body_M 14/400，常规行高20；不能为追求统一把它们都改16/500，也不新增文字角色。输入和按钮沿用组件行盒。长文用font_primary，辅助摘要用font_secondary，字段主次通过角色与留白表达。
+
+先判断差异来自库默认或Demo局部覆盖，再修改对应来源：库默认问题修公共主题/控件，单例硬编码问题修示例。不批量替换所有字号或size参数，Text字号/字重/行高演示、条码数字、图表数字、图标和Avatar尺寸、富文本自定义排版保留明确能力用途。示例使用公开Text.typography及现有类，不借业务工程样式。静态审查与Web视觉/原生验收分别记录，不能称全库已符合官网。
+
 ## Form示例生成
 
 使用公共Form/FormItem与受控model，以FormSchema或zodAdapter校验，不使用公开类型以外的校验参数。动态表单每行使用稳定key、索引prop，reset仅清除校验；复杂表单复用已导出的公共选择器、Checkbox/Radio、Upload和SlideVerify。参考 `docs/ui/components/form.md` 与实际独立路由 `form-dynamic`、`form-complex`、`form-errors`、`form-trigger`、`form-disabled`。复选框文字内的彩色协议需使用足够明确的局部选择器，检查真实计算颜色和浅深主题，不只核对class名。
@@ -62,7 +68,7 @@ Empty 缺省提示：新版98px图标方案、11例独立详情、大小/图片/
 
 NoticeBar 通知栏：12条独立详情、原生水平/垂直轮播、速度/停留、关闭/多行/插槽与Ref重置；生命周期及参数见 components/notice-bar.md。
 
-Card 卡片：business默认兼容、standard/rectangle官网样式、完整插槽与七卡片详情，见 components/card.md。
+Card卡片：business/standard共用内部标题16/500/24、连续正文16/400/24、描述14/400/20及标题描述间4；header顶部/左右16、body16，有header时body顶部8。standard保留独立卡片外边距，rectangle保持直角。旧10/12正文padding不再是现状；完整插槽与七卡片详情见components/card.md。
 
 Skeleton 骨架屏：四预设、真实行列配置、原生扫光/闪烁、loading独占插槽及15实例详情，见 components/skeleton.md。
 

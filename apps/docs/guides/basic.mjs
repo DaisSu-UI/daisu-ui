@@ -70,7 +70,7 @@ export default {
     ),
   ),
   card: g(
-    "卡片用于聚合标题、正文与底部操作。标准卡片适合独立内容块，矩形卡片适合连续列表。",
+    "卡片用于聚合标题、正文与底部操作。内部标题16/500/24、长正文16/400/24、短摘要14/20、元信息12；header顶部/左右16、body16（有header时body顶部8），标题描述间4；外置分区标题18属于页面组合，不把每张卡片标题都升级为分区。标准卡片适合独立内容块，矩形卡片适合连续列表。",
     "Card",
     e(
       "组件类型",
@@ -97,7 +97,7 @@ export default {
     ),
   ),
   cell: g(
-    "单元格用于展示一项信息或提供操作入口。配合 CellGroup 可组织设置列表、详情和表单布局。",
+    "单元格用于展示一项信息或提供操作入口。普通尺寸采用密集字段14/400，阅读型large尺寸保留公开能力；列表内容标题仍16/500。配合CellGroup组织设置列表、详情和表单布局，不按单页另设字号。",
     "Cell CellGroup",
     e(
       "组件类型",
@@ -206,7 +206,7 @@ export default {
       "组件样式",
       "局部排版与浮层",
       'return <ConfigProvider themeVars={{ "--cso-ui-button-font-weight": "500", "--cso-ui-navbar-title-font-size": "20px", "--cso-ui-navbar-title-line-height": "28px", "--cso-ui-popup-title-font-weight": "500", "--cso-ui-dialog-radius": "32px", "--cso-ui-popover-radius": "20px", "--cso-ui-textfield-font-size": "16px", "--cso-ui-textfield-line-height": "24px" }}><Button label="局部主题按钮" /></ConfigProvider>;',
-      "组件主题参数均为可选，未设置时使用当前统一主题。行高、控件高度等保留的实现值不作为官网参数。通过 themeVars 下发的 --cso-ui-* 参数会由 RootPortal 继承；只写祖先选择器不会带入根弹层。字号、行高传设计基准 px 时由 Provider 跟随系统字号；也可引用 --cso-ui-font-N / --cso-ui-length-N，避免重复缩放。公开参数：\n\n| 参数 | 默认值 | 作用 |\n| --- | --- | --- |\n| --cso-ui-button-font-weight | Body_L（500） | 按钮文字字重 |\n| --cso-ui-navbar-title-font-size / line-height / font-weight | Title_S（20px / 700），行高 normal | 导航标题；每个后缀均需完整前缀 |\n| --cso-ui-popup-title-font-size / line-height / font-weight | 20px / normal / 700 | Popup 标题；字重同时作用于 Dialog 标题 |\n| --cso-ui-popup-center-radius | 32px | 居中圆角 Popup |\n| --cso-ui-dialog-width / max-width / radius | calc(100vw - 32px) / 400px / 32px | Dialog 宽度、上限与圆角 |\n| --cso-ui-dialog-message-font-size / line-height / color / align | 16px / 20px / font-secondary / center | Dialog 消息排版 |\n| --cso-ui-popover-radius / font-size / line-height | 20px / 16px / 22px | Popover 菜单 |\n| --cso-ui-textfield-font-size / line-height | 16px / 20px | 原生输入、文本镜像与 Search 占位 |\n| --cso-ui-choice-font-size / line-height | 16px / 20px | 单选与多选文字 |\n| --cso-ui-form-font-size / line-height | 16px / 20px | FormItem 值和占位 |\n\n表中斜杠后的名称沿用同一完整前缀，例如 --cso-ui-dialog-radius。自定义正文颜色不能替代禁用、错误和业务状态语义。",
+      "组件主题参数均为可选，未设置时使用当前统一主题。行高、控件高度等保留的实现值不作为官网参数。通过 themeVars 下发的 --cso-ui-* 参数会由 RootPortal 继承；只写祖先选择器不会带入根弹层。字号、行高传设计基准 px 时由 Provider 跟随系统字号；也可引用 --cso-ui-font-N / --cso-ui-length-N，避免重复缩放。公开参数：\n\n| 参数 | 默认值 | 作用 |\n| --- | --- | --- |\n| --cso-ui-button-font-weight | Body_L（500） | 按钮文字字重 |\n| --cso-ui-navbar-title-font-size / line-height / font-weight | Title_S（20px / 700），行高 normal | 导航标题；每个后缀均需完整前缀 |\n| --cso-ui-popup-title-font-size / line-height / font-weight | 20px / normal / 700 | Popup 标题；字重同时作用于 Dialog 标题 |\n| --cso-ui-popup-center-radius | 32px | 居中圆角 Popup |\n| --cso-ui-dialog-width / max-width / radius | calc(100vw - 32px) / 400px / 32px | Dialog 宽度、上限与圆角 |\n| --cso-ui-dialog-message-font-size / line-height / color / align | 16px / 24px / font-secondary / center | Dialog 消息排版 |\n| --cso-ui-popover-radius / font-size / line-height | 20px / 16px / 22px | Popover 菜单 |\n| --cso-ui-textfield-font-size / line-height | 14px / 20px（Body_M 400） | 原生输入、文本镜像与 Search 占位 |\n| --cso-ui-choice-font-size / line-height | 14px / 20px（Body_M 400） | 单选与多选文字 |\n| --cso-ui-form-font-size / line-height | 14px / 20px（Body_M 400） | FormItem 值和占位 |\n\n表中斜杠后的名称沿用同一完整前缀，例如 --cso-ui-dialog-radius。自定义正文颜色不能替代禁用、错误和业务状态语义。",
     ),
     e(
       "国际化",

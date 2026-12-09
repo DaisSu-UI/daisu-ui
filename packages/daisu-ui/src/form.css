@@ -1,12 +1,19 @@
 .ui-form,.ui-form-item,.ui-form-item-content{display:flex;flex-direction:column;}
 .ui-form-item-content{width:100%;min-width:0;}
-.ui-form-item-error{margin-top:4px;color:var(--cso-ui-danger-text,var(--cso-ui-danger));font-size:var(--cso-ui-font-12, 12px);line-height:var(--cso-ui-length-16, 16px);}
-.ui-form-item-value{font-weight:var(--cso-ui-body-l-font-weight,500);font-size:var(--cso-ui-form-font-size,var(--cso-ui-font-14, 14px));line-height:var(--cso-ui-form-line-height,var(--cso-ui-length-20, 20px));color:var(--cso-ui-text);}
-.ui-form-item-placeholder{font-size:var(--cso-ui-form-font-size,var(--cso-ui-font-14, 14px));line-height:var(--cso-ui-form-line-height,var(--cso-ui-length-20, 20px));color:var(--cso-ui-text-placeholder,var(--cso-ui-text-muted));}
+.ui-form-item-error{font-weight:var(--cso-ui-body-m-font-weight,400);margin-top:4px;color:var(--cso-ui-danger-text,var(--cso-ui-danger));font-size:var(--cso-ui-font-12, 12px);line-height:var(--cso-ui-length-16, 16px);}
+/* A centered horizontal row aligns against its control, not its error message. */
+.ui-form-item-has-separated-error>.ui-cell{padding-bottom:0;}
+.ui-form-item-error-row{box-sizing:border-box;padding:4px 12px 12px;background-color:var(--cso-ui-surface);}
+.ui-form-item-error-row-large{padding-right:16px;padding-bottom:16px;padding-left:16px;}
+.ui-form-item-error-row>.ui-form-item-error{margin-top:0;}
+
+.ui-form-item-value{font-weight:var(--cso-ui-body-m-font-weight,400);font-size:var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px))));line-height:var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px)));color:var(--cso-ui-text);}
+.ui-form-item-placeholder{font-weight:var(--cso-ui-body-m-font-weight,400);font-size:var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px))));line-height:var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px)));color:var(--cso-ui-text-placeholder,var(--cso-ui-text-muted));}
 .ui-form-item-disabled .ui-cell-title,.ui-form-item-disabled .ui-form-item-value,.ui-form-item-disabled .ui-form-item-placeholder{color:var(--cso-ui-text-disabled,var(--cso-ui-disabled-text));}
 /* Keep label, description and vertical content on the Cell's content edge.
    A leading marker uses the existing Cell gutter, without indenting labels. */
-.ui-form-item .ui-cell-title{font-size:var(--cso-ui-body-l-font-size,16px);font-weight:var(--cso-ui-body-l-font-weight,500);color:var(--cso-ui-font-secondary);}
+.ui-form-item .ui-cell-title{line-height:var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px)));font-size:var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px))));font-weight:var(--cso-ui-body-m-font-weight,400);color:var(--cso-ui-font-secondary);}
+.ui-form-item .ui-cell-description{font-size:var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px));line-height:var(--cso-ui-length-20,20px);font-weight:var(--cso-ui-body-m-font-weight,400);}
 .ui-form-item .ui-cell-title-row{position:relative;}
 .ui-form-item .ui-cell-required{font-size:var(--ui-cell-font-size);line-height:var(--ui-cell-line-height);}
 .ui-form-item .ui-cell-required-before{position:absolute;left:-10px;top:0;margin:0;}

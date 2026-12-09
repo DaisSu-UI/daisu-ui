@@ -238,9 +238,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-size` | 共享主题 |
 | `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-corner-radius-level16` | 共享主题 |
-| `--cso-ui-font-15` | 共享主题 |
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-font-family` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |

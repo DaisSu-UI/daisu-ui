@@ -183,7 +183,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-body-l-font-size` | 共享主题 |
-| `--cso-ui-body-l-font-weight` | 共享主题 |
+| `--cso-ui-body-m-font-size` | 共享主题 |
+| `--cso-ui-body-m-font-weight` | 共享主题 |
 | `--cso-ui-canvas` | 共享主题 |
 | `--cso-ui-corner-radius-level16` | 共享主题 |
 | `--cso-ui-danger` | 共享主题 |
@@ -201,6 +202,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-font-secondary` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-length-40` | 共享主题 |
 | `--cso-ui-length-48` | 共享主题 |
 | `--cso-ui-length-80` | 共享主题 |

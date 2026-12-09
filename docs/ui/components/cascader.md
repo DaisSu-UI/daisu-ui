@@ -220,14 +220,20 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-size` | 共享主题 |
 | `--cso-ui-body-l-font-weight` | 共享主题 |
+| `--cso-ui-body-m-font-size` | 共享主题 |
+| `--cso-ui-body-m-font-weight` | 共享主题 |
+| `--cso-ui-choice-font-size` | 共享主题 |
+| `--cso-ui-choice-line-height` | 共享主题 |
 | `--cso-ui-disabled-text` | 共享主题 |
 | `--cso-ui-font-12` | 共享主题 |
-| `--cso-ui-font-15` | 共享主题 |
-| `--cso-ui-font-16` | 共享主题 |
+| `--cso-ui-font-14` | 共享主题 |
+| `--cso-ui-form-font-size` | 共享主题 |
+| `--cso-ui-form-line-height` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
+| `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |
-| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |

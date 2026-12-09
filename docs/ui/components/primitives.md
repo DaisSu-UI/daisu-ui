@@ -887,7 +887,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-alert-soft-pressed` | 共享主题 |
 | `--cso-ui-alert-text` | 共享主题 |
 | `--cso-ui-body-l-font-size` | 共享主题 |
-| `--cso-ui-body-l-font-weight` | 共享主题 |
+| `--cso-ui-body-m-font-size` | 共享主题 |
+| `--cso-ui-body-m-font-weight` | 共享主题 |
 | `--cso-ui-button-alert-bg` | 共享主题 |
 | `--cso-ui-button-alert-pressed-bg` | 共享主题 |
 | `--cso-ui-button-danger-bg` | 共享主题 |
@@ -932,6 +933,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-layer-close-bg` | 共享主题 |
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-length-32` | 共享主题 |
 | `--cso-ui-length-40` | 共享主题 |

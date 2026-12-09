@@ -1,5 +1,6 @@
 /** Demo-owned copy. Sample values, code and identifiers remain authored data. */
 export const demoEnglish: Readonly<Record<string, string>> = {
+  '密集表单标签、输入和选项14/400；正文保持16/24；字段组间16，标签到输入8，按钮间12。': 'Dense form labels, inputs and options use 14/400; reading text stays 16/24. Field groups 16, label to input 8, buttons 12.',
   '警示色与交互': 'Warning colors and interaction',
   '按住查看按压色': 'Press and hold to preview pressed colors',
   '按住查看反馈。一级警示使用红色，二级警示使用橙色；文字和浅底配色跟随明暗主题。': 'Press and hold for feedback. Primary warnings use red and secondary alerts use orange; text and light surfaces follow the light or dark theme.',
@@ -1428,6 +1429,7 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  '密集表单标签、输入和选项14/400；正文保持16/24；字段组间16，标签到输入8，按钮间12。': '密集表單標籤、輸入和選項14/400；正文保持16/24；欄位組間16，標籤到輸入8，按鈕間12。',
   '警示色与交互': '警示色與互動',
   '按住查看按压色': '按住查看按壓色',
   '按住查看反馈。一级警示使用红色，二级警示使用橙色；文字和浅底配色跟随明暗主题。': '按住查看回饋。一級警示使用紅色，二級警示使用橙色；文字和淺底配色跟隨明暗主題。',

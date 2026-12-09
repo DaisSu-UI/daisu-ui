@@ -12,16 +12,17 @@
 
 
 
-.ui-search-placeholder{font-size:var(--cso-ui-textfield-font-size,var(--cso-ui-font-14, 14px));line-height:var(--cso-ui-textfield-line-height,var(--cso-ui-length-20, 20px));color:var(--cso-ui-text-placeholder,#a9acb8);}
+.ui-search-placeholder{min-width:0;flex-shrink:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:var(--cso-ui-body-m-font-weight,400);font-size:var(--cso-ui-textfield-font-size,var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px)))));line-height:var(--cso-ui-textfield-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));color:var(--cso-ui-text-placeholder,#a9acb8);}
 .ui-search-clear{margin-left:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .ui-search-clear-glyph{margin-right:0;}
-.ui-search-cancel{font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);color:var(--cso-ui-primary-text,var(--cso-ui-primary));flex-shrink:0;}
+.ui-search-cancel{font-weight:var(--cso-ui-body-m-font-weight,400);font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);color:var(--cso-ui-primary-text,var(--cso-ui-primary));flex-shrink:0;}
 .ui-search-input-suffix{margin-left:8px;display:flex;flex-direction:row;align-items:center;flex-shrink:0;}
 .ui-search-prefix,.ui-search-suffix{display:flex;flex-direction:row;align-items:center;flex-shrink:0;}
 
 .ui-search-glyph-light{display:var(--cso-ui-light-display,flex);}
 .ui-search-glyph-dark{display:var(--cso-ui-dark-display,none);}
 
-.ui-search-field, .ui-search-edit-area, .ui-search-editor, .ui-search-cover { min-height:40px; }
+.ui-search-field, .ui-search-edit-area, .ui-search-editor, .ui-search-cover,
+.ui-search-editor .ui-textfield-body, .ui-search-editor .ui-textfield-native { min-height:40px; }
 .ui-search-clear { min-width:40px; min-height:40px; }
 .ui-search-cancel { min-width:40px; min-height:40px; line-height:var(--cso-ui-length-40,40px); text-align:center; }

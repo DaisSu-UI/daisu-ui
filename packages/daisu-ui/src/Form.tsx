@@ -126,9 +126,12 @@ export function FormItem(props: FormItemProps) {
         isLink,
         onTap,
         children,
-      }) => (
+      }) => {
+        const separateError = Boolean(error) && settings.center === true && settings.layout !== 'vertical';
+        const titleWidth = typeof width === 'number' ? `${width}px` : width;
+        return (
         <FormItemFrame
-          className={`ui-form-item ${disabled ? 'ui-form-item-disabled' : ''} ${className}`}
+          className={`ui-form-item ${disabled ? 'ui-form-item-disabled' : ''} ${separateError ? 'ui-form-item-has-separated-error' : ''} ${className}`}
           style={style}
         >
           <Cell
@@ -144,7 +147,7 @@ export function FormItem(props: FormItemProps) {
                 false)
             }
             markerSide={settings.asteriskPosition === 'end' ? 'after' : 'before'}
-            titleWidth={typeof width === 'number' ? `${width}px` : width}
+            titleWidth={titleWidth}
             border={settings.border ?? false}
             center={settings.center}
             size={settings.size}
@@ -170,11 +173,15 @@ export function FormItem(props: FormItemProps) {
                   {value === undefined || value === '' ? (placeholder ?? '') : value}
                 </FormItemPlaceholder>
               )}
-              {error ? <FormItemError className="ui-form-item-error">{error}</FormItemError> : null}
+              {error && !separateError ? <FormItemError className="ui-form-item-error">{error}</FormItemError> : null}
             </FormItemContent>
           </Cell>
+          {separateError ? <FormItemContent className={`ui-form-item-content ui-form-item-error-row${settings.size === 'large' ? ' ui-form-item-error-row-large' : ''}`}>
+            <FormItemError className="ui-form-item-error" style={{ marginLeft: titleWidth }}>{error}</FormItemError>
+          </FormItemContent> : null}
         </FormItemFrame>
-      )}
+        );
+      }}
     />
   );
 }

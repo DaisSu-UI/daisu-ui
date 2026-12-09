@@ -6,7 +6,7 @@ import { Button, ConfigProvider, RichText } from '@daisu-ui/ui';
 import type { RichTextHeading, RichTextRef } from '@daisu-ui/ui';
 import {DemoGroup,ExampleBlock} from './shared.js';
 import {editorExamples,invitation,invitationStyles,journal,journalStyles,lake,letter,longJournal,originalLake} from './rich-text-content.js';
-const articleStyle={p:'line-height:1.95;margin:0 0 16px;',th:'text-align:left;',td:'font-size:13px;'};
+const articleStyle={p:'font-size:16px;line-height:24px;font-weight:400;margin:0 0 12px;',th:'text-align:left;',td:'font-size:14px;line-height:20px;font-weight:400;'};
 export function RichTextExample(){
   const { text: demoText } = useDemoLocale();
  const init=useInitData() as unknown;

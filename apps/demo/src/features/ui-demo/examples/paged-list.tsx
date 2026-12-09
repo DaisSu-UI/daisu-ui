@@ -49,10 +49,10 @@ export function PagedListExample() {
       disabled={state === 'loading' || state === 'finished'} variant="text" onTap={retry} /></view>;
   };
   return <view className="demo-paged-list-page">
-    <view className="demo-paged-toolbar"><Text text={t('下拉刷新与加载更多')} size={16} lineHeight={24} />
-      <Text text={t(hint)} size={13} lineHeight={20} color="var(--cso-ui-text-muted)" />
+    <view className="demo-paged-toolbar"><Text text={t('下拉刷新与加载更多')} typography="Subtitle_M" lineHeight={24} />
+      <Text text={t(hint)} typography="Body_M" lineHeight={20} color="var(--cso-ui-font-secondary)" />
       <Text text={t(mode === 'mts' ? browser ? 'Web MTS：主线程触摸与鼠标拖动' : 'MTS 主线程拖动与回弹' : '原生刷新模式')}
-        size={12} lineHeight={18} color="var(--cso-ui-text-muted)" />
+        typography="Caption_L" color="var(--cso-ui-font-secondary)" />
       <view className="demo-native-actions">
         <Button size="small" label={t('刷新')} disabled={loading || refreshing} onTap={() => { 'background only'; list.current?.startRefresh(); }} />
         <Button size="small" label={t('下一页失败')} disabled={loading || refreshing} variant="plain" onTap={() => { 'background only'; failNext.current = true; more(); }} />
@@ -93,20 +93,20 @@ export function PagedListExample() {
       listType={layout} spanCount={layout === 'single' ? 1 : 2} preloadBufferCount={4} mainAxisGap={layout === 'single' ? 0 : 8} crossAxisGap={8}
       lowerThresholdItemCount={2} stickyOffset={0} bounceOptions={{ damping: .55, maxPullDistance: 180, reboundDuration: slow ? 650 : 280, reboundEasing: 'spring', enableBounceEventInFling: true,
         estimatedWidth: 80, estimatedHeight: 50,
-        upperBounceItem: <view style={{ width: '80px', height: '50px' }}><Text text={t('起始边缘')} size={12} lineHeight={18} /></view>,
-        lowerBounceItem: <view style={{ width: '80px', height: '50px' }}><Text text={t('结束边缘')} size={12} lineHeight={18} /></view> }}
+        upperBounceItem: <view style={{ width: '80px', height: '50px' }}><Text text={t('起始边缘')} typography="Caption_L" /></view>,
+        lowerBounceItem: <view style={{ width: '80px', height: '50px' }}><Text text={t('结束边缘')} typography="Caption_L" /></view> }}
       hasMore={rows.length < 60} loadMoreError={error} refreshError={refreshError}
       empty={previewState === 'empty'} error={previewState === 'error' ? t('暂时无法加载') : false}
       emptyContent={customState ? <Empty tip={t('自定义空态')} /> : undefined}
-      errorContent={customState ? retry => <view className="demo-paged-custom"><Text text={t('自定义错误态')} size={14} lineHeight={20} /><Button label={t('重新加载')} variant="plain" onTap={retry} /></view> : undefined}
+      errorContent={customState ? retry => <view className="demo-paged-custom"><Text text={t('自定义错误态')} typography="Body_L" bold={false} lineHeight={24} /><Button label={t('重新加载')} variant="plain" onTap={retry} /></view> : undefined}
       onRefresh={refresh} onLoadMore={more} onRetry={previewState === 'error' ? refresh : more} renderFooter={custom ? renderFooter : undefined}>
       {previewState === 'list' ? <>
       <PagedListItem itemKey="group-header" fullSpan sticky="top" estimatedSize={horizontal ? 80 : 40}>
-        <view className="demo-paged-sticky" style={{ width: horizontal ? '80px' : '100%' }}><Text text={t('固定分组标题')} size={13} lineHeight={20} /></view>
+        <view className="demo-paged-sticky" style={{ width: horizontal ? '80px' : '100%' }}><Text text={t('固定分组标题')} typography="Subtitle_M" lineHeight={24} /></view>
       </PagedListItem>
       {rows.map((row, index) => <PagedListItem key={`row-${row}`} id={`paged-row-${row}`} itemKey={`row-${row}`} index={index}
         estimatedSize={horizontal ? 160 : layout === 'waterfall' ? 64 + row % 3 * 24 : 64}>
-        <view id={`paged-target-${row}`} className="demo-paged-row" style={{ width: horizontal ? '160px' : '100%', height: horizontal ? '160px' : `${layout === 'waterfall' ? 64 + row % 3 * 24 : 64}px` }}><Text text={`${t('记录')} ${row}`} size={14} lineHeight={20} /></view>
+        <view id={`paged-target-${row}`} className="demo-paged-row" style={{ width: horizontal ? '160px' : '100%', height: horizontal ? '160px' : `${layout === 'waterfall' ? 64 + row % 3 * 24 : 64}px` }}><Text text={`${t('记录')} ${row}`} typography="Body_L" bold={false} lineHeight={24} /></view>
       </PagedListItem>)}
       </> : null}
     </PagedList>

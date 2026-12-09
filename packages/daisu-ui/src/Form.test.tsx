@@ -2,7 +2,7 @@ import { beforeEach, afterEach, expect, rstest, test } from '@rstest/core';
 import { createRef } from '@lynx-js/react';
 import { cleanup, render, waitFor } from '@lynx-js/react/testing-library';
 import { Form, FormItem } from './Form.js';
-import type { FormRef } from './Form.js';
+import type { FormRef, FormItemProps } from './Form.js';
 import type { FormSchema } from './formModel.js';
 import { zodAdapter } from './formModel.js';
 import type { NodesRef } from '@lynx-js/types';
@@ -142,4 +142,49 @@ test('Form validation toasts replace the current error without queuing others an
     expect((await ref.current!.validate()).errors).toHaveLength(2);
     screen.unmount();await rstest.runOnlyPendingTimersAsync();expect(rstest.getTimerCount()).toBe(0);
   }finally{cleanup();}
+});
+
+
+test('centered validation keeps the field and messages while alignment, layout and label widths change', async () => {
+  const ref = createRef<FormRef>();
+  const message = '请核对这项输入，长错误内容可以换行而不挤动标签与控件的对齐';
+  const engine: FormSchema = { validate: model => model.name === '已确认' ? [] : [{ path: 'name', message }] };
+  const draw = (item: Pick<FormItemProps, 'center' | 'layout' | 'title' | 'titleWidth' | 'size' | 'prefixIcon'> = {}, value = '保留的草稿') =>
+    <Form ref={ref} model={{ name: value }} schema={engine} center>
+      <FormItem prop="name" title="名称" {...item}><Input value={value} /></FormItem>
+    </Form>;
+  try {
+    const screen = render(draw({ titleWidth: '35%', size: 'large', prefixIcon: 'search' }));
+    const field = screen.container.querySelector('input');
+    expect((await ref.current!.validate()).errors).toEqual([{ prop: 'name', message }]);
+    await waitFor(() => expect(screen.container.querySelector('.ui-form-item-error')?.textContent).toBe(message));
+    expect(screen.container.querySelector('.ui-form-item-error')?.closest('.ui-cell')).toBeNull();
+    expect((screen.container.querySelector('.ui-form-item-error') as HTMLElement).style.marginLeft).toBe('35%');
+
+    // Switching to top-aligned or vertical presentation keeps the original
+    // inline error behavior and the same editing node, without losing results.
+    for (const item of [{ center: false, titleWidth: 100 }, { layout: 'vertical' as const, titleWidth: 100 }]) {
+      screen.rerender(draw(item));
+      expect(screen.container.querySelector('input')).toBe(field);
+      expect(screen.container.querySelector('.ui-form-item-error')?.textContent).toBe(message);
+      expect(screen.container.querySelector('.ui-form-item-error')?.closest('.ui-cell')).toBeTruthy();
+    }
+    // Zero and default label widths mirror Cell even when no title is shown.
+    for (const [titleWidth, inset] of [[0, '0px'], [undefined, '98px']] as const) {
+      screen.rerender(draw({ title: undefined, titleWidth }));
+      expect(screen.container.querySelector('input')).toBe(field);
+      expect(screen.container.querySelector('.ui-form-item-error')?.textContent).toBe(message);
+      expect(screen.container.querySelector('.ui-form-item-error')?.closest('.ui-cell')).toBeNull();
+      expect((screen.container.querySelector('.ui-form-item-error') as HTMLElement).style.marginLeft).toBe(inset);
+    }
+    ref.current!.reset();
+    await waitFor(() => expect(screen.container.querySelector('.ui-form-item-error')).toBeNull());
+    expect(screen.container.querySelector('input')).toBe(field);
+    expect((await ref.current!.validate()).valid).toBe(false);
+    await waitFor(() => expect(screen.container.querySelector('.ui-form-item-error')?.textContent).toBe(message));
+    screen.rerender(draw({}, '已确认'));
+    expect((await ref.current!.validate()).valid).toBe(true);
+    await waitFor(() => expect(screen.container.querySelector('.ui-form-item-error')).toBeNull());
+    expect(screen.container.querySelector('input')).toBe(field);
+  } finally { cleanup(); }
 });

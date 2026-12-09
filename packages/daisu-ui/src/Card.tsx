@@ -75,7 +75,7 @@ export function Card({
             typeof title === 'string' || typeof title === 'number' ? (
               <CardTitle
                 className="ui-card-title"
-                text-maxline={standard ? '1' : undefined}
+                text-maxline={standard ? '2' : undefined}
                 text-overflow="ellipsis"
               >
                 {title}

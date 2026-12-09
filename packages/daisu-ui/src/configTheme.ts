@@ -135,9 +135,8 @@ export function configThemeAppearance(theme: ConfigProviderTheme): Record<string
     '--cso-ui-popup-title-font-weight': 'var(--cso-ui-title-s-font-weight)',
     '--cso-ui-button-pressed-opacity': '1',
     '--cso-ui-button-font-weight': 'var(--cso-ui-body-l-font-weight)',
-    '--cso-ui-textfield-font-size': 'var(--cso-ui-body-l-font-size)',
-    '--cso-ui-choice-font-size': 'var(--cso-ui-body-l-font-size)',
-    '--cso-ui-form-font-size': 'var(--cso-ui-body-l-font-size)',
+    // Field CSS falls back to the enclosing Cell's size (medium 14/20, large 16/24).
+    // Defining these defaults here would mask that size; explicit themeVars still win.
     '--cso-ui-light-display': theme === 'light' ? 'flex' : 'none',
     '--cso-ui-dark-display': theme === 'dark' ? 'flex' : 'none',
     '--cso-ui-layer-close-bg': theme === 'dark' ? '#3a3a3c' : '#e5e5ea',

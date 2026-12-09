@@ -5,7 +5,7 @@
 .ui-dialog-heading-closable { padding-right: 56px; }
 .ui-dialog-title { width: 100%; color: var(--cso-ui-text); font-size: var(--cso-ui-font-20, 20px); font-weight: var(--cso-ui-popup-title-font-weight, 600); line-height: normal; text-align: left; }
 .ui-dialog-body-close-only { padding-top: 72px; }
-.ui-dialog-message { color: var(--cso-ui-dialog-message-color, var(--cso-ui-font-secondary)); font-size: var(--cso-ui-dialog-message-font-size, var(--cso-ui-body-l-font-size, 16px)); line-height: var(--cso-ui-dialog-message-line-height, var(--cso-ui-length-20, 20px)); text-align: var(--cso-ui-dialog-message-align, center); }
+.ui-dialog-message { color: var(--cso-ui-dialog-message-color, var(--cso-ui-font-secondary)); font-size: var(--cso-ui-dialog-message-font-size, var(--cso-ui-body-l-font-size, 16px)); line-height: var(--cso-ui-dialog-message-line-height, var(--cso-ui-length-24, 24px)); text-align: var(--cso-ui-dialog-message-align, center); }
 .ui-dialog-message-titled { margin-top: 8px; }
 .ui-dialog-actions { padding: 20px; display: flex; gap: 12px; }
 .ui-dialog-actions-horizontal { flex-direction: row; }
@@ -18,7 +18,7 @@
 .ui-dialog-theme-text .ui-dialog-actions-vertical .ui-dialog-action + .ui-dialog-action { border-left: 0; border-top: .5px solid var(--cso-ui-line); }
 .ui-dialog-theme-text .ui-button { height: var(--cso-ui-length-48, 48px); border-radius: 0; }
 .ui-dialog-input-wrap { margin-top: 16px; padding: 12px; background-color: var(--cso-ui-canvas); }
-.ui-dialog-input { width: 100%; height: var(--cso-ui-length-20, 20px); font-size: var(--cso-ui-body-l-font-size, 16px); color: var(--cso-ui-text); background-color: transparent; }
+.ui-dialog-input { width: 100%; height: var(--cso-ui-length-20, 20px); font-size: var(--cso-ui-body-m-font-size, 14px); font-weight:var(--cso-ui-body-m-font-weight,400); color: var(--cso-ui-text); background-color: transparent; }
 textarea.ui-dialog-input { height: var(--cso-ui-length-80, 80px); }
 .ui-dialog-input-error { border-color: var(--cso-ui-danger); }
 .ui-dialog-error { margin-top: 8px; color:var(--cso-ui-danger-text,var(--cso-ui-danger)); font-size: var(--cso-ui-font-12, 12px); line-height: var(--cso-ui-length-18, 18px); }
@@ -27,4 +27,4 @@ textarea.ui-dialog-input { height: var(--cso-ui-length-80, 80px); }
 
 .ui-dialog-scroll { width:100%; max-height:var(--cso-ui-dialog-max-height,90vh); }
 .ui-dialog-actions { max-width:448px; box-sizing:border-box; flex-shrink:0; }
-.ui-dialog-message { white-space:normal; font-weight:var(--cso-ui-body-l-font-weight,500); }
+.ui-dialog-message { white-space:normal; font-weight:var(--cso-ui-body-m-font-weight,400); }

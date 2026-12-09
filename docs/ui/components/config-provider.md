@@ -73,11 +73,11 @@ const [dark, setDark] = useState(false);
 | --cso-ui-popup-title-font-size / line-height / font-weight | 20px / normal / 700 | Popup 标题；字重同时作用于 Dialog 标题 |
 | --cso-ui-popup-center-radius | 32px | 居中圆角 Popup |
 | --cso-ui-dialog-width / max-width / radius | calc(100vw - 32px) / 400px / 32px | Dialog 宽度、上限与圆角 |
-| --cso-ui-dialog-message-font-size / line-height / color / align | 16px / 20px / font-secondary / center | Dialog 消息排版 |
+| --cso-ui-dialog-message-font-size / line-height / color / align | 16px / 24px / font-secondary / center | Dialog 消息排版 |
 | --cso-ui-popover-radius / font-size / line-height | 20px / 16px / 22px | Popover 菜单 |
-| --cso-ui-textfield-font-size / line-height | 16px / 20px | 原生输入、文本镜像与 Search 占位 |
-| --cso-ui-choice-font-size / line-height | 16px / 20px | 单选与多选文字 |
-| --cso-ui-form-font-size / line-height | 16px / 20px | FormItem 值和占位 |
+| --cso-ui-textfield-font-size / line-height | 14px / 20px（Body_M 400） | 原生输入、文本镜像与 Search 占位 |
+| --cso-ui-choice-font-size / line-height | 14px / 20px（Body_M 400） | 单选与多选文字 |
+| --cso-ui-form-font-size / line-height | 14px / 20px（Body_M 400） | FormItem 值和占位 |
 
 表中斜杠后的名称沿用同一完整前缀，例如 --cso-ui-dialog-radius。自定义正文颜色不能替代禁用、错误和业务状态语义。
 

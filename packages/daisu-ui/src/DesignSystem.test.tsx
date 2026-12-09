@@ -115,7 +115,7 @@ test('long dialogs remain scrollable inside the usable-height cap, keeping actio
   await waitFor(() => expect(results).toEqual([expect.objectContaining({ index: 2, action: 'action' })]));
 });
 
-test('dialog remeasures after zoom settles without replacing its prompt editor', async () => {
+test('dialog keeps natural short-content height during zoom and remeasures without replacing its prompt editor', async () => {
   rstest.useFakeTimers();
   const original = lynx.createSelectorQuery.bind(lynx);
   let measures = 0;
@@ -130,12 +130,24 @@ test('dialog remeasures after zoom settles without replacing its prompt editor',
     };
     return query;
   });
-  const screen = render(<Dialog show type="prompt" />);
+  const screen = render(<ConfigProvider environment={{ viewportHeight: 800 }}><Dialog show type="prompt" /></ConfigProvider>);
   const editor = screen.container.querySelector('.ui-dialog-input');
   fireEvent.layoutchange(screen.container.querySelector('.ui-dialog-container')!, { detail: { width: 358, height: 240 } });
-  expect(screen.container.querySelector('.ui-dialog-scroll')!.getAttribute('style')).toContain('height: 240px');
+  expect(screen.container.querySelector('.ui-dialog-scroll')!.getAttribute('style')).toContain('height: auto');
   await rstest.advanceTimersByTimeAsync(400);
   expect(measures).toBe(1);
-  expect(screen.container.querySelector('.ui-dialog-scroll')!.getAttribute('style')).toContain('height: 300px');
+  expect(screen.container.querySelector('.ui-dialog-scroll')!.getAttribute('style')).toContain('height: auto');
   expect(screen.container.querySelector('.ui-dialog-input')).toBe(editor);
+});
+
+test('a new dialog request does not inherit a previous long-content viewport', async () => {
+  const draw = (requestKey: number) => <ConfigProvider environment={{ viewportHeight: 800 }}><Dialog show requestKey={requestKey} msg={requestKey === 1 ? '长内容' : '短内容'} /></ConfigProvider>;
+  const screen = render(draw(1));
+  const container = screen.container.querySelector('.ui-dialog-container')!;
+  fireEvent.layoutchange(container, { detail: { width: 358, height: 1200 } });
+  expect(screen.container.querySelector('.ui-dialog-scroll')!.getAttribute('style')).toContain('height: 720px');
+  screen.rerender(draw(2));
+  await waitFor(() => expect(screen.getByText('短内容')).toBeTruthy());
+  await waitFor(() => expect(screen.container.querySelector('.ui-dialog-scroll')!.getAttribute('style')).toContain('height: auto'));
+  expect(screen.container.querySelector('.ui-dialog-container')).toBe(container);
 });

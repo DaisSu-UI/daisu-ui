@@ -1,6 +1,6 @@
 # Card 卡片
 
-卡片用于聚合标题、正文与底部操作。标准卡片适合独立内容块，矩形卡片适合连续列表。
+卡片用于聚合标题、正文与底部操作。内部标题16/500/24、长正文16/400/24、短摘要14/20、元信息12；header顶部/左右16、body16（有header时body顶部8），标题描述间4；外置分区标题18属于页面组合，不把每张卡片标题都升级为分区。标准卡片适合独立内容块，矩形卡片适合连续列表。
 
 ```tsx
 import { Card } from '@daisu-ui/ui';
@@ -123,13 +123,14 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-body-l-font-size` | 共享主题 |
+| `--cso-ui-body-m-font-weight` | 共享主题 |
 | `--cso-ui-corner-radius-level8` | 共享主题 |
-| `--cso-ui-font-14` | 共享主题 |
-| `--cso-ui-font-secondary` | 共享主题 |
-| `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-font-primary` | 共享主题 |
+| `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
-| `--cso-ui-subtitle-l-font-size` | 共享主题 |
-| `--cso-ui-subtitle-l-font-weight` | 共享主题 |
+| `--cso-ui-subtitle-m-font-size` | 共享主题 |
+| `--cso-ui-subtitle-m-font-weight` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 

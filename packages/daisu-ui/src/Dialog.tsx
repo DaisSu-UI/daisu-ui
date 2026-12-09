@@ -129,13 +129,14 @@ function DialogVisual({
 }: DialogProps) {
   const { t: localeText } = useLocale();
   const { environment, tokens } = useConfigProvider();
-  const [contentHeight, setContentHeight] = useState(0);
+  const [contentLayout, setContentLayout] = useState({ requestKey, height: 0 });
+  const contentHeight = contentLayout.requestKey === requestKey ? contentLayout.height : 0;
   const container = useRef<NodesRef>(null);
   const visible = useRef(show);
   visible.current = show;
   const measureHeight = (height: number) => {
     'background only';
-    if (Number.isFinite(height) && height > 0) setContentHeight(previous => Math.abs(previous - height) > 0.5 ? height : previous);
+    if (Number.isFinite(height) && height > 0) setContentLayout(previous => previous.requestKey !== requestKey || Math.abs(previous.height - height) > 0.5 ? { requestKey, height } : previous);
   };
   const windowHeight = environment.viewportHeight || environment.screenHeight;
   const bottom = tokens['--cso-ui-safe-area-bottom'];
@@ -220,7 +221,12 @@ function DialogVisual({
         scroll-top={show ? 0 : undefined}
         style={{
           zIndex: 0,
-          height: contentHeight > 0 ? `${maximumHeight > 0 ? Math.min(contentHeight, maximumHeight) : contentHeight}px` : undefined,
+          // A zoomed Web layout event reports a transformed rectangle. Short
+          // dialogs keep their natural layout instead of feeding that scaled
+          // height back into the viewport and cropping the entering actions.
+          // Long dialogs still get an explicit bounded native scroll viewport.
+          // Explicit auto also clears a previous request's native pixel height.
+          height: maximumHeight > 0 && contentHeight > maximumHeight ? `${maximumHeight}px` : 'auto',
           maxHeight: maximumHeight > 0 ? `${maximumHeight}px` : undefined,
         }}
       >

@@ -154,6 +154,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-text` | 共享主题 |
+| `--cso-ui-subtitle-s-font-weight` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 

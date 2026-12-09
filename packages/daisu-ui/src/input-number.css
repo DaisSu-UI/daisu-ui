@@ -8,7 +8,7 @@
 .ui-input-number-inner{height:var(--cso-ui-length-28, 28px);padding:0 8px;background-color:var(--ui-number-inner-bg);display:flex;flex-direction:row;align-items:center;}
 .ui-input-number-editor{height:100%;}
 .ui-input-number-editor .ui-textfield-body{height:100%;}
-.ui-input-number-editor .ui-textfield-native{height:100%;font-weight:var(--cso-ui-body-l-font-weight,500);}
+.ui-input-number-editor .ui-textfield-native{height:100%;font-weight:var(--cso-ui-body-m-font-weight,400);}
 .ui-input-number-divider{position:absolute;top:0;width:1px;height:100%;background-color:var(--cso-ui-surface);}
 .ui-input-number-minus .ui-input-number-divider{right:0;}
 .ui-input-number-plus .ui-input-number-divider{left:0;}

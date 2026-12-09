@@ -20,7 +20,7 @@
 .ui-loading-label { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: inherit; }
 .ui-loading-vertical .ui-loading-label { margin-top: 6px; }
 .ui-loading-horizontal .ui-loading-label { margin-left: 6px; }
-.ui-loading-legacy-label .ui-loading-label { font-size: var(--cso-ui-font-13, 13px); line-height: var(--cso-ui-length-18, 18px); color: var(--cso-ui-text-muted); }
+.ui-loading-legacy-label .ui-loading-label { font-size: var(--cso-ui-body-m-font-size, 14px); line-height: var(--cso-ui-length-20, 20px); color: var(--cso-ui-text-muted); }
 .ui-loading-legacy-label.ui-loading-horizontal .ui-loading-label { margin-left: 8px; }
 .ui-loading-custom-text { display: flex; flex-direction: row; }
 @keyframes ui-loading-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

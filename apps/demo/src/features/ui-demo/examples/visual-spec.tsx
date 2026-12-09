@@ -21,17 +21,17 @@ export function VisualSpecExample() {
       <view className="demo-spec-section demo-visual-spec">
         <view className="demo-spec-section-heading"><Text typography="Subtitle_L" text="基本信息" /></view>
         <view className="demo-spec-card demo-spec-section-card">
-          <Text typography="Body_L" lineHeight={24} text="关键内容使用清楚、稳定的正文层级。长文字自然换行，卡片高度跟随内容增长。" />
-          <view className="demo-spec-paragraph"><Text typography="Body_L" lineHeight={24} text="段落之间留出12的间距，阅读说明使用次级文字色。不会为塞进一行而缩小字号。" /></view>
+          <Text typography="Body_L" bold={false} lineHeight={24} text="关键内容使用清楚、稳定的正文层级。长文字自然换行，卡片高度跟随内容增长。" />
+          <view className="demo-spec-paragraph"><Text typography="Body_L" bold={false} lineHeight={24} text="段落之间留出12的间距，阅读说明使用次级文字色。不会为塞进一行而缩小字号。" /></view>
           <view className="demo-spec-content-gap"><Text typography="Body_M" lineHeight={20} color="var(--cso-ui-font-secondary)" text="辅助说明：时间、地点等需要阅读的信息，也要保留足够对比度。" /></view>
         </view>
       </view>
     </ExampleBlock>
-    <ExampleBlock title="表单与操作：不挤压可点击区域" description="输入值16；字段组间16，标签到输入8；按钮间12，按钮热区至少40。" noPadding>
+    <ExampleBlock title="表单与操作：不挤压可点击区域" description="密集表单标签、输入和选项14/400；正文保持16/24；字段组间16，标签到输入8，按钮间12。" noPadding>
       <view className="demo-spec-stage"><view className="demo-spec-card demo-spec-form demo-visual-spec">
-        <Text typography="Subtitle_M" text="计划名称" />
+        <Text typography="Body_M" lineHeight={20} text="计划名称" />
         <view className="demo-spec-content-gap"><Input defaultValue="社区健康服务计划" placeholder="请输入计划名称" /></view>
-        <view className="demo-spec-field"><Text typography="Subtitle_M" text="服务类型" /><view className="demo-spec-content-gap"><RadioGroup value={value} onChange={next => setValue(String(next))} direction="horizontal"><Radio value="常规拜访">常规拜访</Radio><Radio value="学术推广">学术推广</Radio></RadioGroup></view></view>
+        <view className="demo-spec-field"><Text typography="Body_M" lineHeight={20} text="服务类型" /><view className="demo-spec-content-gap"><RadioGroup value={value} onChange={next => setValue(String(next))} direction="horizontal"><Radio value="常规拜访">常规拜访</Radio><Radio value="学术推广">学术推广</Radio></RadioGroup></view></view>
         <view className="demo-spec-actions"><Button block tone="neutral" variant="plain" label="取消" onTap={() => toast.show('已取消示例操作')} /><Button block label="保存" onTap={() => toast.show('示例操作已触发')} /></view>
       </view></view>
     </ExampleBlock>

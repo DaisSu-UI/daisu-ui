@@ -2,11 +2,11 @@
 .ui-cascader-scroll{height:336px;}
 .ui-cascader-option{padding:16px 12px;display:flex;flex-direction:row;align-items:center;}
 .ui-cascader-option-content{flex:1;min-width:0;}
-.ui-cascader-option-label{font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);color:var(--cso-ui-text);}
-.ui-cascader-option-active .ui-cascader-option-label{color:var(--cso-ui-primary-text,var(--cso-ui-primary));font-weight:var(--cso-ui-body-l-font-weight,500);}
+.ui-cascader-option-label{font-weight:var(--cso-ui-body-m-font-weight,400);font-size:var(--cso-ui-choice-font-size,var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px)))));line-height:var(--cso-ui-choice-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));color:var(--cso-ui-text);}
+.ui-cascader-option-active .ui-cascader-option-label{color:var(--cso-ui-primary-text,var(--cso-ui-primary));font-weight:var(--cso-ui-body-m-font-weight,400);}
 .ui-cascader-option-disabled .ui-cascader-option-label{color:var(--cso-ui-disabled-text);}
-.ui-cascader-tip{margin-top:2px;font-size:var(--cso-ui-font-12, 12px);line-height:var(--cso-ui-length-18, 18px);color:var(--cso-ui-text-muted);}
-.ui-cascader-confirm text{font-size:var(--cso-ui-font-15, 15px);line-height:var(--cso-ui-length-22, 22px);color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
+.ui-cascader-tip{font-weight:var(--cso-ui-body-m-font-weight,400);margin-top:2px;font-size:var(--cso-ui-font-12, 12px);line-height:var(--cso-ui-length-18, 18px);color:var(--cso-ui-text-muted);}
+.ui-cascader-confirm text{font-weight:var(--cso-ui-body-l-font-weight,500);font-size:var(--cso-ui-body-l-font-size,16px);line-height:var(--cso-ui-length-22, 22px);color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
 .ui-cascader-confirm-disabled{opacity:.4;}
 .ui-cascader-loading{position:absolute;top:44px;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;}
 .ui-cascader-is-loading{opacity:.4;}

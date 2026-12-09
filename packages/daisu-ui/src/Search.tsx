@@ -169,6 +169,8 @@ export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, 
                     <Glyph />
                     <SearchPlaceholder
                       className="ui-search-placeholder"
+                      text-maxline="1"
+                      text-overflow="ellipsis"
                       style={placeholderColor ? { color: placeholderColor } : undefined}
                     >
                       {placeholder}
