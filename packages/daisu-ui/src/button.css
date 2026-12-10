@@ -1,8 +1,10 @@
 .ui-button {
   --ui-button-color: var(--cso-ui-primary);
   --ui-button-bg: var(--cso-ui-button-primary-bg, var(--cso-ui-primary));
-  --ui-button-soft: var(--cso-ui-primary-soft, #fff3eb);
+  --ui-button-soft: var(--cso-ui-primary-soft);
   --ui-button-outline: var(--ui-button-color);
+  --ui-button-variant-text: var(--ui-button-color);
+  --ui-button-variant-pressed-text: var(--ui-button-pressed);
   --ui-button-pressed: var(--cso-ui-primary-pressed, var(--ui-button-color));
   --ui-button-pressed-bg: var(--cso-ui-button-primary-pressed-bg,var(--ui-button-pressed));
   --ui-button-pressed-foreground: var(--cso-ui-on-primary-pressed, var(--ui-button-foreground));
@@ -24,11 +26,11 @@
   flex-shrink: 0;
   background-color: var(--ui-button-bg);
 }
-.ui-button-success { --ui-button-pressed-bg:var(--cso-ui-button-success-pressed-bg,var(--cso-ui-success-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-success-pressed, var(--cso-ui-on-success)); --ui-button-foreground: var(--cso-ui-on-success); --ui-button-color: var(--cso-ui-success); --ui-button-bg:var(--cso-ui-button-success-bg,var(--cso-ui-success)); --ui-button-soft: var(--cso-ui-success-soft, #f3fbf9); --ui-button-pressed: var(--cso-ui-success-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-success-soft-pressed, var(--ui-button-soft)); }
+.ui-button-success { --ui-button-pressed-bg:var(--cso-ui-button-success-pressed-bg,var(--cso-ui-success-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-success-pressed, var(--cso-ui-on-success)); --ui-button-foreground: var(--cso-ui-on-success); --ui-button-color: var(--cso-ui-success); --ui-button-bg:var(--cso-ui-button-success-bg,var(--cso-ui-success)); --ui-button-soft: var(--cso-ui-success-soft); --ui-button-pressed: var(--cso-ui-success-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-success-soft-pressed, var(--ui-button-soft)); }
 .ui-button-info { --ui-button-pressed-foreground:var(--cso-ui-font-primary); --ui-button-color: var(--cso-ui-text); --ui-button-bg: var(--cso-ui-surface-muted); --ui-button-soft: var(--cso-ui-canvas); --ui-button-outline: var(--cso-ui-line); --ui-button-foreground: var(--cso-ui-text); --ui-button-pressed: var(--cso-ui-font-secondary); --ui-button-pressed-bg: var(--cso-ui-line); --ui-button-pressed-outline: var(--cso-ui-line-strong, var(--cso-ui-line)); --ui-button-pressed-soft: var(--cso-ui-surface-muted); }
 .ui-button-warning { --ui-button-pressed-bg:var(--cso-ui-button-warning-pressed-bg,var(--cso-ui-warning-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-warning-pressed); --ui-button-foreground: var(--cso-ui-on-warning); --ui-button-color: var(--cso-ui-warning); --ui-button-bg:var(--cso-ui-button-warning-bg,var(--cso-ui-warning)); --ui-button-soft: var(--cso-ui-warning-soft); --ui-button-pressed: var(--cso-ui-warning-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-warning-soft-pressed, var(--ui-button-soft)); }
-.ui-button-alert { --ui-button-pressed-bg:var(--cso-ui-button-alert-pressed-bg,var(--cso-ui-alert-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-alert-pressed, var(--cso-ui-on-alert)); --ui-button-foreground: var(--cso-ui-on-alert); --ui-button-color: var(--cso-ui-alert); --ui-button-bg:var(--cso-ui-button-alert-bg,var(--cso-ui-alert)); --ui-button-soft: var(--cso-ui-alert-soft, #fff6eb); --ui-button-pressed: var(--cso-ui-alert-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-alert-soft-pressed, var(--ui-button-soft)); }
-.ui-button-danger { --ui-button-pressed-bg:var(--cso-ui-button-danger-pressed-bg,var(--cso-ui-danger-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-danger-pressed, var(--cso-ui-on-danger)); --ui-button-foreground: var(--cso-ui-on-danger); --ui-button-color: var(--cso-ui-danger); --ui-button-bg:var(--cso-ui-button-danger-bg,var(--cso-ui-danger)); --ui-button-soft: var(--cso-ui-danger-soft, #fff5f5); --ui-button-pressed: var(--cso-ui-danger-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-danger-soft-pressed, var(--ui-button-soft)); }
+.ui-button-alert { --ui-button-pressed-bg:var(--cso-ui-button-alert-pressed-bg,var(--cso-ui-alert-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-alert-pressed, var(--cso-ui-on-alert)); --ui-button-foreground: var(--cso-ui-on-alert); --ui-button-color: var(--cso-ui-alert); --ui-button-bg:var(--cso-ui-button-alert-bg,var(--cso-ui-alert)); --ui-button-soft: var(--cso-ui-alert-soft); --ui-button-pressed: var(--cso-ui-alert-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-alert-soft-pressed, var(--ui-button-soft)); }
+.ui-button-danger { --ui-button-pressed-bg:var(--cso-ui-button-danger-pressed-bg,var(--cso-ui-danger-pressed)); --ui-button-pressed-foreground: var(--cso-ui-on-danger-pressed, var(--cso-ui-on-danger)); --ui-button-foreground: var(--cso-ui-on-danger); --ui-button-color: var(--cso-ui-danger); --ui-button-bg:var(--cso-ui-button-danger-bg,var(--cso-ui-danger)); --ui-button-soft: var(--cso-ui-danger-soft); --ui-button-pressed: var(--cso-ui-danger-pressed, var(--ui-button-color)); --ui-button-pressed-soft: var(--cso-ui-danger-soft-pressed, var(--ui-button-soft)); }
 .ui-button-neutral { --ui-button-color:var(--cso-ui-font-secondary); --ui-button-foreground:var(--cso-ui-font-primary); --ui-button-pressed-foreground:var(--cso-ui-font-primary); --ui-button-bg:var(--cso-ui-comp-background-secondary); --ui-button-soft:var(--cso-ui-comp-background-tertiary); --ui-button-pressed:var(--cso-ui-font-primary); --ui-button-pressed-bg:var(--cso-ui-comp-divider); --ui-button-pressed-soft:var(--cso-ui-comp-background-secondary); }
 .ui-button-mini { --ui-button-height: var(--cso-ui-length-28, 28px); --ui-button-font-size: var(--cso-ui-font-14, 14px); padding: 0 12px; }
 .ui-button-small { --ui-button-height: var(--cso-ui-length-32, 32px); --ui-button-font-size: var(--cso-ui-font-14, 14px); padding: 0 12px; }
@@ -38,15 +40,15 @@
 .ui-button-label, .ui-button-icon text { color: var(--ui-button-foreground); font-size: var(--ui-button-font-size); line-height: var(--ui-button-height); font-weight: var(--cso-ui-button-font-weight, 400); }
 .ui-button-border { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: var(--cso-ui-button-radius, var(--cso-ui-corner-radius-level10, 20px)); border-width: 0; border-style: solid; border-color: var(--ui-button-outline); pointer-events: none; }
 .ui-button-round .ui-button-border { border-radius: 9999px; }
-.ui-button-plain, .ui-button-dashed, .ui-button-text { --ui-button-foreground: var(--ui-button-color); background-color: transparent; }
-.ui-button-soft, .ui-button-subtle { --ui-button-foreground: var(--ui-button-color); background-color: var(--ui-button-soft); }
+.ui-button-plain, .ui-button-dashed, .ui-button-text { --ui-button-foreground: var(--ui-button-variant-text); background-color: transparent; }
+.ui-button-soft, .ui-button-subtle { --ui-button-foreground: var(--ui-button-variant-text); background-color: var(--ui-button-soft); }
 .ui-button-plain .ui-button-border, .ui-button-dashed .ui-button-border, .ui-button-subtle .ui-button-border { border-width: 1px; }
 .ui-button-dashed .ui-button-border { border-style: dashed; }
 .ui-button-hairline .ui-button-border { border-width: 0.5px; }
 .ui-button-disabled { opacity: 0.4; }
 .ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-pressed-foreground); opacity: var(--cso-ui-button-pressed-opacity, 1); background-color: var(--ui-button-pressed-bg); }
-.ui-button-plain.ui-button-interactive.ui-button-pressed, .ui-button-dashed.ui-button-interactive.ui-button-pressed, .ui-button-text.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-pressed); opacity: 1; background-color: var(--ui-button-soft); }
-.ui-button-soft.ui-button-interactive.ui-button-pressed, .ui-button-subtle.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-pressed); background-color: var(--ui-button-pressed-soft); }
+.ui-button-plain.ui-button-interactive.ui-button-pressed, .ui-button-dashed.ui-button-interactive.ui-button-pressed, .ui-button-text.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-variant-pressed-text); opacity: 1; background-color: var(--ui-button-soft); }
+.ui-button-soft.ui-button-interactive.ui-button-pressed, .ui-button-subtle.ui-button-interactive.ui-button-pressed { --ui-button-foreground: var(--ui-button-variant-pressed-text); background-color: var(--ui-button-pressed-soft); }
 .ui-button-interactive.ui-button-pressed .ui-button-border { border-color: var(--ui-button-pressed-outline); }
 .ui-button-icon { width: 20px; height: 20px; margin-right: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .ui-button-mini .ui-button-icon { width: 14px; height: 14px; margin-right: 4px; }
@@ -64,21 +66,6 @@
 
 /* The approved pressed color already includes the state overlay. */
 .ui-button-warning.ui-button-solid.ui-button-interactive.ui-button-pressed { opacity: 1; }
-
-.ui-button-warning.ui-button-plain, .ui-button-warning.ui-button-dashed, .ui-button-warning.ui-button-text, .ui-button-warning.ui-button-soft, .ui-button-warning.ui-button-subtle { --ui-button-color: var(--cso-ui-warning-text); }
-.ui-button-warning.ui-button-plain.ui-button-pressed, .ui-button-warning.ui-button-dashed.ui-button-pressed, .ui-button-warning.ui-button-text.ui-button-pressed, .ui-button-warning.ui-button-soft.ui-button-pressed, .ui-button-warning.ui-button-subtle.ui-button-pressed { --ui-button-foreground: var(--cso-ui-warning-text); }
-
-.ui-button-primary.ui-button-plain, .ui-button-primary.ui-button-dashed, .ui-button-primary.ui-button-text, .ui-button-primary.ui-button-soft, .ui-button-primary.ui-button-subtle { --ui-button-color:var(--cso-ui-primary-text,var(--cso-ui-primary)); }
-.ui-button-primary.ui-button-plain.ui-button-pressed, .ui-button-primary.ui-button-dashed.ui-button-pressed, .ui-button-primary.ui-button-text.ui-button-pressed, .ui-button-primary.ui-button-soft.ui-button-pressed, .ui-button-primary.ui-button-subtle.ui-button-pressed { --ui-button-foreground:var(--cso-ui-primary-text,var(--cso-ui-primary)); }
-
-.ui-button-success.ui-button-plain, .ui-button-success.ui-button-dashed, .ui-button-success.ui-button-text, .ui-button-success.ui-button-soft, .ui-button-success.ui-button-subtle { --ui-button-color:var(--cso-ui-success-text,var(--cso-ui-success)); }
-.ui-button-success.ui-button-plain.ui-button-pressed, .ui-button-success.ui-button-dashed.ui-button-pressed, .ui-button-success.ui-button-text.ui-button-pressed, .ui-button-success.ui-button-soft.ui-button-pressed, .ui-button-success.ui-button-subtle.ui-button-pressed { --ui-button-foreground:var(--cso-ui-success-text,var(--cso-ui-success)); }
-
-.ui-button-alert.ui-button-plain, .ui-button-alert.ui-button-dashed, .ui-button-alert.ui-button-text, .ui-button-alert.ui-button-soft, .ui-button-alert.ui-button-subtle { --ui-button-color:var(--cso-ui-alert-text,var(--cso-ui-alert)); }
-.ui-button-alert.ui-button-plain.ui-button-pressed, .ui-button-alert.ui-button-dashed.ui-button-pressed, .ui-button-alert.ui-button-text.ui-button-pressed, .ui-button-alert.ui-button-soft.ui-button-pressed, .ui-button-alert.ui-button-subtle.ui-button-pressed { --ui-button-foreground:var(--cso-ui-alert-text,var(--cso-ui-alert)); }
-
-.ui-button-danger.ui-button-plain, .ui-button-danger.ui-button-dashed, .ui-button-danger.ui-button-text, .ui-button-danger.ui-button-soft, .ui-button-danger.ui-button-subtle { --ui-button-color:var(--cso-ui-danger-text,var(--cso-ui-danger)); }
-.ui-button-danger.ui-button-plain.ui-button-pressed, .ui-button-danger.ui-button-dashed.ui-button-pressed, .ui-button-danger.ui-button-text.ui-button-pressed, .ui-button-danger.ui-button-soft.ui-button-pressed, .ui-button-danger.ui-button-subtle.ui-button-pressed { --ui-button-foreground:var(--cso-ui-danger-text,var(--cso-ui-danger)); }
 
 /* Reserve real layout space for the 40px minimum tap target on native and Web.
    Compact paint stays 28/32px; adjacent controls never share an expanded hit slop. */

@@ -11,8 +11,8 @@ import { PartStateProvider, controllerPartState } from './state.js';
 export const colors = {
   warning: [designColors.light['--cso-ui-warning'], designColors.dark['--cso-ui-warning']],
   alert: [designColors.light['--cso-ui-alert'], designColors.dark['--cso-ui-alert']],
-  danger: ['#f14646', '#ff6b6b'],
-  info: ['#1c64fd', '#5b90ff'],
+  danger: [designColors.light['--cso-ui-warning'], designColors.dark['--cso-ui-warning']],
+  info: [designColors.light['--cso-ui-font-emphasize'], designColors.dark['--cso-ui-font-emphasize']],
 };
 import type { NoticeBarProps, NoticeBarRef } from '../NoticeBar.js';
 function useNoticeBarController(
@@ -42,7 +42,7 @@ function useNoticeBarController(
   const [closed, setClosed] = useState(false),
     [revision, setRevision] = useState(0),
     closedRef = useRef(false);
-  const foreground = useThemeColor(color, `--cso-ui-${type === 'warning' ? 'warning-text' : type}`);
+  const foreground = useThemeColor(color, `--cso-ui-${type}-text`);
   useImperativeHandle(
     ref,
     () => ({

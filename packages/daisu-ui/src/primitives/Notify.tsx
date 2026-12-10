@@ -5,13 +5,12 @@ import { useEffect, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 
 import { useThemeColor } from '../themeColor.js';
-import { useConfigProvider } from '../configContext.js';
 
 import { PartStateProvider, controllerPartState } from './state.js';
 export const palette = {
-  primary: ['#f86100', '#ff812e'],
-  success: ['#12b886', '#20c997'],
-  danger: ['#f14646', '#ff6b6b'],
+  primary: [designColors.light['--cso-ui-brand'], designColors.dark['--cso-ui-brand']],
+  success: [designColors.light['--cso-ui-confirm'], designColors.dark['--cso-ui-confirm']],
+  danger: [designColors.light['--cso-ui-warning'], designColors.dark['--cso-ui-warning']],
   warning: [designColors.light['--cso-ui-warning'], designColors.dark['--cso-ui-warning']],
   alert: [designColors.light['--cso-ui-alert'], designColors.dark['--cso-ui-alert']],
 };
@@ -54,8 +53,7 @@ function useNotifyController({
       setBodyHeight(0);
     }
   }, [visible, requestKey]);
-  const config = useConfigProvider(),
-    callbacks = useRef({ onChange, onClick, onOpened, onClosed }),
+  const callbacks = useRef({ onChange, onClick, onOpened, onClosed }),
     closing = useRef(false);
   callbacks.current = { onChange, onClick, onOpened, onClosed };
   const close = () => {
@@ -71,11 +69,9 @@ function useNotifyController({
     return () => clearTimeout(timer);
   }, [visible, requestKey, duration]);
   const statusColor = useThemeColor(undefined, `--cso-ui-${type === 'success' ? 'success-text' : type}`);
-  const foreground =
-    color ??
-    (variant === 'floating'
-      ? (config.tokens['--cso-ui-text'] ?? (config.theme === 'dark' ? '#f7f8fa' : '#1d1f29'))
-      : statusColor);
+  const readableForeground = useThemeColor(undefined, `--cso-ui-${type}-text`);
+  const floatingForeground = useThemeColor(undefined, '--cso-ui-font-primary');
+  const foreground = color ?? (variant === 'floating' ? floatingForeground : readableForeground);
   const floating = variant === 'floating';
   if (!visible && !retained) return null;
   return {

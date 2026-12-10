@@ -1,3 +1,5 @@
+import { designColors } from '../designTokens.js';
+import { colorChannels, colorHex } from '../colorModel.js';
 import { normalizeMapConfig, validCoordinate } from '../nativeElementModel.js';
 import type { MapConfig, MapCoordinate, MapPlace, MapQuery, MapSignal, MapAddressComponents, MapReverseQuery } from '../nativeElementModel.js';
 import { matchMapLocation } from '../mapLocationMatch.js';
@@ -109,8 +111,8 @@ function loadSDK(doc: Document, frameWindow: Window): Promise<MapSDK> {
     doc.head.append(script);
   });
 }
-const pin = '<svg viewBox="0 0 32 52" width="32" height="52"><path d="M16 28V50" stroke="#ff6a00" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="14" fill="#ff6a00"/><circle cx="16" cy="16" r="7" fill="#fff"/></svg>';
-const markerPin = '<svg viewBox="0 0 32 44" width="32" height="44"><path fill="#ff6a00" stroke="#fff" stroke-width="2" d="M16 42L3 21C-8-7 40-7 29 21Z"/><circle cx="16" cy="14" r="5" fill="#fff"/></svg>';
+const pin = '<svg viewBox="0 0 32 52" width="32" height="52"><path d="M16 28V50" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="16" r="14" fill="currentColor"/><circle cx="16" cy="16" r="7" fill="#fff"/></svg>';
+const markerPin = '<svg viewBox="0 0 32 44" width="32" height="44"><path fill="currentColor" stroke="#fff" stroke-width="2" d="M16 42L3 21C-8-7 40-7 29 21Z"/><circle cx="16" cy="14" r="5" fill="#fff"/></svg>';
 // 箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。
 const locationDot = '<svg viewBox="0 0 32 40" width="32" height="40" aria-label="我的位置"><circle cx="16" cy="20" r="14" fill="#1677ff" fill-opacity=".16"/><path d="M16 1L22 10L16 7L10 10Z" fill="#1677ff" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle cx="16" cy="20" r="8" fill="#1677ff" stroke="#fff" stroke-width="3"/></svg>';
 const point = (value: LngLat): MapCoordinate => ({ latitude: value.getLat(), longitude: value.getLng() });
@@ -273,7 +275,12 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
       if (!map || !config || !sdk || !this.loaded) return;
       const bounds = this.getBoundingClientRect();
       if (bounds.width <= 0 || bounds.height <= 0) return;
-      this.shadowRoot!.querySelector<HTMLElement>('.pin')!.hidden = !config.selectable;
+      const configuredColor = this.ownerDocument?.defaultView?.getComputedStyle?.(this).getPropertyValue('--cso-ui-primary').trim() ?? '';
+      const channels = colorChannels(configuredColor);
+      const markerColor = channels ? colorHex(channels) : designColors[config.dark ? 'dark' : 'light']['--cso-ui-brand'];
+      const pinElement = this.shadowRoot!.querySelector<HTMLElement>('.pin')!;
+      pinElement.style.color = markerColor;
+      pinElement.hidden = !config.selectable;
       const camera = JSON.stringify([config.center, config.zoom]);
       if (camera !== this.camera) {
         this.camera = camera;
@@ -284,12 +291,12 @@ export function registerMapElement(config: BrowserMapOptions = {}) {
       if (angle !== this.angle) { this.angle = angle; map.setPitch(config.pitch, true); map.setRotation(config.bearing, true); }
       if (config.dark !== this.appearance) { this.appearance = config.dark; map.setMapStyle(config.dark ? 'amap://styles/dark' : 'amap://styles/normal'); }
       map.setStatus({ dragEnable: config.gestures, zoomEnable: config.gestures, rotateEnable: config.gestures, pitchEnable: config.gestures, keyboardEnable: config.gestures, doubleClickZoom: config.gestures, scrollWheel: config.gestures });
-      const encoded = JSON.stringify(config.markers);
+      const encoded = JSON.stringify([config.markers, markerColor]);
       if (encoded !== this.encodedMarkers) {
         this.encodedMarkers = encoded;
         this.markers.forEach(marker => marker.setMap(null));
         this.markers = config.markers.map(item => {
-          const marker = new sdk.Marker({ position: [item.longitude, item.latitude], title: item.title, draggable: item.draggable, anchor: 'bottom-center', content: markerPin });
+          const marker = new sdk.Marker({ position: [item.longitude, item.latitude], title: item.title, draggable: item.draggable, anchor: 'bottom-center', content: markerPin.replaceAll('currentColor', markerColor) });
           marker.setMap(map);
           marker.on('click', () => this.emitPosition('markertap', marker.getPosition(), 'marker', item.id));
           marker.on('dragend', () => { this.emitPosition('markerdragend', marker.getPosition(), 'marker', item.id); if (this.config?.selectable) this.emitPosition('select', marker.getPosition(), 'marker', item.id); });

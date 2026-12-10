@@ -41,7 +41,7 @@ function FeedbackButton() {
 
 ### 一级与二级警示
 
-用户确认全局状态色采用 Wot 项目配色：success/confirm #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C（以上均为浅色/深色）；品牌橙保留，文字和背景继续采用已确认华为角色。状态色由 project-colors.tokens.json 集中生成，非 Button 私有基础色，也不是华为原表值。themeVars 支持 brand/alert/onAlert；所有语义浅底统一为主色在当前容器上的12%混色，浅底按压再叠加同一交互遮罩；浅底文字按正文4.5:1校验。实心彩色按钮用 font_on_primary 白字，项目按钮按3:1校验，不足时仅派生按钮背景，同时检查普通和按压态，项目品牌及全局状态基色不变，华为原始快照单独保留。info 映射强调色并跟随品牌，danger 兼容 warning。以上派生规则是项目适配，不是官网原表值；显式 themeVars 优先，嵌套 Provider 与 RootPortal 一致继承。
+用户确认全局状态色采用 Wot 项目配色：success/confirm #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C（以上均为浅色/深色）；品牌橙保留，文字和背景继续采用已确认华为角色。状态色由 project-colors.tokens.json 集中生成，非 Button 私有基础色，也不是华为原表值。themeVars 支持 brand/alert/onAlert；共享语义浅底混入 12% 基色。实心彩色按钮使用语义基色和 font_on_primary 白字。彩色描边、柔和及文字按钮的字色和边框沿用语义基色。成功和警示按钮的按压色及柔和底来自 Wot 示例。info 映射强调色并跟随品牌，danger 兼容 warning。以上派生规则是项目适配，不是官网原表值；显式 themeVars 优先，嵌套 Provider 与 RootPortal 一致继承。
 
 ```tsx
 <Button tone="warning" label="一级警示" />

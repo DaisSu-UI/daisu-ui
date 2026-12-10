@@ -107,6 +107,8 @@ export function createPickerHarness(initialOptions = {}) {
     require: (name) =>
       name === "react/jsx-runtime"
         ? imports[name]
+        : name === "./themeColor.js"
+          ? { useThemeColor: () => "#f86100" }
         : Object.fromEntries(
             ["Button", "Icon", "FloatingPanel", "Loading", "MapView", "Search"].map(
               (name) => [name, name],

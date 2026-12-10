@@ -7,8 +7,8 @@ import { useConfigProvider } from '../configContext.js';
 
 import { PartStateProvider, controllerPartState } from './state.js';
 export const palette = {
-  default: '#4e5369',
-  primary: '#f86100',
+  default: 'var(--cso-ui-font-secondary)',
+  primary: 'var(--cso-ui-primary)',
   danger: 'var(--cso-ui-danger)',
   warning: 'var(--cso-ui-warning)',
   alert: 'var(--cso-ui-alert)',

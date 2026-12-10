@@ -1,5 +1,5 @@
 .ui-map-picker-search-match {
-  color: var(--cso-ui-primary, #ff6a00);
+  color: var(--cso-ui-primary);
 }
 .ui-map-picker {
   display: flex;

@@ -27,28 +27,54 @@ test('warning surfaces preserve official inverse solid labels and readable toned
       const surface = colorChannels(resolveThemeColor(`var(--cso-ui-${background})`, tokens)!)!;
       expect(colorContrast(text, surface)).toBeGreaterThan(4.5);
     }
-    for (const [foreground, background] of [['on-warning', 'button-warning-bg'], ['on-warning-pressed', 'button-warning-pressed-bg']]) {
-      expect(tokens[`--cso-ui-${foreground}`]).toBe(tokens['--cso-ui-font-on-primary']);
-      expect(colorContrast(colorChannels(tokens[`--cso-ui-${foreground}`]!)!, colorChannels(tokens[`--cso-ui-${background}`]!)!)).toBeGreaterThan(3);
-    }
   }
 });
 
-test('solid button labels keep the official inverse role while both button states exceed 3:1', () => {
+test('solid buttons use the unmodified semantic background and inverse label', () => {
   for (const theme of ['light', 'dark'] as const) {
     const tokens = configThemeTokens(theme);
-    for (const tone of ['primary', 'success', 'warning', 'alert', 'danger']) {
+    for (const tone of ['primary', 'success', 'warning', 'alert', 'danger'] as const) {
       expect(tokens[`--cso-ui-on-${tone}`]).toBe(tokens['--cso-ui-font-on-primary']);
       expect(tokens[`--cso-ui-on-${tone}-pressed`]).toBe(tokens['--cso-ui-font-on-primary']);
-      const foreground = colorChannels(tokens[`--cso-ui-on-${tone}`]!)!;
-      for (const state of ['bg', 'pressed-bg'])
-        expect(colorContrast(foreground, colorChannels(tokens[`--cso-ui-button-${tone}-${state}`]!)!)).toBeGreaterThan(3);
+      const resolve = (role: string) => resolveThemeColor(`var(--cso-ui-${role})`, tokens);
+      expect(resolve(`button-${tone}-bg`)).toBe(resolve(tone));
     }
-    expect(tokens['--cso-ui-button-danger-bg']).toBe(tokens['--cso-ui-button-warning-bg']);
     expect(resolveThemeColor('var(--cso-ui-info)', tokens)).toBe(tokens['--cso-ui-font-emphasize']);
     const scoped = configThemeTokens(theme, { '--cso-ui-button-primary-bg': '#010203' });
     expect(scoped['--cso-ui-button-primary-bg']).toBe('#010203');
   }
+});
+
+test('colored button variants use Wot state colors and keep scoped overrides', () => {
+  const palettes = {
+    light: { success: ['#0f956c', '#f3fbf9', '#e7f8f3'], alert: ['#d05706', '#fff6eb', '#ffe8cc'], warning: ['#dc2c2c', '#fff5f5', '#ffe3e3'] },
+    dark: { success: ['#88dbc3', '#04251b', '#074a36'], alert: ['#ffc078', '#592503', '#813604'], warning: ['#ffa8a8', '#790909', '#a01515'] },
+  };
+  for (const theme of ['light', 'dark'] as const) {
+    const tokens = configThemeTokens(theme);
+    for (const tone of ['primary', 'success', 'warning', 'alert', 'danger'] as const) {
+      const resolve = (role: string) => resolveThemeColor(`var(--cso-ui-${role})`, tokens);
+      const referenceTone = tone === 'danger' ? 'warning' : tone;
+      const pressed = referenceTone === 'primary' ? resolve('primary-pressed') : palettes[theme][referenceTone][0];
+      expect(resolve(`button-${tone}-variant-text`)).toBe(resolve(tone));
+      expect(resolve(`button-${tone}-variant-pressed-text`)).toBe(pressed);
+      expect(resolve(`button-${tone}-outline`)).toBe(resolve(tone));
+      expect(resolve(`button-${tone}-subtle-outline`)).toBe(resolve(tone));
+      expect(resolve(`button-${tone}-outline-pressed`)).toBe(pressed);
+      expect(resolve(`button-${tone}-subtle-outline-pressed`)).toBe(pressed);
+      expect(resolve(`button-${tone}-pressed-bg`)).toBe(pressed);
+      if (referenceTone !== 'primary') {
+        expect(resolve(`button-${tone}-soft-bg`)).toBe(palettes[theme][referenceTone][1]);
+        expect(resolve(`button-${tone}-soft-pressed-bg`)).toBe(palettes[theme][referenceTone][2]);
+      }
+    }
+  }
+
+  const scoped = configThemeTokens('light', { '--cso-ui-primary-text': '#0050b3' });
+  expect(scoped['--cso-ui-button-primary-variant-text']).toBe('#0050b3');
+  expect(scoped['--cso-ui-button-primary-variant-pressed-text']).toBe('#0050b3');
+  const customAlert = configThemeTokens('light', { '--cso-ui-alert': '#661122' });
+  expect(customAlert['--cso-ui-button-alert-pressed-bg']).toBe('var(--cso-ui-alert-pressed)');
 });
 
 test('custom CSS foregrounds outside the color parser preserve explicit theme values without crashing', () => {

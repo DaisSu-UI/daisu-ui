@@ -107,6 +107,42 @@ export const designColors = {
     "--cso-ui-interactive-click": "#ffffff19"
   }
 } as const;
+export const buttonReferenceColors = {
+  "light": {
+    "success": {
+      "pressed": "#0f956c",
+      "soft": "#f3fbf9",
+      "softPressed": "#e7f8f3"
+    },
+    "alert": {
+      "pressed": "#d05706",
+      "soft": "#fff6eb",
+      "softPressed": "#ffe8cc"
+    },
+    "warning": {
+      "pressed": "#dc2c2c",
+      "soft": "#fff5f5",
+      "softPressed": "#ffe3e3"
+    }
+  },
+  "dark": {
+    "success": {
+      "pressed": "#88dbc3",
+      "soft": "#04251b",
+      "softPressed": "#074a36"
+    },
+    "alert": {
+      "pressed": "#ffc078",
+      "soft": "#592503",
+      "softPressed": "#813604"
+    },
+    "warning": {
+      "pressed": "#ffa8a8",
+      "soft": "#790909",
+      "softPressed": "#a01515"
+    }
+  }
+} as const;
 export const designDimensions = {
   "--cso-ui-display-l-font-size": "56px",
   "--cso-ui-display-l-font-weight": "300",

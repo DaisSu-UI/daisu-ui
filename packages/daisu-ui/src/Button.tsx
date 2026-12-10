@@ -56,13 +56,31 @@ export function Button({
     round = roundProp ?? config.round ?? false;
   const effect = effectProp ?? config.effect ?? 'default';
   const inactive = disabled || loading;
-  const spinnerPaint = tone === 'info' || tone === 'neutral'
+  const neutral = tone === 'info' || tone === 'neutral';
+  const outline = variant === 'subtle' ? 'subtle-outline' : 'outline';
+  const sharedText = `var(--cso-ui-${tone}-text, var(--cso-ui-${tone}))`;
+  const coloredVariant = !neutral && variant !== 'solid';
+  const toneText = coloredVariant && effect !== 'glass'
+    ? `var(--cso-ui-button-${tone}-variant-text, var(--cso-ui-${tone}))`
+    : sharedText;
+  const variantStyle = coloredVariant ? {
+    '--ui-button-color': toneText,
+    '--ui-button-variant-text': toneText,
+    '--ui-button-variant-pressed-text': effect === 'glass'
+      ? sharedText
+      : `var(--cso-ui-button-${tone}-variant-pressed-text, var(--ui-button-pressed))`,
+    '--ui-button-soft': `var(--cso-ui-button-${tone}-soft-bg, var(--cso-ui-${tone}-soft))`,
+    '--ui-button-pressed-soft': `var(--cso-ui-button-${tone}-soft-pressed-bg, var(--cso-ui-${tone}-soft-pressed, var(--ui-button-soft)))`,
+    '--ui-button-outline': `var(--cso-ui-button-${tone}-${outline}, var(--cso-ui-${tone}))`,
+    '--ui-button-pressed-outline': `var(--cso-ui-button-${tone}-${outline}-pressed, var(--ui-button-pressed))`,
+  } : undefined;
+  const spinnerPaint = neutral
     ? 'var(--cso-ui-text)'
     : variant === 'solid' && effect !== 'glass'
       ? tone === 'primary'
         ? 'var(--cso-ui-button-primary-color, var(--cso-ui-on-primary))'
         : `var(--cso-ui-on-${tone})`
-      : `var(--cso-ui-${tone}-text)`;
+      : toneText;
   const spinnerColor = useThemeColor(spinnerPaint);
   const pressMotion = usePressMotion(!inactive);
   const visual = (<>
@@ -84,6 +102,7 @@ export function Button({
       loading={loading}
       onTap={onTap}
       viewProps={pressMotion}
+      style={variantStyle}
       className={({ pressed }) =>
         `ui-button ui-button-${tone} ui-button-${variant} ui-button-${size} ${effect === 'glass' ? 'ui-button-glass' : ''} ${block ? 'ui-button-block' : ''} ${disabled ? 'ui-button-disabled' : ''} ${inactive ? '' : 'ui-button-interactive'} ${pressed ? 'ui-button-pressed' : ''} ${round ? 'ui-button-round' : ''} ${hairline ? 'ui-button-hairline' : ''} ${!label && icon ? 'ui-button-icon-only' : ''} ${className}`
       }

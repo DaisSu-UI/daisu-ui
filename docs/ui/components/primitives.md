@@ -885,7 +885,6 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-alert-pressed` | 共享主题 |
 | `--cso-ui-alert-soft` | 共享主题 |
 | `--cso-ui-alert-soft-pressed` | 共享主题 |
-| `--cso-ui-alert-text` | 共享主题 |
 | `--cso-ui-body-l-font-size` | 共享主题 |
 | `--cso-ui-body-m-font-size` | 共享主题 |
 | `--cso-ui-body-m-font-weight` | 共享主题 |
@@ -960,13 +959,11 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-primary-pressed` | 共享主题 |
 | `--cso-ui-primary-soft` | 共享主题 |
 | `--cso-ui-primary-soft-pressed` | 共享主题 |
-| `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-safe-area-top` | 共享主题 |
 | `--cso-ui-success` | 共享主题 |
 | `--cso-ui-success-pressed` | 共享主题 |
 | `--cso-ui-success-soft` | 共享主题 |
 | `--cso-ui-success-soft-pressed` | 共享主题 |
-| `--cso-ui-success-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
@@ -974,7 +971,6 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-warning-pressed` | 共享主题 |
 | `--cso-ui-warning-soft` | 共享主题 |
 | `--cso-ui-warning-soft-pressed` | 共享主题 |
-| `--cso-ui-warning-text` | 共享主题 |
 
 ## 源代码
 

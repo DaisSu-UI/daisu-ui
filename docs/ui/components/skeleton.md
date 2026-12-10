@@ -103,6 +103,9 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-background-fourth` | 共享主题 |
+| `--cso-ui-background-tertiary` | 共享主题 |
+| `--cso-ui-comp-background-primary` | 共享主题 |
 | `--cso-ui-skeleton-bg` | 当前组件 |
 | `--cso-ui-skeleton-highlight` | 当前组件 |
 

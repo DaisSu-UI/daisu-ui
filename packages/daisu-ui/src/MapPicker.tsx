@@ -1,6 +1,7 @@
 import type { CSSProperties } from "@lynx-js/types";
 import { Button } from "./Button.js";
 import { Icon } from "./Icon.js";
+import { useThemeColor } from "./themeColor.js";
 import { FloatingPanel } from "./FloatingPanel.js";
 import { Loading } from "./Loading.js";
 import { MapView } from "./MapView.js";
@@ -88,8 +89,8 @@ export type MapPickerProps = {
   }) => void;
   onCancel?: () => void;
 };
-const selectedGlyph =
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6" fill="none" stroke="#ff6a00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const selectedGlyph = (color: string) =>
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 12L9 17L20 6" fill="none" stroke="'+color+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function MatchedPlaceText({
   value,
   keyword,
@@ -118,6 +119,7 @@ function MatchedPlaceText({
   return <>{parts}</>;
 }
 function MapPickerContent(state: MapPickerRootState) {
+  const selectedColor = useThemeColor(undefined, '--cso-ui-primary');
   const {
     props,
     text,
@@ -403,7 +405,7 @@ function MapPickerContent(state: MapPickerRootState) {
             </view>
             <svg
               className="ui-map-picker-place-check"
-              content={selectedGlyph}
+              content={selectedGlyph(selectedColor)}
               style={{ opacity: selected?.id === savedSelection.id ? 1 : 0 }}
               accessibility-label={selected?.id === savedSelection.id ? text("已选中") : undefined}
               accessibility-element={selected?.id === savedSelection.id}
@@ -486,7 +488,7 @@ function MapPickerContent(state: MapPickerRootState) {
             </view>
             <svg
               className="ui-map-picker-place-check"
-              content={selectedGlyph}
+              content={selectedGlyph(selectedColor)}
               style={{ opacity: selected?.id === place.id ? 1 : 0 }}
               accessibility-label={selected?.id === place.id ? text("已选中") : undefined}
               accessibility-element={selected?.id === place.id}

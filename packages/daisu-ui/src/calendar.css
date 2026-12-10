@@ -21,9 +21,9 @@
 .ui-calendar-day-multiple .ui-calendar-range-half{background-color:var(--cso-ui-primary);}
 .ui-calendar-range-half{position:absolute;top:0;bottom:0;}
 .ui-calendar-range-half-start{left:50%;right:0;}.ui-calendar-range-half-end{left:0;right:50%;}
-.ui-calendar-day-selected text,.ui-calendar-day-multiple-selected text,.ui-calendar-day-multiple-middle text,.ui-calendar-day-same text,.ui-calendar-day-start text,.ui-calendar-day-end text{color:var(--cso-ui-on-primary,#fff);}
+.ui-calendar-day-selected text,.ui-calendar-day-multiple-selected text,.ui-calendar-day-multiple-middle text,.ui-calendar-day-same text,.ui-calendar-day-start text,.ui-calendar-day-end text{color:var(--cso-ui-on-primary);}
 .ui-calendar-day-current .ui-calendar-day-label{color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
-.ui-calendar-day-disabled .ui-calendar-day-label{color:var(--cso-ui-disabled-text,#c9cbd4);}
+.ui-calendar-day-disabled .ui-calendar-day-label{color:var(--cso-ui-disabled-text);}
 .ui-calendar-day-month{display:flex;justify-content:center;}
 .ui-calendar-day-month .ui-calendar-day-inner{width:60px;align-self:center;}
 .ui-calendar-controls{height:var(--cso-ui-length-44, 44px);padding:12px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;}

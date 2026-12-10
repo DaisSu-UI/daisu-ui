@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "title": "Daisu 项目状态色选择",
   "decisionDate": "2026-12-09",
-  "decision": "用户确认：品牌橙保留；其余状态色统一采用Wot明暗基础色，所有组件消费同一Token。按钮白字不足3:1仅派生背景，正文仍按4.5:1派生。",
-  "referenceUrl": "https://wot-ui.cn/demo/?timestamp=1796608856806#/subPages/button/Index",
+  "decision": "Daisu 保留品牌橙，全局成功与警示基色采用 Wot。彩色实心按钮使用语义基色和白字。默认状态按钮的按压色及柔和底色取自 Wot 按钮示例。",
+  "referenceUrl": "https://wot-ui.cn/demo/?timestamp=1796864879089#/subPages/button/Index",
   "sources": [
     {
       "url": "https://wot-ui.cn/demo/assets/index-DMDZoL5X.css",
@@ -16,6 +16,18 @@
       "sha256": "97c1f2dcf2e86e23b7f74eee7b621c1f86f35d870f72eb7937421160859b278c"
     }
   ],
+  "buttonStates": {
+    "light": {
+      "success": { "pressed": "#0f956c", "soft": "#f3fbf9", "softPressed": "#e7f8f3" },
+      "alert": { "pressed": "#d05706", "soft": "#fff6eb", "softPressed": "#ffe8cc" },
+      "warning": { "pressed": "#dc2c2c", "soft": "#fff5f5", "softPressed": "#ffe3e3" }
+    },
+    "dark": {
+      "success": { "pressed": "#88dbc3", "soft": "#04251b", "softPressed": "#074a36" },
+      "alert": { "pressed": "#ffc078", "soft": "#592503", "softPressed": "#813604" },
+      "warning": { "pressed": "#ffa8a8", "soft": "#790909", "softPressed": "#a01515" }
+    }
+  },
   "tokens": [
     {
       "key": "--cso-ui-confirm",

@@ -9,7 +9,7 @@
 .ui-picker-option{display:flex;flex-direction:row;justify-content:center;align-items:center;padding:0 8px;}
 .ui-picker-option text{font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);color:var(--cso-ui-text);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;width:100%;}
 .ui-picker-option-selected text{color:var(--cso-ui-text);font-weight:var(--cso-ui-body-l-font-weight,500);}
-.ui-picker-option-disabled text{color:var(--cso-ui-disabled-text,#c9cbd4);}
+.ui-picker-option-disabled text{color:var(--cso-ui-disabled-text);}
 .ui-picker-indicator{position:absolute;left:12px;right:12px;border-radius:4px;background-color:var(--cso-ui-canvas);pointer-events:none;}
 .ui-picker-fade{position:absolute;left:0;right:0;height:35%;pointer-events:none;}
 .ui-picker-fade-top{top:0;background:var(--cso-ui-picker-fade-top,linear-gradient(0deg,rgba(255,255,255,.2),rgba(255,255,255,.85)));}

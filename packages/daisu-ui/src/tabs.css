@@ -7,7 +7,7 @@
 .ui-tabs-nav-item .ui-badge{min-width:0;max-width:100%;}
 .ui-tabs-nav-label{font-size:var(--cso-ui-font-16, 16px);line-height:var(--cso-ui-length-24, 24px);color:var(--cso-ui-text-muted);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;}
 .ui-tabs-nav-active .ui-tabs-nav-label{font-weight:var(--cso-ui-body-l-font-weight,500);color:var(--cso-ui-primary-text,var(--cso-ui-primary));}
-.ui-tabs-nav-disabled .ui-tabs-nav-label{color:var(--cso-ui-disabled-text,#c9cbd4);}
+.ui-tabs-nav-disabled .ui-tabs-nav-label{color:var(--cso-ui-disabled-text);}
 
 .ui-tabs-nav-slidable{width:max-content;min-width:100%;}
 .ui-tabs-nav-slidable .ui-tabs-nav-item{flex:none;flex-shrink:0;min-width:72px;}

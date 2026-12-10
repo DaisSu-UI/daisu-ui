@@ -1,5 +1,11 @@
-import { colorChannels, colorContrast, colorHex, mixColor, readableTone, resolveThemeColor } from './colorModel.js';
-import { designColors } from './designTokens.js';
+import { colorChannels, colorHex, mixColor, readableTone, resolveThemeColor } from './colorModel.js';
+import { buttonReferenceColors, designColors } from './designTokens.js';
+
+const referenceBaseRoles = {
+  success: '--cso-ui-confirm',
+  alert: '--cso-ui-alert',
+  warning: '--cso-ui-warning',
+} as const;
 
 /** Project state construction using the effective palette and approved 12% surface rule. */
 export function semanticThemeTokens(theme: 'light' | 'dark', tokens: Record<string, string>): Record<string, string> {
@@ -8,9 +14,12 @@ export function semanticThemeTokens(theme: 'light' | 'dark', tokens: Record<stri
   const surface = read('surface') ?? read('comp-background-primary') ?? [255, 255, 255] as const;
   const inverse = resolveThemeColor('var(--cso-ui-font-on-primary)', tokens) ?? '#ffffff';
   const overlay = colorChannels(designColors[theme]['--cso-ui-interactive-pressed'])!;
-  for (const tone of ['primary', 'success', 'warning', 'alert', 'danger', 'info']) {
+  for (const tone of ['primary', 'success', 'warning', 'alert', 'danger', 'info'] as const) {
+    const button = `--cso-ui-button-${tone}`;
     output[`--cso-ui-on-${tone}`] = inverse;
     output[`--cso-ui-on-${tone}-pressed`] = inverse;
+    output[`${button}-bg`] = `var(--cso-ui-${tone})`;
+    output[`${button}-pressed-bg`] = `var(--cso-ui-${tone}-pressed)`;
     const base = read(tone);
     if (!base) {
       const original = resolveThemeColor(`var(--cso-ui-${tone})`, tokens);
@@ -25,18 +34,25 @@ export function semanticThemeTokens(theme: 'light' | 'dark', tokens: Record<stri
     output[`--cso-ui-${tone}-pressed`] = colorHex(pressed);
     output[`--cso-ui-${tone}-soft-pressed`] = colorHex(softPressed);
     output[`--cso-ui-${tone}-text`] = readableTone(base, [surface, soft, softPressed]);
-    // Approved button policy: inverse labels, >3:1 in both rest and pressed states.
-    // These button surfaces are separate from the original semantic/brand color.
-    const foreground = colorChannels(inverse);
-    if (!foreground) continue;
-    for (let step = 0; step <= 255; step++) {
-      const solid = mixColor([0, 0, 0], base, step / 255);
-      const solidPressed = mixColor(overlay, solid, 25 / 255);
-      if (colorContrast(foreground, solid) > 3 && colorContrast(foreground, solidPressed) > 3) {
-        output[`--cso-ui-button-${tone}-bg`] = colorHex(solid);
-        output[`--cso-ui-button-${tone}-pressed-bg`] = colorHex(solidPressed);
-        break;
-      }
+    if (tone !== 'info') {
+      const referenceTone = tone === 'danger' ? 'warning' : tone;
+      const reference = referenceTone !== 'primary'
+        && colorHex(base) === designColors[theme][referenceBaseRoles[referenceTone]].slice(0, 7)
+        ? buttonReferenceColors[theme][referenceTone]
+        : undefined;
+      const textOverride = tokens[`--cso-ui-${tone}-text`];
+      const buttonPressed = tokens[`--cso-ui-${tone}-pressed`] ?? reference?.pressed ?? `var(--cso-ui-${tone}-pressed)`;
+      output[`${button}-pressed-bg`] = buttonPressed;
+      output[`${button}-soft-bg`] = tokens[`--cso-ui-${tone}-soft`] ?? reference?.soft
+        ?? colorHex(mixColor(base, surface, theme === 'light' ? 0.04 : 0.12));
+      output[`${button}-soft-pressed-bg`] = tokens[`--cso-ui-${tone}-soft-pressed`] ?? reference?.softPressed
+        ?? colorHex(mixColor(base, surface, theme === 'light' ? 0.1 : 0.19));
+      output[`${button}-outline`] = `var(--cso-ui-${tone})`;
+      output[`${button}-outline-pressed`] = buttonPressed;
+      output[`${button}-subtle-outline`] = `var(${button}-outline)`;
+      output[`${button}-subtle-outline-pressed`] = `var(${button}-outline-pressed)`;
+      output[`${button}-variant-text`] = textOverride ?? `var(--cso-ui-${tone})`;
+      output[`${button}-variant-pressed-text`] = textOverride ?? buttonPressed;
     }
   }
   return output;

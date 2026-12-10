@@ -143,7 +143,7 @@ function SlideVerifyVisual({
       >
         {success
           ? (renderSuccessIcon ?? (
-              <Icon name={successIcon} size={successIconSize} color="#12b886" />
+              <Icon name={successIcon} size={successIconSize} color="var(--cso-ui-success)" />
             ))
           : (renderIcon ?? <Icon name={icon} size={iconSize} />)}
       </SlideVerifyButton>

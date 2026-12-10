@@ -52,13 +52,13 @@
 
 用户确认全局状态色采用 Wot（以下均为浅色/深色）：confirm/success 青绿 #12B886/#59CDAA，alert 映射 Wot warning 橙 #F57F00/#FFA94D，warning/danger 映射 Wot danger 红 #F14646/#FB7C7C。来源是 Wot 官网按钮 Demo 实测；项目选择集中存放于 project-colors.tokens.json，经生成器应用到全局角色，不另建 Button 私有基础色。品牌保留，info 仍映射 font_emphasize；中性文字、背景不随 Wot 按钮示例一起替换。
 
-统一派生规则继续用于 primary/success/warning/alert/danger/info：soft 为12%主色与88%当前容器混色；pressed 将官网 interactive_pressed 的25/255黑色（浅色）或白色（深色）遮罩合成到项目主色；soft-pressed 在浅底再叠加同一遮罩。danger 完整兼容 warning；箭头使用 icon_tertiary，加强分隔线、divider 和 rule 使用 comp_divider。实心按压不额外降低 opacity。
+共享 `soft` Token 混入 12% 语义基色，`pressed` 和 `soft-pressed` 使用华为 `interactive_pressed` 的 25/255 遮罩，由 Daisu 合成到对应底色。成功和警示按钮的按压色及柔和底取自 Wot。主按钮使用品牌橙，并以同色浅底表达按压。`danger` 兼容 `warning`，箭头使用 `icon_tertiary`，分隔线使用 `comp_divider`。
 
-浅底文字保持原色色相并调整明度，针对普通容器/浅底/浅底按压求4.5:1以上对比度。实心彩色按钮使用官网反色文字角色 font_on_primary，保持白字；中性底按钮使用深色文字。用户确认以3:1为项目按钮验收底线，对不足的按钮底色派生更深背景，并同时检查普通和按压态；项目选定的品牌及全局状态色基色不变；华为原始快照仍单独保留。按钮背景通过 button-<tone>-bg / button-<tone>-pressed-bg 单独承载，不再自动把按钮文字换成黑色。
+共享 `*-text` Token 按 4.5:1 派生可阅读的语义字色。彩色描边、虚线、柔和与文字按钮的标签和描边采用语义基色及按压色。实心彩色按钮使用语义基色和华为反色文字角色 `font_on_primary`。中性底按钮使用深色文字。
 
-官网UX原文区分图标/标题大于3:1与正文大于4.5:1，没有在该段单列全部按钮的统一阈值。3:1按钮政策是本项目决策，不把它描述成官网独立按钮规定。默认不透明组合的结果不保证任意自定义透明色或图片底可读；显式 themeVars 优先。
+显式 `themeVars` 优先。按钮的按压态和柔和态出处见 [Wot Button 示例](https://wot-ui.cn/demo/?timestamp=1796864879089#/subPages/button/Index)。
 
-Wot 状态色选用、12%、派生浅底和按钮对比度背景都是 Daisu 项目适配，华为原始快照仍保留原值。原来非 warning 的浅底/按压旧值已由统一规则替换。
+共享语义色和 Button 专属状态色分别维护。华为原始色表另存于来源快照。
 
 ## 控件与 Demo 对齐
 

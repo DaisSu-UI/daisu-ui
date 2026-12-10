@@ -279,9 +279,9 @@ import { Button, ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| --cso-ui-button-primary-bg | 品牌色，必要时派生更深背景以满足项目3:1按钮底线 | 主要实心按钮背景；原始品牌Token不变 |
+| --cso-ui-button-primary-bg | Daisu 品牌色 | 主要实心按钮背景 |
 | --cso-ui-button-primary-color | 跟随 `--cso-ui-on-primary` / `font_on_primary`（白色） | 主要按钮文字与加载指示器颜色 |
-| --cso-ui-button-primary-pressed-bg | 按钮底色叠加按压遮罩，必要时调整底色以保证普通与按压态均超过3:1 | 主要实心按钮按压背景 |
+| --cso-ui-button-primary-pressed-bg | 品牌按压色 | 主要实心按钮按压背景 |
 | --cso-ui-button-height | `40px` | 默认尺寸的高度 |
 | --cso-ui-button-font-size | `16px` | 默认尺寸的字号 |
 | --cso-ui-button-font-weight | `500`（Body_L） | 按钮文字字重，可通过 ConfigProvider.themeVars 局部设置；根弹层继承 |
@@ -291,12 +291,14 @@ import { Button, ConfigProvider } from '@daisu-ui/ui';
 
 语义颜色跟随 `ConfigProvider` 的明暗主题；`mini`、`small`、`large` 使用各自的可见高度与内边距。mini/small的可见高度仍为28/32px，实际点击占位至少40×40px；相邻热区不重叠。`success/warning/alert/danger` 的实心按钮背景也使用对应的 `--cso-ui-button-<tone>-bg` / `--cso-ui-button-<tone>-pressed-bg` 派生角色。中性`info/neutral`外观保留深字浅底。
 
+描边、虚线、柔和、柔和描边和文字按钮使用语义基色。实心按钮使用语义基色填充和反色文字。成功、一级警示、二级警示及危险按钮的按压色和柔和底取自 Wot。 [Wot 按钮示例](https://wot-ui.cn/demo/?timestamp=1796864879089#/subPages/button/Index)
+
 ## 源代码
 
 [组件源码](./sources/Button.tsx.txt) · [示例源码](./sources/button-demo.tsx.txt) · [文档源码](./sources/button.md.txt)
 
 `primary`保留本项目品牌橙；全局状态色按用户确认采用 Wot 配色（浅色/深色）：success/confirm 为青绿 #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C。它们由全局语义 Token 提供，其他状态消费者同样使用；不是 Button 私有基础色，也不是华为原表值。Wot 中性按钮示例不用于替换全局文字和背景角色，info/neutral 的中性外观保持深字浅底。
 
-所有语义浅底统一采用项目主色在容器底色上的12%混色，浅底按压再叠加官网交互遮罩；浅底文字按4.5:1校验。实心彩色按钮使用 font_on_primary 白字，普通与按压态按项目3:1底线分别检查，不足时仅派生更深的按钮背景，全局项目基色保持不变。显式主题覆盖优先。3:1是项目按钮决策，官网UX该段只分别列出图标/标题3:1、正文4.5:1。按钮最大宽448px，组间距12px。
+实心彩色按钮使用 `font_on_primary` 白字。显式主题覆盖优先。按钮最大宽 448px，组间距 12px。 [华为按钮规范](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/button-0000001929683228)
 
 来源、全局配色选择及派生规则分别记录于 `docs/design/official-foundations.tokens.json`、`project-colors.tokens.json` 与 `project-visual-guidelines.md`。

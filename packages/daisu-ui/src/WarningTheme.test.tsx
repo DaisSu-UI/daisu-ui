@@ -76,8 +76,7 @@ test('both semantic roles update SVG paints across Tag, Progress, Notify and Not
     screen.rerender(tree(type, color));
     for (const selector of ['.ui-tag-glyph svg', '.ui-progress-icon svg', '.ui-notify-prefix svg', '.ui-notice-bar-prefix svg']) {
       const tokens = configThemeTokens('dark', configThemeVars({ [type]: color }));
-      const paint = type === 'warning' && (selector.includes('tag') || selector.includes('notice-bar'))
-        ? resolveThemeColor('var(--cso-ui-warning-text)', tokens)! : color;
+      const paint = (selector.includes('progress') || selector.includes('notify-prefix')) ? color : resolveThemeColor(`var(--cso-ui-${type}-text)`, tokens)!;
       expect(screen.container.querySelector(selector)!.getAttribute('content')).toContain(paint);
       expect(screen.container.querySelector(selector)!.getAttribute('content')).not.toContain('var(');
     }
