@@ -110,6 +110,8 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     if (!entering) {
       gestureBridge?.current.stop?.();
     }
+    const notifyFastFinish = runOnBackground(finishFast);
+    const notifyCompletion = runOnBackground(complete);
     const finish = (value: number, opening: boolean) => {
       if (flight !== flightGeneration.current) return;
       // Release native hit testing in the animation frame, before background
@@ -123,7 +125,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
         if (!after) return;
           fastAfter.current = null; if (typeof fastWatchdog.current === 'number') clearTimeout(fastWatchdog.current);
         hero.current?.setStyleProperty('opacity', '0');
-        runOnBackground(finishFast)(); after();
+        notifyFastFinish(); after();
       } else {
         if (opening && geometry) {
           const handoff = (readyIndex: number) => {
@@ -145,7 +147,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
           else gestureBridge.current.imageReady = handoff;
         }
         if (opening && !geometry && gestureBridge) gestureBridge.current.motionActive = false;
-        runOnBackground(complete)(value, opening);
+        notifyCompletion(value, opening);
       }
     };
     const controls: ReturnType<typeof animateStyles>[] = [];
@@ -342,6 +344,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
     const easing = resolveSharedEasing(options.easing, 'leave');
     runOnMainThread(() => {
       'main thread';
+      const notifyFastFinish = runOnBackground(finishFast);
       gestureBridge.current.dismiss = onFinished => {
         if (fastStarted.current || !hero.current || gestureBridge.current.sizes[index]?.imageKey !== src) return false;
         fastStarted.current = true;
@@ -356,7 +359,7 @@ export function ImagePreviewMotion({ show, index, src, imageCount = 1, options, 
           fastAfter.current = null; hero.current?.setStyleProperty('opacity', '0');
           gestureBridge.current.layer?.setStyleProperty('display', 'none');
           gestureBridge.current.layer?.setAttribute('user-interaction-enabled', false);
-          runOnBackground(finishFast)(); after();
+          notifyFastFinish(); after();
         }, seconds * 1000 + 150);
         return true;
       };

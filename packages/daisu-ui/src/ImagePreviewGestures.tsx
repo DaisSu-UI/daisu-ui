@@ -202,12 +202,13 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
     const ticket = ++leaveGeneration.current;
     b.closing = true; leaveDone.current = false;
     b.gallery?.setAttribute('user-interaction-enabled', false);
+    const notifyClose = runOnBackground(close);
     const done = () => {
       if (leaveDone.current || leaveGeneration.current !== ticket) return;
       leaveDone.current = true;
       if (typeof leaveTimer.current === 'number') clearTimeout(leaveTimer.current);
       b.gallery?.setStyleProperty('opacity', '0'); b.backdrop?.setStyleProperty('opacity', '0');
-      runOnBackground(close)();
+      notifyClose();
     };
     if (!leaveSeconds) { done(); return true; }
     // No source rectangle exists. Continue the released slide while fading;
@@ -298,8 +299,9 @@ export function ImagePreviewGestures({ bridge, index, session, imageKey, preview
       apply(false);
       // Keep React commits out of the flight; the main-thread shuttle signals
       // visibility only after reaching the thumbnail.
-      const driven = bridge.current.dismiss?.(() => { runOnBackground(close)(); }) || dismissPlain();
-      if (!driven) runOnBackground(close)();
+      const notifyClose = runOnBackground(close);
+      const driven = bridge.current.dismiss?.(notifyClose) || dismissPlain();
+      if (!driven) notifyClose();
     }
     else if (!points.length || cancelled) apply(true, wasDismiss ? reboundSeconds : undefined);
     if (tapped) { lastPhysicalTap.current = Date.now(); runOnBackground(clicked)(tapX, tapY); }
