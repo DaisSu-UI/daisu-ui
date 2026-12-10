@@ -60,6 +60,7 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "@lynx-js/tasm": "0.0.53"
+    "@lynx-js/tasm": "0.0.53",
+    "css-what": "8.1.0"
   }
 }

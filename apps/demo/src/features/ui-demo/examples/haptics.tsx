@@ -6,7 +6,7 @@ import { useDemoLocale } from '../demoLocale.js';
 import { DemoGroup } from './shared.js';
 
 export function HapticsExample() {
-  const data = useInitData() as { browserMedia?: boolean };
+  const data = (useInitData() ?? {}) as { browserMedia?: boolean };
   const connection = useMemo(() => createDemoHaptics(!!data.browserMedia), [data.browserMedia]);
   const [enabled, setEnabled] = useState(true);
   const { t } = useDemoLocale();
