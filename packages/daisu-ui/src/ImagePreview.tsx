@@ -191,7 +191,7 @@ function ImagePreviewVisual({
       // Match swipe-to-close: keep the decoded gallery and controls stable for
       // the whole native flight. The layer releases hit testing on that thread;
       // background visibility/cleanup starts only after the flight finishes.
-      const driven = bridge.current.dismiss?.(() => { runOnBackground(closeAfterGesture)(); });
+      const driven = bridge.current.dismiss?.(runOnBackground(closeAfterGesture));
       if (!driven) runOnBackground(close)();
     })();
   };
