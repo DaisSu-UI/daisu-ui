@@ -18,7 +18,7 @@ import { createDemoCopy } from './demoCopy.js';
 import { translateDemo } from './demoMessages.js';
 import { demoProjectLinks } from './demoProject.js';
 
-afterEach(() => { cleanup(); rstest.unstubAllGlobals(); });
+afterEach(() => { cleanup(); rstest.restoreAllMocks(); rstest.unstubAllGlobals(); });
 
 test('About changes the whole Demo language and exposes real project metadata and links', async () => {
   const router = createAppRouter('about');
@@ -90,6 +90,15 @@ test('presentation translation preserves business values, callbacks and source o
 });
 
 test('ConfigProvider previews inherit the Demo language and do not expose a second language switch', () => {
+  // The new picker previews invoke native refs; the test renderer does not implement them.
+  const createQuery = lynx.createSelectorQuery.bind(lynx);
+  rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => {
+    const query = createQuery(), select = query.select.bind(query);
+    query.select = selector => selector.startsWith('[react-ref-')
+      ? { invoke: () => ({ exec() {} }) } as unknown as import('@lynx-js/types').NodesRef
+      : select(selector);
+    return query;
+  });
   const screen = render(<DemoLocaleProvider initialLocale="en-US"><RootPortalHost><ConfigProviderExample /></RootPortalHost></DemoLocaleProvider>);
   expect(screen.getByText('Internationalization')).toBeTruthy();
   expect(screen.getByText('All loaded')).toBeTruthy();
