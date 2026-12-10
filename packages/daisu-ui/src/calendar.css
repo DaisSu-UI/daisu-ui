@@ -48,7 +48,7 @@
 .ui-calendar-confirm{position:relative;display:flex;flex-direction:row;align-items:center;padding:8px 12px;}
 .ui-calendar-confirm-button{flex-grow:1;flex-shrink:0;}
 
-.ui-calendar-confirm-line{position:absolute;left:0;right:0;top:0;height:1px;background-color:var(--cso-ui-surface-muted);}
+.ui-calendar-confirm-line{position:absolute;left:0;right:0;top:0;height:1px;background-color:var(--cso-ui-comp-divider);}
 .ui-calendar-range-item text{font-family:var(--cso-ui-font-family, "San Francisco",Rotobo,Arial,"PingFang SC","Noto SansCJK","Microsoft YaHei",sans-serif);}
 
 .ui-calendar-confirm .ui-button{flex-shrink:1;}

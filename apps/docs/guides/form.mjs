@@ -171,7 +171,7 @@ export default {
     ),
   ),
   "input-number": g(
-    "计数器用于在指定范围内调整数值，支持精度、步长、空值和异步变更校验。",
+    "计数器用于在指定范围内调整数值，支持精度、步长、空值和异步变更校验。默认外观与 outline-split 外观的加减按钮分隔线消费 `--cso-ui-comp-divider`；其他外观继续按自身规则显示或隐藏分隔线。",
     "InputNumber",
     e(
       "组件类型",
@@ -388,7 +388,7 @@ export default {
     e("组件变体", "日期范围", 'return <CalendarView type="daterange" />;'),
   ),
   calendar: g(
-    "日历选择器通过弹层提供单日、日期范围和多种日期选择模式，适合预约与筛选。",
+    "日历选择器通过弹层提供单日、日期范围和多种日期选择模式，适合预约与筛选。确认操作区上方的分隔线默认消费 `--cso-ui-comp-divider`，跟随当前主题。",
     "Calendar",
     e(
       "组件类型",

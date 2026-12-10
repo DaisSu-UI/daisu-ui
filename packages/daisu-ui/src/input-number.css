@@ -9,10 +9,10 @@
 .ui-input-number-editor{height:100%;}
 .ui-input-number-editor .ui-textfield-body{height:100%;}
 .ui-input-number-editor .ui-textfield-native{height:100%;font-weight:var(--cso-ui-body-m-font-weight,400);}
-.ui-input-number-divider{position:absolute;top:0;width:1px;height:100%;background-color:var(--cso-ui-surface);}
+.ui-input-number-divider{position:absolute;top:0;width:1px;height:100%;background-color:var(--cso-ui-comp-divider);}
 .ui-input-number-minus .ui-input-number-divider{right:0;}
 .ui-input-number-plus .ui-input-number-divider{left:0;}
-.ui-input-number-outline-split .ui-input-number-divider{top:5px;height:18px;background-color:var(--cso-ui-line);}
+.ui-input-number-outline-split .ui-input-number-divider{top:5px;height:18px;background-color:var(--cso-ui-comp-divider);}
 .ui-input-number-outline .ui-input-number-divider,.ui-input-number-primary .ui-input-number-divider{display:none;}
 .ui-input-number-outline .ui-input-number-action-visual{border-width:1px;border-style:solid;border-color:var(--cso-ui-line);}
 .ui-input-number-outline .ui-input-number-inner{border-top-width:1px;border-top-style:solid;border-top-color:var(--cso-ui-line);border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:var(--cso-ui-line);}

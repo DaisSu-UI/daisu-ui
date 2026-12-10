@@ -1,6 +1,6 @@
 # Calendar 日历选择器
 
-日历选择器通过弹层提供单日、日期范围和多种日期选择模式，适合预约与筛选。
+日历选择器通过弹层提供单日、日期范围和多种日期选择模式，适合预约与筛选。确认操作区上方的分隔线默认消费 `--cso-ui-comp-divider`，跟随当前主题。
 
 ```tsx
 import { Calendar } from '@daisu-ui/ui';
@@ -256,6 +256,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-body-l-font-weight` | 共享主题 |
 | `--cso-ui-calendar-range-bg` | 当前组件 |
+| `--cso-ui-comp-divider` | 共享主题 |
 | `--cso-ui-disabled-text` | 共享主题 |
 | `--cso-ui-font-10` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
@@ -273,7 +274,6 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-primary-soft` | 共享主题 |
 | `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
-| `--cso-ui-surface-muted` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-auxiliary` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |

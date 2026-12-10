@@ -1,6 +1,6 @@
 # Navbar 导航栏
 
-导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。两种外观的内容区基准高56px、标题 Title_S（20/Bold）；内容区与占位跟随系统字号，状态栏安全区单独相加且不缩放。
+导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。两种外观的内容区基准高56px、标题 Title_S（20/Bold）；内容区与占位跟随系统字号，状态栏安全区单独相加且不缩放。胶囊内部的竖向分隔线默认消费 `--cso-ui-comp-divider`，跟随当前主题。
 
 ```tsx
 import { Navbar, NavbarCapsule } from '@daisu-ui/ui';
@@ -220,6 +220,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 变量 | 作用范围 |
 | --- | --- |
+| `--cso-ui-comp-divider` | 共享主题 |
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-font-18` | 共享主题 |
 | `--cso-ui-length-24` | 共享主题 |

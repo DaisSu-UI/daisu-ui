@@ -1,6 +1,6 @@
 # InputNumber 计数器
 
-计数器用于在指定范围内调整数值，支持精度、步长、空值和异步变更校验。
+计数器用于在指定范围内调整数值，支持精度、步长、空值和异步变更校验。默认外观与 outline-split 外观的加减按钮分隔线消费 `--cso-ui-comp-divider`；其他外观继续按自身规则显示或隐藏分隔线。
 
 ```tsx
 import { InputNumber } from '@daisu-ui/ui';
@@ -187,12 +187,12 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-body-m-font-weight` | 共享主题 |
 | `--cso-ui-canvas` | 共享主题 |
+| `--cso-ui-comp-divider` | 共享主题 |
 | `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-line-strong` | 共享主题 |
 | `--cso-ui-on-primary` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
-| `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
 
