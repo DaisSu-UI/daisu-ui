@@ -25,9 +25,11 @@ function useToastController({
     iconNode,
     iconSize = 24,
     loadingType = 'circular',
-    loadingColor = '#ffffff',
+    effect,
+    glass,
+    loadingColor = effect === 'glass' ? 'var(--cso-ui-text)' : '#ffffff',
     loadingSize = 24,
-    iconColor = '#ffffff',
+    iconColor = effect === 'glass' ? 'var(--cso-ui-text)' : '#ffffff',
     position = 'bottom',
     zIndex = 100,
     cover = false,
@@ -42,6 +44,8 @@ function useToastController({
     return () => clearTimeout(timer);
   }, [show, requestKey, duration]);
   return {
+    effect,
+    glass,
     iconNode,
     iconClass,
     iconSize,

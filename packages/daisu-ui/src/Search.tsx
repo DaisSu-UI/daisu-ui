@@ -22,7 +22,10 @@ import { Icon } from './Icon.js';
 import { Input } from './Input.js';
 import type { InputProps, InputRef, TextFieldEvent } from './Input.js';
 export type SearchRef = InputRef;
-export type SearchProps = {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+
+export type SearchProps = GlassEffectProps & {
   value?: string;
   defaultValue?: string;
   onChange?: (event: { value: string }) => void;
@@ -72,6 +75,7 @@ function Glyph({ clear = false }: { clear?: boolean }) {
   );
 }
 export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, ref) {
+  const isGlass = props.effect === 'glass';
   return (
     <SearchRoot
       {...props}
@@ -107,7 +111,7 @@ export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, 
         cancelTxt,
       }) => (
         <SearchFrame
-          className={`ui-search ui-search-${variant} ${disabled ? 'ui-search-disabled' : ''} ${className}`}
+          className={`ui-search ui-search-${variant} ${isGlass ? 'ui-search-glass' : ''} ${disabled ? 'ui-search-disabled' : ''} ${className}`}
           style={style}
         >
           <SearchBlock
@@ -117,7 +121,8 @@ export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, 
               if (disabled) onTap?.();
             }}
           >
-            {variant === 'plain' ? (
+            {isGlass ? <GlassBackdrop glass={props.glass} /> : null}
+            {variant === 'plain' && !isGlass ? (
               <SearchOutline className="ui-search-outline" user-interaction-enabled={false} native-interaction-enabled={false} />
             ) : null}
             {prefix !== undefined ? (

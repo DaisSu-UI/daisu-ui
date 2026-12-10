@@ -25,6 +25,56 @@ async function draw(page, board) {
 }
 
 for (const theme of ["light", "dark"]) {
+  test(`${theme}: glass controls accept input and keep themed portal content`, async ({ page }) => {
+    await open(page, "search", theme);
+    const search = page.locator(".ui-search-glass");
+    await expect(search.locator(".ui-glass-backdrop")).toHaveCSS("pointer-events", "none");
+    await expect(search.locator(".ui-glass-surface")).toHaveAttribute("ios-user-interface-style", theme);
+    await search.locator(".ui-search-cover").click();
+    const editor = search.locator(".ui-search-editor input");
+    await editor.fill("Daisu");
+    await expect(editor).toHaveValue("Daisu");
+
+    await open(page, "toast", theme);
+    await button(block(page, "沉浸光感"), "操作成功").click();
+    const toast = page.locator(".ui-toast-glass:visible");
+    await expect(toast.locator(".ui-toast-msg")).toHaveText("操作成功");
+    await expect(toast.locator(".ui-glass-backdrop")).toHaveClass(/ui-glass-backdrop-thick/);
+    await expect(toast.locator(".ui-glass-surface")).toHaveAttribute("ios-user-interface-style", theme);
+    await expect(toast).toBeHidden();
+  });
+}
+
+test("glass segmented and switch thumbs follow horizontal mouse drags", async ({ page }) => {
+  await open(page, "segmented", "light");
+  const segments = page.locator(".ui-segmented-glass .ui-segmented-item");
+  await segments.first().scrollIntoViewIfNeeded();
+  const first = await segments.nth(0).boundingBox();
+  const second = await segments.nth(1).boundingBox();
+  await page.mouse.move(first.x + first.width / 2, first.y + first.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(second.x + second.width / 2, second.y + second.height / 2, { steps: 6 });
+  await expect(page.locator(".ui-segmented-slider-dragging")).toBeVisible();
+  await page.mouse.up();
+  await expect(segments.nth(1)).toHaveClass(/ui-segmented-item-active/);
+
+  await open(page, "switch", "light");
+  const control = page.locator(".ui-switch-glass");
+  const thumb = control.locator(".ui-switch-action");
+  await thumb.scrollIntoViewIfNeeded();
+  const box = await thumb.boundingBox();
+  const track = await control.boundingBox();
+  const fromX = box.x + box.width / 2;
+  const fromY = box.y + box.height / 2;
+  await page.mouse.move(fromX, fromY);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width - 5, fromY, { steps: 12 });
+  await expect(thumb).toHaveClass(/ui-switch-action-dragging/);
+  await page.mouse.up();
+  await expect(control).toHaveClass(/ui-switch-active/);
+});
+
+for (const theme of ["light", "dark"]) {
   test(`${theme}: tour highlights targets, navigates and reopens from a controlled step`, async ({ page }) => {
     await open(page, "tour", theme);
     await button(page, "开始引导").click();
@@ -193,6 +243,15 @@ for (const theme of ["light", "dark"]) {
     await expect(page.locator(".ui-toast:visible")).toContainText(
       "全部标记已读",
     );
+    const glass = block(page, "Liquid Glass");
+    const glassPanel = glass.locator(".ui-bubble-panel-glass");
+    await expect(glassPanel).toBeHidden();
+    await expect(glass.locator(".ui-glass-surface")).toHaveCount(0);
+    await button(glass, "Liquid Glass").click();
+    await expect(glassPanel).toBeVisible();
+    await expect(glass.locator(".ui-glass-surface")).toBeVisible();
+    await glass.locator(".ui-popover-menu-item").first().click();
+    await expect(glassPanel).toBeHidden();
   });
 
   test(`${theme}: signature draws, undoes, restores and clears`, async ({

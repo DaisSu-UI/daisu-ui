@@ -15,6 +15,19 @@
 .nav-back-circle.nav-circle-button.ui-navbar-back-effect-glass { background-color: transparent; }
 .ui-navbar-back-glass { border-radius: 22px; }
 .ui-navbar-back-circle .ui-navbar-back-glass { border-radius: 16px; }
+.ui-navbar-action .ui-navbar-right-glass,
+.nav-right .nav-right-button.ui-navbar-right-glass {
+  --ui-glass-radius: var(--cso-ui-corner-radius-level10, 20px);
+  position: relative;
+  min-height: 34px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+}
+.ui-navbar-right-glass .ui-navbar-right-glass-label { position: relative; color: var(--cso-ui-text); }
+.ui-navbar-right-glass.nav-right-button-disabled { opacity: .45; }
 .ui-navbar-capsule-slot { position: absolute; top: 0; left: 12px; height: 100%; display: flex; flex-direction: row; align-items: center; }
 .ui-navbar-capsule { width: 88px; height: 40px; display: flex; flex-direction: row; align-items: center; border: 1px solid var(--cso-ui-surface-muted); border-radius: 20px; }
 .ui-navbar-capsule-button { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; }

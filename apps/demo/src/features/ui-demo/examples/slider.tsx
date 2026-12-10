@@ -11,6 +11,7 @@ export function SliderExample() {
     </DemoGroup>
     <DemoGroup title="组件状态"><ExampleBlock title="禁用状态"><Slider defaultValue={70} disabled /></ExampleBlock></DemoGroup>
     <DemoGroup title="组件样式">
+      <ExampleBlock title="沉浸光感"><Slider effect="glass" defaultValue={30} /></ExampleBlock>
       <ExampleBlock title="显示极值"><Slider defaultValue={25} showExtremes /></ExampleBlock>
       <ExampleBlock title="管道样式"><Slider defaultValue={65} theme="capsule" /></ExampleBlock>
       <ExampleBlock title="指定步长"><Slider defaultValue={30} step={10} /></ExampleBlock>

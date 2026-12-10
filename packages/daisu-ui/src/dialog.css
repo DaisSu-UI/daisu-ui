@@ -1,5 +1,7 @@
 .ui-dialog { width: var(--cso-ui-dialog-width, calc(100vw - 32px)); max-width: var(--cso-ui-dialog-max-width, 400px); background-color: transparent; }
 .ui-dialog-container { width: 100%; flex-shrink: 0; border-radius: var(--cso-ui-dialog-radius, var(--cso-ui-corner-radius-level16, 32px)); overflow: hidden; background-color: var(--cso-ui-surface); }
+.ui-dialog.ui-popup-center.ui-popup-round { --ui-glass-radius: var(--cso-ui-dialog-radius, var(--cso-ui-corner-radius-level16, 32px)); }
+.ui-dialog-container-glass { background-color: transparent; }
 .ui-dialog-body { padding: 16px 16px 0; }
 .ui-dialog-heading { width: 100%; min-height: var(--cso-ui-length-40, 40px); display: flex; flex-direction: column; justify-content: center; }
 .ui-dialog-heading-closable { padding-right: 56px; }

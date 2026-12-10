@@ -12,7 +12,10 @@ import { Icon } from './Icon.js';
 import { Transition } from './Transition.js';
 
 export type BacktopRequest = { duration: number };
-export type BacktopProps = {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+
+export type BacktopProps = GlassEffectProps & {
   scrollTop: number;
   onBacktop: (request: BacktopRequest) => void;
   top?: number;
@@ -53,13 +56,14 @@ export function Backtop(props: BacktopProps) {
         >
           <Transition show={visible} name="fade" lazyRender>
             <BacktopFrame
-              className={`ui-backtop ui-backtop-${shape} ${className}`}
+              className={`ui-backtop ui-backtop-${shape} ${props.effect === 'glass' ? 'ui-backtop-glass' : ''} ${className}`}
               style={style}
               bindtap={activate}
               accessibility-element
               accessibility-traits="button"
               accessibility-label={text || localeText('backtop.label')}
             >
+              {props.effect === 'glass' ? <GlassBackdrop glass={props.glass} active={visible} /> : null}
               {children ?? (
                 <BacktopContent className="ui-backtop-content">
                   <view style={iconStyle}>

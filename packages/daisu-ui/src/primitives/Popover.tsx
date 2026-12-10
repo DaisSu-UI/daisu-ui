@@ -16,7 +16,7 @@ export const PopoverRoot = forwardRef<PopoverRef, PopoverRootProps>(function Pop
   { render, content = '', mode = 'normal', onMenuClick, enableHapticFeedback = false, hapticFeedbackType, ...props },
   ref,
 ) {
-  const state = useBubbleController({ ...props, kind: 'popover' }, ref);
+  const state = useBubbleController({ ...props, kind: 'popover' }, ref, content);
   const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const selected = useRef(false);
   useEffect(() => {

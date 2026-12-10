@@ -1,6 +1,6 @@
 # Segmented 分段器
 
-分段器用于展示多个选项并允许用户选择其中单个选项。适合在同一区域切换少量互斥选项及其关联内容。
+分段器用于展示多个选项并允许用户选择其中单个选项。适合在同一区域切换少量互斥选项及其关联内容。悬浮场景可用 `effect="glass"`，选中色保留 4px 容器内边距。按住选中项可水平拖拽，松手时选择允许操作的选项。
 
 ```tsx
 import { Segmented } from '@daisu-ui/ui';
@@ -148,6 +148,8 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | --- | --- | --- | --- |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | options | 等宽选项；值须唯一，字符串与数值严格区分 | `readonly SegmentedInput<T>[]` | `[]` |
 | value | 对应 v-model:value，受控值 | `SegmentedValue` | — |
 | defaultValue | 非受控初始值 | `SegmentedValue` | — |
@@ -163,6 +165,8 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | --- | --- | --- | --- |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | options | 等宽选项；值须唯一，字符串与数值严格区分 | `readonly SegmentedInput<T>[]` | `[]` |
 | value | 对应 v-model:value，受控值 | `SegmentedValue` | — |
 | defaultValue | 非受控初始值 | `SegmentedValue` | — |
@@ -207,6 +211,23 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 ```tsx
 export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type SegmentedInput<T = unknown> = SegmentedValue | SegmentedOption<T>;
 
 export type SegmentedValue = string | number;
@@ -241,6 +262,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-body-l-font-weight` | 共享主题 |
+| `--cso-ui-comp-emphasize-tertiary` | 共享主题 |
 | `--cso-ui-corner-radius-level10` | 共享主题 |
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-font-secondary` | 共享主题 |

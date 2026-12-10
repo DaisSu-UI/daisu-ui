@@ -17,7 +17,8 @@ import { NavbarRoot, NavbarCapsuleRoot } from './primitives/Navbar.js';
 
 import type { ReactNode } from '@lynx-js/react';
 import { Icon } from './Icon.js';
-import { GlassSurface } from './GlassSurface.js';
+import type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
+import { GlassBackdrop, GlassSurface } from './GlassSurface.js';
 
 export type NavbarProps = {
   title?: ReactNode;
@@ -32,7 +33,11 @@ export type NavbarProps = {
   rightText?: string;
   leftArrow?: boolean;
   /** Defaults to native Liquid Glass on supported iOS 26+ hosts; use default to opt out. */
-  backButtonEffect?: 'default' | 'glass';
+  backButtonEffect?: ButtonEffect;
+  backButtonGlass?: ButtonGlassOptions;
+  /** Material for the built-in right action. */
+  rightButtonEffect?: ButtonEffect;
+  rightButtonGlass?: ButtonGlassOptions;
   bordered?: boolean;
   fixed?: boolean;
   placeholder?: boolean;
@@ -140,6 +145,7 @@ export function Navbar(props: NavbarProps) {
                               <GlassSurface
                                 className="ui-navbar-back-glass"
                                 interactive={!leftDisabled}
+                                options={props.backButtonGlass}
                               />
                             ) : null}
                             <Icon name="left" size={24} />
@@ -160,7 +166,14 @@ export function Navbar(props: NavbarProps) {
                     accessibility-traits="button"
                     accessibility-label={label || localeText('navbar.action')}
                   >
-                    {rightNode ?? <text>{label}</text>}
+                    {rightNode ?? (props.rightButtonEffect === 'glass' ? (
+                      <NavbarRightButton className="ui-navbar-right-glass">
+                        <GlassBackdrop glass={props.rightButtonGlass} />
+                        <NavbarRightButtonLabel className="ui-navbar-right-glass-label">
+                          {label}
+                        </NavbarRightButtonLabel>
+                      </NavbarRightButton>
+                    ) : <text>{label}</text>)}
                   </NavbarAction>
                 ) : null
               ) : (
@@ -168,11 +181,12 @@ export function Navbar(props: NavbarProps) {
                   {rightNode ??
                     (label ? (
                       <NavbarRightButton
-                        className={`nav-right-button ${rightDisabled ? 'nav-right-button-disabled' : ''}`}
+                        className={`nav-right-button ${props.rightButtonEffect === 'glass' ? 'ui-navbar-right-glass' : ''} ${rightDisabled ? 'nav-right-button-disabled' : ''}`}
                         bindtap={handleRight}
                       >
+                        {props.rightButtonEffect === 'glass' ? <GlassBackdrop glass={props.rightButtonGlass} /> : null}
                         <NavbarRightButtonLabel
-                          className={`nav-right-button-label ${rightDisabled ? 'nav-right-button-label-disabled' : ''}`}
+                          className={`nav-right-button-label ui-navbar-right-glass-label ${rightDisabled ? 'nav-right-button-label-disabled' : ''}`}
                         >
                           {label}
                         </NavbarRightButtonLabel>

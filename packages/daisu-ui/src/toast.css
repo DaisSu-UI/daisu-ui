@@ -9,5 +9,8 @@
 .ui-toast-icon { display: flex; flex-direction: row; align-items: center; justify-content: center; flex-shrink: 0; }
 .ui-toast-icon .ui-loading-root { align-self: center; }
 .ui-toast-msg { color: #fff; font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); text-align: left; word-break: break-all; flex-shrink: 1; font-family:var(--cso-ui-font-family, sans-serif);font-weight:var(--cso-ui-body-l-font-weight,500);white-space:normal; }
+.ui-toast-glass { --ui-glass-radius: 8px; position: relative; background-color: transparent; }
+.ui-toast-glass .ui-toast-icon, .ui-toast-glass .ui-toast-msg { position: relative; }
+.ui-toast-glass .ui-toast-msg { color: var(--cso-ui-text); }
 .ui-toast-horizontal .ui-toast-icon + .ui-toast-msg { margin-left: 8px; }
 .ui-toast-vertical .ui-toast-icon + .ui-toast-msg { margin-top: 6px; }

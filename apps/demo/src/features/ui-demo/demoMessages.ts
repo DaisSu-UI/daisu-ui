@@ -18,6 +18,10 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 
   'PagedList 分页列表': 'PagedList',
   '高级功能': 'Advanced controls',
+  '在列表顶部继续下拉，松手进二楼': 'Pull farther down from the top and release to open the second floor',
+  '打开二楼': 'Open second floor',
+  '二楼': 'Second floor',
+  '返回列表': 'Back to list',
   '横向列表': 'Horizontal list',
   '纵向列表': 'Vertical list',
   'RTL 开': 'RTL on',
@@ -364,6 +368,7 @@ export const demoEnglish: Readonly<Record<string, string>> = {
   '自定义按钮结构，使用完整 Motion 的位移、缩放和颜色关键帧；动画逐帧运行在主线程。':
     'A custom button with full Motion position, scale and color keyframes. Animation frames run on the main thread.',
   玻璃按钮: 'Glass button',
+  沉浸光感: 'Immersive light',
   点击次数: 'Tap count',
   普通返回按钮: 'Plain back button',
   普通关闭按钮: 'Plain close button',
@@ -1429,6 +1434,11 @@ export const demoEnglish: Readonly<Record<string, string>> = {
 };
 
 const demoTraditional: Readonly<Record<string, string>> = {
+  '高级功能': '進階功能',
+  '在列表顶部继续下拉，松手进二楼': '在列表頂部繼續下拉，放手進入二樓',
+  '打开二楼': '打開二樓',
+  '二楼': '二樓',
+  '返回列表': '返回列表',
   '密集表单标签、输入和选项14/400；正文保持16/24；字段组间16，标签到输入8，按钮间12。': '密集表單標籤、輸入和選項14/400；正文保持16/24；欄位組間16，標籤到輸入8，按鈕間12。',
   '警示色与交互': '警示色與互動',
   '按住查看按压色': '按住查看按壓色',
@@ -2609,6 +2619,7 @@ const demoTraditional: Readonly<Record<string, string>> = {
   '自定义按钮结构，使用完整 Motion 的位移、缩放和颜色关键帧；动画逐帧运行在主线程。':
     '自訂按鈕結構，使用完整 Motion 的位移、縮放和顏色關鍵影格；動畫逐幀運行在主執行緒。',
   玻璃按钮: '玻璃按鈕',
+  沉浸光感: '沉浸光感',
   点击次数: '點擊次數',
   普通返回按钮: '普通返回按鈕',
   普通关闭按钮: '普通關閉按鈕',

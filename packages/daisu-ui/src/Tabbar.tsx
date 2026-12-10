@@ -28,7 +28,10 @@ export type TabbarItem = {
   children?: ReactNode;
   className?: string;
 };
-export type TabbarProps = HapticFeedbackProps & {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+
+export type TabbarProps = HapticFeedbackProps & GlassEffectProps & {
   items: readonly TabbarItem[];
   value?: TabbarValue;
   defaultValue?: TabbarValue;
@@ -47,7 +50,7 @@ export type TabbarProps = HapticFeedbackProps & {
 };
 
 export function Tabbar(props: TabbarProps) {
-  return <TabbarRoot {...props} render={(state) => <TabbarVisual {...state} />} />;
+  return <TabbarRoot {...props} render={(state) => <TabbarVisual {...state} effect={props.effect} glass={props.glass} />} />;
 }
 function TabbarVisual({
   shape,
@@ -65,10 +68,12 @@ function TabbarVisual({
   localeText,
   change,
   placeholder,
-}: TabbarRootState) {
+  effect,
+  glass,
+}: TabbarRootState & GlassEffectProps) {
   const bar = (
     <TabbarFrame
-      className={`ui-tabbar ${shape === 'round' ? 'ui-tabbar-round' : bordered ? 'ui-tabbar-bordered' : ''} ${fixed ? 'ui-tabbar-fixed' : ''} ${className}`}
+      className={`ui-tabbar ${effect === 'glass' ? 'ui-tabbar-glass' : ''} ${shape === 'round' ? 'ui-tabbar-round' : bordered ? 'ui-tabbar-bordered' : ''} ${fixed ? 'ui-tabbar-fixed' : ''} ${className}`}
       style={{
         height: `${contentHeight + (fixed && shape === 'default' ? safe : 0)}px`,
         paddingBottom: `${fixed && shape === 'default' ? safe : 0}px`,
@@ -82,6 +87,7 @@ function TabbarVisual({
         zIndex: fixed ? zIndex : 0,
       }}
     >
+      {effect === 'glass' ? <GlassBackdrop glass={glass} /> : null}
       {items.map((item, index) => {
         const name = item.name ?? index;
         const active = name === selected;

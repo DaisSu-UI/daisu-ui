@@ -3,3 +3,6 @@
 .ui-layer-close-media { background-color: var(--cso-ui-media-close-background, rgba(24,24,27,.56)); }
 .ui-layer-close-media.ui-layer-close-glass { background-color: transparent; }
 .ui-layer-close-media .ui-glass-surface { background-color: var(--cso-ui-media-close-background, rgba(24,24,27,.56)); border-color: var(--cso-ui-media-close-border, rgba(255,255,255,.32)); }
+.ui-glass-backdrop { position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; }
+.ui-glass-backdrop .ui-glass-surface { border-radius: var(--ui-glass-radius, 0px); }
+.ui-glass-backdrop-thick .ui-glass-surface { background-color: var(--cso-ui-surface-veil, rgba(255,255,255,.72)); }

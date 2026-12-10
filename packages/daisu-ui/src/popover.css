@@ -6,3 +6,9 @@
 .ui-popover-menu-icon { width: 14px; height: 14px; margin-right: 12px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 
 .ui-popover-panel { border-radius:var(--cso-ui-popover-radius,var(--cso-ui-corner-radius-level10,20px)); }
+.ui-popover-panel.ui-bubble-panel-glass { --ui-glass-radius: var(--cso-ui-popover-radius,var(--cso-ui-corner-radius-level10,20px)); position: relative; }
+.ui-popover-panel.ui-bubble-panel-glass, .ui-bubble-panel-glass .ui-popover-menu { background-color: transparent; }
+.ui-bubble-panel-glass .ui-bubble-arrow-bottom { border-bottom-color: var(--cso-ui-surface-veil); }
+.ui-bubble-panel-glass .ui-bubble-arrow-top { border-top-color: var(--cso-ui-surface-veil); }
+.ui-bubble-panel-glass .ui-bubble-arrow-right { border-right-color: var(--cso-ui-surface-veil); }
+.ui-bubble-panel-glass .ui-bubble-arrow-left { border-left-color: var(--cso-ui-surface-veil); }

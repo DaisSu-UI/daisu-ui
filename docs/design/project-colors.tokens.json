@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "title": "Daisu 项目状态色选择",
   "decisionDate": "2026-12-09",
-  "decision": "Daisu 保留品牌橙，全局成功与警示基色采用 Wot。彩色实心按钮使用语义基色和白字。默认状态按钮的按压色及柔和底色取自 Wot 按钮示例。",
+  "decision": "Daisu 保留品牌橙，全局成功与警示基色采用 Wot。彩色实心按钮使用语义基色和白字。默认状态按钮的按压色及柔和底色取自 Wot 按钮示例。浅色全局分割线采用 Wot 复杂表单的边框色。",
   "referenceUrl": "https://wot-ui.cn/demo/?timestamp=1796864879089#/subPages/button/Index",
   "sources": [
     {
@@ -29,6 +29,16 @@
     }
   },
   "tokens": [
+    {
+      "key": "--cso-ui-comp-divider",
+      "wotRole": "border-main",
+      "light": "#e5e6ebff",
+      "dark": "#ffffff33",
+      "lightSource": "--wot-border-main → --wot-coolgrey-3",
+      "darkSource": "Daisu 深色全局分割线",
+      "referenceUrl": "https://wot-ui.cn/demo/?timestamp=1796864879089#/subPages/form/demo3",
+      "aliases": ["line", "line-strong", "divider-line-color", "rule"]
+    },
     {
       "key": "--cso-ui-confirm",
       "wotRole": "success-main",

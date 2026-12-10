@@ -3,6 +3,9 @@
 .ui-search-filled{--ui-search-field-bg:var(--cso-ui-canvas);}
 .ui-search-light{background-color:var(--cso-ui-canvas);}
 .ui-search-outline{position:absolute;z-index:1;pointer-events:none;left:0;top:0;width:100%;height:100%;border-radius:9999px;border-width:1px;border-style:solid;border-color:var(--cso-ui-surface-muted);}
+.ui-search.ui-search-glass { --ui-search-field-bg: transparent; background-color: transparent; }
+.ui-search-glass .ui-search-block { --ui-glass-radius: 9999px; }
+.ui-search-glass .ui-search-prefix, .ui-search-glass .ui-search-suffix, .ui-search-glass .ui-search-cancel { position: relative; }
 .ui-search-field{position:relative;flex:1;min-width:0;height:var(--cso-ui-length-36, 36px);padding:0 12px;display:flex;flex-direction:row;align-items:center;}
 .ui-search-edit-area{position:relative;flex:1;min-width:0;height:var(--cso-ui-length-36, 36px);}
 .ui-search-editor{height:var(--cso-ui-length-36, 36px);}
@@ -22,7 +25,5 @@
 .ui-search-glyph-light{display:var(--cso-ui-light-display,flex);}
 .ui-search-glyph-dark{display:var(--cso-ui-dark-display,none);}
 
-.ui-search-field, .ui-search-edit-area, .ui-search-editor, .ui-search-cover,
-.ui-search-editor .ui-textfield-body, .ui-search-editor .ui-textfield-native { min-height:40px; }
-.ui-search-clear { min-width:40px; min-height:40px; }
-.ui-search-cancel { min-width:40px; min-height:40px; line-height:var(--cso-ui-length-40,40px); text-align:center; }
+.ui-search-clear { height:100%; }
+.ui-search-cancel { line-height:var(--cso-ui-length-36,36px); text-align:center; }

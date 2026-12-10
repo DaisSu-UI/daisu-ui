@@ -1,6 +1,6 @@
 # Backtop 回到顶部
 
-回到顶部按钮根据滚动距离显示，点击后将滚动请求交给页面处理。
+回到顶部按钮根据滚动距离显示，点击后将滚动请求交给页面处理。用 `effect="glass"` 可为悬浮按钮启用玻璃背板。
 
 ```tsx
 import { Backtop } from '@daisu-ui/ui';
@@ -66,6 +66,8 @@ const [target, setTarget] = useState(0);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | scrollTop | 外部 scroll-view/List 的滚动距离 | `number` | 必填 |
 | top | 严格大于此距离显示 | `number` | `300` |
 | duration | 传给滚动控制器的毫秒数，负值取0、无效数回退100 | `number` | `100` |
@@ -83,6 +85,8 @@ const [target, setTarget] = useState(0);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | scrollTop | 外部 scroll-view/List 的滚动距离 | `number` | 必填 |
 | top | 严格大于此距离显示 | `number` | `300` |
 | duration | 传给滚动控制器的毫秒数，负值取0、无效数回退100 | `number` | `100` |
@@ -125,6 +129,23 @@ const [target, setTarget] = useState(0);
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type BacktopRequest = { duration: number };
 
 export type BacktopRootState = NonNullable<

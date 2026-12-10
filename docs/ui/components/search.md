@@ -1,6 +1,6 @@
 # Search 搜索框
 
-搜索框用于输入关键字并触发搜索，支持清空、取消、聚焦和自定义操作区域。
+搜索框用于输入关键字并触发搜索，支持清空、取消、聚焦和自定义操作区域。悬浮搜索框可用 `effect="glass"`，玻璃背板包住输入区和字段内插槽。
 
 ```tsx
 import { Search } from '@daisu-ui/ui';
@@ -54,6 +54,8 @@ const [value, setValue] = useState('');
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | value | 当前值；传入后由调用方更新 | `string` | — |
 | defaultValue | 非受控模式的初始值 | `string` | `''` |
 | type | 类型 | `InputProps['type']` | `'text'` |
@@ -78,6 +80,8 @@ const [value, setValue] = useState('');
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | value | 当前值；传入后由调用方更新 | `string` | — |
 | defaultValue | 非受控模式的初始值 | `string` | `''` |
 | type | 类型 | `InputProps['type']` | `'text'` |
@@ -162,6 +166,23 @@ const [value, setValue] = useState('');
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type TextFieldEvent = {
   value: string;
   selectionStart?: number;
@@ -201,7 +222,6 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-form-line-height` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-length-36` | 共享主题 |
-| `--cso-ui-length-40` | 共享主题 |
 | `--cso-ui-light-display` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-text` | 共享主题 |

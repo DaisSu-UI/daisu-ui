@@ -10,7 +10,7 @@ export const TooltipRoot = forwardRef<TooltipRef, TooltipRootProps>(function Too
   { render, content = '', ...props },
   ref,
 ) {
-  const state = useBubbleController({ ...props, kind: 'tooltip' }, ref);
+  const state = useBubbleController({ ...props, kind: 'tooltip' }, ref, content);
   return (
     <PartStateProvider state={{ open: state.requested, disabled: state.disabled }}>
       {render({ ...state, content })}

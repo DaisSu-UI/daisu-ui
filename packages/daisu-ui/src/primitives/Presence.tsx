@@ -25,6 +25,8 @@ export type PresenceProps = {
   duration?: number | { enter: number; leave: number };
   lazyRender?: boolean;
   destroy?: boolean;
+  /** Keep the hidden content measurable, with interaction and accessibility disabled. */
+  keepLayout?: boolean;
   interactiveDuringLeave?: boolean;
   className?: string | ((phase: PresencePhase) => string);
   style?: CSSProperties;
@@ -48,6 +50,7 @@ export function Presence({
   duration = 300,
   lazyRender = false,
   destroy = true,
+  keepLayout = false,
   interactiveDuringLeave = false,
   className = '',
   style,
@@ -200,6 +203,7 @@ export function Presence({
     };
   }, [show, mounted, motion.enabled, motion.reducedMotion]);
   if (!mounted) return null;
+  const hidden = !show && phase === 'hidden';
   const resting = Object.fromEntries(
     Object.entries(enter ?? {}).map(([key, value]) => [
       key,
@@ -216,9 +220,11 @@ export function Presence({
           // Once entered, ordinary content/layout updates must keep the shown frame.
           ...((phase === 'entered' || phase === 'leaving') ? resting : {}),
           ...style,
-          display: !show && phase === 'hidden' ? 'none' : style?.display,
+          display: hidden && !keepLayout ? 'none' : style?.display,
+          visibility: hidden && keepLayout ? 'hidden' : style?.visibility,
         }}
         main-thread:ref={element}
+        accessibility-elements-hidden={keepLayout && hidden ? true : undefined}
         user-interaction-enabled={
           phase !== 'hidden' && (phase !== 'leaving' || interactiveDuringLeave)
         }

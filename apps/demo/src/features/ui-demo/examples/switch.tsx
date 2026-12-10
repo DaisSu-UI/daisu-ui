@@ -19,6 +19,7 @@ export function SwitchExample() {
       <ExampleBlock title="禁用状态"><view className="demo-switch-row"><Switch defaultValue disabled /><Switch disabled /></view></ExampleBlock>
     </DemoGroup>
     <DemoGroup title="组件样式">
+      <ExampleBlock title="沉浸光感"><view className="demo-switch-row"><Switch effect="glass" /></view></ExampleBlock>
       <ExampleBlock title="自定义颜色 active-color 、 inactive-color"><view className="demo-switch-row"><Switch defaultValue activeColor="#13ce66" inactiveColor="#f00" /></view></ExampleBlock>
       <ExampleBlock title="文字描述"><view className="demo-switch-row"><Switch defaultValue activeText="上班" inactiveText="下班" /></view></ExampleBlock>
       <ExampleBlock title="自定义显示图标"><view className="demo-switch-row"><Switch activeIcon="check" inactiveIcon="close" /></view></ExampleBlock>

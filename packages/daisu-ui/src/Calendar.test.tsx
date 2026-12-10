@@ -55,7 +55,7 @@ test('CalendarView formatter cannot enable days outside bounds and month control
   const screen = render(<CalendarView minDate={day(10)} maxDate={new Date(2026,11,15).getTime()} switchMode="month" value={day(20)} formatter={day => ({ ...day, disabled: false })} onChange={changed} />);
   fireEvent.tap([...screen.container.querySelectorAll('.ui-calendar-day')].find(e => e.textContent === '1')!);
   expect(changed).not.toHaveBeenCalled();
-  fireEvent.tap(screen.container.querySelector('[accessibility-label="下一月"]')!);
+  fireEvent.tap(screen.container.querySelector('[accessibility-label="下个月"]')!);
   expect(screen.container.querySelector('.ui-calendar-controls')?.textContent).toContain('2026年12月');
 });
 
@@ -118,7 +118,7 @@ test('Calendar callback-only rerenders preserve an edited draft', () => {
 test('Calendar ref sets only the draft and reveals the selected month even when the value is unchanged', async () => {
   const ref = createRef<CalendarRef>(), pick = rstest.fn(), confirm = rstest.fn();
   const screen = render(<Calendar ref={ref} visible value={day(20)} minDate={day(1)} maxDate={new Date(2026, 11, 31).getTime()} switchMode="month" onPickChange={pick} onConfirm={confirm} />);
-  fireEvent.tap(screen.container.querySelector('[accessibility-label="下一月"]')!);
+  fireEvent.tap(screen.container.querySelector('[accessibility-label="下个月"]')!);
   expect(screen.container.querySelector('.ui-calendar-controls')?.textContent).toContain('12月');
   ref.current?.setValue(day(20));
   await waitFor(() => expect(screen.container.querySelector('.ui-calendar-controls')?.textContent).toContain('11月'));

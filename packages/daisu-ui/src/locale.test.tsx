@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-libr
 import { ConfigProvider } from './ConfigProvider.js';
 import { useLocale } from './useLocale.js';
 import { zhCN, enUS, zhTW, resolveLocale, translate, localeDate } from './locale.js';
+import type { UiMessageKey } from './locale.js';
 import { Search } from './Search.js';
 import { Signature } from './Signature.js';
 import { Loadmore } from './Loadmore.js';
@@ -18,10 +19,22 @@ test('all three language packs contain every public message and work without Int
   for (const pack of [enUS, zhTW]) expect(Object.keys(pack.messages).sort()).toEqual(Object.keys(zhCN.messages).sort());
   rstest.stubGlobal('Intl', undefined);
   expect(translate(enUS, 'common.confirm')).toBe('Confirm');
-  expect(translate(zhTW, 'loadmore.loading')).toBe('正在載入中...');
+  expect(translate(zhTW, 'loadmore.loading')).toBe('載入中');
   expect(localeDate(enUS, date)).toBe('November 27, 2026');
   expect(localeDate(zhCN, date)).toBe('2026年11月27日');
   rstest.unstubAllGlobals();
+});
+
+test('translated messages keep their interpolation fields and render readable pagination', () => {
+  const allowedDateFields = { 'calendar.month': ['monthName', 'year'], 'calendar.day': ['day', 'monthName', 'year'], 'calendar.monthLabel': ['monthName'] } as const;
+  const fields = (value: string) => [...value.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
+  for (const key of Object.keys(zhCN.messages) as UiMessageKey[]) {
+    expect(fields(zhTW.messages[key])).toEqual(fields(zhCN.messages[key]));
+    const englishFields = key in allowedDateFields ? allowedDateFields[key as keyof typeof allowedDateFields] : fields(zhCN.messages[key]);
+    expect(fields(enUS.messages[key])).toEqual(englishFields);
+  }
+  expect(translate(enUS, 'pagination.message', { page: 2, size: 10, total: '' })).toBe('Page 2. 10 items per page.');
+  expect(translate(zhCN, 'pagination.message', { page: 2, size: 10, total: translate(zhCN, 'pagination.total', { total: 32 }) })).toBe('第 2 页，共 32 条，每页 10 条');
 });
 
 test('scoped locale inheritance, partial overrides and reset do not mutate siblings or builtins', () => {

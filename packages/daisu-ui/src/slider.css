@@ -12,6 +12,14 @@
 .ui-slider-tooltip text { height: 28px; padding: 4px 8px; box-sizing: border-box; border-radius: 4px; background-color: rgba(0,0,0,.75); font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: #fff; }
 .ui-slider-tooltip-arrow { width: 0; height: 0; border-left-width: 6px; border-left-style: solid; border-left-color: transparent; border-right-width: 6px; border-right-style: solid; border-right-color: transparent; border-top-width: 6px; border-top-style: solid; border-top-color: rgba(0,0,0,.75); }
 .ui-slider-thumb-active { z-index: 3; }
+.ui-slider-glass .ui-slider-handle {
+  --ui-glass-radius: 12px;
+  position: relative;
+  background-color: transparent;
+  transition: transform 150ms ease;
+}
+.ui-slider-glass .ui-slider-thumb-active .ui-slider-handle { transform: scale(1.12); }
+.ui-slider-glass .ui-slider-grip { position: relative; }
 .ui-slider-extreme { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); color: var(--cso-ui-text-muted); flex-shrink: 0; }
 .ui-slider-horizontal.ui-slider-extremes .ui-slider-rail { margin: 0 12px; }
 .ui-slider-capsule .ui-slider-rail { height: 24px; border-radius: 9999px; background-color: var(--cso-ui-line); }
@@ -59,6 +67,3 @@
 .ui-slider-vertical .ui-slider-capsule-backdrop{left:50%;top:0;transform:translateX(-50%);width:24px;height:100%;}
 .ui-slider-vertical.ui-slider-marked{width:60px;}
 .ui-slider-vertical.ui-slider-capsule.ui-slider-marked{width:64px;}
-
-/* The thumb needs a visible boundary on dark card surfaces as well as canvas. */
-.ui-slider-handle{box-sizing:border-box;border:1px solid var(--cso-ui-icon-secondary);}

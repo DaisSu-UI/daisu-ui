@@ -1,6 +1,6 @@
 # Popover 气泡
 
-气泡用于在触发元素附近展示辅助内容或菜单，支持按钮锚定、边缘避让、方向、箭头和自定义内容；标准菜单项支持禁用与加载状态。标准菜单宽224px、圆角20px、正文16px，窄屏不超出左右各16px的边界，长文本换行。
+气泡用于在触发元素附近展示辅助内容或菜单，支持按钮锚定、边缘避让、方向、箭头和自定义内容；标准菜单项支持禁用与加载状态。标准菜单宽224px、圆角20px、正文16px，窄屏不超出左右各16px的边界，长文本换行。用 `effect="glass"` 设置气泡背板，并可用 `glass` 覆盖模糊和色调。
 
 ```tsx
 import { Popover } from '@daisu-ui/ui';
@@ -18,6 +18,18 @@ import { Button } from '@daisu-ui/ui';
 
 <Popover content="这里是提示内容">
   <Button label="显示气泡" />
+</Popover>
+```
+
+## 组件样式
+
+### Liquid Glass
+
+iOS 26 及更新版本在宿主支持时使用 Liquid Glass。Android 使用背景模糊，Web 使用半透明底。
+
+```tsx
+<Popover effect="glass" mode="menu" content={[{ content: '标记已读' }]}>
+  <Button label="打开菜单" />
 </Popover>
 ```
 
@@ -140,6 +152,8 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | popClassName | 气泡面板类名 | `string` | — |
 | popStyle | 气泡面板样式 | `CSSProperties` | — |
 | contentNode | contentNode 配置 | `ReactNode` | — |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | content | 内容 | `string \| readonly PopoverMenuItem[]` | — |
 | mode | 展示或格式化模式 | `'normal' \| 'menu'` | — |
 
@@ -166,6 +180,8 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | popClassName | 气泡面板类名 | `string` | — |
 | popStyle | 气泡面板样式 | `CSSProperties` | — |
 | contentNode | contentNode 配置 | `ReactNode` | — |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | content | 内容 | `string \| readonly PopoverMenuItem[]` | `''` |
 | mode | 展示或格式化模式 | `'normal' \| 'menu'` | `'normal'` |
 
@@ -241,6 +257,23 @@ export type BubblePlacement =
   | 'right-start'
   | 'right-end';
 
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type PopoverMenuItem = {
   content: string;
   iconClass?: string;
@@ -285,6 +318,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-popover-line-height` | 当前组件 |
 | `--cso-ui-popover-radius` | 当前组件 |
 | `--cso-ui-surface` | 共享主题 |
+| `--cso-ui-surface-veil` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 
 ## 源代码

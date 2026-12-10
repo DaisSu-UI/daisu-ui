@@ -1,6 +1,6 @@
 # Navbar 导航栏
 
-导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。两种外观的内容区基准高56px、标题 Title_S（20/Bold）；内容区与占位跟随系统字号，状态栏安全区单独相加且不缩放。胶囊内部的竖向分隔线默认消费 `--cso-ui-comp-divider`，跟随当前主题。
+导航栏用于展示页面标题、返回入口和右侧操作，支持固定布局、自定义内容与胶囊导航。两种外观的内容区基准高56px、标题 Title_S（20/Bold）；内容区与占位跟随系统字号，状态栏安全区单独相加且不缩放。胶囊内部的竖向分隔线默认消费 `--cso-ui-comp-divider`，跟随当前主题。可用 `backButtonGlass` 调整内置返回按钮材质。用 `rightButtonEffect="glass"` 和 `rightButtonGlass` 单独配置内置右侧文字操作。自定义右侧内容可直接使用带玻璃效果的 `Button`。
 
 ```tsx
 import { Navbar, NavbarCapsule } from '@daisu-ui/ui';
@@ -85,7 +85,10 @@ import { NavbarRoot, NavbarCapsuleRoot, NavbarPlaceholder, NavbarFrame, NavbarCo
 | leftText | 两侧文案 | `string` | `''` |
 | rightText | 两侧文案 | `string` | — |
 | leftArrow | 业务圆形返回或standard的24px箭头 | `boolean` | — |
-| backButtonEffect | 内置返回按钮材质，默认 glass；default 关闭效果 | `'default' \| 'glass'` | `'glass'` |
+| backButtonEffect | 内置返回按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | `'glass'` |
+| backButtonGlass | 内置返回按钮的玻璃材质配置 | `ButtonGlassOptions` | — |
+| rightButtonEffect | 内置右侧文字操作的材质，可设为 glass | `ButtonEffect` | — |
+| rightButtonGlass | 内置右侧文字操作的玻璃材质配置 | `ButtonGlassOptions` | — |
 | bordered | 底部半像素边框，默认跟随当前在线 Demo 源码 | `boolean` | `false` |
 | fixed | 顶部固定，固定时生成对应变体及安全区的等高占位 | `boolean` | `false` |
 | placeholder | 顶部固定，固定时生成对应变体及安全区的等高占位 | `boolean` | `false` |
@@ -117,7 +120,10 @@ import { NavbarRoot, NavbarCapsuleRoot, NavbarPlaceholder, NavbarFrame, NavbarCo
 | leftText | 两侧文案 | `string` | `''` |
 | rightText | 两侧文案 | `string` | — |
 | leftArrow | 业务圆形返回或standard的24px箭头 | `boolean` | — |
-| backButtonEffect | 内置返回按钮材质，默认 glass；default 关闭效果 | `'default' \| 'glass'` | `'glass'` |
+| backButtonEffect | 内置返回按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | `'glass'` |
+| backButtonGlass | 内置返回按钮的玻璃材质配置 | `ButtonGlassOptions` | — |
+| rightButtonEffect | 内置右侧文字操作的材质，可设为 glass | `ButtonEffect` | — |
+| rightButtonGlass | 内置右侧文字操作的玻璃材质配置 | `ButtonGlassOptions` | — |
 | bordered | 底部半像素边框，默认跟随当前在线 Demo 源码 | `boolean` | `false` |
 | fixed | 顶部固定，固定时生成对应变体及安全区的等高占位 | `boolean` | `false` |
 | placeholder | 顶部固定，固定时生成对应变体及安全区的等高占位 | `boolean` | `false` |
@@ -193,6 +199,23 @@ import { NavbarRoot, NavbarCapsuleRoot, NavbarPlaceholder, NavbarFrame, NavbarCo
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type NavbarRootState = NonNullable<
   ReturnType<typeof useNavbarController>
 >;
@@ -221,6 +244,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | 变量 | 作用范围 |
 | --- | --- |
 | `--cso-ui-comp-divider` | 共享主题 |
+| `--cso-ui-corner-radius-level10` | 共享主题 |
 | `--cso-ui-font-16` | 共享主题 |
 | `--cso-ui-font-18` | 共享主题 |
 | `--cso-ui-length-24` | 共享主题 |

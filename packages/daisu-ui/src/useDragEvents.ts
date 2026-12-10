@@ -8,6 +8,8 @@ type Options = {
   mode?: 'bind' | 'catch';
   startMode?: 'bind' | 'catch';
   endMode?: 'bind' | 'catch';
+  /** Leave mouse movement on the owning view when the runtime uses local dispatch. */
+  localMouse?: boolean;
   onStart: (event: Pointer) => boolean | void;
   onMove: (event: Pointer) => void;
   onEnd: (event: Pointer) => boolean | void;
@@ -31,7 +33,8 @@ export function useDragEvents(options: Options) {
     }
     last.current = event;
     if (latest.current.onStart(event) === false) return;
-    pressed.current = true; setTracking(true);
+    pressed.current = true;
+    if (!latest.current.localMouse) setTracking(true);
   }, []);
   const move = useCallback((event: Pointer) => {
     'background only';
@@ -65,6 +68,10 @@ export function useDragEvents(options: Options) {
   const motion = useTouchEmulation(mode === 'bind' ? { onTouchMove: move } : { catchTouchMove: move });
   const endMode = options.endMode ?? mode;
   const ends = useTouchEmulation(endMode === 'bind' ? { onTouchEnd: end, onTouchCancel: cancel } : { catchTouchEnd: end, catchTouchCancel: cancel });
-  const local = mode === 'bind' ? { ...motion, bindmousemove: tracking ? undefined : motion.bindmousemove } : { ...motion, catchmousemove: tracking ? undefined : motion.catchmousemove };
-  return { ...starts, ...local, ...ends, 'global-bindmousemove': tracking ? move : undefined, 'global-bindmouseup': tracking ? end : undefined };
+  const outside = tracking && !options.localMouse;
+  const local = mode === 'bind' ? { ...motion, bindmousemove: outside ? undefined : motion.bindmousemove } : { ...motion, catchmousemove: outside ? undefined : motion.catchmousemove };
+  return { ...starts, ...local, ...ends,
+    bindmouseleave: options.localMouse ? cancel : undefined,
+    'global-bindmousemove': outside ? move : undefined,
+    'global-bindmouseup': outside ? end : undefined };
 }

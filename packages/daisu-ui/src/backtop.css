@@ -2,5 +2,9 @@
 .ui-backtop { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; background-color: var(--cso-ui-surface); box-shadow: 0 2px 8px rgba(0,0,0,.12); }
 .ui-backtop-circle { border-radius: 50%; }
 .ui-backtop-square { border-radius: 4px; }
+.ui-backtop-glass { position: relative; background-color: transparent; }
+.ui-backtop-circle.ui-backtop-glass { --ui-glass-radius: 50%; }
+.ui-backtop-square.ui-backtop-glass { --ui-glass-radius: 4px; }
+.ui-backtop-glass .ui-backtop-content { position: relative; }
 .ui-backtop-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .ui-backtop-text { margin-top: 2px; font-size: var(--cso-ui-font-10, 10px); line-height: var(--cso-ui-length-14, 14px); color: var(--cso-ui-text); }

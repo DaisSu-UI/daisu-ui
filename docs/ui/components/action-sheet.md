@@ -1,6 +1,6 @@
 # ActionSheet 动作面板
 
-动作面板从底部展示操作选项，支持列表、宫格面板、取消和自定义内容。
+动作面板从底部展示操作选项，支持列表、宫格面板、取消和自定义内容。`effect="glass"` 给面板背板应用较厚的玻璃材质。
 
 ```tsx
 import { ActionSheet } from '@daisu-ui/ui';
@@ -73,6 +73,8 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | --- | --- | --- | --- |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | zIndex | 对应 Popup 参数 | `number` | — |
 | rootPortal | 原生 Portal，需要 RootPortalHost | `boolean` | — |
 | show | 受控显示 | `boolean` | `false` |
@@ -100,6 +102,8 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | --- | --- | --- | --- |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | zIndex | 对应 Popup 参数 | `number` | — |
 | rootPortal | 原生 Portal，需要 RootPortalHost | `boolean` | — |
 | show | 受控显示 | `boolean` | `false` |

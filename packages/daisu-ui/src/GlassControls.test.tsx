@@ -8,8 +8,61 @@ import { InputNumber } from './InputNumber.js';
 import { ImagePreview } from './ImagePreview.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
 import { ButtonRoot } from './primitives/Button.js';
+import { Segmented } from './Segmented.js';
+import { Switch } from './Switch.js';
+import { Toast } from './Toast.js';
+import { RootPortalHost } from './RootPortal.js';
 
 afterEach(cleanup);
+
+test('glass backdrop keeps the portal theme and leaves the layer controls interactive', () => {
+  let closed = 0;
+  const screen = render(<RootPortalHost><ConfigProvider theme="dark">
+    <Popup show rootPortal duration={0} effect="glass" glass={{ blurRadius: 11 }} closable onClose={() => closed++} />
+    <Toast show duration={0} options={{ msg: '已保存', effect: 'glass', glass: { blurRadius: 9 } }} rootPortal />
+  </ConfigProvider></RootPortalHost>);
+  const backdrop = screen.container.querySelector('.ui-popup-glass > .ui-glass-backdrop')!;
+  expect(backdrop.getAttribute('user-interaction-enabled')).toBe('false');
+  expect(backdrop.getAttribute('native-interaction-enabled')).toBe('false');
+  expect(backdrop.querySelector('blur-view')!.getAttribute('blur-radius')).toBe('11px');
+  expect(backdrop.querySelector('blur-view')!.getAttribute('ios-user-interface-style')).toBe('dark');
+  expect(screen.container.querySelector('.ui-toast-glass blur-view')!.getAttribute('blur-radius')).toBe('9px');
+  fireEvent.tap(screen.container.querySelector('.ui-popup-close')!, { eventType: 'catchEvent' });
+  expect(closed).toBe(1);
+});
+
+test('glass segmented selection follows a horizontal drag and commits it only on release', () => {
+  const changes: unknown[] = [];
+  const screen = render(<Segmented effect="glass" options={['甲', '乙']} onChange={option => changes.push(option.value)} />);
+  const track = screen.container.querySelector('.ui-segmented-track')!;
+  fireEvent.layoutchange(track, { detail: { width: 160 } });
+  const first = track.querySelector('.ui-segmented-item')!;
+  fireEvent.touchstart(first, { touches: [{ clientX: 40, clientY: 20 }] });
+  fireEvent.touchmove(track, { touches: [{ clientX: 100, clientY: 20 }] });
+  expect(track.querySelector('.ui-segmented-slider-dragging')).toBeTruthy();
+  expect(changes).toEqual([]);
+  fireEvent.touchend(track, { touches: [], changedTouches: [{ clientX: 100, clientY: 20 }] });
+  fireEvent.tap(track.querySelectorAll('.ui-segmented-item')[1]!);
+  expect(changes).toEqual(['乙']);
+});
+
+test('glass switch dragging still uses the async guard and suppresses the following tap', async () => {
+  let guards = 0;
+  let changes = 0;
+  const screen = render(<Switch effect="glass" beforeChange={async () => { guards++; return false; }} onChange={() => changes++} />);
+  const control = screen.container.querySelector('.ui-switch')!;
+  const thumb = control.querySelector('.ui-switch-action')!;
+  fireEvent.layoutchange(control, { detail: { width: 50 } });
+  fireEvent.layoutchange(thumb, { detail: { width: 26 } });
+  fireEvent.touchstart(control, { touches: [{ clientX: 15, clientY: 20 }] });
+  fireEvent.touchmove(control, { touches: [{ clientX: 35, clientY: 20 }] });
+  expect(control.querySelector('.ui-switch-action-dragging')).toBeTruthy();
+  fireEvent.touchend(control, { touches: [], changedTouches: [{ clientX: 35, clientY: 20 }] });
+  await Promise.resolve();
+  fireEvent.tap(control);
+  expect(guards).toBe(1);
+  expect(changes).toBe(0);
+});
 
 test('glass buttons keep tap semantics through disabled, loading and theme changes', () => {
   let taps = 0;

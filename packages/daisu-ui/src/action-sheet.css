@@ -1,4 +1,8 @@
 .ui-action-sheet.ui-popup-round { background-color: var(--cso-ui-surface); }
+.ui-action-sheet.ui-popup-round.ui-popup-glass,
+.ui-action-sheet.ui-popup-glass .ui-action-sheet-action,
+.ui-action-sheet.ui-popup-glass .ui-action-sheet-cancel-wrap,
+.ui-action-sheet.ui-popup-glass .ui-action-sheet-cancel { background-color: transparent; }
 .ui-action-sheet-header { min-height: 72px; padding: 16px; display: flex; flex-direction: row; align-items: center; gap: 16px; }
 .ui-action-sheet-title { flex: 1; min-width: 0; font-size:var(--cso-ui-title-s-font-size,20px); line-height:normal; font-weight:var(--cso-ui-title-s-font-weight,700); text-align: left; color: var(--cso-ui-text); }
 .ui-action-sheet-action { flex-direction: column; position: relative; min-height: 58px; padding: 16px 12px; display: flex; align-items: center; justify-content: center; background-color: var(--cso-ui-surface); }

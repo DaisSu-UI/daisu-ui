@@ -1,8 +1,9 @@
 import { createContext, useContext, useEffect, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
-import type { PartStyle } from './parts.js';
+import type { PartStyle, ViewPartProps } from './parts.js';
 import { PartStateProvider } from './state.js';
 import { usePressState } from '../usePressState.js';
+import { useHorizontalDrag } from '../useHorizontalDrag.js';
 import type { ButtonRootViewProps } from './Button.js';
 
 export type SwitchValue = boolean | string | number;
@@ -12,6 +13,7 @@ export type SwitchState = {
   loading: boolean;
   pending: boolean;
   pressed: boolean;
+  dragOffset?: number;
   value: SwitchValue;
   toggle: () => Promise<void>;
 };
@@ -27,7 +29,9 @@ export type SwitchRootProps = {
   accessibilityLabel?: string;
   className?: string | ((state: Readonly<SwitchState>) => string);
   style?: PartStyle;
-  viewProps?: ButtonRootViewProps;
+  /** Distance between the two thumb positions, in px. A positive distance enables dragging. */
+  thumbTravel?: number;
+  viewProps?: ButtonRootViewProps & Pick<ViewPartProps, 'bindlayoutchange'>;
   children?: ReactNode;
 };
 export type SwitchPartProps = { className?: string; style?: PartStyle; children?: ReactNode };
@@ -54,6 +58,7 @@ export function SwitchRoot({
   accessibilityLabel,
   className = '',
   style,
+  thumbTravel = 0,
   viewProps,
   children,
 }: SwitchRootProps) {
@@ -106,18 +111,58 @@ export function SwitchRoot({
     value: current,
     toggle,
   };
+  const drag = useHorizontalDrag(
+    thumbTravel > 0 && !disabled && !loading && !pending,
+    checked ? -thumbTravel : 0,
+    checked ? 0 : thumbTravel,
+    offset => {
+      'background only';
+      if (Math.abs(offset) >= thumbTravel / 2) void toggle();
+    },
+  );
+  const dragEvents = thumbTravel > 0 ? drag.gestures : undefined;
   return (
-    <SwitchContext.Provider value={state}>
+    <SwitchContext.Provider value={{ ...state, dragOffset: drag.offset }}>
       <PartStateProvider state={{ ...state, loading: loading || pending }}>
         <view
           {...viewProps}
+          flatten={thumbTravel > 0 ? false : viewProps?.flatten}
           className={`${typeof className === 'function' ? className(state) : className} ${states(state)}`}
           style={style}
           {...press.events}
-          bindtouchmove={press.end}
+          bindmousedown={dragEvents?.bindmousedown ?? press.events.bindmousedown}
+          bindmousemove={dragEvents?.bindmousemove}
+          bindmouseup={dragEvents ? event => {
+            'background only';
+            dragEvents.bindmouseup?.(event);
+            press.end();
+          } : press.events.bindmouseup}
+          global-bindmousemove={dragEvents?.['global-bindmousemove']}
+          global-bindmouseup={dragEvents?.['global-bindmouseup'] ?? press.events['global-bindmouseup']}
+          bindtouchstart={dragEvents ? event => {
+            'background only';
+            press.start();
+            dragEvents.bindtouchstart?.(event);
+          } : press.events.bindtouchstart}
+          bindtouchmove={dragEvents?.bindtouchmove ?? press.end}
+          bindtouchend={dragEvents ? event => {
+            'background only';
+            dragEvents.bindtouchend?.(event);
+            press.end();
+          } : press.events.bindtouchend}
+          bindtouchcancel={dragEvents ? event => {
+            'background only';
+            dragEvents.bindtouchcancel?.(event);
+            press.end();
+          } : press.events.bindtouchcancel}
+          bindmouseleave={dragEvents ? event => {
+            'background only';
+            dragEvents.bindmouseleave?.(event);
+            press.end();
+          } : press.events.bindmouseleave}
           bindtap={() => {
             'background only';
-            void toggle();
+            if (!drag.ignoreTap()) void toggle();
           }}
           accessibility-element
           accessibility-traits="button"
@@ -139,10 +184,15 @@ export function SwitchTrack({ className = '', style, children }: SwitchPartProps
     </view>
   );
 }
-export function SwitchThumb({ className = '', style, children }: SwitchPartProps) {
+export function SwitchThumb({
+  className = '',
+  style,
+  children,
+  ...viewProps
+}: SwitchPartProps & Pick<ViewPartProps, 'bindlayoutchange'>) {
   const state = useSwitchState();
   return (
-    <view className={`${className} ${states(state)}`} style={style}>
+    <view {...viewProps} className={`${className} ${states(state)}`} style={style}>
       {children}
     </view>
   );

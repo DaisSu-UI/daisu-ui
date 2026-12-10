@@ -340,6 +340,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-form-line-height` | 共享主题 |
 | `--cso-ui-length-16` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
+| `--cso-ui-length-28` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-disabled` | 共享主题 |

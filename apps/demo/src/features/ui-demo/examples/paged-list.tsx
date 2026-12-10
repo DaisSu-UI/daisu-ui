@@ -17,6 +17,7 @@ export function PagedListExample() {
   const [customState, setCustomState] = useState(false);
   const [advanced, setAdvanced] = useState(false), [horizontal, setHorizontal] = useState(false), [rtl, setRtl] = useState(false), [snap, setSnap] = useState(false);
   const browser = typeof SystemInfo !== 'undefined' && ['web', 'web-ssr'].includes(String(SystemInfo.platform).toLowerCase());
+  const secondFloor = mode === 'mts' && !horizontal;
   const lock = useRef(false), failNext = useRef(false), failRefresh = useRef(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>();
   useEffect(() => () => { if (timer.current !== undefined) clearTimeout(timer.current); }, []);
@@ -50,11 +51,15 @@ export function PagedListExample() {
   };
   return <view className="demo-paged-list-page">
     <view className="demo-paged-toolbar"><Text text={t('下拉刷新与加载更多')} typography="Subtitle_M" lineHeight={24} />
-      <Text text={t(hint)} typography="Body_M" lineHeight={20} color="var(--cso-ui-font-secondary)" />
+      <Text text={t(secondFloor && hint === '下拉刷新，上拉加载更多' ? '在列表顶部继续下拉，松手进二楼' : hint)} typography="Body_M" lineHeight={20} color="var(--cso-ui-font-secondary)" />
       <Text text={t(mode === 'mts' ? browser ? 'Web MTS：主线程触摸与鼠标拖动' : 'MTS 主线程拖动与回弹' : '原生刷新模式')}
         typography="Caption_L" color="var(--cso-ui-font-secondary)" />
       <view className="demo-native-actions">
         <Button size="small" label={t('刷新')} disabled={loading || refreshing} onTap={() => { 'background only'; list.current?.startRefresh(); }} />
+        {secondFloor ? (
+          <Button size="small" label={t('打开二楼')} disabled={loading || refreshing} variant="plain"
+            onTap={() => { 'background only'; list.current?.openSecondFloor(); }} />
+        ) : null}
         <Button size="small" label={t('下一页失败')} disabled={loading || refreshing} variant="plain" onTap={() => { 'background only'; failNext.current = true; more(); }} />
         <Button size="small" label={t('刷新失败')} disabled={loading || refreshing} variant="plain" onTap={() => { 'background only'; failRefresh.current = true; list.current?.startRefresh(); }} />
         <Button size="small" label={t(custom ? '默认底部' : '自定义底部')} variant="text" onTap={() => { 'background only'; setCustom(value => !value); }} />
@@ -89,6 +94,12 @@ export function PagedListExample() {
       </view></> : null}
     </view>
     <PagedList key={`${mode}-${layout}-${horizontal}-${rtl}`} backend="native" refreshMode={mode} listId="demo-paged-list-native" listRef={list} refreshing={refreshing} loading={loading}
+      secondFloor={secondFloor ? { render: ({ close }) => (
+        <view className="demo-paged-second-floor">
+          <Text text={t('二楼')} typography="Title_M" />
+          <Button label={t('返回列表')} onTap={close} />
+        </view>
+      ) } : undefined}
       scrollOrientation={horizontal ? 'horizontal' : 'vertical'} enableRTL={rtl} itemSnap={snap ? { factor: 0, offset: 0 } : undefined}
       listType={layout} spanCount={layout === 'single' ? 1 : 2} preloadBufferCount={4} mainAxisGap={layout === 'single' ? 0 : 8} crossAxisGap={8}
       lowerThresholdItemCount={2} stickyOffset={0} bounceOptions={{ damping: .55, maxPullDistance: 180, reboundDuration: slow ? 650 : 280, reboundEasing: 'spring', enableBounceEventInFling: true,
