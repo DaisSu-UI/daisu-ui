@@ -168,8 +168,8 @@ function useTextFieldController(
     onClear?.();
     if (focusWhenClear) requestFocus();
   };
-  const showClear =
-    clearable && !blocked && text.length > 0 && (clearTrigger === 'always' || focused);
+  const canClear = clearable && !blocked;
+  const showClear = canClear && text.length > 0 && (clearTrigger === 'always' || focused);
   const count = showWordLimit && !showPassword && type !== 'password' && Number.isFinite(maxlength) && maxlength >= 0;
   const textareaHeight = autoHeight
     ? Math.min(
@@ -259,6 +259,7 @@ function useTextFieldController(
     autoHeight,
     setMeasuredHeight,
     text,
+    canClear,
     showClear,
     clear,
     localeText,

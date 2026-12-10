@@ -27,6 +27,7 @@ const { PagedListRoot, DataListBody } = load('primitives/PagedList.tsx', {
 });
 const { PagedList } = load('PagedList.tsx', {
   '@lynx-js/lynx-ui': {}, './usePagedListHandle.js': { usePagedListHandle: () => ({ methods: {} }) },
+  './Transition.js': { Transition: ({ show, children }) => show ? children : null },
   './primitives/PagedList.js': { PagedListRoot, DataListBody },
   './Loading.js': { Loading: props => node('loading', props) }, './Loadmore.js': { Loadmore: props => node('loadmore', props) },
   './Icon.js': { Icon: props => node('icon', props) }, './Button.js': { Button: props => node('button', props) },

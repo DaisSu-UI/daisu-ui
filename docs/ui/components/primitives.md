@@ -146,7 +146,8 @@ useButtonState(): Readonly<ButtonState>
 | accessibilityLabel | 读屏工具使用的操作说明 | `string` | — |
 | className | 根节点自定义类名 | `string \| ((state: Readonly<SwitchState>) => string)` | `''` |
 | style | 根节点样式 | `PartStyle` | — |
-| viewProps | viewProps 配置 | `ButtonRootViewProps` | — |
+| thumbTravel | Distance between the two thumb positions, in px. A positive distance enables dragging. | `number` | `0` |
+| viewProps | viewProps 配置 | `ButtonRootViewProps & Pick<ViewPartProps, 'bindlayoutchange'>` | — |
 | children | 自定义内容 | `ReactNode` | — |
 
 ### SwitchTrack
@@ -164,6 +165,7 @@ useButtonState(): Readonly<ButtonState>
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `PartStyle` | — |
 | children | 自定义内容 | `ReactNode` | — |
+| bindlayoutchange | bindlayoutchange 配置 | `LynxEvent<T>['LayoutChange']` | — |
 
 ### SwitchLabel
 
@@ -190,6 +192,7 @@ useSwitchState(): Readonly<SwitchState>
 | duration | 动画或显示时长，单位 ms | `number \| { enter: number; leave: number }` | `300` |
 | lazyRender | 首次展示时再挂载内容 | `boolean` | `false` |
 | destroy | 离开后是否卸载内容 | `boolean` | `true` |
+| keepLayout | Keep the hidden content measurable, with interaction and accessibility disabled. | `boolean` | `false` |
 | interactiveDuringLeave | interactiveDuringLeave 配置 | `boolean` | `false` |
 | className | 根节点自定义类名 | `string \| ((phase: PresencePhase) => string)` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -219,6 +222,7 @@ useSwitchState(): Readonly<SwitchState>
 | exit | exit 配置 | `PresenceTarget` | — |
 | lazyRender | 首次展示时再挂载内容 | `boolean` | — |
 | destroy | 离开后是否卸载内容 | `boolean` | — |
+| keepLayout | Keep the hidden content measurable, with interaction and accessibility disabled. | `boolean` | — |
 | interactiveDuringLeave | interactiveDuringLeave 配置 | `boolean` | — |
 | tapMode | tapMode 配置 | `'bind' \| 'catch'` | — |
 | lockScroll | lockScroll 配置 | `boolean` | `true` |
@@ -236,6 +240,7 @@ useSwitchState(): Readonly<SwitchState>
 | exit | exit 配置 | `PresenceTarget` | — |
 | lazyRender | 首次展示时再挂载内容 | `boolean` | — |
 | destroy | 离开后是否卸载内容 | `boolean` | — |
+| keepLayout | Keep the hidden content measurable, with interaction and accessibility disabled. | `boolean` | — |
 | interactiveDuringLeave | interactiveDuringLeave 配置 | `boolean` | — |
 | tapMode | tapMode 配置 | `'bind' \| 'catch'` | — |
 
@@ -824,6 +829,7 @@ export type SwitchState = {
   loading: boolean;
   pending: boolean;
   pressed: boolean;
+  dragOffset?: number;
   value: SwitchValue;
   toggle: () => Promise<void>;
 };

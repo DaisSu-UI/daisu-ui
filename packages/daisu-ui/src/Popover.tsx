@@ -15,6 +15,7 @@ import { BubbleSurface } from './AnchoredBubble.js';
 import type { AnchoredBubbleProps, BubbleRef } from './AnchoredBubble.js';
 import { Icon } from './Icon.js';
 import { Loading } from './Loading.js';
+import type { GlassEffectProps } from './buttonEffect.js';
 
 export type PopoverRef = BubbleRef;
 export type PopoverMenuItem = {
@@ -26,16 +27,16 @@ export type PopoverMenuItem = {
   loading?: boolean;
   [key: string]: unknown;
 };
-export type PopoverProps = HapticFeedbackProps & Omit<AnchoredBubbleProps, 'kind'> & {
+export type PopoverProps = HapticFeedbackProps & Omit<AnchoredBubbleProps, 'kind'> & GlassEffectProps & {
   content?: string | readonly PopoverMenuItem[];
   mode?: 'normal' | 'menu';
   onMenuClick?: (event: { item: PopoverMenuItem; index: number }) => void;
 };
 
 export const Popover = forwardRef<PopoverRef, PopoverProps>(function Popover(props, ref) {
-  return <PopoverRoot {...props} ref={ref} render={(state) => <PopoverVisual {...state} />} />;
+  return <PopoverRoot {...props} ref={ref} render={(state) => <PopoverVisual {...state} effect={props.effect} glass={props.glass} />} />;
 });
-function PopoverVisual(state: PopoverRootState) {
+function PopoverVisual(state: PopoverRootState & GlassEffectProps) {
   const { contentNode, mode, items, content, choose, disabled, localeText } = state;
   const body =
     contentNode ??
@@ -77,5 +78,5 @@ function PopoverVisual(state: PopoverRootState) {
         {typeof content === 'string' ? content : ''}
       </PopoverText>
     ));
-  return <BubbleSurface state={state} contentNode={body} />;
+  return <BubbleSurface state={state} contentNode={body} glass={state.effect === 'glass'} glassOptions={state.glass} />;
 }

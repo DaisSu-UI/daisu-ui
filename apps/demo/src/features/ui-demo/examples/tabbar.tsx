@@ -36,7 +36,10 @@ export function TabbarExample({ theme }: { theme: 'light' | 'dark' }) {
       <ExampleBlock title="通过名称匹配" noPadding>{render(1, named, { bordered: true })}</ExampleBlock>
     </DemoGroup>
     <DemoGroup title="组件状态"><ExampleBlock title="徽标提示" noPadding>{render(2, badges)}</ExampleBlock></DemoGroup>
-    <DemoGroup title="组件变体"><ExampleBlock title="悬浮标签栏" noPadding>{render(3, round, { shape: 'round' })}</ExampleBlock></DemoGroup>
+    <DemoGroup title="组件变体">
+      <ExampleBlock title="悬浮标签栏" noPadding>{render(3, round, { shape: 'round' })}</ExampleBlock>
+      <ExampleBlock title="沉浸光感" noPadding><Tabbar shape="round" effect="glass" items={demoCopy(round)} /></ExampleBlock>
+    </DemoGroup>
     <DemoGroup title="组件样式">
       <ExampleBlock title="自定义图标" noPadding>{render(4, custom)}</ExampleBlock>
       <ExampleBlock title="自定义颜色" noPadding>{render(5, colors, { activeColor: danger, inactiveColor: placeholder })}</ExampleBlock>

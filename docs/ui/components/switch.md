@@ -1,6 +1,6 @@
 # Switch 开关
 
-开关用于切换两个互斥状态，支持加载、禁用、自定义值和切换前校验。
+开关用于切换两个互斥状态，支持加载、禁用、自定义值和切换前校验。用 `effect="glass"` 启用手柄的玻璃态，可点击或拖动手柄切换，修改前校验仍由 `beforeChange` 控制。
 
 ```tsx
 import { Switch } from '@daisu-ui/ui';
@@ -68,6 +68,8 @@ const [value, setValue] = useState(true);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `true` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | `'selection'` |
 | style | 根节点样式 | `PartStyle` | — |
@@ -110,6 +112,23 @@ const [value, setValue] = useState(true);
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
 export type PartStyle = CSSProperties & {

@@ -16,7 +16,9 @@ import { Transition } from './Transition.js';
 
 import type { FabDirection, FabGap, FabPosition } from './fabModel.js';
 
-export type FabProps = {
+import type { GlassEffectProps } from './buttonEffect.js';
+
+export type FabProps = GlassEffectProps & {
   active?: boolean;
   defaultActive?: boolean;
   onActiveChange?: (active: boolean) => void;
@@ -145,13 +147,15 @@ export const Fab = forwardRef<FabRef, FabProps>(function Fab(props, ref) {
                 <Button
                   className="ui-fab-default-trigger"
                   tone={tone}
+                  effect={props.effect}
+                  glass={props.glass}
                   round
                   disabled={disabled}
                   icon={
                     <Icon
                       name={expanded ? activeIcon : inactiveIcon === 'add' ? 'plus' : inactiveIcon}
                       size={32}
-                      color={tone === 'neutral' ? 'var(--cso-ui-text-regular)' : '#fff'}
+                      color={tone === 'neutral' || props.effect === 'glass' ? 'var(--cso-ui-text-regular)' : '#fff'}
                     />
                   }
                   accessibilityLabel={

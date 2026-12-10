@@ -14,14 +14,17 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
   const list = useRef<NodesRef | null>(null), latest = useRef(state); latest.current = state;
   const browser = typeof SystemInfo !== 'undefined' && ['web', 'web-ssr'].includes(String(SystemInfo.platform).toLowerCase());
   const finite = (value: number | undefined, fallback: number, min: number, max: number) => Number.isFinite(value) ? Math.max(min, Math.min(max, value!)) : fallback;
-  const config = { vertical: state.scrollOrientation === 'vertical', enabled: state.enableScroll,
+  const standardMaximum = finite(state.bounceOptions?.maxPullDistance, Math.max(180, state.refreshThreshold * 3), state.refreshThreshold * 1.1, 1000);
+  const floorThreshold = state.secondFloorThreshold || 0;
+  const config = { vertical: state.scrollOrientation === 'vertical', enabled: state.enableScroll && !state.secondFloorOpen,
     refresh: state.refreshEnabled, busy: state.refreshing || state.loading, bounce: state.bounces && state.scrollPropagationBehavior !== 'propagate',
     rtl: !!state.enableRTL && state.scrollOrientation === 'horizontal', always: state.bounceOptions?.alwaysBouncing ?? state.refreshEnabled,
     fling: state.bounceOptions?.enableBounceEventInFling !== false, useRaf: state.bounceOptions?.validAnimationVersion !== false,
     upperTrigger: finite(state.bounceOptions?.startBounceTriggerDistance, 0, 0, 10000), lowerTrigger: finite(state.bounceOptions?.endBounceTriggerDistance, 0, 0, 10000),
     sides: state.bounceOptions?.singleSidedBounce ?? 'both', threshold: state.refreshThreshold,
     damping: finite(state.bounceOptions?.damping, .55, .1, 1),
-    maximum: finite(state.bounceOptions?.maxPullDistance, Math.max(180, state.refreshThreshold * 3), state.refreshThreshold * 1.1, 1000),
+    floorThreshold,
+    maximum: Math.max(standardMaximum, floorThreshold * 1.5),
     duration: finite(state.bounceOptions?.reboundDuration, 280, 0, 2000),
     easing: state.bounceOptions?.reboundEasing ?? 'spring',
     scrollThrottle: state.scrollEventThrottle, offsetThrottle: finite(state.refreshOffsetThrottle, 100, 0, 5000),
@@ -41,7 +44,10 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
   const onMainOffset = state['main-thread:onRefreshOffsetChange'], onMainScroll = state['main-thread:onScroll'];
   const mainLayout = state['main-thread:onLayoutChange'], mainComplete = state['main-thread:onLayoutComplete'], mainEnd = state['main-thread:onScrollEnd'];
   const mainTouchStart = state['main-thread:onTouchStart'], mainTouchMove = state['main-thread:onTouchMove'], mainTouchEnd = state['main-thread:onTouchEnd'], mainTouchCancel = state['main-thread:onTouchCancel'];
-  const reportOffset = (offset: PagedListRefreshOffset) => { 'background only'; latest.current.headerOffset(offset.percent, offset.isDragging); };
+  const reportOffset = (offset: PagedListRefreshOffset, floorReady: boolean) => {
+    'background only';
+    latest.current.headerOffset(offset.percent, offset.isDragging, floorReady);
+  };
   const reportScroll = (detail: ListScrollEvent['detail']) => {
     'background only';
     latest.current.scroll({ type: 'scroll', detail } as ListScrollEvent);
@@ -58,6 +64,7 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
     if (!latest.current.pending.current) runOnMainThread(finishMotion)();
   };
   const released = (info: PagedListRefreshOffset) => { 'background only'; latest.current.onHeaderReleased?.(info); };
+  const enterSecondFloor = () => { 'background only'; latest.current.openSecondFloor(); };
   function stop() {
     'main thread';
     const s = driver.current;
@@ -77,10 +84,11 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
     const percent = Math.max(0, offset) / s.config.threshold;
     const info = { offset: Math.max(0, offset), percent, headerSize: s.config.threshold, isDragging: dragging };
     onMainOffset?.(info);
-    const phase = dragging && percent > 0 ? percent >= 1 ? 2 : 1 : 0;
+    const floorReady = dragging && s.config.floorThreshold > 0 && offset >= s.config.floorThreshold;
+    const phase = floorReady ? 3 : dragging && percent > 0 ? percent >= 1 ? 2 : 1 : 0;
     const now = Date.now();
     if (phase !== s.phase || s.config.offsetObserved && now - s.offsetNotified >= s.config.offsetThrottle) {
-      s.phase = phase; s.offsetNotified = now; runOnBackground(reportOffset)(info);
+      s.phase = phase; s.offsetNotified = now; runOnBackground(reportOffset)(info, floorReady);
     }
   }
   function notifyBounce(source: 'drag' | 'fling') {
@@ -195,6 +203,11 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
     const info = { offset: Math.max(0, s.offset), percent: Math.max(0, s.offset) / s.config.threshold, headerSize: s.config.threshold, isDragging: false };
     if (!cancelled && s.config.refresh && s.offset > 0) runOnBackground(released)(info);
     if (!cancelled && s.config.refresh && !s.config.busy && !s.held && s.offset >= s.config.threshold) {
+      if (s.config.floorThreshold > 0 && s.offset >= s.config.floorThreshold) {
+        settle(0);
+        runOnBackground(enterSecondFloor)();
+        return;
+      }
       s.held = true; runOnBackground(request)();
     }
     if (!cancelled) notifyBounce('drag');
@@ -225,7 +238,7 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
       if (reset) { stop(); s.manager?.interceptGesture(false); s.manager = null; s.mouse = s.held = s.owned = s.touching = false; paint(0, false); }
     })();
   }, [config.vertical, config.enabled, config.refresh, config.busy, config.bounce, config.sides, config.threshold, config.damping,
-    config.maximum, config.duration, config.easing, config.scrollThrottle, config.offsetThrottle, config.offsetObserved, config.scrollObserved,
+    config.maximum, config.floorThreshold, config.duration, config.easing, config.scrollThrottle, config.offsetThrottle, config.offsetObserved, config.scrollObserved,
     config.rtl, config.always, config.fling, config.useRaf, config.upperTrigger, config.lowerTrigger]);
   useEffect(() => () => { runOnMainThread(() => {
     'main thread'; const s = driver.current; stop(); s.mounted = false; s.mouse = s.held = s.owned = s.touching = false;
@@ -237,17 +250,21 @@ export function MtsPagedList({ state, header, footer }: { state: PagedListRootSt
     ...controls.methods,
     startRefresh: () => {
       'background only'; const current = latest.current;
-      if (!current.refreshEnabled || current.loading || current.refreshing || current.pending.current && current.refreshState !== 'success' && current.refreshState !== 'error') return;
+      if (!current.refreshEnabled || current.secondFloorOpen || current.loading || current.refreshing || current.pending.current && current.refreshState !== 'success' && current.refreshState !== 'error') return;
       controls.methods.scrollTo(false, 'top', 0, 0);
-      current.startRefresh(); runOnMainThread(activate)();
+      current.startRefresh();
+      if (current.pending.current) runOnMainThread(activate)();
     },
     finishRefresh: () => { 'background only'; runOnMainThread(finishMotion)(); },
+    openSecondFloor: () => { 'background only'; latest.current.openSecondFloor(); },
+    closeSecondFloor: () => { 'background only'; latest.current.closeSecondFloor(); },
   }), []);
   const vertical = state.scrollOrientation === 'vertical', rtl = !!state.enableRTL && !vertical;
   const upperContent = state.refreshEnabled ? header : state.bounceOptions?.upperBounceItem;
   const lowerContent = state.bounceOptions?.lowerBounceItem;
   return <view className="ui-paged-list-mts" flatten={false}>
     <list {...pagedListAttributes(state)} id={state.listId} ref={list} className="ui-paged-list-native ui-paged-list-mts-native"
+      accessibility-elements-hidden={state.secondFloorOpen || undefined}
       style={{ ...state.listStyle, zIndex: 0, transform: 'translateY(0px)',
         ...(browser ? { overscrollBehavior: state.scrollPropagationBehavior === 'propagate' ? 'auto' as const : 'none' as const } : {}) }} bounces={false} update-animation="none"
       scroll-event-throttle={onMainScroll ? 16 : state.scrollEventThrottle} main-thread:gesture={browser ? undefined : composed}

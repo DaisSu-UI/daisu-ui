@@ -62,7 +62,10 @@ export type DropMenuItemRef = {
   close: () => void;
   toggle: () => void;
 };
-export type DropMenuItemProps = {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+
+export type DropMenuItemProps = GlassEffectProps & {
   value?: DropMenuValue;
   defaultValue?: DropMenuValue;
   onChange?: (event: { value: DropMenuValue; selectedItem: DropMenuOption }) => void;
@@ -180,7 +183,7 @@ export const DropMenuItem = forwardRef<DropMenuItemRef, DropMenuItemProps>(
       <DropMenuItemRoot
         {...props}
         ref={ref}
-        render={(state) => <DropMenuItemVisual {...state} />}
+        render={(state) => <DropMenuItemVisual {...state} effect={props.effect} glass={props.glass} />}
       />
     );
   },
@@ -219,7 +222,9 @@ function DropMenuItemVisual({
   icon,
   iconSize,
   rootPortal,
-}: DropMenuItemRootState) {
+  effect,
+  glass,
+}: DropMenuItemRootState & GlassEffectProps) {
   const layer = present ? (
     <DropMenuLayer
       className={`ui-drop-menu-layer ui-drop-menu-layer-${menu.direction}`}
@@ -237,7 +242,7 @@ function DropMenuItemVisual({
         lazyRender
         destroy={false}
         interactiveDuringLeave
-        className={`ui-drop-menu-popup ${popupClassName}`}
+        className={`ui-drop-menu-popup ${effect === 'glass' ? 'ui-drop-menu-popup-glass' : ''} ${popupClassName}`}
         style={popupStyle}
         onBeforeEnter={onOpen}
         onAfterEnter={onOpened}
@@ -248,6 +253,7 @@ function DropMenuItemVisual({
           onClosed?.();
         }}
       >
+        {effect === 'glass' ? <GlassBackdrop glass={glass} active={show} thick /> : null}
         <DropMenuScroll
           className="ui-drop-menu-scroll"
           scroll-orientation="vertical"

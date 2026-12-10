@@ -16,7 +16,7 @@ test('Loadmore only retries errors, preserves custom slots and composes public L
     expect(reloads).toBe(0);
     screen.rerender(<Loadmore state="error" errorText="读取失败" onReload={() => reloads++} />);
     expect(screen.getByText('读取失败')).toBeTruthy();
-    expect(screen.getByText('点击重试')).toBeTruthy();
+    expect(screen.getByText('重试')).toBeTruthy();
     fireEvent.tap(screen.container.querySelector('.ui-loadmore')!);
     expect(reloads).toBe(1);
     screen.rerender(<Loadmore state="error" error={<text>重试读取</text>} onReload={() => reloads++} />);

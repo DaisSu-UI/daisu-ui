@@ -1,6 +1,9 @@
 import type { ReactNode } from '@lynx-js/react';
+import { useState } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { Icon } from './Icon.js';
+import { GlassBackdrop } from './GlassSurface.js';
+import type { ButtonGlassOptions } from './buttonEffect.js';
 import { RootPortal } from './RootPortal.js';
 import { Transition } from './Transition.js';
 
@@ -36,10 +39,15 @@ import type { BubbleRootState } from './primitives/Bubble.js';
 export function BubbleSurface({
   state,
   contentNode: body,
+  glass = false,
+  glassOptions,
 }: {
   state: BubbleRootState;
   contentNode?: ReactNode;
+  glass?: boolean;
+  glassOptions?: ButtonGlassOptions;
 }) {
+  const [retainGlass, setRetainGlass] = useState(false);
   const {
     kind,
     rootPortal,
@@ -53,8 +61,7 @@ export function BubbleSurface({
     popStyle,
     contentRef,
     showClose,
-    size,
-    calculateRef,
+    onContentLayout,
     visibleArrow,
     arrowClassName,
     request,
@@ -85,14 +92,20 @@ export function BubbleSurface({
         name="fade"
         duration={duration}
         destroy={false}
+        keepLayout
         interactiveDuringLeave
-        className={`ui-bubble-panel ui-${kind}-panel ${popClassName}`}
+        onBeforeEnter={glass ? () => setRetainGlass(true) : undefined}
+        onAfterLeave={glass ? () => setRetainGlass(false) : undefined}
+        className={`ui-bubble-panel ui-${kind}-panel ${glass ? 'ui-bubble-panel-glass' : ''} ${popClassName}`}
         style={{
           width: contentSize.width > 0 ? `${contentSize.width}px` : 'auto',
           height: contentSize.height > 0 ? `${contentSize.height}px` : 'auto',
           ...popStyle,
         }}
       >
+        {glass && position && (requested || retainGlass) ? (
+          <GlassBackdrop glass={glassOptions} active={requested} thick />
+        ) : null}
         <view
           ref={contentRef}
           className={`ui-bubble-body ${showClose ? 'ui-bubble-closable' : ''}`}
@@ -101,9 +114,7 @@ export function BubbleSurface({
           bindlayoutchange={(event) => {
             'background only';
             const { width, height } = event.detail;
-            if (width === size.current.width && height === size.current.height) return;
-            size.current = { width, height };
-            calculateRef.current();
+            onContentLayout(width, height);
           }}
         >
           {visibleArrow && position ? (

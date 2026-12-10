@@ -1,6 +1,4 @@
-import { useHapticFeedback } from './useHapticFeedback.js';
-import type { HapticFeedbackProps } from './haptics.js';
-import { useContext } from '@lynx-js/react';
+import { useContext, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import { useLocale } from './useLocale.js';
 import { FormFieldContext } from './formContext.js';
@@ -18,7 +16,12 @@ import {
 import type { SwitchRootProps } from './primitives/Switch.js';
 export type { SwitchValue } from './primitives/Switch.js';
 
-export type SwitchProps = HapticFeedbackProps & Omit<SwitchRootProps, 'children' | 'className' | 'viewProps'> & {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+import { useHapticFeedback } from './useHapticFeedback.js';
+import type { HapticFeedbackProps } from './haptics.js';
+
+export type SwitchProps = GlassEffectProps & HapticFeedbackProps & Omit<SwitchRootProps, 'children' | 'className' | 'viewProps' | 'thumbTravel'> & {
   activeColor?: string;
   inactiveColor?: string;
   size?: number | string;
@@ -43,8 +46,12 @@ function SwitchVisual({
   activeActionIcon,
   inactiveActionIcon,
   loadingProps,
-}: SwitchProps) {
-  const { checked, loading, pending } = useSwitchState();
+  effect,
+  glass,
+  onThumbLayout,
+}: SwitchProps & { onThumbLayout: (width: number) => void }) {
+  const { checked, loading, pending, dragOffset } = useSwitchState();
+  const isGlass = effect === 'glass';
   const icon = checked ? activeIcon : inactiveIcon,
     actionIcon = checked ? activeActionIcon : inactiveActionIcon;
   return (
@@ -64,7 +71,15 @@ function SwitchVisual({
           <text>{checked ? activeText : inactiveText}</text>
         )}
       </SwitchLabel>
-      <SwitchThumb className="ui-switch-action">
+      <SwitchThumb
+        className={`ui-switch-action ${dragOffset !== undefined ? 'ui-switch-action-dragging' : ''}`}
+        style={dragOffset !== undefined ? { transform: `translate(${dragOffset}px, -50%) scale(1.08)` } : undefined}
+        bindlayoutchange={isGlass ? event => {
+          'background only';
+          onThumbLayout(event.detail.width);
+        } : undefined}
+      >
+        {isGlass ? <GlassBackdrop glass={glass} thick /> : null}
         {loading || pending ? (
           <Loading size={14} color={activeColor ?? 'var(--cso-ui-primary)'} {...loadingProps} />
         ) : actionIcon ? (
@@ -95,6 +110,8 @@ export function Switch({
   className = '',
   style,
   accessibilityLabel,
+  effect,
+  glass,
   enableHapticFeedback = true,
   hapticFeedbackType = 'selection',
   ...props
@@ -104,6 +121,13 @@ export function Switch({
   const pixels = /^\d+(?:\.\d+)?px$/.test(dimension) ? Number.parseFloat(dimension) : undefined;
   const field = useContext(FormFieldContext),
     { t } = useLocale();
+  const [width, setWidth] = useState(0);
+  const [thumbWidth, setThumbWidth] = useState(0);
+  const minWidth = pixels === undefined ? undefined : Math.max(40, pixels * 1.8 + 4);
+  const resolvedThumbWidth = thumbWidth || pixels || 0;
+  const thumbTravel = effect === 'glass' && resolvedThumbWidth > 0
+    ? Math.max(0, (width || minWidth || 0) - resolvedThumbWidth - 4)
+    : 0;
   return (
     <SwitchRoot
       {...props}
@@ -114,12 +138,17 @@ export function Switch({
       }}
       disabled={disabledProp ?? field?.disabled ?? false}
       accessibilityLabel={accessibilityLabel ?? t('switch.label')}
+      thumbTravel={thumbTravel}
+      viewProps={effect === 'glass' ? { bindlayoutchange: event => {
+        'background only';
+        setWidth(event.detail.width);
+      } } : undefined}
       className={({ checked, disabled }) =>
-        `ui-switch ui-switch-${shape} ${checked ? 'ui-switch-active' : ''} ${disabled ? 'ui-switch-disabled' : ''} ${className}`
+        `ui-switch ui-switch-${shape} ${effect === 'glass' ? 'ui-switch-glass' : ''} ${checked ? 'ui-switch-active' : ''} ${disabled ? 'ui-switch-disabled' : ''} ${className}`
       }
-      style={{ '--ui-switch-size': dimension, ...(pixels === undefined ? {} : { minWidth: `${Math.max(40, pixels * 1.8 + 4)}px` }), ...style }}
+      style={{ '--ui-switch-size': dimension, ...(minWidth === undefined ? {} : { minWidth: `${minWidth}px` }), ...style }}
     >
-      <SwitchVisual {...props} />
+      <SwitchVisual {...props} effect={effect} glass={glass} onThumbLayout={setThumbWidth} />
     </SwitchRoot>
   );
 }

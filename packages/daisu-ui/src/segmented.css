@@ -17,3 +17,14 @@
 .ui-segmented-item-last .ui-segmented-outline-border { border-radius: 0 var(--cso-ui-corner-radius-level10,20px) var(--cso-ui-corner-radius-level10,20px) 0; }
 .ui-segmented-item-first.ui-segmented-item-last .ui-segmented-outline-border { border-radius: var(--cso-ui-corner-radius-level10,20px); }
 .ui-segmented-item-active .ui-segmented-outline-border { border-color: var(--cso-ui-primary); }
+.ui-segmented.ui-segmented-glass {
+  --ui-glass-radius: var(--cso-ui-corner-radius-level10, 20px);
+  position: relative;
+  padding: 4px;
+  background-color: transparent;
+}
+.ui-segmented-glass .ui-segmented-item { border-radius: var(--ui-glass-radius); }
+.ui-segmented-glass .ui-segmented-slider { background-color: var(--cso-ui-comp-emphasize-tertiary); }
+.ui-segmented-glass .ui-segmented-slider-dragging { transition-duration: 0ms; }
+.ui-segmented-glass .ui-segmented-item-active { background-color: transparent; }
+.ui-segmented-glass .ui-segmented-item-active .ui-segmented-label { color: var(--cso-ui-primary-text, var(--cso-ui-primary)); }

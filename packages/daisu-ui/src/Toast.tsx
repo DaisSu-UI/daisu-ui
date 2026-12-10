@@ -14,7 +14,10 @@ export type ToastIconType = 'success' | 'error' | 'warning' | 'alert' | 'loading
 export type ToastDirection = 'horizontal' | 'vertical';
 export type ToastPosition = 'top' | 'middle-top' | 'middle' | 'bottom';
 export type ToastLoadingType = 'circular' | 'spinner' | 'dots';
-export type ToastOptions = {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+
+export type ToastOptions = GlassEffectProps & {
   msg?: string;
   duration?: number;
   direction?: ToastDirection;
@@ -74,6 +77,8 @@ function ToastVisual({
   callbacks,
   msg,
   rootPortal,
+  effect,
+  glass,
 }: ToastRootState) {
   const icon =
     iconNode ??
@@ -105,11 +110,12 @@ function ToastVisual({
           duration={200}
           lazyRender
           destroy={false}
-          className={`ui-toast ui-toast-${direction} ${icon ? 'ui-toast-with-icon' : ''} ${className}`}
+          className={`ui-toast ui-toast-${direction} ${effect === 'glass' ? 'ui-toast-glass' : ''} ${icon ? 'ui-toast-with-icon' : ''} ${className}`}
           style={style}
           onAfterEnter={() => callbacks.current.opened?.()}
           onAfterLeave={() => callbacks.current.closed?.()}
         >
+          {effect === 'glass' ? <GlassBackdrop glass={glass} active={show} thick /> : null}
           {icon ? <ToastIcon className="ui-toast-icon">{icon}</ToastIcon> : null}
           {msg ? (
             <ToastMsg className="ui-toast-msg" accessibility-element accessibility-label={msg}>

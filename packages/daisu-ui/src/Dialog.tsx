@@ -28,7 +28,7 @@ export type DialogAction = Omit<ButtonProps, 'onTap' | 'label'> & {
   text: string;
   action?: 'confirm' | 'cancel' | 'action';
 };
-export type DialogOptions = Pick<PopupProps, 'closeButtonEffect' | 'closeButtonGlass' | 'closeIconColor'> & {
+export type DialogOptions = Pick<PopupProps, 'closeButtonEffect' | 'closeButtonGlass' | 'closeIconColor' | 'effect' | 'glass'> & {
   title?: ReactNode;
   msg?: string;
   type?: 'alert' | 'confirm' | 'prompt';
@@ -118,6 +118,8 @@ function DialogVisual({
   closeButtonEffect,
   closeButtonGlass,
   closeIconColor,
+  effect,
+  glass,
   zIndex = 99,
   lazyRender = true,
   rootPortal = false,
@@ -211,6 +213,9 @@ function DialogVisual({
       closeButtonGlass={closeButtonGlass}
       closeIconColor={closeIconColor}
       closeOnClickModal={closeOnClickModal}
+      effect={effect}
+      glass={glass}
+      round={effect === 'glass'}
       className={`ui-dialog ${className}`}
       style={{ backgroundColor: 'transparent', ...style }}
     >
@@ -230,7 +235,7 @@ function DialogVisual({
           maxHeight: maximumHeight > 0 ? `${maximumHeight}px` : undefined,
         }}
       >
-      <DialogContainer ref={container} className={`ui-dialog-container ui-dialog-theme-${theme}`} bindlayoutchange={(event) => {
+      <DialogContainer ref={container} className={`ui-dialog-container ui-dialog-theme-${theme} ${effect === 'glass' ? 'ui-dialog-container-glass' : ''}`} bindlayoutchange={(event) => {
         'background only';
         measureHeight(event.detail.height);
       }}>

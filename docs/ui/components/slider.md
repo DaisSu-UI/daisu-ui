@@ -1,6 +1,6 @@
 # Slider 滑块
 
-滑块用于在一个数值范围内选择数值，支持区间值、步长、刻度和垂直布局。禁用时不声明原生滑动消费；启用时仅消费自身方向的手势。读屏可对每个手柄执行增加或减少，遵守步长、边界及双手柄顺序，并通过 onChange/onChangeEnd 返回结果。
+滑块用于在一个数值范围内选择数值，支持区间值、步长、刻度和垂直布局。禁用时不声明原生滑动消费；启用时仅消费自身方向的手势。读屏可对每个手柄执行增加或减少，遵守步长、边界及双手柄顺序，并通过 onChange/onChangeEnd 返回结果。用 `effect="glass"` 启用手柄的玻璃态，拖动时手柄抬升，双手柄和垂直布局均可使用。
 
 ```tsx
 import { Slider } from '@daisu-ui/ui';
@@ -54,6 +54,8 @@ const [value, setValue] = useState<SliderValue>(30);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `true` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | `'selection'` |
 | value | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | — |
@@ -75,6 +77,8 @@ const [value, setValue] = useState<SliderValue>(30);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `true` |
 | hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | `'selection'` |
 | value | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | — |
@@ -129,6 +133,23 @@ const [value, setValue] = useState<SliderValue>(30);
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
 export type SliderValue = number | readonly [number, number];
@@ -158,7 +179,6 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | --- | --- |
 | `--cso-ui-control-surface` | 共享主题 |
 | `--cso-ui-font-14` | 共享主题 |
-| `--cso-ui-icon-secondary` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |

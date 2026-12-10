@@ -16,3 +16,14 @@
 .ui-switch-round .ui-switch-track { border-radius: 9999px; }
 .ui-switch-square .ui-switch-track { border-radius: 2px; }
 .ui-switch-label { position: relative; }
+.ui-switch-glass .ui-switch-action {
+  --ui-glass-radius: 9999px;
+  background-color: transparent;
+  box-shadow: 0 2px 5px rgba(0,0,0,.16);
+  transition: left 200ms ease, transform 150ms ease;
+}
+.ui-switch-glass.ui-switch-square .ui-switch-action { --ui-glass-radius: 2px; }
+.ui-switch-glass .ui-switch-action.ui-active { transform: translateY(-50%) scale(1.08); }
+.ui-switch-glass .ui-switch-action-dragging { transition-duration: 0ms; }
+.ui-switch-glass .ui-switch-track, .ui-switch-glass .ui-switch-action { pointer-events: none; }
+.ui-switch-glass .ui-switch-action .ui-icon, .ui-switch-glass .ui-switch-action .ui-loading-root { position: relative; }

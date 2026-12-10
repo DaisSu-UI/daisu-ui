@@ -15,6 +15,11 @@ export type ButtonGlassOptions = {
   borderWidth?: number;
 };
 
+export type GlassEffectProps = {
+  effect?: ButtonEffect;
+  glass?: ButtonGlassOptions;
+};
+
 /** Resolve explicit and scoped options without changing ordinary Button defaults. */
 export function useButtonEffect(effect?: ButtonEffect, fallback: ButtonEffect = 'default'): ButtonEffect {
   const config = useConfigProvider();

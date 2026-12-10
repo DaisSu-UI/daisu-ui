@@ -65,6 +65,7 @@ export function useBubbleController(
     kind,
   }: AnchoredBubbleProps,
   ref: Ref<BubbleRef>,
+  contentKey: unknown,
 ) {
   const { t: localeText } = useLocale();
 
@@ -73,30 +74,31 @@ export function useBubbleController(
   const [position, setPosition] = useState<BubblePosition>();
   const [targetRect, setTargetRect] = useState<BubbleRect>();
   const [contentSize, setContentSize] = useState({ width: 0, height: 0 });
-  const repositionTimer = useRef<ReturnType<typeof setTimeout>>();
+  const [portalPositionReady, setPortalPositionReady] = useState(false);
   const target = useRef<NodesRef | null>(null);
   const contentRef = useRef<NodesRef | null>(null);
   const viewport = useRef<NodesRef | null>(null);
   const sequence = useRef(0);
-  const live = useRef({ requested, disabled, placement, offset, visibleArrow, rootPortal });
-  live.current = { requested, disabled, placement, offset, visibleArrow, rootPortal };
+  const queued = useRef(false);
+  const mounted = useRef(true);
+  const live = useRef({ requested, placement, offset, visibleArrow, rootPortal });
+  live.current = { requested, placement, offset, visibleArrow, rootPortal };
   const callbacks = useRef({ onOpen, onClose });
   callbacks.current = { onOpen, onClose };
   const previous = useRef(false);
-  const size = useRef({ width: 0, height: 0 });
+  const size = useRef<BubbleRect>();
   const calculatePosition = () => {
     'background only';
-    if (!live.current.requested) return;
-    const token = ++sequence.current;
+    const token = sequence.current;
+    const opened = live.current.requested;
     void Promise.all([
       measure(target.current),
-      measure(contentRef.current),
+      size.current ?? measure(contentRef.current),
       measure(viewport.current),
     ]).then(([trigger, box, bounds]) => {
       'background only';
       if (
         token !== sequence.current ||
-        !live.current.requested ||
         !trigger ||
         !box ||
         !bounds ||
@@ -104,8 +106,7 @@ export function useBubbleController(
         box.height <= 0 ||
         bounds.width <= 0 ||
         bounds.height <= 0
-      )
-        return;
+      ) return;
       const state = live.current;
       setTargetRect(trigger);
       setContentSize((previous) =>
@@ -116,55 +117,63 @@ export function useBubbleController(
       setPosition(
         bubblePosition(trigger, box, bounds, state.placement, state.offset, state.visibleArrow),
       );
+      if (opened && state.requested) setPortalPositionReady(true);
     });
   };
   const calculateRef = useRef(calculatePosition);
   calculateRef.current = calculatePosition;
+  const schedulePosition = () => {
+    'background only';
+    sequence.current++;
+    if (queued.current) return;
+    queued.current = true;
+    void Promise.resolve().then(() => {
+      'background only';
+      queued.current = false;
+      if (mounted.current) calculateRef.current();
+    });
+  };
+  const onContentLayout = (width: number, height: number) => {
+    'background only';
+    if (width <= 0 || height <= 0 || (width === size.current?.width && height === size.current.height)) return;
+    size.current = { left: 0, top: 0, width, height };
+    if (!live.current.requested) setPosition(undefined);
+    schedulePosition();
+  };
   const updatePosition = () => {
     'background only';
-    if (!live.current.requested) {
-      // 关闭期间按钮/视口变化时失效缓存，重开前就保持隐藏，不能先露出旧坐标。
-      sequence.current++;
-      setPosition(undefined);
-      setContentSize((previous) => previous.width || previous.height ? { width: 0, height: 0 } : previous);
-      return;
-    }
-    // Keep the current bubble visible while releasing its old measurement box.
-    // Hiding it during an interactive resize can invalidate native layout reads.
+    size.current = undefined;
+    if (!live.current.requested) setPosition(undefined);
     setContentSize((previous) =>
       previous.width || previous.height ? { width: 0, height: 0 } : previous,
     );
-    clearTimeout(repositionTimer.current);
-    repositionTimer.current = setTimeout(() => calculateRef.current(), 32);
+    if (contentSize.width || contentSize.height) sequence.current++;
+    else schedulePosition();
   };
   const updateRef = useRef(updatePosition);
   updateRef.current = updatePosition;
   useEffect(() => {
-    if (requested) {
-      // 重用未失效的坐标并后台校正，避免重开后再清空坐标造成可见性闪烁。
-      const timer = setTimeout(() => calculateRef.current(), 40);
-      if (!previous.current) callbacks.current.onOpen?.();
-      previous.current = true;
-      return () => {
-        clearTimeout(timer);
-        sequence.current++;
-      };
-    }
-    sequence.current++;
-    if (previous.current) callbacks.current.onClose?.();
-    previous.current = false;
+    if (requested && !previous.current) callbacks.current.onOpen?.();
+    if (!requested && previous.current) callbacks.current.onClose?.();
+    previous.current = requested;
+    if (!requested) setPortalPositionReady(false);
+    schedulePosition();
   }, [requested]);
   const offsetKey = JSON.stringify(offset);
   useEffect(() => {
+    if (rootPortal) setPortalPositionReady(false);
     updatePosition();
-  }, [placement, offsetKey, visibleArrow, rootPortal]);
-  useEffect(
-    () => () => {
+  }, [placement, offsetKey, visibleArrow, rootPortal, contentKey, contentNode, showClose, popClassName, popStyle]);
+  useEffect(() => {
+    if (!contentSize.width && !contentSize.height) schedulePosition();
+  }, [contentSize]);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
       sequence.current++;
-      clearTimeout(repositionTimer.current);
-    },
-    [],
-  );
+    };
+  }, []);
   const request = (next: boolean) => {
     'background only';
     if ((next && disabled) || next === requested) return;
@@ -190,7 +199,7 @@ export function useBubbleController(
   return {
     kind,
     rootPortal,
-    position,
+    position: rootPortal && requested && !portalPositionReady ? undefined : position,
     contentSize,
     targetRect,
     zIndex,
@@ -200,8 +209,7 @@ export function useBubbleController(
     popStyle,
     contentRef,
     showClose,
-    size,
-    calculateRef,
+    onContentLayout,
     visibleArrow,
     arrowClassName,
     contentNode,

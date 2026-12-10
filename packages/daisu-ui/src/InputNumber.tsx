@@ -43,7 +43,17 @@ export type InputNumberProps = HapticFeedbackProps & NumberRules & {
 };
 
 export function InputNumber(props: InputNumberProps) {
-  return <InputNumberRoot {...props} render={(state) => <InputNumberVisual {...state} />} />;
+  return (
+    <InputNumberRoot
+      {...props}
+      render={(state) => (
+        <InputNumberVisual
+          {...state}
+          inputWidth={props.inputWidth ?? 'var(--cso-ui-length-36, 36px)'}
+        />
+      )}
+    />
+  );
 }
 function InputNumberVisual({
   buttonDisabled,

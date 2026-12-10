@@ -1,4 +1,3 @@
-import type { HapticFeedbackProps } from './haptics.js';
 import {
   SliderFrame,
   SliderExtreme,
@@ -17,7 +16,11 @@ import { SliderRoot } from './primitives/Slider.js';
 
 import type { SliderValue } from './sliderModel.js';
 
-export type SliderProps = HapticFeedbackProps & {
+import type { GlassEffectProps } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+import type { HapticFeedbackProps } from './haptics.js';
+
+export type SliderProps = GlassEffectProps & HapticFeedbackProps & {
   value?: SliderValue;
   defaultValue?: SliderValue;
   min?: number;
@@ -54,6 +57,7 @@ export type TrackRect = { left: number; top: number; width: number; height: numb
 
 /** Shared Lynx slider. Values use the public min/max scale; range thumbs never cross. */
 export function Slider(props: SliderProps) {
+  const isGlass = props.effect === 'glass';
   return (
     <SliderRoot
       {...props}
@@ -80,7 +84,7 @@ export function Slider(props: SliderProps) {
         handleSliderThumbAccessibilityaction,
       }) => (
         <SliderFrame
-          className={`ui-slider ui-slider-${vertical ? 'vertical' : 'horizontal'} ui-slider-${theme} ${disabled ? 'ui-slider-disabled' : ''} ${ticks.length ? 'ui-slider-marked' : ''} ${showExtremes ? 'ui-slider-extremes' : ''} ${className}`}
+          className={`ui-slider ${isGlass ? 'ui-slider-glass' : ''} ui-slider-${vertical ? 'vertical' : 'horizontal'} ui-slider-${theme} ${disabled ? 'ui-slider-disabled' : ''} ${ticks.length ? 'ui-slider-marked' : ''} ${showExtremes ? 'ui-slider-extremes' : ''} ${className}`}
           style={vertical ? { height: `${height}px` } : undefined}
 
         >
@@ -152,6 +156,7 @@ export function Slider(props: SliderProps) {
                     </SliderTooltip>
                   ) : null}
                   <SliderHandle className="ui-slider-handle" data-thumbindex={index}>
+                    {isGlass ? <GlassBackdrop glass={props.glass} thick /> : null}
                     <SliderGrip
                       className="ui-slider-grip ui-slider-grip-left"
                       data-thumbindex={index}

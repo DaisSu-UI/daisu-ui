@@ -15,12 +15,13 @@ import {
   usePopupState,
 } from './primitives/Popup.js';
 import { LayerCloseButton } from './LayerCloseButton.js';
-import type { ButtonEffect, ButtonGlassOptions } from './buttonEffect.js';
+import { GlassBackdrop } from './GlassSurface.js';
+import type { ButtonEffect, ButtonGlassOptions, GlassEffectProps } from './buttonEffect.js';
 import { useButtonEffect } from './buttonEffect.js';
 
 export type PopupPosition = 'center' | 'top' | 'right' | 'bottom' | 'left';
 export type PopupCloseReason = 'modal' | 'close';
-export type PopupProps = LayerLifecycle & {
+export type PopupProps = LayerLifecycle & GlassEffectProps & {
   show?: boolean;
   onChange?: (show: boolean) => void;
   onClose?: (reason: PopupCloseReason) => void;
@@ -105,6 +106,8 @@ function PopupSurface({
   className = '',
   style,
   children,
+  effect,
+  glass,
   ...lifecycle
 }: PopupProps) {
   const { t } = useLocale(),
@@ -134,9 +137,10 @@ function PopupSurface({
           duration={duration}
           lazyRender={lazyRender}
           destroy={false}
-          className={`ui-popup ui-popup-${position} ${round ? 'ui-popup-round' : ''} ${className}`}
+          className={`ui-popup ui-popup-${position} ${effect === 'glass' ? 'ui-popup-glass' : ''} ${round ? 'ui-popup-round' : ''} ${className}`}
           style={{ display: 'flex', ...style }}
         >
+          {effect === 'glass' ? <GlassBackdrop glass={glass} active={popup.show} thick /> : null}
           <PopupBody className="ui-popup-body">
             {title != null && title !== false ? (
               <PopupHeader

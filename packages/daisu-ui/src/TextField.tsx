@@ -124,6 +124,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
           autoHeight,
           setMeasuredHeight,
           text,
+          canClear,
           showClear,
           clear,
           localeText,
@@ -145,7 +146,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
               if (!disabled) onTap?.();
             }}
           >
-            <TextFieldBody className="ui-textfield-body">
+            <TextFieldBody className={canClear && !multiline && !compact ? 'ui-textfield-body ui-textfield-body-clearable' : 'ui-textfield-body'}>
               {prefix !== undefined ? (
                 <TextFieldPrefix className="ui-textfield-prefix">{node(prefix)}</TextFieldPrefix>
               ) : prefixIcon ? (

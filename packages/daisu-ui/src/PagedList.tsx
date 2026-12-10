@@ -5,6 +5,7 @@ import type { NodesRef, CSSProperties, ListProps as NativeListProps, ListScrollE
 import type { GestureKind } from '@lynx-js/gesture-runtime';
 import { FeedList, type FeedListRef, type ListProps as OfficialListProps, type ListRef as OfficialListRef } from '@lynx-js/lynx-ui';
 import { usePagedListHandle } from './usePagedListHandle.js';
+import { Transition } from './Transition.js';
 import { DataListBody, PagedListRoot } from './primitives/PagedList.js';
 import type { PagedListRootState } from './primitives/PagedList.js';
 import { Loading } from './Loading.js';
@@ -20,6 +21,13 @@ import type { PagedListItemExposure } from './PagedListItem.js';
 export type PagedListRefreshState = 'idle' | 'pulling' | 'ready' | 'refreshing' | 'success' | 'error';
 export type PagedListLoadState = 'idle' | 'loading' | 'error' | 'finished';
 export type PagedListRefreshOffset = { offset: number; percent: number; headerSize: number; isDragging: boolean };
+export type PagedListSecondFloorOptions = {
+  /** Distance in px after damping. Defaults to 100px or 24px above the refresh threshold. */
+  threshold?: number;
+  readyHeader?: ReactElement;
+  render: (actions: { close: () => void }) => ReactNode;
+  onChange?: (open: boolean) => void;
+};
 export type PagedListMainThreadScrollEvent = { currentTarget: MainThread.Element; detail?: ListScrollEvent['detail']; params?: ListScrollEvent['detail'] };
 export type PagedListMainThreadLayoutEvent = { currentTarget: MainThread.Element; detail?: Record<string, unknown>; params?: Record<string, unknown> };
 export type PagedListMainThreadScrollStateEvent = { currentTarget?: MainThread.Element; detail?: { state: number }; params?: { state: number } };
@@ -46,6 +54,8 @@ export type PagedListRef = OfficialListRef & {
   startRefresh: () => void;
   finishRefresh: () => void;
   changeHasMoreStatus: (hasMore: boolean) => void;
+  openSecondFloor: () => void;
+  closeSecondFloor: () => void;
 };
 type PagedListCommonProps = HapticFeedbackProps & {
   listId: string;
@@ -112,6 +122,8 @@ type PagedListCommonProps = HapticFeedbackProps & {
   refreshThreshold?: number;
   refreshCompleteDelay?: number;
   refreshHeader?: ReactElement | ((state: PagedListRefreshState) => ReactElement);
+  /** Enables the second floor on the vertical Daisu backend and selects MTS refresh. */
+  secondFloor?: PagedListSecondFloorOptions;
   footer?: ReactElement | null;
   renderFooter?: (state: PagedListLoadState, retry: () => void) => ReactNode;
   loadMoreFooter?: ReactElement;
@@ -164,7 +176,8 @@ function PagedListVisual(state: PagedListRootState) {
     </view>
   </list-item> : state.children;
   const visualState = { ...state, children: content };
-  const header = typeof state.refreshHeader === 'function' ? state.refreshHeader(state.refreshState) : state.refreshHeader ?? <RefreshHeader state={state} />;
+  const header = state.secondFloorReady ? state.secondFloor?.readyHeader ?? <RefreshHeader state={state} />
+    : typeof state.refreshHeader === 'function' ? state.refreshHeader(state.refreshState) : state.refreshHeader ?? <RefreshHeader state={state} />;
   const footer = state.empty || state.error ? null : state.footer !== undefined ? state.footer : state.refreshing || !state.loadMoreEnabled ? null : !state.hasMore && state.noMoreDataFooter ? state.noMoreDataFooter : state.hasMore && state.loadMoreFooter ? state.loadMoreFooter : (
     <list-item key={`${state.listId}-footer`} item-key={`${state.listId}-footer`} full-span estimated-main-axis-size-px={48}>
       {state.renderFooter ? state.renderFooter(state.loadState, state.loadState === 'error' ? state.retry : state.loadMore) : <DefaultFooter state={state} />}
@@ -173,7 +186,15 @@ function PagedListVisual(state: PagedListRootState) {
   return <PagedListItemContext.Provider value={{ scene: state.exposureScene ?? state.listId, onAppear: state.onItemAppear, onDisappear: state.onItemDisappear }}><DataListBody id={`${state.listId}-body`} className={`data-list-body ui-paged-list ${state.className ?? ''}`} flatten={false} style={{ ...(state.listMaxSize ? state.scrollOrientation === 'vertical' ? { flex: 0, height: `${state.listMaxSize}px` } : { width: `${state.listMaxSize}px` } : {}), ...state.style }}
     bindlayoutchange={event => { 'background only'; const height = event.detail?.height ?? event.params?.height; if (Number.isFinite(height) && height > 0) setViewportHeight(height); }}>
     {state.backend === 'native' ? state.refreshMode === 'mts' ? <MtsPagedList state={visualState} header={header} footer={footer} /> : <NativeList state={visualState} header={header} footer={footer} /> : <LegacyPagedList state={visualState} header={header} footer={footer} />}
+    {state.secondFloor ? (
+      <Transition show={state.secondFloorOpen} name="slide-down" lazyRender className="ui-paged-list-second-floor">
+        <SecondFloorContent render={state.secondFloor.render} close={state.closeSecondFloor} />
+      </Transition>
+    ) : null}
   </DataListBody></PagedListItemContext.Provider>;
+}
+function SecondFloorContent({ render, close }: Pick<PagedListSecondFloorOptions, 'render'> & { close: () => void }) {
+  return <>{render({ close })}</>;
 }
 function LegacyPagedList({ state, header, footer }: { state: PagedListRootState; header: ReactElement; footer: ReactNode }) {
   const inner = useRef<FeedListRef | null>(null), latest = useRef(state); latest.current = state;
@@ -181,6 +202,8 @@ function LegacyPagedList({ state, header, footer }: { state: PagedListRootState;
   useImperativeHandle(state.listRef as RefObject<PagedListRef | null>, () => ({
     startRefresh: () => { 'background only'; inner.current?.startRefresh(); },
     finishRefresh: () => { 'background only'; inner.current?.finishRefresh(); },
+    openSecondFloor: () => { 'background only'; latest.current.openSecondFloor(); },
+    closeSecondFloor: () => { 'background only'; latest.current.closeSecondFloor(); },
     scrollTo: (...args) => { 'background only'; inner.current?.scrollTo(...args); },
     // 上游实现的两个ID实参顺序与d.ts相反，这里按公开类型适配。
     scrollIntoID: (animated, alignTo, listItemID, id, index, offset, success, fail) => { 'background only'; inner.current?.scrollIntoID(animated, alignTo, id, listItemID, index, offset, success, fail); },
@@ -293,6 +316,8 @@ function NativeList({ state, header, footer }: { state: PagedListRootState; head
       invokeRefresh('autoStartRefresh');
     },
     finishRefresh: () => { 'background only'; invokeRefresh('finishRefresh'); },
+    openSecondFloor: () => { 'background only'; latest.current.openSecondFloor(); },
+    closeSecondFloor: () => { 'background only'; latest.current.closeSecondFloor(); },
   }), []);
   return <refresh id={`${state.listId}-refresh`} ref={refresh} className={`ui-paged-list-refresh${state.refreshInteracted ? ' ui-paged-list-refresh-interacted' : ''}`}
     enable-refresh={state.refreshEnabled} bindstartrefresh={event => {
@@ -322,7 +347,7 @@ function NativeList({ state, header, footer }: { state: PagedListRootState; head
 }
 function RefreshHeader({ state }: { state: PagedListRootState }) {
   const { localeText: t, refreshState: phase } = state;
-  const text = phase === 'refreshing' ? state.refreshingText ?? t('list.refreshing') : phase === 'success' ? state.refreshCompleteText ?? t('list.refreshComplete')
+  const text = state.secondFloorReady ? t('list.releaseSecondFloor') : phase === 'refreshing' ? state.refreshingText ?? t('list.refreshing') : phase === 'success' ? state.refreshCompleteText ?? t('list.refreshComplete')
     : phase === 'error' ? state.refreshErrorText ?? state.refreshFailure ?? t('list.refreshFailed') : phase === 'ready' ? state.releaseText ?? t('list.release') : state.pullingText ?? t('list.pull');
   return <view className="native-refresh-header" style={{ height: `${state.refreshThreshold}px` }}>
     {phase === 'success' || phase === 'error' ? <Icon name={phase === 'success' ? 'check' : 'exclamation-circle'} size={20} color="var(--cso-ui-text-muted)" /> : <Loading

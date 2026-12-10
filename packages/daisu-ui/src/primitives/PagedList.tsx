@@ -1,6 +1,6 @@
-import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { useEffect, useRef, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
@@ -17,6 +17,7 @@ function usePagedListController(props: PagedListProps) {
   const hasMore = props.hasMore ?? uncontrolledHasMore;
   const scrollOrientation = props.scrollOrientation ?? 'vertical';
   const refreshEnabled = props.refreshEnabled !== false && scrollOrientation === 'vertical' && props.enableScroll !== false;
+  const secondFloor = refreshEnabled && props.backend !== 'feed-list' ? props.secondFloor : undefined;
   const nonnegative = (value: number | undefined, fallback: number) => Number.isFinite(value) ? Math.max(0, value!) : fallback;
   const pending = useRef(false), morePending = useRef(false), timer = useRef<ReturnType<typeof setTimeout> | undefined>();
   const latest = useRef(props); latest.current = props;
@@ -26,6 +27,9 @@ function usePagedListController(props: PagedListProps) {
   const [refreshFailure, setRefreshFailure] = useState<string | undefined>();
   const refreshTask = useRef(0), awaitingRefresh = useRef(false);
   const [refreshInteracted, setRefreshInteracted] = useState(false);
+  const [secondFloorReady, setSecondFloorReady] = useState(false);
+  const [secondFloorOpen, setSecondFloorOpen] = useState(false);
+  const floorOpen = useRef(false);
   const changePhase = (phase: PagedListRefreshState) => {
     'background only';
     if (currentPhase.current === phase) return;
@@ -38,6 +42,28 @@ function usePagedListController(props: PagedListProps) {
     if (phase !== 'idle') setRefreshInteracted(true);
     currentPhase.current = phase; setRefreshState(phase); latest.current.onRefreshStateChange?.(phase);
   };
+  const openSecondFloor = () => {
+    'background only';
+    if (!secondFloor || floorOpen.current || refreshing || loading || pending.current) return;
+    floorOpen.current = true;
+    setSecondFloorReady(false);
+    setSecondFloorOpen(true);
+    changePhase('idle');
+    secondFloor.onChange?.(true);
+  };
+  const closeSecondFloor = () => {
+    'background only';
+    if (!floorOpen.current) return;
+    floorOpen.current = false;
+    setSecondFloorOpen(false);
+    latest.current.secondFloor?.onChange?.(false);
+  };
+  useEffect(() => {
+    if (!secondFloor) {
+      closeSecondFloor();
+      setSecondFloorReady(false);
+    }
+  }, [Boolean(secondFloor)]);
   const finish = () => {
     'background only';
     if (timer.current !== undefined) clearTimeout(timer.current);
@@ -72,11 +98,12 @@ function usePagedListController(props: PagedListProps) {
   }, []);
   const startRefresh = () => {
     'background only';
-    if (refreshing || pending.current && currentPhase.current !== 'success' && currentPhase.current !== 'error') return;
+    if (floorOpen.current || refreshing || pending.current && currentPhase.current !== 'success' && currentPhase.current !== 'error') return;
     if (timer.current !== undefined) { clearTimeout(timer.current); timer.current = undefined; pending.current = false; }
     if (!refreshEnabled || loading) { listRef.current?.finishRefresh(); return; }
     const task = ++refreshTask.current;
     pending.current = true; awaitingRefresh.current = false; setRefreshFailure(undefined); changePhase('refreshing');
+    setSecondFloorReady(false);
     try {
       const result = props.onRefresh();
       if (result && typeof result.then === 'function') {
@@ -91,7 +118,7 @@ function usePagedListController(props: PagedListProps) {
       }
     } catch (error) { finish(); throw error; }
   };
-  const headerOffset = (percent: number, dragging: boolean) => {
+  const headerOffset = (percent: number, dragging: boolean, floorReady = false) => {
     'background only';
     if (!Number.isFinite(percent)) return;
     offset.current.percent = percent; offset.current.dragging = dragging;
@@ -101,7 +128,8 @@ function usePagedListController(props: PagedListProps) {
       offset.current.notified = now;
       callback({ percent, offset: percent * refreshThreshold, headerSize: refreshThreshold, isDragging: dragging });
     }
-    if (!refreshEnabled || pending.current || refreshing) return;
+    if (!refreshEnabled || pending.current || refreshing || floorOpen.current) return;
+    if (secondFloor) setSecondFloorReady(floorReady);
     changePhase(dragging && percent > 0 ? percent >= 1 ? 'ready' : 'pulling' : 'idle');
   };
   const nativeRefreshState = (state: number) => {
@@ -111,7 +139,7 @@ function usePagedListController(props: PagedListProps) {
   };
   const loadMore = () => {
     'background only';
-    if (!loadMoreEnabled || props.empty || props.error || refreshing || pending.current || loading || morePending.current || !hasMore || loadMoreError) return;
+    if (floorOpen.current || !loadMoreEnabled || props.empty || props.error || refreshing || pending.current || loading || morePending.current || !hasMore || loadMoreError) return;
     morePending.current = true;
     try { props.onLoadMore(); } finally {
       // 合并同一次事件循环的触底通知；异步请求由受控 loading 继续锁定。
@@ -125,7 +153,7 @@ function usePagedListController(props: PagedListProps) {
   };
   const retry = () => {
     'background only';
-    if ((!loadMoreEnabled && !props.error) || refreshing || pending.current || loading || morePending.current) return;
+    if (floorOpen.current || (!loadMoreEnabled && !props.error) || refreshing || pending.current || loading || morePending.current) return;
     if (!props.onRetry && props.error) { startRefresh(); return; }
     morePending.current = true;
     try { (props.onRetry ?? (props.error ? props.onRefresh : props.onLoadMore))(); } finally {
@@ -149,6 +177,10 @@ function usePagedListController(props: PagedListProps) {
   const loadState: PagedListLoadState = loading ? 'loading' : loadMoreError ? 'error' : !hasMore ? 'finished' : 'idle';
   const threshold = Number(props.refreshThreshold);
   const refreshThreshold = Number.isFinite(threshold) && threshold >= 24 ? threshold : 50;
+  const floorThreshold = secondFloor?.threshold;
+  const secondFloorThreshold = !secondFloor ? 0
+    : typeof floorThreshold === 'number' && Number.isFinite(floorThreshold) && floorThreshold > refreshThreshold ? floorThreshold
+    : Math.max(100, refreshThreshold + 24);
   const mainAxisGap = nonnegative(props.mainAxisGap, 0), crossAxisGap = nonnegative(props.crossAxisGap, 0);
   // Web list使用这些变量；App仍由对应原生属性处理间距。
   const listMaxSize = props.listMaxSize && props.listMaxSize > 0 && Number.isFinite(props.listMaxSize) ? props.listMaxSize : undefined;
@@ -159,7 +191,9 @@ function usePagedListController(props: PagedListProps) {
   const platform = typeof SystemInfo !== 'undefined' ? String(SystemInfo.platform).toLowerCase() : '';
   const ios = platform === 'ios';
   // App 保留原生刷新为默认；MTS 经过目标设备性能验收后显式启用。
-  return { ...props, backend: props.backend ?? 'native', refreshMode: props.refreshMode ?? (platform === 'web' || platform === 'web-ssr' ? 'mts' : 'native'), listRef, localeText, pending, refreshing, loading, hasMore, loadMoreError, refreshEnabled, loadMoreEnabled, autoLoadMore,
+  return { ...props, backend: props.backend ?? 'native', refreshMode: secondFloor ? 'mts' : props.refreshMode ?? (platform === 'web' || platform === 'web-ssr' ? 'mts' : 'native'),
+    listRef: listRef as NonNullable<PagedListProps['listRef']>,
+    localeText, pending, refreshing, loading, hasMore, loadMoreError, refreshEnabled, loadMoreEnabled, autoLoadMore,
     listType: props.listType ?? 'single', spanCount: props.listType === undefined || props.listType === 'single' ? 1 : Math.max(1, Math.floor(nonnegative(props.spanCount, 1))),
     scrollOrientation, preloadBufferCount: Math.floor(nonnegative(props.preloadBufferCount, 0)),
     mainAxisGap, crossAxisGap, listStyle, listMaxSize,
@@ -169,6 +203,8 @@ function usePagedListController(props: PagedListProps) {
     scrollEventThrottle: nonnegative(props.scrollEventThrottle, 200),
     lowerThresholdItemCount: props.lowerThresholdItemCount ?? (props.lowerThreshold === undefined ? 1 : undefined),
     refreshState, refreshFailure, refreshInteracted, loadState, refreshThreshold,
+    secondFloor, secondFloorThreshold, secondFloorReady: Boolean(secondFloor && secondFloorReady),
+    secondFloorOpen: Boolean(secondFloor && secondFloorOpen), openSecondFloor, closeSecondFloor,
     startRefresh, headerOffset, headerReleased, scrollStateChange, scroll, scrollToUpper, layoutComplete, changeHasMoreStatus, nativeRefreshState, loadMore, reachBottom, retry };
 }
 export type PagedListRootState = NonNullable<ReturnType<typeof usePagedListController>>;

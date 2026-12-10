@@ -115,6 +115,14 @@ export function PopoverExample() {
         </ExampleBlock>
       </DemoGroup>
       <DemoGroup title="组件样式">
+        <ExampleBlock title="Liquid Glass">
+          <view className="demo-popover-trigger">
+            <Popover {...demoCopy(props('glass'))} effect="glass" mode="menu" content={demoText(menu)}
+              onMenuClick={({ item }) => toast.show(demoText('选择了') + item.content)}>
+              <Button label={demoText('Liquid Glass')} />
+            </Popover>
+          </view>
+        </ExampleBlock>
         <ExampleBlock title="嵌套信息">
           <view className="demo-popover-trigger">
             <Popover

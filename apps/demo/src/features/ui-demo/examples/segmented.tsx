@@ -29,6 +29,7 @@ export function SegmentedExample() {
     <DemoGroup title="组件变体"><ExampleBlock title="轮廓主题"><Segmented options={demoCopy(options)} value={outline} onChange={option => { 'background only'; setOutline(option.value); }} theme="outline" /></ExampleBlock></DemoGroup>
     <DemoGroup title="组件样式"><ExampleBlock title="自定义渲染分段器标签"><Segmented options={demoCopy(people)} value={person} onChange={option => { 'background only'; setPerson(option.value); }} renderLabel={({ option, active }) => <view className={`demo-segmented-person ${active ? 'demo-segmented-person-active' : ''}`}><image className="demo-segmented-avatar" src={option.payload!.avatar} mode="scaleToFill" /><text className="demo-segmented-name">{demoText(option.value)}</text></view>} /></ExampleBlock></DemoGroup>
     <DemoGroup title="特殊样式">
+      <ExampleBlock title="沉浸光感"><Segmented effect="glass" options={demoCopy(options)} defaultValue={demoText("评论")} /></ExampleBlock>
       <ExampleBlock title="选项切换（暂不支持振动）"><Segmented options={demoCopy(options)} defaultValue="打赏" /></ExampleBlock>
       <ExampleBlock title="在弹出框中使用"><view className="demo-segmented-trigger"><Button label={demoText("打开弹窗")} onTap={() => { 'background only'; setPopup(true); }} /></view></ExampleBlock>
     </DemoGroup>

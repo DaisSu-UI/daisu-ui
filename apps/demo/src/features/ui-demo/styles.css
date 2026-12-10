@@ -493,7 +493,6 @@
 
 .demo-form-complex .ui-input .ui-textfield-suffix{order:2;margin-left:8px;}
 .demo-form-complex .ui-input .ui-textfield-count{order:1;margin-left:8px;}
-.demo-form-complex .ui-switch:not(.ui-switch-active),.demo-form-config .ui-switch:not(.ui-switch-active),.demo-form-page .ui-switch:not(.ui-switch-active){background-color:var(--cso-ui-line);}
 
 .demo-choice-group:not(.ui-choice-group-horizontal):not(.ui-choice-group-buttons)>.ui-choice:not(:last-child){margin-bottom:16px;}
 .demo-choice-divider{margin:12px 0;}
@@ -762,9 +761,10 @@
 
 .demo-paged-list-page{display:flex;flex-direction:column;flex:1;min-height:0;}
 .demo-paged-toolbar{padding:12px 16px;display:flex;flex-direction:column;gap:10px;flex-shrink:0;}
-.demo-paged-row{min-height:64px;margin:0 16px;padding:20px 16px;border-bottom:.5px solid var(--cso-ui-line);background-color:var(--cso-ui-surface);}
+.demo-paged-row{min-height:64px;padding:20px 16px;box-sizing:border-box;border-bottom:.5px solid var(--cso-ui-line);background-color:var(--cso-ui-surface);}
 .demo-paged-custom{display:flex;flex-direction:row;justify-content:center;padding:8px;}
 .demo-paged-sticky{width:100%;min-height:40px;padding:10px 16px;background-color:var(--cso-ui-bg);box-sizing:border-box;}
+.demo-paged-second-floor{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;background-color:var(--cso-ui-canvas);}
 
 /* Project composition sample: semantic spacing, independent of business wrappers. */
 .demo-spec-stack{display:flex;flex-direction:column;gap:12px;}

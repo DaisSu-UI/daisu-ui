@@ -1,6 +1,6 @@
 # Dialog 对话框
 
-对话框用于确认操作、展示提醒或收集简单输入，支持异步确认与自定义内容。默认宽度为窗口减32px、上限400px，圆角32px；高度上限为扣除状态栏与底部安全区后的90%，长内容通过原生 scroll-view 滚动。3个及以上操作默认纵向排列，显式 actionLayout 优先，操作顺序和回调下标保持传入顺序。prompt 的草稿不会因父组件重新创建校验函数而清空；等待异步确认时继续编辑会取消旧确认，保留新草稿并需要再次确认。关闭、重开、卸载、外部输入或校验规则替换后，旧异步结果不提交。
+对话框用于确认操作、展示提醒或收集简单输入，支持异步确认与自定义内容。默认宽度为窗口减32px、上限400px，圆角32px；高度上限为扣除状态栏与底部安全区后的90%，长内容通过原生 scroll-view 滚动。3个及以上操作默认纵向排列，显式 actionLayout 优先，操作顺序和回调下标保持传入顺序。prompt 的草稿不会因父组件重新创建校验函数而清空；等待异步确认时继续编辑会取消旧确认，保留新草稿并需要再次确认。关闭、重开、卸载、外部输入或校验规则替换后，旧异步结果不提交。`effect="glass"` 支持直接传入，也可作为 `useDialog` 的调用选项，材质覆盖对话框背板。
 
 ```tsx
 import { Dialog } from '@daisu-ui/ui';
@@ -69,6 +69,8 @@ const dialog = useDialog();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | closeIconColor | closeIconColor 配置 | `string` | — |
 | closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | — |
 | closeButtonGlass | closeButtonGlass 配置 | `ButtonGlassOptions` | — |

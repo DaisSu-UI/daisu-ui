@@ -41,7 +41,7 @@ export function colorContrast(foreground: ColorChannels, background: ColorChanne
 export function onColor(background: ColorChannels): string {
   return colorContrast([0, 0, 0], background) >= colorContrast([255, 255, 255], background) ? '#000000' : '#ffffff';
 }
-/** Preserve the warning hue while meeting the adopted body contrast requirement. */
+/** Keep the original hue while adjusting luminance to meet the body text contrast. */
 export function readableTone(base: ColorChannels, backgrounds: readonly ColorChannels[]): string {
   for (let step = 0; step <= 255; step++) {
     for (const target of [[0, 0, 0], [255, 255, 255]] as const) {

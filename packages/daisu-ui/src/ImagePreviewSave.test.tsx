@@ -161,9 +161,9 @@ test('Provider inheritance, local override and null opt-out share the same contr
 });
 
 for (const [locale, label, message] of [
-  ['zh-CN', '保存到相册', '已发起下载，请查看浏览器下载记录'],
-  ['en-US', 'Save image', 'Download started. Check your browser downloads.'],
-  ['zh-TW', '儲存到相簿', '已開始下載，請查看瀏覽器下載記錄'],
+  ['zh-CN', '保存到相册', '下载已开始，可在浏览器的下载列表中查看'],
+  ['en-US', 'Save to photo album', 'Download started. Check your browser’s downloads.'],
+  ['zh-TW', '儲存到相簿', '下載已開始，可在瀏覽器的下載清單中查看'],
 ] as const) {
   test(`styled preview inherits its adapter through RootPortal and translates ${locale}`, async () => {
     const host = adapter('download-started');

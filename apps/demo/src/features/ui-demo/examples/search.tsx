@@ -32,6 +32,7 @@ export function SearchExample({ theme }: { theme: 'light' | 'dark' }) {
       <ExampleBlock title="自定义右侧文案" noPadding><Sample placeholder={demoText("请输入订单号/订单名称")} cancelTxt="搜索" /></ExampleBlock>
     </DemoGroup>
     <DemoGroup title="特殊样式">
+      <ExampleBlock title="沉浸光感" noPadding><Sample effect="glass" hideCancel /></ExampleBlock>
       <ExampleBlock title="自定义左侧插槽" noPadding><Sample prefix={<Popover {...demoCopy(popoverProps('prefix'))} mode="menu" content={demoText([{ content: '全部' }, { content: '订单号' }, { content: '退款单号' }])} onMenuClick={({ item }) => { 'background only'; setSearchType(item.content); }}><view className="demo-search-type" style={{ width: `${searchType.length * 16 + 46}px` }}><text>{demoText(searchType)}</text><Icon name="caret-down" size={18} color={iconColor} /><view className="demo-search-type-divider" /></view></Popover>} /></ExampleBlock>
       <ExampleBlock title="自定义输入框右侧图标" noPadding><Sample inputSuffix={scan} /></ExampleBlock>
       <ExampleBlock title="自定义右侧插槽" noPadding><Sample inputSuffix={scan} suffix={<Popover {...demoCopy(popoverProps('filter'))} mode="menu" content={demoText([{ content: '气泡文本' }, { content: '气泡文本' }, { content: '气泡文本' }])} placement="bottom" onOpen={() => { 'background only'; closeAll('filter'); setFilterOpen(true); }} onClose={() => { 'background only'; setFilterOpen(false); }}><view className="demo-search-filter"><text>{demoText("筛选条件")}</text><Icon name={filterOpen ? 'caret-up' : 'caret-down'} size={16} color={iconColor} /></view></Popover>} /></ExampleBlock>

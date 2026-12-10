@@ -11,6 +11,16 @@
 
 颜色采用 `--cso-ui-` 加角色名称的 kebab-case。品牌为浅色 #F86100 / 深色 #FF812E；文字、背景等保留已确认的华为角色，状态色采用用户选定的 Wot 配色并同步全局，名称保留而来源分别记录。字号以逻辑 CSS px 实现官网 vp 基准，交由 Provider 处理宿主系统字号；不随屏幕宽度整体缩放。
 
+## 默认样式来源核对
+
+| 项目 | 原文与当前实现 |
+| --- | --- |
+| 按钮对比度 | 华为《UX 通用标准》2.1.4.1 推荐图标或标题文字与背景大于 3:1、正文大于 4.5:1。华为组件《按钮》给出了按钮类型、状态和响应式布局。Daisu 彩色按钮用语义基色和相应的按压色，状态样式参考 Wot。 [UX 通用标准](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-general-0000001760708152) · [按钮](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/button-0000001929683228) |
+| 触控尺寸 | 华为 §2.1.3.3 对手机、平板和折叠屏主要交互目标要求至少 40×40vp，推荐 48×48vp。Daisu 的 mini/small 按钮可见高度 28/32px、实际占位 40px，以及在控件布局中预留热区的方法，均为项目实现。紧凑单行输入的清除按钮按字段行高布局。 [UX 通用标准](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/ux-guidelines-general-0000001760708152) |
+| 色彩与图标 | 华为原表的品牌蓝为 `#0A59F7` / `#317AF7`。Daisu 使用品牌橙 `#F86100` / `#FF812E`，相关角色沿用原表 Alpha。全局成功和警示基色来自 Wot，组件内置 SVG 图标来自 Tabler。 [华为色彩](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/color-0000001776857164) · [状态色记录](./project-colors.tokens.json) · [第三方声明](../../packages/daisu-ui/THIRD_PARTY_NOTICES.md) |
+| 排版与间距 | 华为手机表提供 `Body_M` 14/Regular、`Body_L` 16/Medium，手机 `Caption_S` 的字号为空，8vp 对应穿戴。Daisu 选择密集字段 14/400/20、连续阅读 16/400/24、手机 `Caption_S` 8/500，并采用 Card 标题与说明间隔 4px。华为《间隔参数》的泛手机主次文本上下间隔示例为 2vp。 [华为文本排版](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/typography-0000002622688363) · [华为间隔参数](https://developer.huawei.com/consumer/cn/doc/doccenter-ux-design/interval-parameter-0000002562577161) |
+| 几何与动效 | 已对照华为原文核对 21 条控件几何及热区记录，以及标准、减速两条曲线。Daisu 将所选几何值映射为逻辑 CSS px，将标准曲线用于通用 Presence，组件时长和手势弹簧按项目场景实现。 [控件几何](./component-geometry.json) · [动效曲线](./motion-curves.json) |
+
 ## 本轮已确定的映射
 
 | 项目 | 采用角色/数值 | 处理 |
@@ -18,7 +28,7 @@
 | 画布、卡片 | background_secondary、comp_background_primary | 旧 canvas、surface 为引用别名 |
 | 文本层级 | font_primary/secondary/tertiary/fourth | 旧 text/text-regular/text-muted/text-placeholder 为引用别名 |
 | 品牌 | brand | 旧 primary 保留品牌语义 |
-| 分隔 | comp_divider | 旧 line 为引用别名 |
+| 分隔 | comp_divider | 浅色采用 Wot 复杂表单的 `#E5E6EBFF`。旧 line 为引用别名 |
 | Navbar、Popup、Dialog、ActionSheet、Picker、DatetimePicker 标题 | Title_S：20 / Bold | CSS 字重实现映射为700 |
 | Card 内部标题 | Subtitle_M：16 / Medium | CSS字重500、行高24；外置分区使用18 |
 | Card 连续正文 | 16 / 400 / 24 | 原Body_L角色不变，阅读场景显式选常规字重 |

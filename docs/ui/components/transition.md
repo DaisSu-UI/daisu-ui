@@ -75,6 +75,7 @@ const [show, setShow] = useState(true);
 | exit | exit 配置 | `PresenceTarget` | — |
 | lazyRender | 首次展示时再挂载内容 | `boolean` | — |
 | destroy | 离开后是否卸载内容 | `boolean` | — |
+| keepLayout | Keep the hidden content measurable, with interaction and accessibility disabled. | `boolean` | — |
 | interactiveDuringLeave | interactiveDuringLeave 配置 | `boolean` | — |
 | tapMode | tapMode 配置 | `'bind' \| 'catch'` | — |
 | name | 名称或标识 | `TransitionName \| readonly TransitionName[]` | `'fade'` |

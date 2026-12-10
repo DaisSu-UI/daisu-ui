@@ -42,6 +42,12 @@ refreshMode="mts"使用自有MTS驱动；App必须在pluginReactLynx({ engineVer
 
 原生模式的bounceOptions不接管系统回弹。FeedList兼容模式仅沿用其已有刷新/弹性能力；自定义阻尼与回弹参数使用自有后端并显式设置refreshMode="mts"。Android实测MTS有额外慢帧开销，所以App默认保留原生刷新；不能将MTS描述为默认性能升级。App的原生识别、iOS手势仲裁、长列表性能须真机验证，离线逻辑测试不替代这些验收。
 
+## 下拉进入二楼
+
+在启用下拉刷新的纵向 Daisu 列表传入 `secondFloor` 即可开启二楼。启用后使用 MTS 刷新驱动。App 宿主需要 Lynx 4.0 的新手势配置。达到普通刷新阈值时松手会刷新。达到二楼阈值时刷新头显示「松手进入二楼」，此时松手会展开覆盖列表视口的内容。拖回较短距离时按实际松手位置处理。
+
+`secondFloor.threshold` 按阻尼后的位移计算，单位为 px。默认取 100px 和普通刷新阈值加 24px 中的较大值，配置值须大于普通刷新阈值。驱动为二楼预留足够的最大下拉位移。`readyHeader` 可替换进入提示，`render({ close })` 渲染内容并提供退出操作，`onChange(open)` 通知打开与关闭。`PagedListRef` 也提供 `openSecondFloor()` 和 `closeSecondFloor()`。
+
 ## 刷新与列表契约
 
 刷新状态为 idle、pulling、ready、refreshing、success、error；底部为idle、loading、error、finished。bindheaderoffset只在跨越状态边界时更新React状态，不把逐帧拖动距离写回整页。refreshThreshold设置刷新头高度（默认50px），原生refresh以头部高度作为触发阈值。refreshCompleteDelay为完成反馈保留时间，默认失败1200ms、成功0；显式0可立即收起，上限5000ms，组件卸载清理。onRefresh推荐返回请求Promise：reject自动展示失败原因，即使离线请求快速失败且refreshing=true未独立渲染也能得到反馈；请求成功时resolve，业务catch后须重新抛出失败，不用void丢弃Promise。未返回Promise的调用继续通过refreshing/refreshError控制；错误反馈期间不会被迟到的状态重置为刷新中，旧请求与旧计时器不能收起新一轮。默认MTS模式在主线程直接更新transform，支持阻尼、最大拖动距离、回弹时长与spring/ease-out/linear曲线；原生模式的回弹由Lynx原生refresh处理。
@@ -222,6 +228,42 @@ refreshHeader可传静态ReactElement或状态渲染函数。renderFooter收到�
     <list-item key="one" item-key="one">
       <text>自定义状态展示</text>
     </list-item>
+  </PagedList>
+</view>
+```
+
+## 下拉进入二楼
+
+### 自定义二楼内容
+
+threshold 是阻尼后的下拉位移。达到二楼阈值后松手进入，调用 render 提供的 close 返回列表。
+
+```tsx
+<view style={{ height: '400px' }}>
+  <PagedList
+    listId="guide-second-floor"
+    refreshing={false}
+    onRefresh={() => Promise.resolve()}
+    onLoadMore={() => {}}
+    hasMore={false}
+    secondFloor={{
+      threshold: 100,
+      render: ({ close }) => (
+        <view
+          style={{
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}
+        >
+          <Button label="返回列表" onTap={close} />
+        </view>
+      ),
+    }}
+  >
+    <PagedListItem itemKey="row">
+      <text>列表内容</text>
+    </PagedListItem>
   </PagedList>
 </view>
 ```
@@ -540,6 +582,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | refreshThreshold | 刷新头高度及原生触发阈值，默认50px，最小24px | `number` | — |
 | refreshCompleteDelay | 完成反馈停留毫秒数；默认失败1200、成功0，显式0立即收起，上限5000，卸载清理 | `number` | — |
 | refreshHeader | 静态刷新头或按刷新状态生成的ReactElement | `ReactElement \| ((state: PagedListRefreshState) => ReactElement)` | — |
+| secondFloor | Enables the second floor on the vertical Daisu backend and selects MTS refresh. | `PagedListSecondFloorOptions` | — |
 | footer | 覆盖标准底部；undefined使用标准状态，null隐藏；自定义节点须包list-item | `ReactElement \| null` | — |
 | loadMoreFooter | 未结束时的自定义list-item底部，兼容官方命名；优先于renderFooter，footer覆盖一切 | `ReactElement` | — |
 | noMoreDataFooter | 结束时自定义list-item底部；由受控hasMore或changeHasMoreStatus切换 | `ReactElement` | — |
@@ -652,6 +695,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | refreshThreshold | 刷新头高度及原生触发阈值，默认50px，最小24px | `number` | — |
 | refreshCompleteDelay | 完成反馈停留毫秒数；默认失败1200、成功0，显式0立即收起，上限5000，卸载清理 | `number` | — |
 | refreshHeader | 静态刷新头或按刷新状态生成的ReactElement | `ReactElement \| ((state: PagedListRefreshState) => ReactElement)` | — |
+| secondFloor | Enables the second floor on the vertical Daisu backend and selects MTS refresh. | `PagedListSecondFloorOptions` | — |
 | footer | 覆盖标准底部；undefined使用标准状态，null隐藏；自定义节点须包list-item | `ReactElement \| null` | — |
 | loadMoreFooter | 未结束时的自定义list-item底部，兼容官方命名；优先于renderFooter，footer覆盖一切 | `ReactElement` | — |
 | noMoreDataFooter | 结束时自定义list-item底部；由受控hasMore或changeHasMoreStatus切换 | `ReactElement` | — |
@@ -792,6 +836,8 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | startRefresh | 调用实例方法 | () => void |
 | finishRefresh | 调用实例方法 | () => void |
 | changeHasMoreStatus | 调用实例方法 | (hasMore: boolean) => void |
+| openSecondFloor | 调用实例方法 | () => void |
+| closeSecondFloor | 调用实例方法 | () => void |
 
 ## 数据类型
 
@@ -855,11 +901,15 @@ export type PagedListRefreshState =
   | 'success'
   | 'error';
 
-export type PagedListLoadState = 'idle' | 'loading' | 'error' | 'finished';
+export type PagedListSecondFloorOptions = {
+  /** Distance in px after damping. Defaults to 100px or 24px above the refresh threshold. */
+  threshold?: number;
+  readyHeader?: ReactElement;
+  render: (actions: { close: () => void }) => ReactNode;
+  onChange?: (open: boolean) => void;
+};
 
-export type PagedListRootState = NonNullable<
-  ReturnType<typeof usePagedListController>
->;
+export type PagedListLoadState = 'idle' | 'loading' | 'error' | 'finished';
 ```
 
 ## 主题定制

@@ -1,6 +1,6 @@
 # Toast 轻提示
 
-轻提示用于短暂反馈操作结果，支持文字、成功、失败和持续加载等状态。默认在底部安全区上方80px显示；单行最小高36px，宽度不超过400px和窗口减左右各16px，长文本自然增高；默认持续2000ms，加载可持续显示。
+轻提示用于短暂反馈操作结果，支持文字、成功、失败和持续加载等状态。默认在底部安全区上方80px显示；单行最小高36px，宽度不超过400px和窗口减左右各16px，长文本自然增高；默认持续2000ms，加载可持续显示。`effect="glass"` 支持直接传入，也可放入 `useToast().show({ msg, effect: "glass" })` 的调用选项。文字和默认图标跟随当前主题。
 
 ```tsx
 import { Toast } from '@daisu-ui/ui';
@@ -67,6 +67,8 @@ const toast = useToast();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | msg | 消息正文 | `string` | — |
 | duration | 动画或显示时长，单位 ms | `number` | — |
 | direction | 布局或展开方向 | `ToastDirection` | — |
@@ -94,6 +96,8 @@ const toast = useToast();
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | msg | 消息正文 | `string` | — |
 | duration | 动画或显示时长，单位 ms | `number` | — |
 | direction | 布局或展开方向 | `ToastDirection` | — |
@@ -145,6 +149,23 @@ const toast = useToast();
 ## 数据类型
 
 ```tsx
+export type ButtonEffect = 'default' | 'glass';
+
+export type ButtonGlassOptions = {
+  /** Blur strength in CSS px; defaults to 16. */
+  blurRadius?: number;
+  /** Native glass material, when available. Defaults to regular. */
+  style?: 'regular' | 'clear';
+  /** Native glass touch highlighting. Off by default; does not disable control taps. */
+  interactive?: boolean;
+  /** Android backdrop capture. Keep true for moving backgrounds; false stops automatic sampling. */
+  autoUpdate?: boolean;
+  /** Omitted colors follow the current theme. */
+  backgroundColor?: string;
+  borderColor?: string;
+  borderWidth?: number;
+};
+
 export type ToastDirection = 'horizontal' | 'vertical';
 
 export type ToastIconType =
@@ -159,7 +180,7 @@ export type ToastLoadingType = 'circular' | 'spinner' | 'dots';
 
 export type ToastPosition = 'top' | 'middle-top' | 'middle' | 'bottom';
 
-export type ToastOptions = {
+export type ToastOptions = GlassEffectProps & {
   msg?: string;
   duration?: number;
   direction?: ToastDirection;
@@ -206,6 +227,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-length-24` | 共享主题 |
 | `--cso-ui-length-36` | 共享主题 |
 | `--cso-ui-safe-area-bottom` | 共享主题 |
+| `--cso-ui-text` | 共享主题 |
 
 ## 源代码
 

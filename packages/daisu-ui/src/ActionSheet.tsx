@@ -58,6 +58,8 @@ export type ActionSheetProps = HapticFeedbackProps & Pick<
   | 'safeAreaInsetBottom'
   | 'safeAreaBottom'
   | 'rootPortal'
+  | 'effect'
+  | 'glass'
   | 'closeButtonEffect'
   | 'closeButtonGlass'
   | 'closeIconColor'
@@ -109,6 +111,8 @@ export function ActionSheet(props: ActionSheetProps) {
       }) => (
         <Popup
           {...popup}
+          effect={props.effect}
+          glass={props.glass}
           show={show}
           duration={duration}
           position="bottom"

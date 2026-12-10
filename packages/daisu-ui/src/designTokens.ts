@@ -41,7 +41,7 @@ export const designColors = {
     "--cso-ui-comp-background-neutral": "#000000ff",
     "--cso-ui-comp-emphasize-secondary": "#f8610033",
     "--cso-ui-comp-emphasize-tertiary": "#f8610019",
-    "--cso-ui-comp-divider": "#00000033",
+    "--cso-ui-comp-divider": "#e5e6ebff",
     "--cso-ui-comp-common-contrary": "#ffffffff",
     "--cso-ui-comp-background-focus": "#f1f3f5ff",
     "--cso-ui-comp-focused-primary": "#000000e5",

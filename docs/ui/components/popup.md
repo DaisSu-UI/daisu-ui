@@ -1,6 +1,6 @@
 # Popup 弹出层
 
-弹出层用于展示临时操作或内容，支持多个弹出方向、遮罩、圆角、左侧标题和右上角圆形关闭按钮。
+弹出层用于展示临时操作或内容，支持多个弹出方向、遮罩、圆角、左侧标题和右上角圆形关闭按钮。`effect="glass"` 和 `glass` 可设置面板背板，关闭按钮可独立配置。
 
 ```tsx
 import { Popup } from '@daisu-ui/ui';
@@ -66,6 +66,8 @@ const [show, setShow] = useState(false);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
+| glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
 | show | 受控值 / 请求更新；关闭时回调 false | `boolean` | `false` |
 | position | center/top/right/bottom/left | `PopupPosition` | — |
 | transition | 居中 fade+zoom-in，其余对应方向 slide；可传名称数组 | `TransitionName \| readonly TransitionName[]` | — |
@@ -113,23 +115,6 @@ const [show, setShow] = useState(false);
 ## 数据类型
 
 ```tsx
-export type PopupCloseReason = 'modal' | 'close';
-
-export type PopupPosition = 'center' | 'top' | 'right' | 'bottom' | 'left';
-
-export type TransitionName =
-  | 'fade'
-  | 'fade-up'
-  | 'fade-down'
-  | 'fade-left'
-  | 'fade-right'
-  | 'slide-up'
-  | 'slide-down'
-  | 'slide-left'
-  | 'slide-right'
-  | 'zoom-in'
-  | 'zoom-out';
-
 export type ButtonEffect = 'default' | 'glass';
 
 export type ButtonGlassOptions = {
@@ -146,6 +131,23 @@ export type ButtonGlassOptions = {
   borderColor?: string;
   borderWidth?: number;
 };
+
+export type PopupCloseReason = 'modal' | 'close';
+
+export type PopupPosition = 'center' | 'top' | 'right' | 'bottom' | 'left';
+
+export type TransitionName =
+  | 'fade'
+  | 'fade-up'
+  | 'fade-down'
+  | 'fade-left'
+  | 'fade-right'
+  | 'slide-up'
+  | 'slide-down'
+  | 'slide-left'
+  | 'slide-right'
+  | 'zoom-in'
+  | 'zoom-out';
 ```
 
 ## 主题定制

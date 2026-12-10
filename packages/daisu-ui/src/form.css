@@ -1,5 +1,19 @@
 .ui-form,.ui-form-item,.ui-form-item-content{display:flex;flex-direction:column;}
 .ui-form-item-content{width:100%;min-width:0;}
+.ui-form-item-content > .ui-choice,
+.ui-form-item-content > .ui-choice-group-horizontal > .ui-choice { min-height:24px; }
+.ui-form-item-content > .ui-choice:not(.ui-choice-button),
+.ui-form-item-content > .ui-choice-group-horizontal > .ui-choice:not(.ui-choice-button) { min-width:0; }
+.ui-form-item-content > .ui-slider-horizontal .ui-slider-rail { height:24px; }
+.ui-form-item-content .ui-switch { min-height:0; }
+.ui-form-item-content > .ui-input-number .ui-input-number-action {
+  width:var(--cso-ui-length-28,28px);
+  height:var(--cso-ui-length-28,28px);
+  min-width:0;
+  min-height:0;
+}
+/* Use part of the Cell padding for the visible verification track. */
+.ui-form-item-content > .ui-slide-verify { margin-top:-4px; margin-bottom:-4px; }
 .ui-form-item-error{font-weight:var(--cso-ui-body-m-font-weight,400);margin-top:4px;color:var(--cso-ui-danger-text,var(--cso-ui-danger));font-size:var(--cso-ui-font-12, 12px);line-height:var(--cso-ui-length-16, 16px);}
 /* A centered horizontal row aligns against its control, not its error message. */
 .ui-form-item-has-separated-error>.ui-cell{padding-bottom:0;}

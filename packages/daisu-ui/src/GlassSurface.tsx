@@ -13,3 +13,21 @@ export function GlassSurface({ className = '', interactive = true, options }: { 
     ios-user-interface-style={theme} accessibility-element={false}
     style={{ backgroundColor: glass.backgroundColor, borderColor: glass.borderColor, borderWidth: border === undefined ? undefined : `${border}px` }} />;
 }
+
+export function GlassBackdrop({ glass, active = true, thick = false }: {
+  glass?: ButtonGlassOptions;
+  active?: boolean;
+  thick?: boolean;
+}) {
+  return (
+    <view
+      className={`ui-glass-backdrop ${thick ? 'ui-glass-backdrop-thick' : ''}`}
+      flatten={false}
+      accessibility-elements-hidden
+      user-interaction-enabled={false}
+      native-interaction-enabled={false}
+    >
+      <GlassSurface interactive={false} options={active ? glass : { ...glass, autoUpdate: false }} />
+    </view>
+  );
+}

@@ -28,6 +28,7 @@ export function ToastExample() {
       <ExampleBlock title="纵向布局loading"><view className="demo-toast-buttons">{(['circular', 'spinner', 'dots'] as const).map(type => <Button key={type} label={demoText(type)} onTap={() => loading(type, true)} />)}</view></ExampleBlock>
     </DemoGroup>
     <DemoGroup title="组件样式">
+      <ExampleBlock title="沉浸光感"><Button label={demoText("操作成功")} onTap={() => run(() => toast.success({ msg: '操作成功', effect: 'glass' }))} /></ExampleBlock>
       <ExampleBlock title="使用图标"><view className="demo-toast-buttons"><Button label={demoText("内部图标")} onTap={() => run(() => toast.show({ iconClass: 'star', msg: '使用组件库内部图标' }))} /><Button label={demoText("自定义图标")} onTap={() => run(() => toast.show({ iconClass: customIcon, msg: '使用自定义图标' }))} /></view></ExampleBlock>
       <ExampleBlock title="提示位置"><view className="demo-toast-buttons">{(['top', 'middle', 'bottom'] as const).map((position, index) => <Button key={position} label={demoText(`${['顶部', '居中', '底部'][index]}toast`)} onTap={() => run(() => toast.show({ position, msg: '提示信息' }))} />)}</view></ExampleBlock>
       <ExampleBlock title="排版方向"><view className="demo-toast-buttons">{(['horizontal', 'vertical'] as const).map((direction, index) => <Button key={direction} label={demoText(index ? '纵向排版' : '横向排版')} onTap={() => run(() => toast.success({ msg: poem, direction }))} />)}</view></ExampleBlock>

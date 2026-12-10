@@ -4,6 +4,8 @@
 .ui-tabbar-fixed { position: fixed; left: 0; right: 0; }
 .ui-tabbar-item { position: relative; flex: 1; height: var(--cso-ui-length-48, 48px); display: flex; justify-content: center; align-items: center; }
 .ui-tabbar-item-body { position: relative; display: flex; flex-direction: column; align-items: center; }
+.ui-tabbar-glass { background-color: transparent; }
+.ui-tabbar-round.ui-tabbar-glass { --ui-glass-radius: 999px; }
 .ui-tabbar-item-icon { position: relative; height: 24px; display: flex; align-items: center; justify-content: center; }
 .ui-tabbar-item-title { font-size: var(--cso-ui-font-10, 10px); line-height: var(--cso-ui-length-16, 16px); color: var(--cso-ui-text); text-align: center; }
 .ui-tabbar-item-active .ui-tabbar-item-title { color:var(--cso-ui-primary-text,var(--cso-ui-primary)); }
