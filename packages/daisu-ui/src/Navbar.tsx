@@ -136,7 +136,7 @@ export function Navbar(props: NavbarProps) {
                     <>
                       {(leftArrow ?? !standard) ? (
                         standard && backButtonEffect === 'default' ? (
-                          <Icon name="left" size={24} />
+                          <Icon name="left" size={24} color="var(--cso-ui-navbar-back-icon-color)" />
                         ) : (
                           <NavbarBackCircle
                             className={`${standard ? 'ui-navbar-back-circle' : 'nav-back-circle nav-circle-button'} ${backButtonEffect === 'glass' ? 'ui-navbar-back-effect-glass' : ''}`}
@@ -148,7 +148,7 @@ export function Navbar(props: NavbarProps) {
                                 options={props.backButtonGlass}
                               />
                             ) : null}
-                            <Icon name="left" size={24} />
+                            <Icon name="left" size={24} color="var(--cso-ui-navbar-back-icon-color)" />
                           </NavbarBackCircle>
                         )
                       ) : null}
@@ -231,7 +231,7 @@ export function NavbarCapsule(props: NavbarCapsuleProps) {
             accessibility-label={localeText('navbar.up')}
             bindtap={handleNavbarCapsuleButtonTap}
           >
-            <Icon name="left" size={18} />
+            <Icon name="left" size={18} color="var(--cso-ui-navbar-back-icon-color)" />
           </NavbarCapsuleButton>
           <NavbarCapsuleDivider className="ui-navbar-capsule-divider" />
           <NavbarCapsuleButton

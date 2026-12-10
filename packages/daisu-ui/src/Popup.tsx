@@ -167,7 +167,7 @@ function PopupSurface({
                 show={popup.show}
                 effect={closeButtonEffect}
                 glass={closeButtonGlass}
-                iconColor={closeIconColor ?? 'var(--cso-ui-text)'}
+                iconColor={closeIconColor ?? 'var(--cso-ui-layer-close-color)'}
                 className="ui-popup-close"
                 label={t('close.popup')}
                 onClose={() => {

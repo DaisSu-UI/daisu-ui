@@ -130,7 +130,7 @@ export function ActionSheet(props: ActionSheetProps) {
                 show={show}
                 effect={renderClose ? 'default' : closeButtonEffect}
                 glass={props.closeButtonGlass}
-                iconColor={props.closeIconColor ?? 'var(--cso-ui-text)'}
+                iconColor={props.closeIconColor ?? 'var(--cso-ui-layer-close-color)'}
                 className="ui-action-sheet-close"
                 label={localeText('close.actionSheet')}
                 onClose={close}
