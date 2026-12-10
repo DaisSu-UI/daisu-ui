@@ -36,9 +36,9 @@ async function expectButtonWarningCopy(page, copy) {
 test('ConfigProvider switches three languages including portaled default copy', async ({ page }, testInfo) => {
   const group = page.locator('.demo-group').filter({ has: page.locator('.demo-group-title', { hasText: /^(国际化|國際化|Internationalization)$/ }) });
   for (const [language, placeholder, finished, confirm, cancel] of [
-    ['English', 'Please enter...', 'All loaded', 'Confirm', 'Cancel'],
-    ['繁體中文', '請輸入...', '已載入完畢', '確定', '取消'],
-    ['简体中文', '请输入...', '已加载完毕', '确定', '取消'],
+    ['English', 'Enter text', 'All loaded', 'Confirm', 'Cancel'],
+    ['繁體中文', '請輸入', '已載入完畢', '確定', '取消'],
+    ['简体中文', '请输入', '已加载完毕', '确定', '取消'],
   ]) {
     await page.goto('demo/#/ui-demo/about');
     await page.getByText(language, { exact: true }).click();

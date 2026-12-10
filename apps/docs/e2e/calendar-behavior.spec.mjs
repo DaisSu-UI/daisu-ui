@@ -40,7 +40,7 @@ for (const mode of ['none', 'month', 'year-month']) {
       const day = popup.locator(`[accessibility-label="${dates.yesterday}"]`);
       // Switchable views render one month; yesterday can be in the prior month.
       if (mode !== 'none' && await day.count() === 0) {
-        await popup.locator('[accessibility-label="上一月"]').click();
+        await popup.locator('[accessibility-label="上个月"]').click();
       }
       await day.click();
     };
@@ -64,7 +64,7 @@ for (const mode of ['none', 'month', 'year-month']) {
       await checkToday();
     }
     if (mode === 'none') await popup.locator('.ui-calendar-scroll').evaluate(node => node.scrollTo({ top: 0, behavior: 'instant' }));
-    else await popup.locator('[accessibility-label="下一月"]').click();
+    else await popup.locator('[accessibility-label="下个月"]').click();
     await popup.getByText('选择今天', { exact: true }).click();
     await checkToday();
     await page.screenshot({ path: testInfo.outputPath(`calendar-today-${mode}.png`) });
