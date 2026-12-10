@@ -5,6 +5,7 @@ import type { CalendarValue, ConfigButtonDefaults, ConfigTagDefaults } from '@da
 import type { HostClient } from '../../../lib/host.js';
 import { ComplexFormExample } from './form-complex.js';
 import { DemoGroup } from './shared.js';
+import { HapticsExample } from './haptics.js';
 
 const options = {
   buttonSize:['unset','mini','small','medium','large'], buttonVariant:['unset','solid','plain','dashed','soft','text'], buttonType:['unset','primary','success','info','alert','danger'],
@@ -45,6 +46,7 @@ export function ConfigProviderExample({ host }: { host?: HostClient | null }) {
       <CellGroup title={demoText("当前生效配置")} border><text className="demo-config-json">{demoText(JSON.stringify(config,null,2))}</text></CellGroup>
     </DemoGroup>
     <InternationalizationExample />
+    <HapticsExample />
     <DemoGroup title="表单示例"><ComplexFormExample host={host}/></DemoGroup>
   </view>;
 }

@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart, createScrollPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import {
@@ -54,10 +55,13 @@ function useCascaderController(
     zIndex = 100,
     className = '',
     style,
+    enableHapticFeedback = true,
+    hapticFeedbackType,
   }: CascaderProps,
   ref: Ref<CascaderRef>,
 ) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   title ??= localeText('common.select');
   placeholder ??= localeText('common.select');
   confirmText ??= localeText('common.confirmAction');
@@ -229,7 +233,7 @@ function useCascaderController(
     },
     [],
   );
-  const confirm = async (next = selection.current) => {
+  const confirm = async (next = selection.current, userSelection = false) => {
     'background only';
     const last = next[next.length - 1];
     if (!show || !last || disabled || loading || fetching || pending.current) return;
@@ -250,6 +254,7 @@ function useCascaderController(
       };
       onChange?.(event);
       onConfirm?.(event);
+      if (userSelection) void feedback();
       close();
     } catch {
       /* A rejection preserves the draft. */
@@ -270,8 +275,10 @@ function useCascaderController(
       selection.current = next;
       setPath(next);
       setLevels(levels.slice(0, index + 1));
+      void feedback();
       return;
     }
+    const changed = path[index]?.value !== option.value;
     const next = [...path.slice(0, index), option];
     selection.current = next;
     setPath(next);
@@ -282,9 +289,10 @@ function useCascaderController(
     if (children.length) {
       setLevels([...levels.slice(0, index + 1), children]);
       setTab(index + 1);
+      if (changed) void feedback();
     } else {
       setLevels(levels.slice(0, index + 1));
-      void confirm(next);
+      void confirm(next, changed);
     }
   };
   return {

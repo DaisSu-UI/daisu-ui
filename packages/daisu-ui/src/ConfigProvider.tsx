@@ -7,6 +7,7 @@ import type { CSSProperties } from '@lynx-js/types';
 import type { UiLocaleInput } from './locale.js';
 import type { UiEnvironmentInput } from './environmentModel.js';
 import type { ImageSaveAdapter } from './imageSave.js';
+import type { HapticAdapter, HapticFeedbackOptions } from './haptics.js';
 
 import type {
   ConfigButtonDefaults,
@@ -46,6 +47,10 @@ export type ConfigProviderProps = {
   imageSaveAdapter?: ImageSaveAdapter | null;
   /** App image preparation/export; undefined inherits, null disables. */
   imageEditorAdapter?: ImageEditorAdapter | null;
+  /** 可选触感适配器；undefined 继承，null 禁用。不自动为按钮添加震动。 */
+  hapticAdapter?: HapticAdapter | null;
+  /** 本作用域触感开关与最小间隔；未配置时继承，不影响宿主全局开关。 */
+  hapticFeedback?: HapticFeedbackOptions;
   children?: ReactNode;
   className?: string;
   style?: CSSProperties;

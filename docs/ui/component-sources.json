@@ -330,6 +330,14 @@
         "path": "packages/daisu-ui/src/useUiEnvironment.ts"
       },
       {
+        "name": "createHapticAdapter",
+        "path": "packages/daisu-ui/src/haptics.ts"
+      },
+      {
+        "name": "useHapticFeedback",
+        "path": "packages/daisu-ui/src/useHapticFeedback.ts"
+      },
+      {
         "name": "ConfigRoot",
         "path": "packages/daisu-ui/src/primitives/Config.tsx"
       },

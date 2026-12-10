@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { PartStateProvider, controllerPartState } from './state.js';
 import { createViewPart, createSvgPart } from './parts.js';
 import type { PartStyle } from './parts.js';
@@ -31,8 +32,11 @@ function useRateController({
   block = false,
   className = '',
   style,
+  enableHapticFeedback = true,
+  hapticFeedbackType,
 }: RateProps) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const field = useContext(FormFieldContext),
     disabled = disabledProp ?? field?.disabled ?? false;
   const [inner, setInner] = useState(defaultValue);
@@ -49,6 +53,7 @@ function useRateController({
     if (nextValue === score) return;
     if (value === undefined) setInner(nextValue);
     onChange?.({ value: nextValue });
+    void feedback();
   };
   const controlStyle: PartStyle = {
     '--ui-rate-size': loadingDimension(size),

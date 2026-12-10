@@ -65,6 +65,8 @@ const [visible, setVisible] = useState(false);
 | valueKey | 选项值字段名 | `string` | — |
 | labelKey | 显示文案字段名 | `string` | — |
 | childrenKey | 子节点字段名 | `string` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | value | 当前值；传入后由调用方更新 | `readonly PickerValue[]` | — |
 | columns | 列或选项配置 | `PickerColumns` | 必填 |
 | cascade | 是否联动后续选项列 | `boolean` | — |
@@ -94,6 +96,8 @@ const [visible, setVisible] = useState(false);
 | valueKey | 选项值字段名 | `string` | — |
 | labelKey | 显示文案字段名 | `string` | — |
 | childrenKey | 子节点字段名 | `string` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | value | 当前值；传入后由调用方更新 | `readonly PickerValue[]` | — |
 | columns | 列或选项配置 | `PickerColumns` | 必填 |
 | cascade | 是否联动后续选项列 | `boolean` | — |
@@ -168,6 +172,8 @@ const [visible, setVisible] = useState(false);
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type PickerValue = string | number;
 
 export type PickerColumns =

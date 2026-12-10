@@ -49,12 +49,30 @@ const [value, setValue] = useState<string | number>(0);
 />
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。用户切换且beforeChange通过后反馈；重复、初始化、回填和校验失效不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<Tabbar
+  items={[
+    { name: 'a', title: '首页' },
+    { name: 'b', title: '我的' },
+  ]}
+  enableHapticFeedback
+/>
+```
+
 ## Attributes 属性
 
 ### Tabbar
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | items | 子项数据，等宽排列 | `readonly TabbarItem[]` | 必填 |
 | value | 对应 v-model，受控或非受控；严格匹配名称，否则使用索引 | `TabbarValue` | — |
 | defaultValue | 对应 v-model，受控或非受控；严格匹配名称，否则使用索引 | `TabbarValue` | `0` |
@@ -74,6 +92,8 @@ const [value, setValue] = useState<string | number>(0);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | items | 子项数据，等宽排列 | `readonly TabbarItem[]` | 必填 |
 | value | 对应 v-model，受控或非受控；严格匹配名称，否则使用索引 | `TabbarValue` | — |
 | defaultValue | 对应 v-model，受控或非受控；严格匹配名称，否则使用索引 | `TabbarValue` | `0` |
@@ -117,6 +137,8 @@ const [value, setValue] = useState<string | number>(0);
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type TabbarItem = {
   name?: TabbarValue;
   title?: string;

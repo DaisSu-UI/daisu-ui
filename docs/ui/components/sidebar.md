@@ -51,12 +51,30 @@ const [value, setValue] = useState<string | number>('hot');
 />
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。用户切换且beforeChange通过后反馈；重复、禁用和回填不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<Sidebar
+  items={[
+    { value: 'a', label: '选项A' },
+    { value: 'b', label: '选项B' },
+  ]}
+  enableHapticFeedback
+/>
+```
+
 ## Attributes 属性
 
 ### Sidebar
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | items | 对应 SidebarItem 子项，value 必须唯一 | `readonly SidebarItem[]` | 必填 |
 | value | 对应 model-value，严格区分数字与字符串 | `SidebarValue` | — |
 | defaultValue | 非受控初始值，未匹配项时无选中态 | `SidebarValue` | `0` |
@@ -68,6 +86,8 @@ const [value, setValue] = useState<string | number>('hot');
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | items | 对应 SidebarItem 子项，value 必须唯一 | `readonly SidebarItem[]` | 必填 |
 | value | 对应 model-value，严格区分数字与字符串 | `SidebarValue` | — |
 | defaultValue | 非受控初始值，未匹配项时无选中态 | `SidebarValue` | `0` |
@@ -103,6 +123,8 @@ const [value, setValue] = useState<string | number>('hot');
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type SidebarItem = {
   value: SidebarValue;
   label: string;

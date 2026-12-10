@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart } from './parts.js';
 import { useDragEvents } from '../useDragEvents.js';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
@@ -35,9 +36,12 @@ function useSwipeActionController(
     duration = 600,
     className = '',
     style,
+    enableHapticFeedback = false,
+    hapticFeedbackType,
   }: SwipeActionProps,
   ref: Ref<SwipeActionRef>,
 ) {
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const normalize = (status: SwipeActionStatus): SwipeActionStatus =>
     status === 'left' && left ? 'left' : status === 'right' && right ? 'right' : 'close';
   const [status, setStatus] = useState(() => normalize(value ?? defaultValue));
@@ -141,6 +145,7 @@ function useSwipeActionController(
       setStatus(next);
     }
     if (!fromProp) callbacks.current.onChange?.(next);
+    if (!fromProp && reason === 'swipe' && next !== 'close') void feedback();
     if (reason === 'click' && previous !== 'close' && next === 'close')
       callbacks.current.onClick?.({ value: position });
     return true;

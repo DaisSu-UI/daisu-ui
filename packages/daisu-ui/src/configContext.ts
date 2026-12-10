@@ -9,6 +9,7 @@ import { defaultUiEnvironment } from './environmentModel.js';
 import type { UiEnvironment } from './environmentModel.js';
 import type { NodesRef } from '@lynx-js/types';
 import type { ImageSaveAdapter } from './imageSave.js';
+import type { HapticAdapter, HapticFeedbackOptions } from './haptics.js';
 
 /** Delegates keyboard avoidance to a containing scroll viewport; callbacks run on the background thread. */
 export type InputKeyboardAvoidance = {
@@ -84,6 +85,8 @@ export type ConfigProviderValue = {
   /** 图片保存宿主能力；undefined 继承，null 显式禁用。 */
   imageSaveAdapter?: ImageSaveAdapter | null;
   imageEditorAdapter?: ImageEditorAdapter | null;
+  hapticAdapter?: HapticAdapter | null;
+  hapticFeedback?: HapticFeedbackOptions;
   /** @internal Scope captured with native portal configuration. */
   keyboardScope?: KeyboardStore;
 };

@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart } from './parts.js';
 import { useDragEvents } from '../useDragEvents.js';
 import { useLocale } from '../useLocale.js';
@@ -44,10 +45,15 @@ function useSlideVerifyController(
     onFail,
     className = '',
     style,
+    enableHapticFeedback = false,
+    hapticFeedbackType,
+    successHapticFeedbackType,
+    failureHapticFeedbackType,
   }: SlideVerifyProps,
   ref: Ref<SlideVerifyRef>,
 ) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   text ??= localeText('slideVerify.prompt');
   successText ??= localeText('slideVerify.success');
   const field = useContext(FormFieldContext),
@@ -196,9 +202,13 @@ function useSlideVerifyController(
       setOffset(current.max);
       setSuccess(true);
       onSuccess?.();
+      void feedback(successHapticFeedbackType ?? hapticFeedbackType ?? 'light');
     } else {
       setOffset(0);
-      if (!cancelled) onFail?.();
+      if (!cancelled) {
+        onFail?.();
+        void feedback(failureHapticFeedbackType ?? hapticFeedbackType ?? 'medium');
+      }
     }
   };
   const buttonSize = dimensions.height || (typeof height === 'number' ? Math.max(0, height) : 40);

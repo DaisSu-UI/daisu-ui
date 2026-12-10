@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart, createTextPart, createScrollPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { useConfigProvider } from '../configContext.js';
@@ -64,10 +65,13 @@ function useCalendarViewController(
     onPickEnd,
     className = '',
     style,
+    enableHapticFeedback = false,
+    hapticFeedbackType,
   }: CalendarViewProps,
   ref: Ref<CalendarViewRef>,
 ) {
   const { locale, t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const { environment: { fontScale } } = useConfigProvider();
   const unitLabel = useMemo(
     () => (type: DatetimeColumnType, value: number) =>
@@ -195,13 +199,15 @@ function useCalendarViewController(
     (next: CalendarValue) => {
       'background only';
       if (disabled) return;
+      const changed = JSON.stringify(currentRef.current) !== JSON.stringify(next);
       if (uncontrolled) {
         currentRef.current = next;
         setInner(next);
       }
       onChange?.({ value: next });
+      if (changed) void feedback();
     },
-    [disabled, uncontrolled, onChange],
+    [disabled, uncontrolled, onChange, feedback],
   );
   const choose = useCallback(
     (date: number) => {

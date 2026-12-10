@@ -15,6 +15,7 @@ import display from "./guides/display.mjs";
 import imageEditor from "./guides/image-editor.mjs";
 import propertyLabels from "./guides/property-labels.mjs";
 import explanations from "./guides/explanations.mjs";
+import { addHapticGuides } from './guides/haptics.mjs';
 
 import supporting from "./guides/supporting.mjs";
 
@@ -32,6 +33,7 @@ const guides = {
   ...imageEditor,
   ...supporting,
 };
+addHapticGuides(guides);
 const authoredGuideComponents = Object.entries(guides).flatMap(([id, guide]) =>
   guide.components.map(name => ({ id, name })),
 );

@@ -20,6 +20,7 @@ function load(file, modules) {
 }
 const passthrough = props => node('view', props);
 const { PagedListRoot, DataListBody } = load('primitives/PagedList.tsx', {
+  '../useHapticFeedback.js': { useComponentHapticFeedback: () => () => {} },
   './parts.js': { createViewPart: () => passthrough },
   '../useLocale.js': { useLocale: () => ({ t: key => ({ 'list.empty': '暂无数据', 'list.failed': '暂时无法加载', 'list.retry': '重新加载' })[key] ?? key }) },
   './state.js': { PartStateProvider: passthrough, controllerPartState: state => state },

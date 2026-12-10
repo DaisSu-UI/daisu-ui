@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/npm/@daisu-ui/ui@0.3.19/dist/brand/logo.svg" width="120" height="120" alt="Daisu UI 袋鼠 UI Logo" />
+  <img src="https://cdn.jsdelivr.net/npm/@daisu-ui/ui@0.3.20/dist/brand/logo.svg" width="120" height="120" alt="Daisu UI 袋鼠 UI Logo" />
 </p>
 
 <h1 align="center">Daisu UI · 袋鼠 UI</h1>
@@ -16,7 +16,7 @@
 
 文档与交互示例：[Daisu UI 首页](https://daissu-ui.github.io/)。
 
-> 当前正式版本为 `0.3.19`，完善密集表单与连续正文的排版，修复搜索垂直对齐、表单校验态和对话框入场裁切，同步视觉规范与使用说明；保留分页列表、统一玻璃材质、图片保存适配器和只读地图能力。从 beta 升级将包含 0.2.0 的破坏性 API 变更；升级前请阅读[组件架构与迁移说明](https://daissu-ui.github.io/#/component-architecture)。
+> 当前正式版本为 `0.3.20`，新增可配置触感适配器、全局与组件开关，覆盖选择、刷新阈值、导航、面板和菜单交互；遵守宿主偏好并对不支持环境安全降级。保留既有主题与业务API，真机触感需在宿主验收。
 
 ## ✨ 特性
 
@@ -46,7 +46,7 @@ yarn add @daisu-ui/ui@latest
 需要锁定版本时：
 
 ```bash
-npm install --save-exact @daisu-ui/ui@0.3.19
+npm install --save-exact @daisu-ui/ui@0.3.20
 ```
 
 本包包含 UI 库的 ESM、保留 JSX 的组件、类型声明、CSS 和许可证。Demo、文档应用和 CLI 不随组件包发布。

@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps, HapticFeedbackType } from './haptics.js';
 import {
   SlideVerifyFrame,
   SlideVerifyCopy,
@@ -14,7 +15,11 @@ import type { CSSProperties } from '@lynx-js/types';
 import { Icon } from './Icon.js';
 
 export type SlideVerifyRef = { init: () => Promise<void>; reset: () => void };
-export type SlideVerifyProps = {
+export type SlideVerifyProps = HapticFeedbackProps & {
+  /** 验证成功的反馈类型；默认light，优先于通用hapticFeedbackType。 */
+  successHapticFeedbackType?: HapticFeedbackType;
+  /** 验证失败的反馈类型；默认medium，取消手势不触发。 */
+  failureHapticFeedbackType?: HapticFeedbackType;
   width?: number | string;
   height?: number | string;
   tolerance?: number;

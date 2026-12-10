@@ -1,3 +1,5 @@
+import { useHapticFeedback } from './useHapticFeedback.js';
+import type { HapticFeedbackProps } from './haptics.js';
 import { useContext } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import { useLocale } from './useLocale.js';
@@ -16,7 +18,7 @@ import {
 import type { SwitchRootProps } from './primitives/Switch.js';
 export type { SwitchValue } from './primitives/Switch.js';
 
-export type SwitchProps = Omit<SwitchRootProps, 'children' | 'className' | 'viewProps'> & {
+export type SwitchProps = HapticFeedbackProps & Omit<SwitchRootProps, 'children' | 'className' | 'viewProps'> & {
   activeColor?: string;
   inactiveColor?: string;
   size?: number | string;
@@ -93,8 +95,11 @@ export function Switch({
   className = '',
   style,
   accessibilityLabel,
+  enableHapticFeedback = true,
+  hapticFeedbackType = 'selection',
   ...props
 }: SwitchProps) {
+  const feedback = useHapticFeedback({ enabled: enableHapticFeedback });
   const dimension = loadingDimension(size);
   const pixels = /^\d+(?:\.\d+)?px$/.test(dimension) ? Number.parseFloat(dimension) : undefined;
   const field = useContext(FormFieldContext),
@@ -102,6 +107,11 @@ export function Switch({
   return (
     <SwitchRoot
       {...props}
+      onChange={event => {
+        'background only';
+        props.onChange?.(event);
+        void feedback(hapticFeedbackType);
+      }}
       disabled={disabledProp ?? field?.disabled ?? false}
       accessibilityLabel={accessibilityLabel ?? t('switch.label')}
       className={({ checked, disabled }) =>

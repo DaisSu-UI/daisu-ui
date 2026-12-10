@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   CalendarControl,
   CalendarViewFrame,
@@ -34,7 +35,7 @@ import type {
   CalendarSwitchMode,
   CalendarValue,
 } from './calendarModel.js';
-export type CalendarViewProps = CalendarModelProps & {
+export type CalendarViewProps = HapticFeedbackProps & CalendarModelProps & {
   value?: CalendarValue;
   disabled?: boolean;
   panelHeight?: number;
@@ -251,6 +252,7 @@ function CalendarViewVisual({
           ) : null}
           <CalendarTimePicker className="ui-calendar-time-picker">
             <DatetimePickerView
+              enableHapticFeedback={false}
               key={`${timeIndex}:${calendarMidnight(activeTime!)}`}
               ref={time}
               type="time"

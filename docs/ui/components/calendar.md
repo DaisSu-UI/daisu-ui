@@ -48,6 +48,16 @@ const [visible, setVisible] = useState(false);
 <Calendar visible={false} type="daterange" title="选择入住日期" />
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。用户有效选择日期或时间时反馈；内嵌时间滚轮不重复反馈。初始化、回填、重复和禁用不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<Calendar enableHapticFeedback hapticFeedbackType="selection" />
+```
+
 ## Attributes 属性
 
 ### Calendar
@@ -59,6 +69,8 @@ const [visible, setVisible] = useState(false);
 | type | 类型 | `CalendarType` | `'date'` |
 | disabled | 是否禁用 | `boolean` | — |
 | value | 当前值；传入后由调用方更新 | `CalendarValue` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | immediateChange | 输入时是否立即触发变化 | `boolean` | — |
 | minDate | 最小可选择日期 | `number` | — |
 | maxDate | 最大可选择日期 | `number` | — |
@@ -103,6 +115,8 @@ const [visible, setVisible] = useState(false);
 | type | 类型 | `CalendarType` | `'date'` |
 | disabled | 是否禁用 | `boolean` | — |
 | value | 当前值；传入后由调用方更新 | `CalendarValue` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | immediateChange | 输入时是否立即触发变化 | `boolean` | — |
 | minDate | 最小可选择日期 | `number` | — |
 | maxDate | 最大可选择日期 | `number` | — |
@@ -216,6 +230,8 @@ export type CalendarType =
   | 'monthrange';
 
 export type CalendarValue = number | readonly (number | null)[] | null;
+
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
 export type CalendarDayItem = {
   date: number;

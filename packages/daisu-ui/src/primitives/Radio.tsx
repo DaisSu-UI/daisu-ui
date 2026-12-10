@@ -5,6 +5,7 @@ import { createContext, useContext } from '@lynx-js/react';
 import { choiceDefaults } from '../choice.js';
 import type { ChoiceValue } from '../choice.js';
 import { FormFieldContext } from '../formContext.js';
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 
 import type { ReactNode } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
@@ -12,7 +13,7 @@ export const Context = createContext<
   | {
       props: ChoiceStyle;
       value: ChoiceValue | null | undefined;
-      select: (value: ChoiceValue) => void;
+      select: (value: ChoiceValue) => boolean;
     }
   | undefined
 >(undefined);
@@ -27,9 +28,10 @@ function useRadioController(props: RadioProps) {
   const disabled = !!field?.disabled || !!merged.disabled,
     readonly = !!merged.readonly,
     checked = Object.is(group?.value, props.value);
+  const feedback = useComponentHapticFeedback({ ...merged, enableHapticFeedback: group?.props.enableHapticFeedback !== false && merged.enableHapticFeedback !== false }, true);
   const tap = () => {
     'background only';
-    if (!disabled && !readonly) group?.select(props.value);
+    if (!disabled && !readonly && group?.select(props.value)) void feedback();
   };
   return { merged, disabled, readonly, checked, tap } as const;
 }
@@ -64,12 +66,13 @@ function useRadioGroupController<T extends ChoiceValue = ChoiceValue>(props: Rad
   const select = (next: ChoiceValue) => {
     'background only';
     const changed = Object.is(latest.current, next) ? (allowUncheck ? null : next) : next;
-    if (changed === latest.current) return;
+    if (changed === latest.current) return false;
     if (value === undefined) {
       latest.current = changed;
       setInner(changed);
     }
     onChange?.(changed as T | null);
+    return true;
   };
 
   return { props, field, current, select, direction, className, style, children } as const;

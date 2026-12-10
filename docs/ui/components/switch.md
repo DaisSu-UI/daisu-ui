@@ -6,6 +6,17 @@
 import { Switch } from '@daisu-ui/ui';
 ```
 
+## 触感反馈
+
+### 组件独立开关与类型
+
+需在ConfigProvider注入hapticAdapter。enableHapticFeedback默认true，hapticFeedbackType默认selection，可选light/medium/heavy。仅在beforeChange校验通过、发出切换事件时反馈；初始化、程序回填、disabled/loading、校验拒绝和异步校验失效不触发。遵守UI全局和宿主震动开关。这是Daisu交互适配，不将其宣称为已核对的华为Toggle同名API。测试入口见ConfigProvider触感适配器Demo。
+
+```tsx
+<Switch enableHapticFeedback hapticFeedbackType="selection" />
+<Switch enableHapticFeedback={false} />
+```
+
 ## 组件类型
 
 ### 受控开关
@@ -57,6 +68,8 @@ const [value, setValue] = useState(true);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `true` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | `'selection'` |
 | style | 根节点样式 | `PartStyle` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | value | 当前值；传入后由调用方更新 | `SwitchValue` | — |
@@ -97,6 +110,8 @@ const [value, setValue] = useState(true);
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type PartStyle = CSSProperties & {
   [key: `--${string}`]: string | number | undefined;
 };

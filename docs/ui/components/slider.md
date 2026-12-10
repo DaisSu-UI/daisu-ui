@@ -54,6 +54,8 @@ const [value, setValue] = useState<SliderValue>(30);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `true` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | `'selection'` |
 | value | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | — |
 | defaultValue | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | `0` |
 | min | 默认 0 / 100 / 1，步长以 min 为起点，范围手柄不交叉 | `number` | `0` |
@@ -73,6 +75,8 @@ const [value, setValue] = useState<SliderValue>(30);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `true` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | `'selection'` |
 | value | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | — |
 | defaultValue | number 或 readonly [number, number]，数组自动开启双向范围 | `SliderValue` | `0` |
 | min | 默认 0 / 100 / 1，步长以 min 为起点，范围手柄不交叉 | `number` | `0` |
@@ -125,6 +129,8 @@ const [value, setValue] = useState<SliderValue>(30);
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type SliderValue = number | readonly [number, number];
 
 export type SliderRootState = NonNullable<

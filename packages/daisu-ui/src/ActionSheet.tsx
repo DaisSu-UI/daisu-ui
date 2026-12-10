@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import { ActionSheetPanelScroll } from './primitives/ActionSheet.js';
 import {
   ActionSheetHeader,
@@ -45,7 +46,7 @@ export type ActionSheetSelection =
   | { item: ActionSheetAction; index: number }
   | { item: ActionSheetPanel; index: number }
   | { item: ActionSheetPanel; rowIndex: number; colIndex: number };
-export type ActionSheetProps = Pick<
+export type ActionSheetProps = HapticFeedbackProps & Pick<
   PopupProps,
   | 'show'
   | 'onChange'

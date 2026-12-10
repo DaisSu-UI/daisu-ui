@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   InputNumberAction,
   InputNumberHorizontal,
@@ -16,7 +17,7 @@ import type { TextFieldEvent } from './TextField.js';
 import type { InputNumberValue, NumberRules } from './inputNumberModel.js';
 export type { InputNumberValue } from './inputNumberModel.js';
 export type InputNumberTheme = 'default' | 'primary' | 'outline-split' | 'outline';
-export type InputNumberProps = NumberRules & {
+export type InputNumberProps = HapticFeedbackProps & NumberRules & {
   value?: InputNumberValue;
   defaultValue?: InputNumberValue;
   onChange?: (event: { value: InputNumberValue }) => void;

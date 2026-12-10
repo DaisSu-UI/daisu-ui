@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   PopoverMenu,
   PopoverMenuItemPart,
@@ -25,7 +26,7 @@ export type PopoverMenuItem = {
   loading?: boolean;
   [key: string]: unknown;
 };
-export type PopoverProps = Omit<AnchoredBubbleProps, 'kind'> & {
+export type PopoverProps = HapticFeedbackProps & Omit<AnchoredBubbleProps, 'kind'> & {
   content?: string | readonly PopoverMenuItem[];
   mode?: 'normal' | 'menu';
   onMenuClick?: (event: { item: PopoverMenuItem; index: number }) => void;

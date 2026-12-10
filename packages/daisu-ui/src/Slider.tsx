@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   SliderFrame,
   SliderExtreme,
@@ -16,7 +17,7 @@ import { SliderRoot } from './primitives/Slider.js';
 
 import type { SliderValue } from './sliderModel.js';
 
-export type SliderProps = {
+export type SliderProps = HapticFeedbackProps & {
   value?: SliderValue;
   defaultValue?: SliderValue;
   min?: number;

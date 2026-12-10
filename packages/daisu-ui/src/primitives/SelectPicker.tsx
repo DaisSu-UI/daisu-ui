@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createTextPart, createViewPart, createScrollPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import {
@@ -54,10 +55,13 @@ function useSelectPickerController(
     className = '',
     style,
     contentClassName = '',
+    enableHapticFeedback = true,
+    hapticFeedbackType,
   }: SelectPickerProps,
   ref: Ref<SelectPickerRef>,
 ) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   title ??= localeText('picker.title');
   filterPlaceholder ??= localeText('common.search');
   confirmButtonText ??= localeText('common.confirmAction');
@@ -159,7 +163,7 @@ function useSelectPickerController(
     }),
     [show, disabled, visible, onVisibleChange, onClose],
   );
-  const confirm = async (next = current.current) => {
+  const confirm = async (next = current.current, userSelection = false) => {
     'background only';
     if (!show || disabled || loading || pending.current) return;
     const selection = Array.isArray(next) ? next : [next];
@@ -186,6 +190,7 @@ function useSelectPickerController(
           return item ? [item] : [];
         }),
       });
+      if (userSelection) void feedback();
       close();
     } catch {
       /* Rejection preserves the current draft. */
@@ -199,10 +204,15 @@ function useSelectPickerController(
   const update = (next: ChoiceValue | ChoiceValue[]) => {
     'background only';
     if (disabled || loading || busy || !show) return;
+    const previous = current.current;
+    const unchanged = Array.isArray(previous) && Array.isArray(next)
+      ? previous.length === next.length && previous.every((item, index) => item === next[index])
+      : Object.is(previous, next);
     current.current = next;
     setDraft(next);
     onChange?.({ value: next });
-    if (type === 'radio' && !showConfirm) void confirm(next);
+    if (type === 'radio' && !showConfirm) void confirm(next, !unchanged);
+    else if (!unchanged) void feedback();
   };
   const items = data.filter((item) => item.label.toLowerCase().includes(query.toLowerCase()));
   const reveal = () => {

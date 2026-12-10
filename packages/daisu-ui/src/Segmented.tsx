@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   SegmentedFrame,
   SegmentedTrack,
@@ -12,7 +13,7 @@ import type { ReactNode } from '@lynx-js/react';
 
 import type { SegmentedInput, SegmentedOption, SegmentedValue } from './segmentedModel.js';
 
-export type SegmentedProps<T = unknown> = {
+export type SegmentedProps<T = unknown> = HapticFeedbackProps & {
   options?: readonly SegmentedInput<T>[];
   value?: SegmentedValue;
   defaultValue?: SegmentedValue;

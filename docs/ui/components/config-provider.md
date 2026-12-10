@@ -3,8 +3,38 @@
 全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。imageSaveAdapter 可一次注入图片保存宿主能力，ImagePreview 自动继承；嵌套 Provider 的 undefined 继承、null 禁用。详见 ImagePreview 保存适配器示例。
 
 ```tsx
-import { ConfigProvider, useLocale, useUiEnvironment } from '@daisu-ui/ui';
+import { ConfigProvider, useLocale, useUiEnvironment, createHapticAdapter, useHapticFeedback } from '@daisu-ui/ui';
 import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
+```
+
+## 宿主适配
+
+### 可选触感反馈
+
+hapticAdapter 接收 HapticAdapter；通过 createHapticAdapter((method, args) => host.call(method, args)) 接入现有请求回复桥。桥方法为 device.haptic，参数 { type: selection | light | medium | heavy }，结果 { status: triggered | disabled | throttled | unsupported | failed }。示例 null 显式禁用，不会震动；实际测试见本页独立 Demo。hapticFeedback.enabled 默认 true，minInterval 默认80ms；未注入适配器时安全跳过，undefined 继承、null 禁用，RootPortal 保留配置。祖先 enabled=false 时子作用域和hook不能重新开启；hook可单独关闭，宿主全局开关拥有最终决定权。仅在用户事件中调用 useHapticFeedback 返回的函数，不等待反馈再更新界面，不在渲染、useEffect或MTS中直接调用；MTS须经runOnBackground转发。共用适配器的调用会节流，不补震。Switch、Slider、Picker/PickerView、DatetimePicker/DatetimePickerView开放enableHapticFeedback（默认true）和hapticFeedbackType（默认selection），只在用户使有效值变化时触发；组件关闭仍受全局与宿主控制。其他组件触感开关和默认值见各自触感反馈章节：高优先级选择与刷新组件默认开启，导航/面板/菜单等默认关闭。普通Button等未接入控件不自动震动，业务特殊节点可显式调用hook。triggered只表示平台接收请求，不证明硬件实际震动。H5主线程从 @daisu-ui/ui/web 导入 createBrowserHapticAdapter，通过应用消息桥转发后台线程请求，不能在Web Worker中直接访问window或依赖navigator.vibrate；iOS Safari等不支持环境返回unsupported。
+
+```tsx
+import { Button } from '@daisu-ui/ui';
+
+function FeedbackButton() {
+  const feedback = useHapticFeedback();
+  return (
+    <Button
+      label="触感反馈"
+      onTap={() => {
+        'background only';
+        void feedback('light');
+      }}
+    />
+  );
+}
+
+<ConfigProvider
+  hapticAdapter={null}
+  hapticFeedback={{ enabled: true, minInterval: 80 }}
+>
+  <FeedbackButton />
+</ConfigProvider>
 ```
 
 ## 警示色迁移
@@ -14,8 +44,6 @@ import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
 用户确认全局状态色采用 Wot 项目配色：success/confirm #12B886/#59CDAA，alert 对应 Wot warning 橙 #F57F00/#FFA94D，warning/danger 对应 Wot danger 红 #F14646/#FB7C7C（以上均为浅色/深色）；品牌橙保留，文字和背景继续采用已确认华为角色。状态色由 project-colors.tokens.json 集中生成，非 Button 私有基础色，也不是华为原表值。themeVars 支持 brand/alert/onAlert；所有语义浅底统一为主色在当前容器上的12%混色，浅底按压再叠加同一交互遮罩；浅底文字按正文4.5:1校验。实心彩色按钮用 font_on_primary 白字，项目按钮按3:1校验，不足时仅派生按钮背景，同时检查普通和按压态，项目品牌及全局状态基色不变，华为原始快照单独保留。info 映射强调色并跟随品牌，danger 兼容 warning。以上派生规则是项目适配，不是官网原表值；显式 themeVars 优先，嵌套 Provider 与 RootPortal 一致继承。
 
 ```tsx
-import { Button } from '@daisu-ui/ui';
-
 <Button tone="warning" label="一级警示" />
 <Button tone="alert" label="二级警示" />
 ```
@@ -147,6 +175,8 @@ import { Search, Loadmore } from '@daisu-ui/ui';
 | keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
 | imageSaveAdapter | 图片保存宿主适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
 | imageEditorAdapter | App image preparation/export; undefined inherits, null disables. | `ImageEditorAdapter \| null` | — |
+| hapticAdapter | 可选触感适配器；undefined 继承，null 禁用。不自动为按钮添加震动。 | `HapticAdapter \| null` | — |
+| hapticFeedback | 本作用域触感开关与最小间隔；未配置时继承，不影响宿主全局开关。 | `HapticFeedbackOptions` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | — |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -161,6 +191,18 @@ useLocale(): { locale: import("./locale.js").UiLocale; t: UiTranslate; }
 
 ```ts
 useUiEnvironment(override?: UiEnvironmentInput, enabled?: boolean): import("./environmentModel.js").UiEnvironment
+```
+
+### createHapticAdapter
+
+```ts
+createHapticAdapter(call: HapticHostCall): HapticAdapter
+```
+
+### useHapticFeedback
+
+```ts
+useHapticFeedback(options?: HapticFeedbackOptions): (type?: HapticFeedbackType) => Promise<Readonly<{ status: import("./haptics.js").HapticFeedbackStatus; }>>
 ```
 
 ### ConfigRoot
@@ -178,6 +220,8 @@ useUiEnvironment(override?: UiEnvironmentInput, enabled?: boolean): import("./en
 | keyboardAvoidance | 委托滚动容器处理键盘避让，阻止输入框平移整个 LynxView；null 恢复原生避让。 | `InputKeyboardAvoidance \| null` | — |
 | imageSaveAdapter | 图片保存宿主适配器；undefined 继承，null 禁用 | `ImageSaveAdapter \| null` | — |
 | imageEditorAdapter | App image preparation/export; undefined inherits, null disables. | `ImageEditorAdapter \| null` | — |
+| hapticAdapter | 可选触感适配器；undefined 继承，null 禁用。不自动为按钮添加震动。 | `HapticAdapter \| null` | — |
+| hapticFeedback | 本作用域触感开关与最小间隔；未配置时继承，不影响宿主全局开关。 | `HapticFeedbackOptions` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
@@ -310,4 +354,4 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 ## 源代码
 
-[ConfigProvider 组件源码](./sources/config-provider/ConfigProvider.tsx.txt) · [useLocale 组件源码](./sources/config-provider/useLocale.ts.txt) · [useUiEnvironment 组件源码](./sources/config-provider/useUiEnvironment.ts.txt) · [ConfigRoot 组件源码](./sources/config-provider/Config.tsx.txt) · [ConfigFrame 组件源码](./sources/config-provider/Config.tsx.txt) · [示例源码](./sources/config-provider/demo.tsx.txt) · [文档源码](./sources/config-provider/docs.md.txt)
+[ConfigProvider 组件源码](./sources/config-provider/ConfigProvider.tsx.txt) · [useLocale 组件源码](./sources/config-provider/useLocale.ts.txt) · [useUiEnvironment 组件源码](./sources/config-provider/useUiEnvironment.ts.txt) · [createHapticAdapter 组件源码](./sources/config-provider/haptics.ts.txt) · [useHapticFeedback 组件源码](./sources/config-provider/useHapticFeedback.ts.txt) · [ConfigRoot 组件源码](./sources/config-provider/Config.tsx.txt) · [ConfigFrame 组件源码](./sources/config-provider/Config.tsx.txt) · [示例源码](./sources/config-provider/demo.tsx.txt) · [文档源码](./sources/config-provider/docs.md.txt)

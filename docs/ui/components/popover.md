@@ -103,12 +103,26 @@ import { RootPortalHost, Search } from '@daisu-ui/ui';
 </RootPortalHost>
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。仅mode="menu"选中可用菜单项时反馈一次；打开、关闭、重复点击、disabled和loading不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<Popover mode="menu" content={[{ content: '操作' }]} enableHapticFeedback>
+  <text>菜单</text>
+</Popover>
+```
+
 ## Attributes 属性
 
 ### Popover
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | style | 根节点样式 | `CSSProperties` | — |
 | className | 根节点自定义类名 | `string` | — |
@@ -133,6 +147,8 @@ import { RootPortalHost, Search } from '@daisu-ui/ui';
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | children | 自定义内容 | `ReactNode` | — |
 | style | 根节点样式 | `CSSProperties` | — |
 | className | 根节点自定义类名 | `string` | — |
@@ -204,6 +220,8 @@ import { RootPortalHost, Search } from '@daisu-ui/ui';
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type BubbleOffset =
   | number
   | readonly number[]

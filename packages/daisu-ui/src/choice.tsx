@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import { useLocale } from './useLocale.js';
 import { useThemeColor } from './themeColor.js';
 import type { PartStyle } from './primitives/parts.js';
@@ -6,8 +7,8 @@ import type { CSSProperties } from '@lynx-js/types';
 import { Icon } from './Icon.js';
 export type ChoiceValue = string | number | boolean;
 export type ChoiceType = 'circle' | 'square' | 'dot' | 'button';
-export type ChoiceStyle = { type?: ChoiceType; checkedColor?: string; uncheckedColor?: string; disabled?: boolean | null; readonly?: boolean | null; placement?: 'left' | 'right'; direction?: 'horizontal' | 'vertical'; size?: 'large'; maxWidth?: string; labelClassName?: string; className?: string; style?: CSSProperties; renderIcon?: (state: { isChecked: boolean }) => ReactNode; children?: ReactNode };
-export function choiceDefaults(props?: ChoiceStyle): ChoiceStyle { if (!props) return {}; const { type, checkedColor, uncheckedColor, disabled, readonly, placement, direction, size, maxWidth } = props; return { type, checkedColor, uncheckedColor, disabled, readonly, placement, direction, size, maxWidth }; }
+export type ChoiceStyle = HapticFeedbackProps & { type?: ChoiceType; checkedColor?: string; uncheckedColor?: string; disabled?: boolean | null; readonly?: boolean | null; placement?: 'left' | 'right'; direction?: 'horizontal' | 'vertical'; size?: 'large'; maxWidth?: string; labelClassName?: string; className?: string; style?: CSSProperties; renderIcon?: (state: { isChecked: boolean }) => ReactNode; children?: ReactNode };
+export function choiceDefaults(props?: ChoiceStyle): ChoiceStyle { if (!props) return {}; const { type, checkedColor, uncheckedColor, disabled, readonly, placement, direction, size, maxWidth, enableHapticFeedback, hapticFeedbackType } = props; return { type, checkedColor, uncheckedColor, disabled, readonly, placement, direction, size, maxWidth, enableHapticFeedback, hapticFeedbackType }; }
 export function Choice({ checked, indeterminate = false, type = 'circle', disabled = false, readonly = false, placement = 'left', direction = 'vertical', checkedColor, uncheckedColor, size, maxWidth, labelClassName = '', className = '', style, renderIcon, children, onTap }: ChoiceStyle & { checked: boolean; indeterminate?: boolean; onTap: () => void }) {
   const { t: localeText } = useLocale();
   const primary = useThemeColor(checkedColor, '--cso-ui-primary');

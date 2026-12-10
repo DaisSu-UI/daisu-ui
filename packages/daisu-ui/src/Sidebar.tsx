@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   SidebarFrame,
   SidebarItemPart,
@@ -29,7 +30,7 @@ export type SidebarItem = {
   className?: string;
   style?: CSSProperties;
 };
-export type SidebarProps = {
+export type SidebarProps = HapticFeedbackProps & {
   items: readonly SidebarItem[];
   value?: SidebarValue;
   defaultValue?: SidebarValue;

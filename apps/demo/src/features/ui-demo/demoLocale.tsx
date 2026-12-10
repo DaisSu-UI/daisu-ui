@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import { ConfigProvider, useLocale } from '@daisu-ui/ui';
-import type { UiLocaleName } from '@daisu-ui/ui';
+import type { HapticAdapter, UiLocaleName } from '@daisu-ui/ui';
 import { translateDemo } from './demoMessages.js';
 import { createDemoCopy } from './demoCopy.js';
 
@@ -15,11 +15,11 @@ const DemoLocaleContext = createContext<DemoLocaleControl | null>(null);
 export const demoLanguages = ['zh-CN', 'en-US', 'zh-TW'] as const;
 export const demoLanguageLabels = { 'zh-CN': '简体中文', 'en-US': 'English', 'zh-TW': '繁體中文' } as const;
 
-export function DemoLocaleProvider({ initialLocale, children, theme = 'light' }: { initialLocale?: string; children?: ReactNode; theme?: 'light' | 'dark' }) {
+export function DemoLocaleProvider({ initialLocale, children, theme = 'light', hapticAdapter }: { initialLocale?: string; children?: ReactNode; theme?: 'light' | 'dark'; hapticAdapter?: HapticAdapter }) {
   const [locale, setLocale] = useState<UiLocaleName>(demoLanguages.includes(initialLocale as UiLocaleName) ? initialLocale as UiLocaleName : 'zh-CN');
   const [fontScale, setFontScale] = useState<number>();
   const value = useMemo(() => ({ locale, setLocale, fontScale, setFontScale }), [locale, fontScale]);
-  return <DemoLocaleContext.Provider value={value}><ConfigProvider locale={locale} theme={theme} fontScale={fontScale} className={`app-root theme-${theme}`}>{children}</ConfigProvider></DemoLocaleContext.Provider>;
+  return <DemoLocaleContext.Provider value={value}><ConfigProvider locale={locale} theme={theme} fontScale={fontScale} hapticAdapter={hapticAdapter} className={`app-root theme-${theme}`}>{children}</ConfigProvider></DemoLocaleContext.Provider>;
 }
 
 /** Demo copy and component defaults share one language, including kept-alive routes. */

@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart, createScrollPart } from './parts.js';
 import { useDragEvents } from '../useDragEvents.js';
 import { useLocale } from '../useLocale.js';
@@ -25,8 +26,11 @@ function useFloatingPanelController({
   className = '',
   style,
   children,
+  enableHapticFeedback = false,
+  hapticFeedbackType,
 }: FloatingPanelProps) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const viewport = useRef<NodesRef>(null);
   const scroll = useRef<NodesRef>(null);
   const scrollTop = useRef(0);
@@ -136,7 +140,10 @@ function useFloatingPanelController({
     if (!state.active || cancelled) return;
     const next = nearestPanelAnchor(state.next, anchors);
     if (height === undefined) setInner(next);
-    if (next !== current) onHeightChange?.({ height: next });
+    if (next !== current) {
+      onHeightChange?.({ height: next });
+      void feedback();
+    }
   };
   const headerEvents = useDragEvents({
     onStart: (event) => {

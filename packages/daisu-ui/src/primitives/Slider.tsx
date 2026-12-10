@@ -3,6 +3,7 @@ import { createViewPart, createTextPart } from './parts.js';
 import { useDragEvents } from '../useDragEvents.js';
 import { useFrameTask } from '../useFrameTask.js';
 import { useLocale } from '../useLocale.js';
+import { useHapticFeedback } from '../useHapticFeedback.js';
 import { FormFieldContext } from '../formContext.js';
 import { useContext, useEffect, useRef, useState } from '@lynx-js/react';
 import type { NodesRef } from '@lynx-js/types';
@@ -32,7 +33,10 @@ function useSliderController({
   accessibilityLabel,
   onChange,
   onChangeEnd,
+  enableHapticFeedback = true,
+  hapticFeedbackType = 'selection',
 }: SliderProps) {
+  const feedback = useHapticFeedback({ enabled: enableHapticFeedback });
   const { t: localeText } = useLocale();
   accessibilityLabel ??= localeText('slider.label');
 
@@ -144,6 +148,7 @@ function useSliderController({
       latest.current = next;
       if (value === undefined) setInner(next);
       onChange?.(next);
+      void feedback(hapticFeedbackType);
     }
     if (state.pendingEnd) finish();
   };
@@ -244,6 +249,7 @@ function useSliderController({
     latest.current = next;
     if (value === undefined) setInner(next);
     onChange?.(next);
+    void feedback(hapticFeedbackType);
     onChangeEnd?.(next);
   };
   const gestures = useDragEvents({

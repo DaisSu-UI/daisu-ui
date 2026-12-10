@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useRef } from '@lynx-js/react';
 import type { ReactNode } from '@lynx-js/react';
 import type { PopoverProps, PopoverRef, PopoverMenuItem } from '../Popover.js';
 import { useBubbleController } from './Bubble.js';
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { PartStateProvider } from './state.js';
 import { createViewPart, createTextPart } from './parts.js';
 export type PopoverRootState = ReturnType<typeof useBubbleController> & {
@@ -12,10 +13,11 @@ export type PopoverRootState = ReturnType<typeof useBubbleController> & {
 };
 export type PopoverRootProps = PopoverProps & { render: (state: PopoverRootState) => ReactNode };
 export const PopoverRoot = forwardRef<PopoverRef, PopoverRootProps>(function PopoverRoot(
-  { render, content = '', mode = 'normal', onMenuClick, ...props },
+  { render, content = '', mode = 'normal', onMenuClick, enableHapticFeedback = false, hapticFeedbackType, ...props },
   ref,
 ) {
   const state = useBubbleController({ ...props, kind: 'popover' }, ref);
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const selected = useRef(false);
   useEffect(() => {
     selected.current = false;
@@ -26,6 +28,7 @@ export const PopoverRoot = forwardRef<PopoverRef, PopoverRootProps>(function Pop
     selected.current = true;
     state.request(false);
     onMenuClick?.({ item, index });
+    void feedback();
   };
   return (
     <PartStateProvider state={{ open: state.requested, disabled: state.disabled }}>

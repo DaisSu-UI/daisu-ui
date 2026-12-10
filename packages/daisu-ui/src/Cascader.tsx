@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   CascaderConfirm,
   CascaderContent,
@@ -33,7 +34,7 @@ export type CascaderLazyLoad = (
   resolve: (options: readonly CascaderInput[]) => void,
 ) => void | Promise<void>;
 export type CascaderRef = { open: () => void; close: () => void };
-export type CascaderProps = CascaderFields & {
+export type CascaderProps = HapticFeedbackProps & CascaderFields & {
   value?: CascaderValue;
   options?: readonly CascaderInput[];
   visible?: boolean;

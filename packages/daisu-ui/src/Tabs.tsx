@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   TabsStandard,
   TabsStandardHeader,
@@ -43,7 +44,7 @@ export type TabsRef = {
   updateLineStyle: () => void;
 };
 export type TabsLineTheme = 'normal' | 'text' | 'underline' | 'dot';
-export type TabsProps = {
+export type TabsProps = HapticFeedbackProps & {
   items: readonly TabsItem[];
   variant?: 'standard';
   value?: TabsValue;

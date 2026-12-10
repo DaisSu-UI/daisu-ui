@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { useState } from '@lynx-js/react';
@@ -17,8 +18,11 @@ function useSegmentedController<T = unknown>({
   theme = 'card',
   renderLabel,
   className = '',
+  enableHapticFeedback = false,
+  hapticFeedbackType,
 }: SegmentedProps<T>) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const [inner, setInner] = useState(defaultValue);
   const items = segmentedOptions(options);
   const selected = segmentedIndex(items, value ?? inner);
@@ -29,6 +33,7 @@ function useSegmentedController<T = unknown>({
     if (selected !== index) {
       if (value === undefined) setInner(option.value);
       onChange?.(option);
+      void feedback();
     }
     onClick?.(option);
   };

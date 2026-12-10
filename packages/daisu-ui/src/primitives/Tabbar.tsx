@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { useEffect, useRef, useState } from '@lynx-js/react';
@@ -28,8 +29,11 @@ function useTabbarController({
   inactiveColor,
   zIndex = 10,
   className = '',
+  enableHapticFeedback = false,
+  hapticFeedbackType,
 }: TabbarProps) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const { environment } = useConfigProvider();
   const contentHeight = Number.parseFloat(scaledLineLength(shape === 'round' ? controlGeometry.floatingTabbarHeight : controlGeometry.tabbarHeight, environment)!);
   const narrow = !environment.viewportWidth || environment.viewportWidth < 600;
@@ -56,6 +60,7 @@ function useTabbarController({
       'background only';
       if (value === undefined) setInner(next);
       onChange?.({ value: next });
+      void feedback();
     });
   };
   const safe =

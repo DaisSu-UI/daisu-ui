@@ -48,6 +48,12 @@ export default {
     "开关用于切换两个互斥状态，支持加载、禁用、自定义值和切换前校验。",
     "Switch",
     e(
+      "触感反馈",
+      "组件独立开关与类型",
+      'return <><Switch enableHapticFeedback hapticFeedbackType="selection" /><Switch enableHapticFeedback={false} /></>;',
+      "需在ConfigProvider注入hapticAdapter。enableHapticFeedback默认true，hapticFeedbackType默认selection，可选light/medium/heavy。仅在beforeChange校验通过、发出切换事件时反馈；初始化、程序回填、disabled/loading、校验拒绝和异步校验失效不触发。遵守UI全局和宿主震动开关。这是Daisu交互适配，不将其宣称为已核对的华为Toggle同名API。测试入口见ConfigProvider触感适配器Demo。",
+    ),
+    e(
       "组件类型",
       "受控开关",
       "const [value, setValue] = useState(true); return <Switch value={value} onChange={event => { 'background only'; setValue(Boolean(event.value)); }} />;",

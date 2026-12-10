@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   FloatingPanelViewport,
   FloatingPanelFrame,
@@ -15,7 +16,7 @@ import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { RootPortal } from './RootPortal.js';
 
-export type FloatingPanelProps = {
+export type FloatingPanelProps = HapticFeedbackProps & {
   height?: number;
   defaultHeight?: number;
   anchors?: readonly number[];

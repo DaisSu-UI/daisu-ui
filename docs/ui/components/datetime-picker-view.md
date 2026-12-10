@@ -56,6 +56,8 @@ import { DatetimePickerViewRoot } from '@daisu-ui/ui/primitives';
 | formatter | 内容格式化函数 | `(type: DatetimeColumnType, value: number) => string` | — |
 | filter | 选项过滤函数 | `DatetimeFilter` | — |
 | columnFormatter | 选项列格式化函数 | `(columns: PickerOption[][]) => PickerOption[][]` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | loading | 加载状态或自定义加载内容 | `boolean` | — |
 | itemHeight | 数据项高度 | `number` | — |
@@ -84,6 +86,8 @@ import { DatetimePickerViewRoot } from '@daisu-ui/ui/primitives';
 | formatter | 内容格式化函数 | `(type: DatetimeColumnType, value: number) => string` | — |
 | filter | 选项过滤函数 | `DatetimeFilter` | — |
 | columnFormatter | 选项列格式化函数 | `(columns: PickerOption[][]) => PickerOption[][]` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | loading | 加载状态或自定义加载内容 | `boolean` | — |
 | itemHeight | 数据项高度 | `number` | — |
@@ -146,6 +150,8 @@ export type PickerOption = {
   disabled?: boolean;
   children?: readonly PickerOption[];
 };
+
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
 export type DatetimePickerChange = {
   value: DatetimePickerValue;

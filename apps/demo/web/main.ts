@@ -1,5 +1,5 @@
 import { connectDocsPreview } from './docsPreview';
-import { pagedListWebStyleRules, registerDaisuWebComponents, resolveBrowserMapLocation } from '@daisu-ui/ui/web';
+import { createBrowserHapticAdapter, pagedListWebStyleRules, registerDaisuWebComponents, resolveBrowserMapLocation } from '@daisu-ui/ui/web';
 import '@lynx-js/web-core/plugins/scroll-view-mouse-drag';
 import '@lynx-js/web-core/client';
 import type { LynxViewElement } from '@lynx-js/web-core/client';
@@ -59,9 +59,17 @@ async function mount() {
   const base = new URL('../../', entry.src);
   view.nativeModulesMap = { DemoBridge: new URL('native-modules/demo-bridge.js', base).href };
   const locationRequests = new Map<string, () => void>();
+  const haptics = createBrowserHapticAdapter();
   view.onNativeModulesCall = (name, data, moduleName) => {
     if (moduleName !== 'DemoBridge' || name !== 'postMessage' || typeof data !== 'string') throw new Error('Invalid Demo navigation request');
     const message = JSON.parse(data);
+    if (message.type === 'haptic' && typeof message.requestId === 'string') {
+      const valid = ['selection', 'light', 'medium', 'heavy'].includes(message.feedback);
+      const result = valid && document.visibilityState === 'visible'
+        ? haptics.trigger(message.feedback) : { status: valid ? 'disabled' : 'failed' };
+      void Promise.resolve(result).then(data => view.sendGlobalEvent('demo.haptic', [{ requestId: message.requestId, data }]));
+      return true;
+    }
     if(message.type === 'map-location-cancel' && typeof message.requestId === 'string') {
       locationRequests.get(message.requestId)?.(); locationRequests.delete(message.requestId); return true;
     }

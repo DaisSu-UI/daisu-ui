@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import { RateFrame, RateItem, RateEmpty, RateGlyph, RateFill, RateHit } from './primitives/Rate.js';
 import { RateRoot } from './primitives/Rate.js';
 
@@ -5,7 +6,7 @@ import type { CSSProperties } from '@lynx-js/types';
 
 import type { IconName } from './icons/paths.js';
 
-export type RateProps = {
+export type RateProps = HapticFeedbackProps & {
   value?: number | null;
   defaultValue?: number;
   onChange?: (event: { value: number }) => void;

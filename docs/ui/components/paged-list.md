@@ -469,12 +469,31 @@ RTL镜像横向边缘手势与位移，不负责业务顺序。刷新只支持�
 </view>
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。用户手势首次跨过松手刷新阈值，同一次下拉抖动不重复；首次加载、命令刷新、加载更多不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<PagedList
+  listId="haptic-list"
+  refreshing={false}
+  onRefresh={() => {}}
+  onLoadMore={() => {}}
+  enableHapticFeedback
+  hapticFeedbackType="selection"
+/>
+```
+
 ## Attributes 属性
 
 ### PagedList
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | listId | 页面及保活场景内唯一的列表标识 | `string` | 必填 |
 | refreshing | 下拉刷新状态，回调开始设 true，结束设 false | `boolean` | 必填 |
 | catchLongPress | 后台原生触摸事件；catch系列阻止冒泡，调用方应避免阻断嵌套控件必要的手势 | `NativeListProps['catchlongpress']` | — |
@@ -585,6 +604,8 @@ RTL镜像横向边缘手势与位移，不负责业务顺序。刷新只支持�
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | listId | 页面及保活场景内唯一的列表标识 | `string` | 必填 |
 | refreshing | 下拉刷新状态，回调开始设 true，结束设 false | `boolean` | 必填 |
 | catchLongPress | 后台原生触摸事件；catch系列阻止冒泡，调用方应避免阻断嵌套控件必要的手势 | `NativeListProps['catchlongpress']` | — |
@@ -775,6 +796,8 @@ RTL镜像横向边缘手势与位移，不负责业务顺序。刷新只支持�
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type PagedListItemExposure = { itemKey: string; index?: number };
 
 export type PagedListMainThreadScrollEvent = {

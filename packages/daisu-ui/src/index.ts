@@ -275,6 +275,9 @@ export { PasswordInput } from './PasswordInput.js';
 export type { PasswordInputProps } from './PasswordInput.js';
 
 export { ConfigProvider, useConfigProvider } from './ConfigProvider.js';
+export { createHapticAdapter, createBrowserHapticAdapter, triggerHapticFeedback } from './haptics.js';
+export { useHapticFeedback } from './useHapticFeedback.js';
+export type { HapticAdapter, HapticHostCall, HapticFeedbackType, HapticFeedbackStatus, HapticFeedbackResult, HapticFeedbackOptions, HapticFeedbackProps } from './haptics.js';
 export type {
   ConfigProviderProps,
   ConfigProviderTheme,

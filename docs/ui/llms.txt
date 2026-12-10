@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.19；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.20；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -47,7 +47,7 @@
 - [Fab 悬浮按钮](./fab.md): Fab、FabRoot、FabViewport、FabFrame、FabTrigger、FabTriggerMeasure、FabActionContent
 - [Transition 动画](./transition.md): Transition
 - [Resize 监听元素尺寸变化](./resize.md): Resize、ResizeRoot、ResizeFrame、ResizeContainer
-- [ConfigProvider 全局配置](./config-provider.md): ConfigProvider、useLocale、useUiEnvironment、ConfigRoot、ConfigFrame
+- [ConfigProvider 全局配置](./config-provider.md): ConfigProvider、useLocale、useUiEnvironment、createHapticAdapter、useHapticFeedback、ConfigRoot、ConfigFrame
 - [Root Portal 根节点传送门](./root-portal.md): RootPortal、RootPortalHost、RootPortalHostRoot、RootPortalRoot、PortalTargetPart、PortalScope
 - [Router 路由](./router.md): RouterView、RouterProvider、RouteScreen、useRouter、useRoute、useRouterSnapshot、useRouteMatch、createRouter、connectRouterHistory、parseRoutePath、routePath、parseRouterHistoryState、shouldFinishBack
 - [Navbar 导航栏](./navbar.md): Navbar、NavbarCapsule、NavbarRoot、NavbarCapsuleRoot、NavbarPlaceholder、NavbarFrame、NavbarContent、NavbarTitle、NavbarTitleText、NavbarCapsuleSlot、NavbarAction、NavbarBackCircle、NavbarRightButton、NavbarRightButtonLabel、NavbarCapsuleFrame、NavbarCapsuleButton、NavbarCapsuleDivider

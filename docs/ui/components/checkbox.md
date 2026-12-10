@@ -74,12 +74,26 @@ import { ConfigProvider } from '@daisu-ui/ui';
 </ConfigProvider>
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。用户有效勾选或取消时反馈；组min/max、readonly、disabled拦截时不反馈。组可统一禁用，子项不能绕过；ref.toggle/toggleAll为程序调用，不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<Checkbox name="option" enableHapticFeedback hapticFeedbackType="selection">
+  选择项
+</Checkbox>
+```
+
 ## Attributes 属性
 
 ### Checkbox
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | type | 类型 | `ChoiceType` | — |
 | checkedColor | 选中颜色 | `string` | — |
 | uncheckedColor | 未选中颜色 | `string` | — |
@@ -104,6 +118,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | type | 类型 | `ChoiceType` | — |
 | checkedColor | 选中颜色 | `string` | — |
 | uncheckedColor | 未选中颜色 | `string` | — |
@@ -126,6 +142,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | type | 类型 | `ChoiceType` | — |
 | checkedColor | 选中颜色 | `string` | — |
 | uncheckedColor | 未选中颜色 | `string` | — |
@@ -150,6 +168,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | type | 类型 | `ChoiceType` | — |
 | checkedColor | 选中颜色 | `string` | — |
 | uncheckedColor | 未选中颜色 | `string` | — |
@@ -212,6 +232,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type ChoiceType = 'circle' | 'square' | 'dot' | 'button';
 
 export type ChoiceValue = string | number | boolean;

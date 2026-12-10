@@ -60,6 +60,8 @@ const [visible, setVisible] = useState(false);
 | type | 类型 | `DatetimePickerType` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | filter | 选项过滤函数 | `DatetimeFilter` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | itemHeight | 数据项高度 | `number` | — |
 | visibleItemCount | 滚轮可见行数 | `number` | — |
 | immediateChange | 输入时是否立即触发变化 | `boolean` | — |
@@ -102,6 +104,8 @@ const [visible, setVisible] = useState(false);
 | type | 类型 | `DatetimePickerType` | — |
 | disabled | 是否禁用 | `boolean` | — |
 | filter | 选项过滤函数 | `DatetimeFilter` | — |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | itemHeight | 数据项高度 | `number` | — |
 | visibleItemCount | 滚轮可见行数 | `number` | — |
 | immediateChange | 输入时是否立即触发变化 | `boolean` | — |
@@ -197,6 +201,8 @@ export type DatetimePickerType =
   | 'year-month'
   | 'time'
   | 'year';
+
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
 export type DatetimeColumnType =
   | 'year'

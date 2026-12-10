@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { PartStateProvider, controllerPartState } from './state.js';
 import { createViewPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
@@ -15,8 +16,11 @@ function useSidebarController({
   onChange,
   className = '',
   style,
+  enableHapticFeedback = false,
+  hapticFeedbackType,
 }: SidebarProps) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
 
   const [inner, setInner] = useState(defaultValue);
   const selected = value ?? inner;
@@ -38,6 +42,7 @@ function useSidebarController({
       'background only';
       if (value === undefined) setInner(item.value);
       onChange?.({ value: item.value, label: item.label });
+      void feedback();
     });
   };
 

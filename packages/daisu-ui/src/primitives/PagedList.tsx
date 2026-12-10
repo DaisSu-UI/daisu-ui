@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { useEffect, useRef, useState } from '@lynx-js/react';
@@ -6,6 +7,8 @@ import { PartStateProvider, controllerPartState } from './state.js';
 import type { PagedListProps, PagedListRef, PagedListRefreshState, PagedListLoadState } from '../PagedList.js';
 import type { ListScrollEvent, ListScrollToLowerEvent, ListScrollToUpperEvent, ListLayoutCompleteEvent, ListScrollStateChangeEvent } from '@lynx-js/types';
 function usePagedListController(props: PagedListProps) {
+  const feedback = useComponentHapticFeedback(props, true);
+  const readyFeedback = useRef(false);
   const { t: localeText } = useLocale();
   const internalRef = useRef<PagedListRef | null>(null);
   const listRef = props.listRef ?? internalRef;
@@ -26,6 +29,11 @@ function usePagedListController(props: PagedListProps) {
   const changePhase = (phase: PagedListRefreshState) => {
     'background only';
     if (currentPhase.current === phase) return;
+    if (phase === 'ready' && !readyFeedback.current && refreshEnabled && !loading) {
+      readyFeedback.current = true;
+      void feedback();
+    }
+    if (phase === 'idle' && !offset.current.dragging) readyFeedback.current = false;
     if (latest.current.debugLog || (latest.current.debugLogLevel ?? 0) >= 2) console.info('[PagedList] refresh', currentPhase.current, phase);
     if (phase !== 'idle') setRefreshInteracted(true);
     currentPhase.current = phase; setRefreshState(phase); latest.current.onRefreshStateChange?.(phase);
@@ -87,6 +95,7 @@ function usePagedListController(props: PagedListProps) {
     'background only';
     if (!Number.isFinite(percent)) return;
     offset.current.percent = percent; offset.current.dragging = dragging;
+    if (!dragging) readyFeedback.current = false;
     const now = Date.now(), callback = latest.current.onRefreshOffsetChange;
     if (callback && now - offset.current.notified >= Math.max(0, latest.current.refreshOffsetThrottle ?? 100)) {
       offset.current.notified = now;

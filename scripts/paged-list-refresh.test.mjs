@@ -12,6 +12,7 @@ const source = ts.transpileModule(readFileSync(new URL('../packages/daisu-ui/src
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, jsxImportSource: '@lynx-js/react' },
 }).outputText;
 const modules = { '@lynx-js/react': react, '@lynx-js/react/jsx-runtime': { jsx: (type, props) => ({ type, props }) },
+  '../useHapticFeedback.js': { useComponentHapticFeedback: () => () => {} },
   './parts.js': { createViewPart: () => () => null }, '../useLocale.js': { useLocale: () => ({ t: key => key }) },
   './state.js': { PartStateProvider() {}, controllerPartState: value => value },
 };

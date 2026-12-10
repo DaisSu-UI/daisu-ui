@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import { SwipeActionFrame, SwipeTrack, SwipeSide, SwipeBody } from './primitives/SwipeAction.js';
 import { SwipeActionRoot } from './primitives/SwipeAction.js';
 
@@ -16,7 +17,7 @@ export type SwipeActionClickEvent = { value: SwipeActionPosition };
 export type SwipeActionRef = {
   close: (reason?: SwipeActionReason, position?: SwipeActionPosition) => Promise<boolean>;
 };
-export type SwipeActionProps = {
+export type SwipeActionProps = HapticFeedbackProps & {
   value?: SwipeActionStatus;
   defaultValue?: SwipeActionStatus;
   disabled?: boolean;

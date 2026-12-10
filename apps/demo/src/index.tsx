@@ -1,10 +1,11 @@
 import '@daisu-ui/ui/router/runtime';
 import 'url-search-params-polyfill';
-import { root, useEffect, useInitData, useState } from '@lynx-js/react';
+import { root, useEffect, useInitData, useMemo, useState } from '@lynx-js/react';
 import { RootPortalHost, useUiEnvironment } from '@daisu-ui/ui';
 import { RouterView, connectRouterHistory } from '@daisu-ui/ui/router';
 import { createAppRouter } from './app/router.js';
 import { createDemoHistory } from './lib/history.js';
+import { createDemoHaptics } from './lib/haptics.js';
 import type { RouterHistoryState } from '@daisu-ui/ui/router';
 import { DemoLocaleProvider } from './features/ui-demo/demoLocale.js';
 import { DemoPresentation } from './features/ui-demo/DemoPresentation.js';
@@ -21,8 +22,10 @@ function Demo() {
   const launch = lynx.__globalProps as { demoPage?: string; demoTheme?: string; demoLocale?: string; statusBarHeight?: number; screenWidth?: number } | null;
   const [router] = useState(() => createAppRouter(data.page ?? launch?.demoPage, data.navigation));
   const [theme, setTheme] = useState<'light' | 'dark'>((data.theme ?? launch?.demoTheme) === 'dark' ? 'dark' : 'light');
+  const haptics = useMemo(() => createDemoHaptics(!!data.browserMedia), [data.browserMedia]);
+  useEffect(() => () => haptics.dispose(), [haptics]);
   useEffect(() => { if (data.browserMedia) return connectRouterHistory(router, createDemoHistory()); }, [router, data.browserMedia]);
-  return <DemoLocaleProvider initialLocale={data.locale ?? launch?.demoLocale} theme={theme}><DemoPresentation router={router} browser={!!data.browserMedia} />
+  return <DemoLocaleProvider initialLocale={data.locale ?? launch?.demoLocale} theme={theme} hapticAdapter={haptics.adapter}><DemoPresentation router={router} browser={!!data.browserMedia} />
     <RootPortalHost>
       <RouterView router={router} viewportWidth={environment.viewportWidth || data.viewportWidth || launch?.screenWidth || 375} renderRoute={route =>
         <UiDemoPage statusBarHeight={data.statusBarHeight ?? launch?.statusBarHeight ?? 0} page={route.page} theme={theme} onThemeChange={setTheme}

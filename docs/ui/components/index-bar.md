@@ -42,12 +42,29 @@ import { Cell } from '@daisu-ui/ui';
 />
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。主动拖动或点击进入不同索引时反馈；普通列表滚动和重复索引不反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<IndexBar
+  listId="haptic-index"
+  sections={[]}
+  renderItem={({ item }) => <text>{String(item)}</text>}
+  enableHapticFeedback
+/>
+```
+
 ## Attributes 属性
 
 ### IndexBar
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | listId | 当前 Lynx 页面内唯一的原生 List ID；保活的不同页面实例也须使用不同ID | `string` | 必填 |
 | sections | `{ index: string 或 number, data: readonly T[] }`，保留输入顺序，index须唯一 | `readonly IndexBarSection<T>[]` | 必填 |
 | getItemKey | 分组内稳定行标识；省略时用行序号，可能重排的数据应明确提供 | `(state: IndexBarRenderItem<T>) => string \| number` | — |
@@ -81,6 +98,8 @@ import { Cell } from '@daisu-ui/ui';
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | — |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | listId | 当前 Lynx 页面内唯一的原生 List ID；保活的不同页面实例也须使用不同ID | `string` | 必填 |
 | sections | `{ index: string 或 number, data: readonly T[] }`，保留输入顺序，index须唯一 | `readonly IndexBarSection<T>[]` | 必填 |
 | getItemKey | 分组内稳定行标识；省略时用行序号，可能重排的数据应明确提供 | `(state: IndexBarRenderItem<T>) => string \| number` | — |
@@ -128,6 +147,8 @@ import { Cell } from '@daisu-ui/ui';
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type IndexBarSection<T> = { index: AnchorIndex; data: readonly T[] };
 
 export type IndexBarRenderItem<T> = {

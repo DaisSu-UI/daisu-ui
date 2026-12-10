@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart, createScrollPart, createTextPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
@@ -33,10 +34,13 @@ function useTabsController(
     inactiveColor,
     className = '',
     style,
+    enableHapticFeedback = false,
+    hapticFeedbackType,
   }: TabsProps,
   ref: Ref<TabsRef>,
 ) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
 
   const [inner, setInner] = useState(defaultValue),
     [map, setMap] = useState(false);
@@ -83,7 +87,7 @@ function useTabsController(
     }
   }, [selected]);
   useEffect(scrollActive, [selected, scrolling, headerWidth, left, activeWidth, totalWidth]);
-  const select = (index: number, click = false) => {
+  const select = (index: number, click = false, userInteraction = true) => {
     'background only';
     const item = items[index];
     if (!item) return;
@@ -96,6 +100,7 @@ function useTabsController(
     if (index !== selected) {
       if (value === undefined) setInner(event.name);
       onChange?.(event.name, event);
+      if (userInteraction) void feedback();
     }
     if (click) onClick?.(event);
   };
@@ -104,7 +109,7 @@ function useTabsController(
     () => ({
       setActive: (next) => {
         'background only';
-        select(tabsIndex(items, next));
+        select(tabsIndex(items, next), false, false);
       },
       scrollIntoView: scrollActive,
       updateLineStyle: scrollActive,

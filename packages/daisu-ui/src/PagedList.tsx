@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import { useImperativeHandle, useRef, useState } from '@lynx-js/react';
 import type { ReactElement, ReactNode, RefObject } from '@lynx-js/react';
 import type { NodesRef, CSSProperties, ListProps as NativeListProps, ListScrollEvent, ListScrollToUpperEvent, ListScrollToLowerEvent, ListScrollStateChangeEvent, ListLayoutCompleteEvent, MainThread } from '@lynx-js/types';
@@ -46,7 +47,7 @@ export type PagedListRef = OfficialListRef & {
   finishRefresh: () => void;
   changeHasMoreStatus: (hasMore: boolean) => void;
 };
-type PagedListCommonProps = {
+type PagedListCommonProps = HapticFeedbackProps & {
   listId: string;
   refreshing: boolean;
   /** 可返回刷新请求 Promise；reject 时自动展示失败反馈，避免快速失败被状态批处理吞掉。 */

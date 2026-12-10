@@ -1,3 +1,5 @@
+import type { HapticFeedbackProps } from './haptics.js';
+import { useComponentHapticFeedback } from './useHapticFeedback.js';
 import { IndexBarRoot } from './primitives/IndexBar.js';
 
 import {
@@ -55,7 +57,7 @@ export type IndexBarRenderItem<T> = {
   section: IndexBarSection<T>;
   sectionIndex: number;
 };
-export type IndexBarProps<T> = {
+export type IndexBarProps<T> = HapticFeedbackProps & {
   listId: string;
   sections: readonly IndexBarSection<T>[];
   renderItem: (state: IndexBarRenderItem<T>) => ReactNode;
@@ -101,10 +103,13 @@ function IndexBarContent<T>({
   itemHeight = 44,
   anchorHeight = 36,
   onChange,
+  enableHapticFeedback = true,
+  hapticFeedbackType,
   className = '',
   style,
 }: IndexBarProps<T>) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
 
   const list = useRef<ListRef>(null);
   const rail = useRef<NodesRef>(null);
@@ -134,6 +139,7 @@ function IndexBarContent<T>({
       active.current = sectionIndex;
       setSelected(sectionIndex);
       onChange?.({ index: section.index });
+      if (scroll) void feedback();
     }
     if (scroll) {
       setStickyOffset(0);

@@ -12,6 +12,8 @@ import { PickerViewRoot } from './primitives/PickerView.js';
 import { forwardRef, useEffect, useImperativeHandle, useRef } from '@lynx-js/react';
 import type { CSSProperties, NodesRef } from '@lynx-js/types';
 import { Loading } from './Loading.js';
+import { useHapticFeedback } from './useHapticFeedback.js';
+import type { HapticFeedbackProps } from './haptics.js';
 
 import { nearestPickerIndex, pickerSelection } from './pickerModel.js';
 import type {
@@ -22,7 +24,7 @@ import type {
   PickerValue,
 } from './pickerModel.js';
 
-export type PickerViewProps = PickerFieldNames & {
+export type PickerViewProps = PickerFieldNames & HapticFeedbackProps & {
   value?: readonly PickerValue[];
   columns: PickerColumns;
   cascade?: boolean;
@@ -203,6 +205,7 @@ export type PickerViewRef = {
 };
 export const PickerView = forwardRef<PickerViewRef, PickerViewProps>(
   function PickerView(props, ref) {
+    const feedback = useHapticFeedback({ enabled: props.enableHapticFeedback });
     return (
       <PickerViewRoot
         {...props}
@@ -263,6 +266,7 @@ export const PickerView = forwardRef<PickerViewRef, PickerViewProps>(
                     );
                     if (value === undefined) setInner(result.value);
                     onChange?.(result);
+                    void feedback(props.hapticFeedbackType ?? 'selection');
                   }}
                 />
               ))}

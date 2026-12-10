@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   SelectPickerLabel,
   SelectPickerTextActive,
@@ -23,7 +24,7 @@ import { Loading } from './Loading.js';
 import type { ChoiceValue } from './choice.js';
 export type SelectPickerOption = { value: ChoiceValue; label: string; disabled?: boolean };
 export type SelectPickerValue = ChoiceValue | readonly ChoiceValue[];
-export type SelectPickerProps = {
+export type SelectPickerProps = HapticFeedbackProps & {
   value?: SelectPickerValue;
   onChange?: (event: { value: ChoiceValue | ChoiceValue[] }) => void;
   visible?: boolean;
@@ -171,6 +172,7 @@ function SelectPickerVisual({
         >
           {type === 'checkbox' ? (
             <CheckboxGroup
+              enableHapticFeedback={false}
               value={Array.isArray(draft) ? draft : []}
               min={min}
               max={max}
@@ -196,6 +198,7 @@ function SelectPickerVisual({
             </CheckboxGroup>
           ) : (
             <RadioGroup<ChoiceValue>
+              enableHapticFeedback={false}
               value={Array.isArray(draft) ? null : draft}
               disabled={disabled || busy}
               readonly={loading}

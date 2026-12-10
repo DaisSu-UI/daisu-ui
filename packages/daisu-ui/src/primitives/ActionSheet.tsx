@@ -2,6 +2,7 @@ import { createScrollPart } from './parts.js';
 import { PartStateProvider, controllerPartState } from './state.js';
 import { createViewPart, createTextPart, createImagePart } from './parts.js';
 import { useLocale } from '../useLocale.js';
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import type { ReactNode } from '@lynx-js/react';
 
 import type {
@@ -28,9 +29,12 @@ function useActionSheetController({
   safeAreaInsetBottom = true,
   onChange,
   show = false,
+  enableHapticFeedback = false,
+  hapticFeedbackType,
   ...popup
 }: ActionSheetProps) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
 
   const close = () => {
     'background only';
@@ -43,6 +47,7 @@ function useActionSheetController({
     if (!show || selection.item.disabled || ('loading' in selection.item && selection.item.loading))
       return;
     onSelect?.(selection);
+    void feedback();
     if (closeOnClickAction) close();
   };
   const multiple = panels.length > 0 && Array.isArray(panels[0]);

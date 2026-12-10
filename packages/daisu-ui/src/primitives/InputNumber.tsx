@@ -1,3 +1,4 @@
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 import { createViewPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { FormFieldContext } from '../formContext.js';
@@ -46,8 +47,11 @@ function useInputNumberController({
   style,
   onFocus,
   onBlur,
+  enableHapticFeedback = false,
+  hapticFeedbackType,
 }: InputNumberProps) {
   const { t: localeText } = useLocale();
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const field = useContext(FormFieldContext),
     disabled = disabledProp ?? field?.disabled ?? false;
   const rules = numberRules({ min, max, step, precision, stepStrictly, allowNull });
@@ -126,7 +130,7 @@ function useInputNumberController({
       stop();
     };
   }, []);
-  const commit = async (raw: InputNumberValue, preserveDraft = false) => {
+  const commit = async (raw: InputNumberValue, preserveDraft = false, userStep = false) => {
     'background only';
     const state = latest.current;
     if (state.disabled) return;
@@ -153,6 +157,7 @@ function useInputNumberController({
           preserveDraft && sameNumber(raw, next) ? String(raw) : numberDisplay(next, state.rules),
         );
         latest.current.onChange?.({ value: next });
+        if (userStep) void feedback();
       } else display(numberDisplay(latest.current.source, latest.current.rules));
     } catch {
       if (mounted.current && generation.current === token)
@@ -182,7 +187,7 @@ function useInputNumberController({
     if (buttonDisabled(direction) || pending.current !== null) return;
     const state = latest.current,
       base = normalizeNumber(currentDraft.current, state.rules);
-    void commit(base === '' ? state.rules.min : addNumber(base, direction * state.rules.step));
+    void commit(base === '' ? state.rules.min : addNumber(base, direction * state.rules.step), false, true);
   };
   const start = (direction: -1 | 1) => {
     'background only';

@@ -1,3 +1,4 @@
+import type { HapticFeedbackProps } from './haptics.js';
 import {
   TabbarFrame,
   TabbarItemPart,
@@ -27,7 +28,7 @@ export type TabbarItem = {
   children?: ReactNode;
   className?: string;
 };
-export type TabbarProps = {
+export type TabbarProps = HapticFeedbackProps & {
   items: readonly TabbarItem[];
   value?: TabbarValue;
   defaultValue?: TabbarValue;

@@ -11,6 +11,7 @@ import {
 import { choiceDefaults } from '../choice.js';
 import type { ChoiceValue } from '../choice.js';
 import { FormFieldContext } from '../formContext.js';
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 
 import type { ReactNode, Ref } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
@@ -18,7 +19,7 @@ export const Context = createContext<
   | {
       props: CheckboxGroupProps;
       value: readonly ChoiceValue[];
-      toggle: (entry: Entry) => void;
+      toggle: (entry: Entry) => boolean;
       register: (entry: Entry) => () => void;
     }
   | undefined
@@ -57,20 +58,25 @@ function useCheckboxController(props: CheckboxProps, ref: Ref<CheckboxRef>) {
   const disabled = !!field?.disabled || !!merged.disabled || limit,
     readonly = !!merged.readonly;
   const entry = { name, disabled: !!field?.disabled || !!merged.disabled, readonly };
+  const feedback = useComponentHapticFeedback({ ...merged, enableHapticFeedback: group?.props.enableHapticFeedback !== false && merged.enableHapticFeedback !== false }, true);
   const context = useRef(group);
   context.current = group;
   useEffect(() => context.current?.register(entry), [name, entry.disabled, readonly]);
-  const toggle = () => {
+  const toggle = (userInteraction = true) => {
     'background only';
     if (disabled || readonly) return;
-    if (group) group.toggle(entry);
+    if (group) {
+      if (group.toggle(entry) && userInteraction) void feedback();
+    }
     else {
       const next = checked ? falseValue : trueValue;
+      const changed = !Object.is(next, value ?? inner);
       if (value === undefined) setInner(next);
       onChange?.({ value: next });
+      if (userInteraction && changed) void feedback();
     }
   };
-  useImperativeHandle(ref, () => ({ toggle }), [
+  useImperativeHandle(ref, () => ({ toggle: () => toggle(false) }), [
     checked,
     disabled,
     readonly,
@@ -114,19 +120,20 @@ function useCheckboxGroupController(props: CheckboxGroupProps, ref: Ref<Checkbox
   latest.current = current;
   const commit = (next: ChoiceValue[]) => {
     'background only';
-    if (next.length < Math.max(0, min) || (max > 0 && next.length > max)) return;
+    if (next.length < Math.max(0, min) || (max > 0 && next.length > max)) return false;
     if (next.length === latest.current.length && next.every((v, i) => v === latest.current[i]))
-      return;
+      return false;
     if (value === undefined) {
       latest.current = next;
       setInner(next);
     }
     onChange?.({ value: next });
+    return true;
   };
   const toggle = (entry: Entry) => {
     'background only';
-    if (entry.disabled || entry.readonly) return;
-    commit(
+    if (entry.disabled || entry.readonly) return false;
+    return commit(
       latest.current.includes(entry.name)
         ? latest.current.filter((v) => v !== entry.name)
         : [...latest.current, entry.name],

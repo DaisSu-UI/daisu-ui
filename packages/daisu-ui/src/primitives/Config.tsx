@@ -51,6 +51,8 @@ export function ConfigRoot({
   keyboardAvoidance,
   imageSaveAdapter,
   imageEditorAdapter,
+  hapticAdapter,
+  hapticFeedback,
   children,
   className = '',
   style,
@@ -110,9 +112,16 @@ export function ConfigRoot({
       keyboardAvoidance: keyboardAvoidance === undefined ? parent?.keyboardAvoidance : keyboardAvoidance,
       imageSaveAdapter: imageSaveAdapter === undefined ? parent?.imageSaveAdapter : imageSaveAdapter,
       imageEditorAdapter: imageEditorAdapter === undefined ? parent?.imageEditorAdapter : imageEditorAdapter,
+      hapticAdapter: hapticAdapter === undefined ? parent?.hapticAdapter : hapticAdapter,
+      hapticFeedback: {
+        ...parent?.hapticFeedback,
+        ...Object.fromEntries(Object.entries(hapticFeedback ?? {}).filter(([, value]) => value !== undefined)),
+        // 子作用域不能重新打开已被祖先禁用的反馈。
+        enabled: parent?.hapticFeedback?.enabled !== false && hapticFeedback?.enabled !== false,
+      },
     };
     return { config, scope };
-  }, [parent, keyboardScope, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, imageSaveAdapter, imageEditorAdapter, style, environment]);
+  }, [parent, keyboardScope, locale, theme, themeVars, button, tag, motion, keyboardAvoidance, imageSaveAdapter, imageEditorAdapter, hapticAdapter, hapticFeedback, style, environment]);
   return (
     <ConfigContext.Provider value={config}>
       {render({ config, scope, className, style, children })}

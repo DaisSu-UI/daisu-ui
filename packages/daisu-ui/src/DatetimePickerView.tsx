@@ -3,6 +3,7 @@ import { DatetimePickerViewRoot } from './primitives/DatetimePickerView.js';
 import { forwardRef } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { PickerView } from './PickerView.js';
+import type { HapticFeedbackProps } from './haptics.js';
 
 import type { PickerOption } from './pickerModel.js';
 import { datetimeModel } from './datetimePickerModel.js';
@@ -16,7 +17,7 @@ export type DatetimePickerChange = {
   columns: DatetimeColumn[];
   selectedOptions: PickerOption[];
 };
-export type DatetimePickerViewProps = DatetimeModelProps & {
+export type DatetimePickerViewProps = DatetimeModelProps & HapticFeedbackProps & {
   disabled?: boolean;
   loading?: boolean;
   itemHeight?: number;
@@ -50,6 +51,8 @@ export const DatetimePickerView = forwardRef<DatetimePickerViewRef, DatetimePick
             itemHeight={props.itemHeight}
             visibleItemCount={props.visibleItemCount}
             immediateChange={props.immediateChange}
+            enableHapticFeedback={props.enableHapticFeedback}
+            hapticFeedbackType={props.hapticFeedbackType}
             onPickStart={props.onPickStart}
             onPickEnd={props.onPickEnd}
             className={`ui-datetime-picker-view ${props.className ?? ''}`}

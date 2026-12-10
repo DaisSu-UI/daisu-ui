@@ -33,12 +33,30 @@ import { SlideVerifyRoot, SlideVerifyFrame, SlideVerifyCopy, SlideVerifyTrack, S
 <SlideVerify text="拖动滑块完成验证" successText="验证成功" />
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。完成验证反馈一次；取消或reset不反馈。另可设置successHapticFeedbackType/failureHapticFeedbackType，分别优先于通用类型；未指定时成功light、失败medium。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<SlideVerify
+  enableHapticFeedback
+  successHapticFeedbackType="light"
+  failureHapticFeedbackType="medium"
+/>
+```
+
 ## Attributes 属性
 
 ### SlideVerify
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
+| successHapticFeedbackType | 验证成功的反馈类型；默认light，优先于通用hapticFeedbackType。 | `HapticFeedbackType` | — |
+| failureHapticFeedbackType | 验证失败的反馈类型；默认medium，取消手势不触发。 | `HapticFeedbackType` | — |
 | width | 宽度 | `number \| string` | `'100%'` |
 | height | 高度 | `number \| string` | `40` |
 | tolerance | 滑动确认的允许误差 | `number` | `10` |
@@ -58,6 +76,10 @@ import { SlideVerifyRoot, SlideVerifyFrame, SlideVerifyCopy, SlideVerifyTrack, S
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
+| successHapticFeedbackType | 验证成功的反馈类型；默认light，优先于通用hapticFeedbackType。 | `HapticFeedbackType` | — |
+| failureHapticFeedbackType | 验证失败的反馈类型；默认medium，取消手势不触发。 | `HapticFeedbackType` | — |
 | width | 宽度 | `number \| string` | `'100%'` |
 | height | 高度 | `number \| string` | `40` |
 | tolerance | 滑动确认的允许误差 | `number` | `10` |
@@ -120,6 +142,8 @@ import { SlideVerifyRoot, SlideVerifyFrame, SlideVerifyCopy, SlideVerifyTrack, S
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type SlideVerifyRootState = NonNullable<
   ReturnType<typeof useSlideVerifyController>
 >;
