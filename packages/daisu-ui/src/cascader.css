@@ -1,5 +1,11 @@
-.ui-cascader-content{position:relative;}
-.ui-cascader-scroll{height:336px;}
+.ui-cascader-panel,.ui-cascader-content,.ui-cascader-panel .ui-tabs-standard,.ui-cascader-panel .ui-tabs-content{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;}
+.ui-cascader-content{position:relative;margin:0 var(--cso-ui-cascader-content-inset,0px);}
+.ui-cascader-panel .ui-tabs-standard,.ui-cascader-panel .ui-tabs-standard-header{background-color:var(--cso-ui-cascader-tabs-background,var(--cso-ui-surface));}
+.ui-cascader-panel .ui-tabs-standard-header{flex-shrink:0;}
+.ui-cascader-panel .ui-tabs-content{margin-top:var(--cso-ui-cascader-tabs-gap,0px);}
+.ui-cascader-panel .ui-tabs-panels{flex:0 1 auto;min-height:0;align-items:stretch;}
+.ui-cascader-panel .ui-tabs-pane{min-height:0;}
+.ui-cascader-scroll{height:336px;flex:0 1 auto;min-height:0;}
 .ui-cascader-option{position:relative;padding:16px 12px;display:flex;flex-direction:row;align-items:center;}
 .ui-cascader-divider{position:absolute;bottom:0;left:16px;right:16px;height:1px;transform:scaleY(.5);background-color:var(--cso-ui-line);}
 .ui-cascader-option-content{flex:1;min-width:0;}
@@ -15,10 +21,10 @@
 .ui-cascader-option-multiple{padding:0 0 0 8px;}
 .ui-cascader-option-multiple .ui-cascader-option-content{display:flex;flex-direction:row;align-items:center;padding:16px 16px 16px 4px;}
 .ui-cascader-option-text{flex:1;min-width:0;}
-.ui-cascader-option-trailing{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;}
+.ui-cascader-option-trailing{display:flex;align-items:center;justify-content:flex-end;flex-shrink:0;width:18px;}
 .ui-cascader-option-multiple .ui-cascader-checkbox{flex-shrink:0;justify-content:center;}
 .ui-cascader-checkbox .ui-cascader-checkbox-label{display:none;}
-.ui-cascader-footer{padding:8px 16px 12px;}
+.ui-cascader-footer{flex-shrink:0;padding:8px var(--cso-ui-cascader-footer-inset,16px) 16px;}
 .ui-cascader-summary{display:flex;flex-direction:row;align-items:center;min-height:var(--cso-ui-length-32,32px);margin-bottom:8px;}
 .ui-cascader-chips{flex:1;min-width:0;}
 .ui-cascader-chip{margin-right:8px;}

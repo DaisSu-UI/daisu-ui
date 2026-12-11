@@ -58,3 +58,8 @@ Wot官网Demo的实际computed颜色与下载CSS相互核对，明暗截图和�
 - 将`theme=light`改为`theme=dark`查看深色。预览读取本次构建产物并禁用HTTP缓存。
 
 本轮未进行Android/iOS真机验收。原生Bundle编译、浏览器及单元测试不能替代真机对系统字体、材质和触摸的验收。自定义尺寸/配色/动效保留公开API能力；官网原值与项目派生规则分别记录在 [visual-standard.md](./visual-standard.md)，场景选用规则见 [project-visual-guidelines.md](./project-visual-guidelines.md)。
+## Cascader 级联多选修复（2026-12-11）
+
+基于0.3.23的独立分支`fix/cascader-layout`验证：空摘要不挂载、清空最后一项后收起摘要、圆角已选标签、箭头使用icon_tertiary并支持显式颜色覆盖。组件内部维护列表收缩及不收缩的确认底栏；消费方仅通过公开CSS变量配置组合外距与背景。
+
+UI测试139文件626项、其余Node门禁、Demo类型检查和Lynx/Web/文档构建通过。业务实页隔离预览覆盖明暗主题、100/150/200%字号、320×640/390×844/844×390及0/24/34px底部安全区，共7组；无选中摘要均未挂载，确认按钮完整可见且可确认，箭头垂直居中且距卡片右侧16px，回填标签使用Tag round。证据`/tmp/cso-region-layout-ui-web.json`。未进行Android/iOS真机验收，未发版；业务正式依赖保持0.3.23，3080仅使用隔离构建的本地预览产物。

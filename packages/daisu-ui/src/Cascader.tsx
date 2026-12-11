@@ -131,7 +131,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
         loadingColor,
       }) => {
         const panelTitle = title || localeText('common.select');
-        const children = <>
+        const children = <view className="ui-cascader-panel">
           <CascaderContent className="ui-cascader-content">
             <Tabs
               value={tab}
@@ -190,7 +190,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
                           {multiple ? <view className="ui-cascader-option-text">{content}</view> : content}
                           {multiple && canExpand(option) ? (
                             <view className="ui-cascader-option-trailing">
-                              <Icon className="ui-cascader-option-arrow" name="right" size={18} color="var(--cso-ui-icon-secondary)" />
+                              <Icon className="ui-cascader-option-arrow" name="right" size={18} color="var(--cso-ui-cascader-arrow-color, var(--cso-ui-icon-tertiary))" />
                             </view>
                           ) : null}
                         </CascaderOptionContent>
@@ -220,7 +220,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
             ) : null}
           </CascaderContent>
           {multiple ? <view className="ui-cascader-footer">
-            <view className="ui-cascader-summary">
+            {draftPaths.length ? <view className="ui-cascader-summary">
               <CascaderScroll className="ui-cascader-chips" style={{ zIndex: 0 }} scroll-orientation="horizontal" scroll-bar-enable={false}>
                 {draftPaths.map(entry => (
                   <Tag key={JSON.stringify(entry.map(option => option.value))} variant="light" round
@@ -229,7 +229,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
                   />
                 ))}
               </CascaderScroll>
-            </view>
+            </view> : null}
             <Button block label={confirmText} disabled={disabled || loading || fetching} onTap={confirmMultiple} />
           </view> : props.renderSheet && checkStrictly ? (
             <view className="ui-cascader-footer">
@@ -237,7 +237,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
                 onTap={() => { 'background only'; void confirm(); }} />
             </view>
           ) : null}
-        </>;
+        </view>;
         if (props.renderSheet) {
           return props.renderSheet({
             show, title: panelTitle, onClose: cancel, onAfterLeave: props.onAfterLeave, closeOnClickModal, children,

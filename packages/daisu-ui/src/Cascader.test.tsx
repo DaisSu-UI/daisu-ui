@@ -1,6 +1,7 @@
 import { beforeEach, afterEach, expect, rstest, test } from '@rstest/core';
 import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-library';
 import { Cascader } from './Cascader.js';
+import { ConfigProvider } from './ConfigProvider.js';
 import type { CascaderLazyLoad } from './Cascader.js';
 import { cascaderPath, normalizeCascader } from './cascaderModel.js';
 beforeEach(() => { const original = lynx.createSelectorQuery.bind(lynx); rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => { const query = original(), select = query.select.bind(query); query.select = selector => selector.startsWith('[react-ref-') ? { invoke: () => ({ exec() {} }) } as unknown as import('@lynx-js/types').NodesRef : select(selector); return query; }); });
@@ -72,4 +73,28 @@ test('Cascader multiple retries lazy children and submits checked paths together
   fireEvent.tap(screen.getByText('确认', { selector: '.ui-button-label' }));
   expect(confirm.mock.calls[0][0].map((path: { value: string }[]) => path.map(option => option.value)))
     .toEqual([['province'], ['province', 'district']]);
+});
+
+test('Cascader multiple only mounts its selected summary while paths exist', async () => {
+  const screen = render(<Cascader visible multiple checkStrictly options={options} />);
+  expect(screen.container.querySelector('.ui-cascader-footer .ui-button')).toBeTruthy();
+  expect(screen.container.querySelector('.ui-cascader-summary')).toBeNull();
+  catchTap(screen.container.querySelector('.ui-cascader-checkbox')!);
+  await waitFor(() => expect(screen.container.querySelectorAll('.ui-cascader-chip')).toHaveLength(1));
+  expect(screen.container.querySelector('.ui-cascader-chip.ui-tag-round')).toBeTruthy();
+  catchTap(screen.container.querySelector('.ui-cascader-chip .ui-tag-close')!);
+  await waitFor(() => expect(screen.container.querySelector('.ui-cascader-summary')).toBeNull());
+  expect(screen.container.querySelector('.ui-cascader-footer .ui-button')).toBeTruthy();
+});
+
+test('Cascader drill arrows use the tertiary icon role and respect an explicit color override', () => {
+  const fixture = (override?: string) => <ConfigProvider themeVars={{
+    '--cso-ui-icon-secondary': '#123456', '--cso-ui-icon-tertiary': '#aabbcc',
+    ...(override ? { '--cso-ui-cascader-arrow-color': override } : {}),
+  }}><Cascader visible multiple checkStrictly options={options} /></ConfigProvider>;
+  const screen = render(fixture());
+  const arrow = () => screen.container.querySelector('.ui-cascader-option-arrow svg')!;
+  expect(arrow().getAttribute('content')).toContain('#aabbcc');
+  screen.rerender(fixture('#987654'));
+  expect(arrow().getAttribute('content')).toContain('#987654');
 });

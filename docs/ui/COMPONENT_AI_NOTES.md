@@ -28,6 +28,8 @@ PickerView、Picker、SelectPicker 已有独立完整示例和 API 文档。Pick
 
 Cascader 的 Demo 包含「多选省市区」，可异步加载并确认多个层级的路径。单选静态树使用节点标量，单选 lazyLoad 回显传完整路径数组。字段映射和异步请求生命周期见 `components/cascader.md`，全国地址数据按入口点击惰性构建。
 
+Cascader 的多选空摘要由组件自身不挂载，选中标签使用 Tag round；下钻箭头消费 icon_tertiary，沿行的右侧内容边缘对齐，点击仍绑定整行内容。renderSheet 只组合外壳，不在消费端复制内部 Tabs/列表的收缩链或用 CSS 隐藏空摘要。组合留白、页签背景与显式箭头色使用公开的 --cso-ui-cascader-* 变量。
+
 DatetimePickerView 和 DatetimePicker 分别有9例及14个入口。滚轮依赖公共 PickerView，默认数字文案，年月日列名为 date；过滤用 `{type,values}`。DatetimePicker 数组 value 启用区间；`onChange/onConfirm` 是成功提交通知，`onPickChange` 才是草稿变化，取消不回填。参数与真实事件语义见 `components/datetime-picker-view.md`、`components/datetime-picker.md`，使用本库公开的事件语义。
 
 CalendarView 已有9个面板示例，支持九种日期/周/月/时间模式；范围未完成值含 null，不能只检查数组长度。maxRange 超限会截断终点并提示。长日期范围使用 switchMode，参数与可视月份策略见 `components/calendar-view.md`。
