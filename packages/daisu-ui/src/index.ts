@@ -265,6 +265,7 @@ export type {
   CascaderValue,
   CascaderLazyLoad,
   CascaderRef,
+  CascaderSheet,
 } from './Cascader.js';
 export { Upload } from './Upload.js';
 export type { UploadProps, UploadFile, UploadAdapter } from './Upload.js';

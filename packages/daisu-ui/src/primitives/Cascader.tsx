@@ -28,6 +28,9 @@ function useCascaderController(
     title,
     placeholder,
     checkStrictly = false,
+    multiple = false,
+    selectedPaths,
+    onConfirmMultiple,
     confirmText,
     lazyLoad,
     valueKey,
@@ -85,6 +88,11 @@ function useCascaderController(
     [tab, setTab] = useState(0),
     [busy, setBusy] = useState(false),
     [fetching, setFetching] = useState(false);
+  const [draftPaths, setDraftPaths] = useState<readonly (readonly CascaderOption[])[]>(selectedPaths ?? []);
+  const [failed, setFailed] = useState<{ option: CascaderOption | null; index: number }>();
+  const [reload, setReload] = useState(0);
+  const committedPaths = useRef(selectedPaths);
+  committedPaths.current = selectedPaths;
   const generation = useRef(0),
     operation = useRef(0),
     pending = useRef(false),
@@ -101,6 +109,7 @@ function useCascaderController(
     cancelLoad.current = undefined;
     setBusy(false);
     setFetching(false);
+    setFailed(undefined);
   };
   const changeVisible = (next: boolean) => {
     'background only';
@@ -153,6 +162,7 @@ function useCascaderController(
         }
         setFetching(false);
         if (error !== undefined) {
+          if (multiple) setFailed({ option, index });
           callbacks.current.onLoadError?.(error);
           resolve(undefined);
         } else resolve(items === undefined ? undefined : normalizeCascader(items, fields));
@@ -166,6 +176,7 @@ function useCascaderController(
         }
       };
       setFetching(true);
+      if (multiple) setFailed(undefined);
       try {
         const result = lazyLoad?.(option, index, (items) => finish(items));
         if (result) void result.catch((error) => finish(undefined, error));
@@ -221,10 +232,13 @@ function useCascaderController(
       setLevels(nextLevels);
       setTab(nextLevels.length - 1);
     })();
-  }, [source]);
+  }, [source, reload]);
   useEffect(() => {
-    if (show) callbacks.current.onOpen?.();
-  }, [show]);
+    if (show) {
+      if (multiple) setDraftPaths(committedPaths.current ?? []);
+      callbacks.current.onOpen?.();
+    }
+  }, [show, multiple]);
   useEffect(
     () => () => {
       generation.current++;
@@ -265,12 +279,46 @@ function useCascaderController(
       }
     }
   };
+  const canExpand = (option: CascaderOption) =>
+    !option.isLeaf && (option.children ? option.children.length > 0 : Boolean(lazyLoad));
+  const canCheck = (option: CascaderOption) => checkStrictly || !canExpand(option);
+  const matchesPath = (left: readonly CascaderOption[], right: readonly CascaderOption[]) =>
+    left.length === right.length && left.every((option, index) => option.value === right[index]?.value);
+  const isChecked = (option: CascaderOption, index: number) =>
+    draftPaths.some(entry => matchesPath(entry, [...path.slice(0, index), option]));
+  const toggle = (option: CascaderOption, index: number) => {
+    'background only';
+    if (!show || disabled || option.disabled || loading || fetching || pending.current || !canCheck(option)) return;
+    const next = [...selection.current.slice(0, index), option];
+    setDraftPaths(current => current.some(entry => matchesPath(entry, next))
+      ? current.filter(entry => !matchesPath(entry, next))
+      : [...current, next]);
+    void feedback();
+  };
+  const remove = (path: readonly CascaderOption[]) => {
+    'background only';
+    if (!show || disabled || pending.current) return;
+    setDraftPaths(current => current.filter(entry => !matchesPath(entry, path)));
+    void feedback();
+  };
+  const confirmMultiple = () => {
+    'background only';
+    if (!show || disabled || loading || fetching || pending.current) return;
+    pending.current = true;
+    onConfirmMultiple?.(draftPaths);
+    close();
+    pending.current = true;
+  };
   const choose = async (option: CascaderOption, index: number) => {
     'background only';
-    if (!show || disabled || option.disabled || busy || loading || fetching) return;
+    if (!show || disabled || option.disabled || busy || loading || fetching || pending.current) return;
+    if (multiple && !canExpand(option)) {
+      toggle(option, index);
+      return;
+    }
     const ticket = ++operation.current,
       owner = latestSource.current;
-    if (checkStrictly && path[index]?.value === option.value) {
+    if (!multiple && checkStrictly && path[index]?.value === option.value) {
       const next = path.slice(0, index);
       selection.current = next;
       setPath(next);
@@ -282,11 +330,12 @@ function useCascaderController(
     const next = [...path.slice(0, index), option];
     selection.current = next;
     setPath(next);
+    if (multiple) setLevels(levels.slice(0, index + 1));
     const children = option.isLeaf
       ? []
       : (option.children ?? (lazyLoad ? await load(option, index, owner, ticket) : []));
     if (!children || ticket !== operation.current || owner !== latestSource.current) return;
-    if (children.length) {
+    if (children.length || multiple) {
       setLevels([...levels.slice(0, index + 1), children]);
       setTab(index + 1);
       if (changed) void feedback();
@@ -295,12 +344,28 @@ function useCascaderController(
       void confirm(next, changed);
     }
   };
+  const retry = () => {
+    'background only';
+    if (!show || !failed || fetching || loading) return;
+    if (failed.option) void choose(failed.option, failed.index);
+    else setReload(current => current + 1);
+  };
   return {
     show,
     cancel,
     title,
     localeText,
     checkStrictly,
+    multiple,
+    draftPaths,
+    canExpand,
+    canCheck,
+    isChecked,
+    toggle,
+    remove,
+    confirmMultiple,
+    failed,
+    retry,
     className,
     style,
     closeOnClickModal,

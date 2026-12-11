@@ -90,19 +90,19 @@ const [show, setShow] = useState(false);
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
+| Overlay.onAfterLeave | 离开生命周期 | () => void |
 | Overlay.onBeforeEnter | 进入生命周期 | () => void |
 | Overlay.onEnter | 进入生命周期 | () => void |
 | Overlay.onAfterEnter | 进入生命周期 | () => void |
 | Overlay.onBeforeLeave | 离开生命周期 | () => void |
 | Overlay.onLeave | 离开生命周期 | () => void |
-| Overlay.onAfterLeave | 离开生命周期 | () => void |
 | Overlay.onTap | 点击遮罩；内容用 catchtap 阻止冒泡 | () => void |
+| OverlayRoot.onAfterLeave | 离开生命周期 | () => void |
 | OverlayRoot.onBeforeEnter | 进入生命周期 | () => void |
 | OverlayRoot.onEnter | 进入生命周期 | () => void |
 | OverlayRoot.onAfterEnter | 进入生命周期 | () => void |
 | OverlayRoot.onBeforeLeave | 离开生命周期 | () => void |
 | OverlayRoot.onLeave | 离开生命周期 | () => void |
-| OverlayRoot.onAfterLeave | 离开生命周期 | () => void |
 | OverlayRoot.onTap | 点击遮罩；内容用 catchtap 阻止冒泡 | () => void |
 
 ## 内容插槽

@@ -342,7 +342,7 @@ export default {
     ),
   ),
   cascader: g(
-    "级联选择器适合省市区、分类等层级数据，支持逐级选择和异步加载。",
+    "级联选择器适合省市区、分类等层级数据，支持逐级选择、按路径多选和异步加载。通过 renderSheet 可将内容接入已有的弹窗外壳，外壳需要透传显示状态、关闭回调和退出动画完成回调。通过 listClassName 和 optionDivider 可沿用选项卡片样式和行间分割线。",
     "Cascader",
     e(
       "组件类型",
@@ -353,6 +353,12 @@ export default {
       "组件样式",
       "自定义标题",
       'return <Cascader visible={false} title="选择分类" options={[{ value: "book", label: "图书" }]} />;',
+    ),
+    e(
+      "组件类型",
+      "按路径多选",
+      "const [visible, setVisible] = useState(false); const [selected, setSelected] = useState<readonly (readonly CascaderOption[])[]>([]); return <><Button label=\"选择合作区域\" onTap={() => { 'background only'; setVisible(true); }} /><Cascader visible={visible} onVisibleChange={setVisible} title=\"选择合作区域\" multiple checkStrictly selectedPaths={selected} onConfirmMultiple={setSelected} options={[{ value: 'zj', text: '浙江省', children: [{ value: 'hz', text: '杭州市' }] }]} /></>;",
+      "点父级名称或右侧箭头进入下一级。开启 checkStrictly 后，可通过左侧复选框勾选任意层级，确认时一起返回所选路径。异步数据需用 isLeaf 标记叶子。",
     ),
   ),
   "datetime-picker-view": g(

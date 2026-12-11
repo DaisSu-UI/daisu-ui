@@ -45,3 +45,31 @@ test('Cascader invalidates pending confirmation on owner replacement and modal c
   resolve(true); await Promise.resolve(); await Promise.resolve(); expect(confirm).not.toHaveBeenCalled();
   catchTap(screen.container.querySelector('.ui-cascader-confirm')!); fireEvent.tap(screen.container.querySelector('.ui-overlay')!); resolve(true); await Promise.resolve(); await Promise.resolve(); expect(confirm).not.toHaveBeenCalled();
 });
+
+test('Cascader multiple retries lazy children and submits checked paths together', async () => {
+  let attempts = 0;
+  const load: CascaderLazyLoad = async (option, _index, resolve) => {
+    if (!option) {
+      resolve([{ value: 'province', text: '省' }]);
+      return;
+    }
+    if (++attempts === 1) throw new Error('offline');
+    resolve([{ value: 'district', text: '区', isLeaf: true }]);
+  };
+  const confirm = rstest.fn();
+  const screen = render(<Cascader visible multiple checkStrictly lazyLoad={load} onConfirmMultiple={confirm} />);
+  const arrow = await waitFor(() => {
+    const node = screen.container.querySelector('.ui-cascader-option-arrow');
+    expect(node).toBeTruthy();
+    return node!;
+  });
+  catchTap(screen.container.querySelector('.ui-cascader-checkbox')!);
+  expect(attempts).toBe(0);
+  fireEvent.tap(arrow);
+  fireEvent.tap(await screen.findByText(/加载失败/));
+  fireEvent.tap(await screen.findByText('区', { selector: '.ui-cascader-option-label' }));
+  expect(confirm).not.toHaveBeenCalled();
+  fireEvent.tap(screen.getByText('确认', { selector: '.ui-button-label' }));
+  expect(confirm.mock.calls[0][0].map((path: { value: string }[]) => path.map(option => option.value)))
+    .toEqual([['province'], ['province', 'district']]);
+});

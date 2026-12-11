@@ -1,6 +1,7 @@
 .ui-cascader-content{position:relative;}
 .ui-cascader-scroll{height:336px;}
-.ui-cascader-option{padding:16px 12px;display:flex;flex-direction:row;align-items:center;}
+.ui-cascader-option{position:relative;padding:16px 12px;display:flex;flex-direction:row;align-items:center;}
+.ui-cascader-divider{position:absolute;bottom:0;left:16px;right:16px;height:1px;transform:scaleY(.5);background-color:var(--cso-ui-line);}
 .ui-cascader-option-content{flex:1;min-width:0;}
 .ui-cascader-option-label{font-weight:var(--cso-ui-body-m-font-weight,400);font-size:var(--cso-ui-choice-font-size,var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px)))));line-height:var(--cso-ui-choice-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));color:var(--cso-ui-text);}
 .ui-cascader-option-active .ui-cascader-option-label{color:var(--cso-ui-primary-text,var(--cso-ui-primary));font-weight:var(--cso-ui-body-m-font-weight,400);}
@@ -11,3 +12,14 @@
 .ui-cascader-loading{position:absolute;top:44px;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:center;}
 .ui-cascader-is-loading{opacity:.4;}
 .ui-cascader-header-confirm .ui-layer-close{width:auto;min-width:40px;border-radius:0;background-color:transparent;}
+.ui-cascader-option-multiple{padding:0 0 0 8px;}
+.ui-cascader-option-multiple .ui-cascader-option-content{display:flex;flex-direction:row;align-items:center;padding:16px 16px 16px 4px;}
+.ui-cascader-option-text{flex:1;min-width:0;}
+.ui-cascader-option-trailing{display:flex;align-items:center;justify-content:center;flex-shrink:0;width:40px;}
+.ui-cascader-option-multiple .ui-cascader-checkbox{flex-shrink:0;justify-content:center;}
+.ui-cascader-checkbox .ui-cascader-checkbox-label{display:none;}
+.ui-cascader-footer{padding:8px 16px 12px;}
+.ui-cascader-summary{display:flex;flex-direction:row;align-items:center;min-height:var(--cso-ui-length-32,32px);margin-bottom:8px;}
+.ui-cascader-chips{flex:1;min-width:0;}
+.ui-cascader-chip{margin-right:8px;}
+.ui-cascader-message{padding:16px 12px;color:var(--cso-ui-text-muted);font-size:var(--cso-ui-body-m-font-size,14px);}

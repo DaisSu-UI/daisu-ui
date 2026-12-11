@@ -152,19 +152,19 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | ActionSheet.onChange | 受控显示 | (show: boolean) => void |
+| ActionSheet.onAfterLeave | 动画生命周期 | () => void |
 | ActionSheet.onEnter | 动画生命周期 | () => void |
 | ActionSheet.onAfterEnter | 动画生命周期 | () => void |
 | ActionSheet.onLeave | 动画生命周期 | () => void |
-| ActionSheet.onAfterLeave | 动画生命周期 | () => void |
 | ActionSheet.onClickModal | 取消 / 请求关闭 / 点击遮罩 | () => void |
 | ActionSheet.onClose | 取消 / 请求关闭 / 点击遮罩 | () => void |
 | ActionSheet.onCancel | 取消 / 请求关闭 / 点击遮罩 | () => void |
 | ActionSheet.onSelect | actions/单行面板：{item,index}；多行：{item,rowIndex,colIndex} | (selection: ActionSheetSelection) => void |
 | ActionSheetRoot.onChange | 受控显示 | (show: boolean) => void |
+| ActionSheetRoot.onAfterLeave | 动画生命周期 | () => void |
 | ActionSheetRoot.onEnter | 动画生命周期 | () => void |
 | ActionSheetRoot.onAfterEnter | 动画生命周期 | () => void |
 | ActionSheetRoot.onLeave | 动画生命周期 | () => void |
-| ActionSheetRoot.onAfterLeave | 动画生命周期 | () => void |
 | ActionSheetRoot.onClickModal | 取消 / 请求关闭 / 点击遮罩 | () => void |
 | ActionSheetRoot.onClose | 取消 / 请求关闭 / 点击遮罩 | () => void |
 | ActionSheetRoot.onCancel | 取消 / 请求关闭 / 点击遮罩 | () => void |

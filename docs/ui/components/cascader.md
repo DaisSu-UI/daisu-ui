@@ -1,6 +1,6 @@
 # Cascader 级联选择
 
-级联选择器适合省市区、分类等层级数据，支持逐级选择和异步加载。
+级联选择器适合省市区、分类等层级数据，支持逐级选择、按路径多选和异步加载。通过 renderSheet 可将内容接入已有的弹窗外壳，外壳需要透传显示状态、关闭回调和退出动画完成回调。通过 listClassName 和 optionDivider 可沿用选项卡片样式和行间分割线。
 
 ```tsx
 import { Cascader } from '@daisu-ui/ui';
@@ -54,6 +54,46 @@ const [visible, setVisible] = useState(false);
 />
 ```
 
+## 组件类型
+
+### 按路径多选
+
+点父级名称或右侧箭头进入下一级。开启 checkStrictly 后，可通过左侧复选框勾选任意层级，确认时一起返回所选路径。异步数据需用 isLeaf 标记叶子。
+
+```tsx
+import type { CascaderOption } from '@daisu-ui/ui';
+
+const [visible, setVisible] = useState(false);
+
+const [selected, setSelected] = useState<
+  readonly (readonly CascaderOption[])[]
+>([]);
+
+<Button
+  label="选择合作区域"
+  onTap={() => {
+    'background only';
+    setVisible(true);
+  }}
+/>
+<Cascader
+  visible={visible}
+  onVisibleChange={setVisible}
+  title="选择合作区域"
+  multiple
+  checkStrictly
+  selectedPaths={selected}
+  onConfirmMultiple={setSelected}
+  options={[
+    {
+      value: 'zj',
+      text: '浙江省',
+      children: [{ value: 'hz', text: '杭州市' }],
+    },
+  ]}
+/>
+```
+
 ## 触感反馈
 
 ### 组件开关与反馈类型
@@ -83,6 +123,8 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | title | 标题内容 | `string` | — |
 | placeholder | 占位内容或输入提示 | `string` | — |
 | checkStrictly | 是否允许选择中间层级 | `boolean` | `false` |
+| multiple | 是否按路径多选 | `boolean` | `false` |
+| selectedPaths | 多选模式的初始已选路径，打开时读取 | `readonly (readonly CascaderOption[])[]` | — |
 | confirmText | 确认文案 | `string` | — |
 | lazyLoad | 异步加载下一级数据 | `CascaderLazyLoad` | — |
 | beforeConfirm | 确认前校验 | `(value: CascaderScalar, options: CascaderOption[]) => boolean \| Promise<boolean>` | — |
@@ -92,6 +134,8 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | lineTheme | 标签指示线外观 | `TabsLineTheme` | — |
 | lineWidth | 指示线宽度 | `number \| string` | — |
 | lineHeight | 行高或指示线高度 | `number \| string` | — |
+| listClassName | listClassName 配置 | `string` | — |
+| optionDivider | optionDivider 配置 | `boolean` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
@@ -117,6 +161,8 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | title | 标题内容 | `string` | — |
 | placeholder | 占位内容或输入提示 | `string` | — |
 | checkStrictly | 是否允许选择中间层级 | `boolean` | `false` |
+| multiple | 是否按路径多选 | `boolean` | `false` |
+| selectedPaths | 多选模式的初始已选路径，打开时读取 | `readonly (readonly CascaderOption[])[]` | — |
 | confirmText | 确认文案 | `string` | — |
 | lazyLoad | 异步加载下一级数据 | `CascaderLazyLoad` | — |
 | beforeConfirm | 确认前校验 | `(value: CascaderScalar, options: CascaderOption[]) => boolean \| Promise<boolean>` | — |
@@ -126,6 +172,8 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | lineTheme | 标签指示线外观 | `TabsLineTheme` | — |
 | lineWidth | 指示线宽度 | `number \| string` | — |
 | lineHeight | 行高或指示线高度 | `number \| string` | — |
+| listClassName | listClassName 配置 | `string` | — |
+| optionDivider | optionDivider 配置 | `boolean` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
@@ -154,16 +202,20 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | Cascader.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| Cascader.onConfirmMultiple | 对应操作发生时触发 | (paths: readonly (readonly CascaderOption[])[]) => void |
 | Cascader.onChange | 值发生变化时触发 | (event: CascaderSelection) => void |
 | Cascader.onConfirm | 确认选择时触发 | (event: CascaderSelection) => void |
 | Cascader.onClose | 关闭时触发 | () => void |
+| Cascader.onAfterLeave | 离开动画完成时触发 | () => void |
 | Cascader.onCancel | 取消操作时触发 | () => void |
 | Cascader.onOpen | 打开时触发 | () => void |
 | Cascader.onLoadError | 对应操作发生时触发 | (error: unknown) => void |
 | CascaderRoot.onVisibleChange | 面板显示状态变化时触发 | (visible: boolean) => void |
+| CascaderRoot.onConfirmMultiple | 对应操作发生时触发 | (paths: readonly (readonly CascaderOption[])[]) => void |
 | CascaderRoot.onChange | 值发生变化时触发 | (event: CascaderSelection) => void |
 | CascaderRoot.onConfirm | 确认选择时触发 | (event: CascaderSelection) => void |
 | CascaderRoot.onClose | 关闭时触发 | () => void |
+| CascaderRoot.onAfterLeave | 离开动画完成时触发 | () => void |
 | CascaderRoot.onCancel | 取消操作时触发 | () => void |
 | CascaderRoot.onOpen | 打开时触发 | () => void |
 | CascaderRoot.onLoadError | 对应操作发生时触发 | (error: unknown) => void |
@@ -172,6 +224,8 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
+| Cascader.renderSheet | 自定义区域内容 | (sheet: CascaderSheet) => ReactNode |
+| CascaderRoot.renderSheet | 自定义区域内容 | (sheet: CascaderSheet) => ReactNode |
 | CascaderRoot.render | 自定义区域内容 | (state: CascaderRootState) => ReactNode |
 
 ## Methods 方法
@@ -190,12 +244,6 @@ export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
 
 export type CascaderValue = CascaderScalar | readonly CascaderScalar[];
 
-export type CascaderLazyLoad = (
-  option: CascaderOption | null,
-  tabIndex: number,
-  resolve: (options: readonly CascaderInput[]) => void,
-) => void | Promise<void>;
-
 export type CascaderOption = {
   value: CascaderScalar;
   text: string;
@@ -206,12 +254,27 @@ export type CascaderOption = {
   [key: string]: unknown;
 };
 
+export type CascaderLazyLoad = (
+  option: CascaderOption | null,
+  tabIndex: number,
+  resolve: (options: readonly CascaderInput[]) => void,
+) => void | Promise<void>;
+
 export type CascaderSelection = {
   value: CascaderValue;
   selectedOptions: CascaderOption[];
 };
 
 export type TabsLineTheme = 'normal' | 'text' | 'underline' | 'dot';
+
+export type CascaderSheet = {
+  show: boolean;
+  title: string;
+  onClose: () => void;
+  onAfterLeave?: () => void;
+  closeOnClickModal: boolean;
+  children: ReactNode;
+};
 
 export type CascaderRootState = NonNullable<
   ReturnType<typeof useCascaderController>
@@ -250,6 +313,8 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-length-18` | 共享主题 |
 | `--cso-ui-length-20` | 共享主题 |
 | `--cso-ui-length-22` | 共享主题 |
+| `--cso-ui-length-32` | 共享主题 |
+| `--cso-ui-line` | 共享主题 |
 | `--cso-ui-primary` | 共享主题 |
 | `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-text` | 共享主题 |

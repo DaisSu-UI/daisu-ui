@@ -1,5 +1,6 @@
 /** Demo-owned copy. Sample values, code and identifiers remain authored data. */
 export const demoEnglish: Readonly<Record<string, string>> = {
+  多选省市区: 'Select multiple regions',
   '密集表单标签、输入和选项14/400；正文保持16/24；字段组间16，标签到输入8，按钮间12。': 'Dense form labels, inputs and options use 14/400; reading text stays 16/24. Field groups 16, label to input 8, buttons 12.',
   '警示色与交互': 'Warning colors and interaction',
   '按住查看按压色': 'Press and hold to preview pressed colors',
@@ -1890,6 +1891,7 @@ const demoTraditional: Readonly<Record<string, string>> = {
   异步加载: '異步載入',
   '异步加载（无初始值）': '異步載入（無初始值）',
   任意级可选: '任意級可選',
+  多选省市区: '多選省市區',
   选择地址: '選擇地址',
   请选择: '請選擇',
   该地区库存不足: '該地區庫存不足',

@@ -769,19 +769,19 @@ useDialogState(): Readonly<DialogState>
 | PopupRoot.onChange | 值发生变化时触发 | (show: boolean) => void |
 | PopupRoot.onClose | 关闭时触发 | (reason: PopupCloseReason) => void |
 | PopupRoot.onClickModal | 点击遮罩时触发 | () => void |
+| PopupBackdrop.onAfterLeave | 离开动画完成时触发 | () => void |
 | PopupBackdrop.onBeforeEnter | 进入动画开始前触发 | () => void |
 | PopupBackdrop.onEnter | 进入动画开始时触发 | () => void |
 | PopupBackdrop.onAfterEnter | 进入动画完成时触发 | () => void |
 | PopupBackdrop.onBeforeLeave | 离开动画开始前触发 | () => void |
 | PopupBackdrop.onLeave | 离开动画开始时触发 | () => void |
-| PopupBackdrop.onAfterLeave | 离开动画完成时触发 | () => void |
 | PopupContent.onTap | 点击时触发 | () => void |
+| PopupContent.onAfterLeave | 离开动画完成时触发 | () => void |
 | PopupContent.onBeforeEnter | 进入动画开始前触发 | () => void |
 | PopupContent.onEnter | 进入动画开始时触发 | () => void |
 | PopupContent.onAfterEnter | 进入动画完成时触发 | () => void |
 | PopupContent.onBeforeLeave | 离开动画开始前触发 | () => void |
 | PopupContent.onLeave | 离开动画开始时触发 | () => void |
-| PopupContent.onAfterLeave | 离开动画完成时触发 | () => void |
 | DialogRoot.onChange | 值发生变化时触发 | (show: boolean) => void |
 | DialogRoot.onResult | 对应操作发生时触发 | (result: DialogResult) => void |
 

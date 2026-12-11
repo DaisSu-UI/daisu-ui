@@ -105,12 +105,12 @@ const [show, setShow] = useState(false);
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
+| Curtain.onAfterLeave | 离开动画完成时触发 | () => void |
 | Curtain.onBeforeEnter | 进入动画开始前触发 | () => void |
 | Curtain.onEnter | 进入动画开始时触发 | () => void |
 | Curtain.onAfterEnter | 进入动画完成时触发 | () => void |
 | Curtain.onBeforeLeave | 离开动画开始前触发 | () => void |
 | Curtain.onLeave | 离开动画开始时触发 | () => void |
-| Curtain.onAfterLeave | 离开动画完成时触发 | () => void |
 | Curtain.onChange | 值发生变化时触发 | (value: boolean) => void |
 | Curtain.onNavigate | 对应操作发生时触发 | (url: string) => void |
 | Curtain.onClick | 点击时触发 | () => void |
@@ -119,12 +119,12 @@ const [show, setShow] = useState(false);
 | Curtain.onClosed | 对应操作发生时触发 | () => void |
 | Curtain.onLoad | 对应操作发生时触发 | (event: BaseEvent<'load', ImageLoadEvent>) => void |
 | Curtain.onError | 发生错误时触发 | (event: BaseEvent<'error', ImageErrorEvent>) => void |
+| CurtainRoot.onAfterLeave | 离开动画完成时触发 | () => void |
 | CurtainRoot.onBeforeEnter | 进入动画开始前触发 | () => void |
 | CurtainRoot.onEnter | 进入动画开始时触发 | () => void |
 | CurtainRoot.onAfterEnter | 进入动画完成时触发 | () => void |
 | CurtainRoot.onBeforeLeave | 离开动画开始前触发 | () => void |
 | CurtainRoot.onLeave | 离开动画开始时触发 | () => void |
-| CurtainRoot.onAfterLeave | 离开动画完成时触发 | () => void |
 | CurtainRoot.onChange | 值发生变化时触发 | (value: boolean) => void |
 | CurtainRoot.onNavigate | 对应操作发生时触发 | (url: string) => void |
 | CurtainRoot.onClick | 点击时触发 | () => void |

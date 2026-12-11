@@ -95,12 +95,12 @@ const [show, setShow] = useState(false);
 
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
+| onAfterLeave | 离开生命周期 | () => void |
 | onBeforeEnter | 进入生命周期 | () => void |
 | onEnter | 进入生命周期 | () => void |
 | onAfterEnter | 进入生命周期 | () => void |
 | onBeforeLeave | 离开生命周期 | () => void |
 | onLeave | 离开生命周期 | () => void |
-| onAfterLeave | 离开生命周期 | () => void |
 | onChange | 受控值 / 请求更新；关闭时回调 false | (show: boolean) => void |
 | onClose | 请求关闭，reason: modal/close | (reason: PopupCloseReason) => void |
 | onClickModal | 遮罩点击，禁用自动关闭时仍触发 | () => void |

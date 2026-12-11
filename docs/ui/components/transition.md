@@ -86,12 +86,12 @@ const [show, setShow] = useState(true);
 | 事件 | 说明 | 类型 |
 | --- | --- | --- |
 | onTap | 点击时触发 | () => void |
+| onAfterLeave | 离开动画完成时触发 | () => void |
 | onBeforeEnter | 进入动画开始前触发 | () => void |
 | onEnter | 进入动画开始时触发 | () => void |
 | onAfterEnter | 进入动画完成时触发 | () => void |
 | onBeforeLeave | 离开动画开始前触发 | () => void |
 | onLeave | 离开动画开始时触发 | () => void |
-| onAfterLeave | 离开动画完成时触发 | () => void |
 
 ## 内容插槽
 

@@ -26,7 +26,7 @@ ConfigProvider 已接入 App 根节点主题。通过 theme/themeVars 与 button
 
 PickerView、Picker、SelectPicker 已有独立完整示例和 API 文档。Picker/SelectPicker 的取消不回填；SelectPicker.onChange 为草稿变化通知，业务持久数据在 onConfirm 中更新。RootPortal 组合使用公共 SelectPicker，不再复制私有选择器。
 
-Cascader 已有11例独立详情。静态树使用节点标量，lazyLoad 回显传完整路径数组；字段映射与异步请求生命周期见 `components/cascader.md`，全国地址数据按入口点击惰性构建。
+Cascader 的 Demo 包含「多选省市区」，可异步加载并确认多个层级的路径。单选静态树使用节点标量，单选 lazyLoad 回显传完整路径数组。字段映射和异步请求生命周期见 `components/cascader.md`，全国地址数据按入口点击惰性构建。
 
 DatetimePickerView 和 DatetimePicker 分别有9例及14个入口。滚轮依赖公共 PickerView，默认数字文案，年月日列名为 date；过滤用 `{type,values}`。DatetimePicker 数组 value 启用区间；`onChange/onConfirm` 是成功提交通知，`onPickChange` 才是草稿变化，取消不回填。参数与真实事件语义见 `components/datetime-picker-view.md`、`components/datetime-picker.md`，使用本库公开的事件语义。
 
