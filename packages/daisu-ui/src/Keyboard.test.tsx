@@ -1,6 +1,9 @@
 import { expect, test } from '@rstest/core';
 import { cleanup, fireEvent, render } from '@lynx-js/react/testing-library';
+import { ConfigProvider } from './ConfigProvider.js';
 import { Keyboard } from './Keyboard.js';
+import type { KeyboardProps } from './Keyboard.js';
+import type { HapticAdapter, HapticFeedbackType } from './haptics.js';
 import { keyboardAppend, keyboardDigits, keyboardKeys, shuffleKeyboardDigits } from './keyboardModel.js';
 
 function press(container: HTMLElement, label: string) {
@@ -29,6 +32,48 @@ test('Keyboard edits an uncontrolled value, enforces maxlength, deletes and clos
     press(screen.container, '00'); press(screen.container, '1'); press(screen.container, '删除'); press(screen.container, '.');
     expect(values).toEqual(['1200', '120', '120.']); expect(inputs).toEqual(['00', '.']); expect(deletes).toBe(1);
     press(screen.container, '完成'); expect(visibility).toEqual([false]); expect(closes).toBe(1);
+  } finally { cleanup(); }
+});
+
+test('Keyboard requests haptics only for enabled keypad taps and respects the provider switch', () => {
+  const feedback: HapticFeedbackType[] = [];
+  const adapter: HapticAdapter = {
+    trigger(type) {
+      feedback.push(type);
+      return { status: 'triggered' };
+    },
+  };
+  const tree = (props: KeyboardProps = {}, enabled = true) => (
+    <ConfigProvider hapticAdapter={adapter} hapticFeedback={{ enabled, minInterval: 0 }}>
+      <Keyboard visible mode="custom" closeText="完成" maxlength={1} {...props} />
+    </ConfigProvider>
+  );
+
+  try {
+    const screen = render(tree());
+    press(screen.container, '1');
+    expect(feedback).toEqual([]);
+
+    screen.rerender(tree({ enableHapticFeedback: true }));
+    press(screen.container, '2');
+    press(screen.container, '删除');
+    press(screen.container, '完成');
+    expect(feedback).toEqual(['selection', 'selection', 'selection']);
+
+    screen.rerender(tree({ enableHapticFeedback: true, hapticFeedbackType: 'light', closeButtonLoading: true }));
+    press(screen.container, '完成');
+    const key = screen.container.querySelector('[accessibility-label="1"]')!;
+    fireEvent.touchstart(key, { touches: [{ clientX: 0, clientY: 0 }] });
+    fireEvent.touchmove(key, { touches: [{ clientX: 20, clientY: 0 }] });
+    fireEvent.tap(key, { eventType: 'catchEvent' });
+    press(screen.container, '2');
+    expect(feedback).toEqual(['selection', 'selection', 'selection', 'light']);
+
+    screen.rerender(tree({ enableHapticFeedback: true, disabled: true }));
+    press(screen.container, '2');
+    screen.rerender(tree({ enableHapticFeedback: true }, false));
+    press(screen.container, '2');
+    expect(feedback).toHaveLength(4);
   } finally { cleanup(); }
 });
 

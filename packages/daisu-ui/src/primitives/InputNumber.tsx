@@ -64,9 +64,11 @@ function useInputNumberController({
   const first = useRef(true),
     generation = useRef(0),
     mounted = useRef(true),
-    pending = useRef<InputNumberValue | null>(null);
+    pending = useRef<{ value: InputNumberValue; preserveDraft: boolean } | null>(null);
   const currentDraft = useRef(draft);
-  currentDraft.current = draft;
+  const emittedEdits = useRef(new Set<number | ''>());
+  const configuration = [min, max, step, precision, stepStrictly, allowNull, disabled];
+  const previousConfiguration = useRef(configuration);
   const latest = useRef({
     rules,
     source,
@@ -102,6 +104,10 @@ function useInputNumberController({
     setDraft(next);
   };
   useEffect(() => {
+    const configurationChanged = configuration.some((setting, index) =>
+      !Object.is(setting, previousConfiguration.current[index]),
+    );
+    previousConfiguration.current = configuration;
     // Do not cancel a replayed initial interaction when passive effects catch up.
     if (first.current) {
       first.current = false;
@@ -111,6 +117,10 @@ function useInputNumberController({
       }
       return;
     }
+    if (!configurationChanged && value !== undefined && emittedEdits.current.delete(value === '' ? '' : Number(value))) {
+      return;
+    }
+    emittedEdits.current.clear();
     generation.current++;
     pending.current = null;
     display(numberDisplay(source, rules));
@@ -119,7 +129,7 @@ function useInputNumberController({
     stop();
   }, [disabled, longPress, min, max, step, precision, stepStrictly]);
   useEffect(() => {
-    if (settled && value !== undefined && !sameNumber(value, currentDraft.current))
+    if (settled === generation.current && settled !== 0 && value !== undefined && !sameNumber(value, currentDraft.current))
       display(numberDisplay(value, rules));
   }, [settled]);
   useEffect(() => {
@@ -135,15 +145,20 @@ function useInputNumberController({
     const state = latest.current;
     if (state.disabled) return;
     const next = normalizeNumber(raw, state.rules);
-    if (pending.current !== null && sameNumber(pending.current, next)) return;
+    if (!preserveDraft) emittedEdits.current.clear();
+    if (pending.current && sameNumber(pending.current.value, next)) {
+      if (!preserveDraft) pending.current.preserveDraft = false;
+      return;
+    }
     const token = ++generation.current;
     pending.current = null;
     if (sameNumber(state.source, next)) {
       display(preserveDraft ? String(raw) : numberDisplay(next, state.rules));
-      setSettled((n) => n + 1);
+      if (!preserveDraft) setSettled(token);
       return;
     }
-    pending.current = next;
+    const request = { value: next, preserveDraft };
+    pending.current = request;
     try {
       const decision = state.beforeChange?.(next) ?? true;
       const accepted = typeof decision === 'boolean' ? decision : await decision;
@@ -152,10 +167,9 @@ function useInputNumberController({
         if (!state.controlled) {
           latest.current.source = next;
           setInner(next);
-        }
-        display(
-          preserveDraft && sameNumber(raw, next) ? String(raw) : numberDisplay(next, state.rules),
-        );
+        } else if (request.preserveDraft && latest.current.onChange) emittedEdits.current.add(next);
+        // Intermediate digits can be outside the range while the user is still typing.
+        display(request.preserveDraft ? String(raw) : numberDisplay(next, state.rules));
         latest.current.onChange?.({ value: next });
         if (userStep) void feedback();
       } else display(numberDisplay(latest.current.source, latest.current.rules));
@@ -165,7 +179,7 @@ function useInputNumberController({
     } finally {
       if (mounted.current && generation.current === token) {
         pending.current = null;
-        setSettled((n) => n + 1);
+        if (!request.preserveDraft) setSettled(token);
       }
     }
   };

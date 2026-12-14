@@ -47,12 +47,24 @@ const [visible, setVisible] = useState(false);
 <Keyboard visible={false} title="请输入金额" />
 ```
 
+## 触感反馈
+
+### 组件开关与反馈类型
+
+enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerify成功/失败例外见下文），可选light/medium/heavy。点击键区或右侧栏内可用的按键时请求一次反馈，输入达到长度上限时也可反馈。取消手势、空白占位、禁用或加载中的按键，以及点击标题栏关闭按钮或遮罩均不触发反馈。需通过ConfigProvider.hapticAdapter注入执行能力，受hapticFeedback全局开关、节流和宿主偏好控制；无适配器时安全跳过。业务交互不等待反馈完成，不在渲染或Effect触发。Demo已在根部注入适配器，Flutter默认震动关闭，需从设置开启；Explorer和不支持的浏览器安全降级。以上为Daisu项目适配，不将所有组件扩展宣称为华为同名API。
+
+```tsx
+<Keyboard visible enableHapticFeedback />
+```
+
 ## Attributes 属性
 
 ### Keyboard
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | visible | 受控显示，收起和点外部通知 false | `boolean` | `false` |
 | value | 受控或非受控输入值 | `string` | — |
 | defaultValue | 受控或非受控输入值 | `string` | `''` |
@@ -82,6 +94,8 @@ const [visible, setVisible] = useState(false);
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| enableHapticFeedback | 组件触感开关，默认值见各组件说明；全局及宿主关闭优先。 | `boolean` | `false` |
+| hapticFeedbackType | 语义反馈类型，默认selection。 | `HapticFeedbackType` | — |
 | visible | 受控显示，收起和点外部通知 false | `boolean` | `false` |
 | value | 受控或非受控输入值 | `string` | — |
 | defaultValue | 受控或非受控输入值 | `string` | `''` |
@@ -151,6 +165,8 @@ const [visible, setVisible] = useState(false);
 ## 数据类型
 
 ```tsx
+export type HapticFeedbackType = 'selection' | 'light' | 'medium' | 'heavy';
+
 export type KeyboardMode = 'default' | 'custom' | 'car';
 
 export type CarKeyboardLang = 'zh' | 'en';

@@ -12,6 +12,7 @@ import {
   shuffleKeyboardDigits,
 } from '../keyboardModel.js';
 import type { CarKeyboardLang, KeyboardKey } from '../keyboardModel.js';
+import { useComponentHapticFeedback } from '../useHapticFeedback.js';
 
 import type { KeyboardProps } from '../Keyboard.js';
 function useKeyboardController({
@@ -40,6 +41,8 @@ function useKeyboardController({
   zIndex = 100,
   rootPortal = false,
   disabled: disabledProp,
+  enableHapticFeedback = false,
+  hapticFeedbackType,
   onInput,
   onDelete,
   onClose,
@@ -48,6 +51,7 @@ function useKeyboardController({
 }: KeyboardProps) {
   const field = useContext(FormFieldContext),
     disabled = disabledProp ?? field?.disabled ?? false;
+  const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
   const [inner, setInner] = useState(defaultValue),
     [language, setLanguage] = useState<CarKeyboardLang>('zh'),
     [digits, setDigits] = useState<readonly string[]>(keyboardDigits);
@@ -80,9 +84,11 @@ function useKeyboardController({
   };
   const press = (item: KeyboardKey) => {
     'background only';
-    if (!visible || disabled) return;
+    if (!visible || disabled || item.type === 'blank') return;
+    if (item.type === 'close' && closeButtonLoading) return;
+    if (enableHapticFeedback) void feedback();
     if (item.type === 'close') {
-      if (!closeButtonLoading) close();
+      close();
       return;
     }
     if (item.type === 'extra') {

@@ -5,21 +5,36 @@ import type { NodesRef } from '@lynx-js/types';
 import { Input } from './Input.js';
 import type { InputRef } from './Input.js';
 function nativeMethods() {
+  let value = '';
   const calls: unknown[] = [], createQuery = lynx.createSelectorQuery.bind(lynx);
-  const mock = rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => { const query = createQuery(), select = query.select.bind(query); query.select = selector => { if (selector.startsWith('[react-ref-')) return { invoke: (options: Parameters<NodesRef['invoke']>[0]) => ({ exec() { calls.push([options.method, options.params]); options.success?.({}); } }) } as unknown as NodesRef; return select(selector); }; return query; });
-  return { calls, mock };
+  const mock = rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => {
+    const query = createQuery(), select = query.select.bind(query);
+    query.select = selector => selector.startsWith('[react-ref-') ? {
+      invoke: (options: Parameters<NodesRef['invoke']>[0]) => ({ exec() {
+        calls.push([options.method, options.params]);
+        if (options.method === 'setValue') value = (options.params as { value: string }).value;
+        options.success?.({ value });
+      } }),
+    } as unknown as NodesRef : select(selector);
+    return query;
+  });
+  const input = (detail: { value: string; isComposing?: boolean }) => {
+    value = detail.value;
+    emit('input', detail);
+  };
+  return { calls, input, mock };
 }
 function emit(name: string, detail: unknown) { fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element, Object.assign(new Event(`bindEvent:${name}`), { eventName: name, eventType: 'bindEvent', detail })); }
 
 test('Input buffers composition, synchronizes externally controlled values and rolls back rejected edits', async () => {
-  const { calls, mock } = nativeMethods(), changes: string[] = [];
+  const { calls, input, mock } = nativeMethods(), changes: string[] = [];
   try {
     const screen = render(<Input value="初始" onChange={v => changes.push(v)} />);
     expect(screen.container.querySelector('input')?.getAttribute('value')).toBe('初始');
     expect(screen.container.querySelector('input')?.getAttribute('default-value')).toBe('初始');
     expect(calls).not.toContainEqual(['setValue', { value: '初始' }]);
-    emit('input', { value: '拼', isComposing: true }); expect(changes).toEqual([]);
-    emit('input', { value: '拼音', isComposing: false }); expect(changes).toEqual(['拼音']);
+    input({ value: '拼', isComposing: true }); expect(changes).toEqual([]);
+    input({ value: '拼音', isComposing: false }); expect(changes).toEqual(['拼音']);
     await waitFor(() => expect(calls).toContainEqual(['setValue', { value: '初始' }]));
     screen.rerender(<Input value="外部重置" onChange={v => changes.push(v)} />);
     await waitFor(() => expect(calls).toContainEqual(['setValue', { value: '外部重置' }]));

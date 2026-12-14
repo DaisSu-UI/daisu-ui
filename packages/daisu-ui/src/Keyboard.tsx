@@ -18,10 +18,11 @@ import { Popup } from './Popup.js';
 import { Icon } from './Icon.js';
 import { Loading } from './Loading.js';
 
+import type { HapticFeedbackProps } from './haptics.js';
 import type { CarKeyboardLang, KeyboardKey, KeyboardMode } from './keyboardModel.js';
 export type { CarKeyboardLang, KeyboardMode } from './keyboardModel.js';
 
-export type KeyboardProps = {
+export type KeyboardProps = HapticFeedbackProps & {
   visible?: boolean;
   onVisibleChange?: (visible: boolean) => void;
   value?: string;

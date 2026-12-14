@@ -11,7 +11,12 @@ function setupNative() {
   const query = lynx.createSelectorQuery.bind(lynx);
   const mock = rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => {
     const result = query(), select = result.select.bind(result);
-    result.select = selector => selector.startsWith('[react-ref-') ? { invoke: (options: Parameters<NodesRef['invoke']>[0]) => ({ exec() { if (options.method === 'setValue') value = (options.params as { value: string }).value; } }) } as unknown as NodesRef : select(selector);
+    result.select = selector => selector.startsWith('[react-ref-') ? {
+      invoke: (options: Parameters<NodesRef['invoke']>[0]) => ({ exec() {
+        if (options.method === 'setValue') value = (options.params as { value: string }).value;
+        if (options.method === 'getValue') options.success?.({ value });
+      } }),
+    } as unknown as NodesRef : select(selector);
     return result;
   });
   const emit = (event: string, next: string) => { value = next; fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element, Object.assign(new Event(`bindEvent:${event}`), { eventName: event, eventType: 'bindEvent', detail: { value: next } })); };
@@ -26,6 +31,30 @@ test('InputNumber decimal and strict stepping respect legal bounds without float
   const strict = numberRules({ min: 3, max: 15, step: 2, stepStrictly: true });
   expect([1, 5, 17].map(value => normalizeNumber(value, strict))).toEqual([4, 6, 14]);
   expect(normalizeNumber(10, numberRules({ min: 3, max: 3, step: 2, stepStrictly: true }))).toBe(3);
+});
+test('InputNumber preserves rapid drafts across older controlled updates and formats on blur', async () => {
+  const native = setupNative(), changes: InputNumberValue[] = [];
+  const editor = (value: number) => <InputNumber value={value} min={10} onChange={event => changes.push(event.value)} />;
+  try {
+    const screen = render(editor(20));
+    native.mount(screen.container);
+    native.emit('input', '1');
+    expect(native.value()).toBe('1');
+    native.emit('input', '12');
+    screen.rerender(editor(10));
+    expect(native.value()).toBe('12');
+    native.emit('input', '123');
+    screen.rerender(editor(12));
+    expect(native.value()).toBe('123');
+    screen.rerender(editor(123));
+    expect(changes).toEqual([10, 12, 123]);
+
+    native.emit('input', '1');
+    screen.rerender(editor(10));
+    expect(native.value()).toBe('1');
+    native.emit('blur', '1');
+    await waitFor(() => expect(native.value()).toBe('10'));
+  } finally { cleanup(); native.mock.mockRestore(); }
 });
 test('InputNumber temporary empty text waits for blur; deferred input commits once and allowNull preserves empty', async () => {
   const native = setupNative(), changes: InputNumberValue[] = [];
@@ -57,6 +86,7 @@ test('InputNumber async guards cancel on external replacement, reject edits, and
   const beforeChange = () => new Promise<boolean>(resolve => guards.push(resolve));
   try {
     const screen = render(<InputNumber value={2} beforeChange={beforeChange} onChange={event => changes.push(event.value)} />);
+    native.mount(screen.container);
     tap(screen.container, 'plus'); expect(guards).toHaveLength(1);
     screen.rerender(<InputNumber value={7} beforeChange={beforeChange} onChange={event => changes.push(event.value)} />);
     guards[0](true); await waitFor(() => expect(native.value()).toBe('7')); expect(changes).toEqual([]);
@@ -70,6 +100,7 @@ test('InputNumber long press repeats on controlled updates and stops on touch ca
   try {
     function Controlled() { const [value, setValue] = useState(1); return <InputNumber longPress value={value} onChange={event => setValue(Number(event.value))} />; }
     const screen = render(<Controlled />), plus = screen.container.querySelector('.ui-input-number-plus')!;
+    native.mount(screen.container);
     fireEvent.touchstart(plus, { touches: [{ clientX: 10, clientY: 10 }] });
     await rstest.advanceTimersByTimeAsync(1100);
     expect(native.value()).toBe('4');

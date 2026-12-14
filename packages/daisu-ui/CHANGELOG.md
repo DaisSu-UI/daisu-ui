@@ -1,5 +1,13 @@
 # 更新日志
 
+## 0.3.25
+
+2026-12-14 · 键盘触感与快速输入修复
+
+- `Keyboard` 支持 `enableHapticFeedback` 和 `hapticFeedbackType`。按键触感默认关闭，并遵循全局设置和宿主偏好。
+- 修复 `Input`、`Textarea` 和 `InputNumber` 快速输入时旧的受控值覆盖新输入的问题。数字输入保留编辑草稿，确认或失焦时统一格式化。
+- `Picker`、`DatetimePicker` 及对应 View 在滚轮跨入新的有效格时提供触感反馈，停稳时继续按原时机提交选中值。
+
 ## 0.3.24
 
 2026-12-11 · 稳定级联多选布局与长标题导航

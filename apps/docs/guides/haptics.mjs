@@ -13,6 +13,7 @@ const entries = {
   'select-picker': [true, '用户有效选择时由父组件反馈一次，内部Checkbox/Radio不重复；自动确认模式等待beforeConfirm通过。', '<SelectPicker columns={[{ value: "a", label: "选项A" }]} enableHapticFeedback />'],
   cascader: [true, '选择不同父级时反馈；叶子自动确认等待beforeConfirm通过；异步加载失效、禁用、重复选择不反馈。', '<Cascader options={[{ value: "a", label: "选项A" }]} enableHapticFeedback />'],
   rate: [true, '用户改变有效评分档位时反馈；程序回填、重复、readonly和disabled不反馈。', '<Rate enableHapticFeedback hapticFeedbackType="selection" />'],
+  keyboard: [false, '点击键区或右侧栏内可用的按键时请求一次反馈，输入达到长度上限时也可反馈。取消手势、空白占位、禁用或加载中的按键，以及点击标题栏关闭按钮或遮罩均不触发反馈。', '<Keyboard visible enableHapticFeedback />'],
   'input-number': [false, '只在加减按钮或长按步进有效且beforeChange通过后反馈；键盘输入、初始化校正、边界和拒绝不反馈。长按受统一节流限制。', '<InputNumber enableHapticFeedback hapticFeedbackType="selection" />'],
   calendar: [false, '用户有效选择日期或时间时反馈；内嵌时间滚轮不重复反馈。初始化、回填、重复和禁用不反馈。', '<Calendar enableHapticFeedback hapticFeedbackType="selection" />'],
   'calendar-view': [false, '用户有效选择日期或时间时反馈；内嵌时间滚轮统一由CalendarView反馈，避免重复。', '<CalendarView enableHapticFeedback hapticFeedbackType="selection" />'],

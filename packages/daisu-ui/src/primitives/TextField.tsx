@@ -97,6 +97,8 @@ function useTextFieldController(
   const initial = useRef(text),
     native = useRef<NodesRef | null>(null),
     nativeValue = useRef(initial.current);
+  const editRevision = useRef(0);
+  const lastInputAt = useRef(-Infinity);
   const blurTimer = useRef<ReturnType<typeof setTimeout>>();
   const blocked = disabled || readonly;
   const writeNative = (next: string) => {
@@ -130,8 +132,38 @@ function useTextFieldController(
     [disabled, text],
   );
   useEffect(() => {
-    if (!composing && nativeValue.current !== text) writeNative(text);
-  }, [text, inner, composing, editVersion]);
+    if (composing || editVersion !== editRevision.current || nativeValue.current === text) return;
+    const editor = native.current;
+    if (!editor) return;
+    const observedValue = nativeValue.current;
+    let cancelled = false;
+    const reconcile = () => {
+      'background only';
+      if (editVersion !== editRevision.current) return;
+      const apply = () => {
+        'background only';
+        if (!cancelled && native.current === editor && editVersion === editRevision.current)
+          writeNative(text);
+      };
+      editor.invoke({
+        method: 'getValue',
+        success: (result: TextFieldEvent) => {
+          'background only';
+          // The editor can already contain another keystroke whose event is still in flight.
+          if (result?.value === observedValue && !result.isComposing) apply();
+        },
+        fail: apply,
+      }).exec();
+    };
+    // Give a focused editor's latest input time to receive its controlled update.
+    const delay = focused ? 100 - (Date.now() - lastInputAt.current) : 0;
+    const timer = delay > 0 ? setTimeout(reconcile, delay) : undefined;
+    if (timer === undefined) reconcile();
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [text, composing, editVersion, focused]);
   useEffect(() => {
     if (focus === true) requestFocus();
     else if (focus === false) requestBlur();
@@ -146,8 +178,9 @@ function useTextFieldController(
     if (blocked) return;
     const detail = event.detail;
     nativeValue.current = detail.value;
+    lastInputAt.current = Date.now();
     setInner(detail.value);
-    setEditVersion((version) => version + 1);
+    setEditVersion(++editRevision.current);
     setComposing(!!detail.isComposing);
     if (native.current) keyboardAvoidance?.onInput?.(native.current);
     if (ignoreCompositionEvent && detail.isComposing) return;
@@ -158,9 +191,10 @@ function useTextFieldController(
     'background only';
     if (blocked || !text) return;
     clearTimeout(blurTimer.current);
+    lastInputAt.current = -Infinity;
     setComposing(false);
     setInner('');
-    setEditVersion((version) => version + 1);
+    setEditVersion(++editRevision.current);
     writeNative('');
     if (native.current) keyboardAvoidance?.onInput?.(native.current);
     onInput?.({ value: '' });

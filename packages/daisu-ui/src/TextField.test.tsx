@@ -10,24 +10,30 @@ import { ConfigProvider } from './ConfigProvider.js';
 function nativeEditor() {
   let value = '';
   const writes: string[] = [];
+  const reads: string[] = [];
   const query = lynx.createSelectorQuery.bind(lynx);
   const mock = rstest.spyOn(lynx, 'createSelectorQuery').mockImplementation(() => {
     const result = query(), select = result.select.bind(result);
     result.select = selector => selector.startsWith('[react-ref-') ? {
       invoke: (options: Parameters<NodesRef['invoke']>[0]) => ({ exec() {
         if (options.method === 'setValue') { value = (options.params as { value: string }).value; writes.push(value); }
+        if (options.method === 'getValue') { reads.push(value); options.success?.({ value }); }
       } }),
     } as unknown as NodesRef : select(selector);
     return result;
   });
+  const emit = (name: string, detail: unknown) => {
+    fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element,
+      Object.assign(new Event(`bindEvent:${name}`), { eventName: name, eventType: 'bindEvent', detail }));
+  };
   const input = (next: string, isComposing = false) => {
     value = next;
-    fireEvent(lynx.createSelectorQuery().select('.ui-textfield-native') as unknown as Element,
-      Object.assign(new Event('bindEvent:input'), { eventName: 'input', eventType: 'bindEvent', detail: { value: next, isComposing } }));
+    emit('input', { value: next, isComposing });
   };
   // Native mount value is applied before mount effects without a setValue call.
   const mount = (container: ParentNode) => { value = container.querySelector('.ui-textfield-native')?.getAttribute('value') ?? ''; };
-  return { mock, input, writes, mount, value: () => value };
+  const typeAhead = (next: string) => { value = next; };
+  return { mock, emit, input, reads, writes, mount, typeAhead, value: () => value };
 }
 
 for (const [name, Editor] of [['Input', Input], ['Textarea', Textarea], ['InputNumber', InputNumber]] as const) {
@@ -50,6 +56,27 @@ for (const [name, Editor] of [['Input', Input], ['Textarea', Textarea], ['InputN
 }
 
 for (const [name, Editor] of [['Input', Input], ['Textarea', Textarea]] as const) {
+  test(`${name} does not write a stale controlled value over a native edit awaiting delivery`, async () => {
+    const native = nativeEditor(), changes: string[] = [];
+    const editor = (value: string) => <Editor value={value} onChange={next => changes.push(next)} />;
+    try {
+      const screen = render(editor('a'));
+      native.mount(screen.container);
+      native.emit('focus', { value: 'a' });
+      native.typeAhead('abc');
+      screen.rerender(editor('ab'));
+      await waitFor(() => expect(native.reads).toEqual(['abc']));
+      expect(native.value()).toBe('abc');
+      native.input('abc');
+      screen.rerender(editor('abc'));
+      expect(changes).toEqual(['abc']);
+      expect(native.writes).toEqual([]);
+
+      screen.rerender(editor('reset'));
+      await waitFor(() => expect(native.value()).toBe('reset'));
+    } finally { cleanup(); native.mock.mockRestore(); }
+  });
+
   test(`${name} restores repeated rejected edits and clears, including an initially empty draft`, async () => {
     const native = nativeEditor(), changes: string[] = [];
     try {
