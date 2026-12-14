@@ -2,6 +2,10 @@ import { e } from './shared.mjs';
 
 // Keep the cross-component contract in one authored source; generated pages are not edited.
 const entries = {
+  'picker': [true, '用户拖动及惯性滚动跨入新的有效格时轻触感，格内移动和停稳吸附不重复反馈；程序回填、联动重建列、禁用和加载静默。选中值仍按原停稳时机回填，快速滚动受全局minInterval限频，不排队补震。', '<Picker columns={["选项A", "选项B", "选项C"]} enableHapticFeedback hapticFeedbackType="selection" />'],
+  'picker-view': [true, '用户拖动及惯性滚动跨入新的有效格时轻触感，格内移动和停稳吸附不重复反馈；程序回填、联动重建列、禁用和加载静默。选中值仍按原停稳时机回填，快速滚动受全局minInterval限频，不排队补震。', '<PickerView columns={["选项A", "选项B", "选项C"]} enableHapticFeedback hapticFeedbackType="selection" />'],
+  'datetime-picker': [true, '用户拖动及惯性滚动跨入新的有效格时轻触感，格内移动和停稳吸附不重复反馈；程序回填、联动重建列、禁用和加载静默。选中值仍按原停稳时机回填，快速滚动受全局minInterval限频，不排队补震。', '<DatetimePicker type="datetime" enableHapticFeedback hapticFeedbackType="selection" />'],
+  'datetime-picker-view': [true, '用户拖动及惯性滚动跨入新的有效格时轻触感，格内移动和停稳吸附不重复反馈；程序回填、联动重建列、禁用和加载静默。选中值仍按原停稳时机回填，快速滚动受全局minInterval限频，不排队补震。', '<DatetimePickerView type="datetime" enableHapticFeedback hapticFeedbackType="selection" />'],
   'paged-list': [true, '用户手势首次跨过松手刷新阈值，同一次下拉抖动不重复；首次加载、命令刷新、加载更多不反馈。', '<PagedList listId="haptic-list" refreshing={false} onRefresh={() => {}} onLoadMore={() => {}} enableHapticFeedback hapticFeedbackType="selection" />'],
   'index-bar': [true, '主动拖动或点击进入不同索引时反馈；普通列表滚动和重复索引不反馈。', '<IndexBar listId="haptic-index" sections={[]} renderItem={({ item }) => <text>{String(item)}</text>} enableHapticFeedback />'],
   checkbox: [true, '用户有效勾选或取消时反馈；组min/max、readonly、disabled拦截时不反馈。组可统一禁用，子项不能绕过；ref.toggle/toggleAll为程序调用，不反馈。', '<Checkbox name="option" enableHapticFeedback hapticFeedbackType="selection">选择项</Checkbox>'],

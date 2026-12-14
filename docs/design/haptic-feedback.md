@@ -48,6 +48,8 @@ Switch同样提供组件级触感开关：只在beforeChange通过后发出有�
 
 仅在用户操作使有效刻度/选中项变化时触发。初次渲染、程序回填、联动重建列、打开关闭弹窗、重复选择当前项及disabled/loading均不应补震。日期/时间复用底层PickerView，一次有效变化只触发一层，外层不重复反馈；滑动条覆盖拖动、点击轨道和可访问性调节。反馈在后台事件调用，不阻塞业务状态，MTS需要runOnBackground转发。普通Button、弹窗开关和表格外控件未自动接入，不以“遵循华为”为由给所有点击加震动。
 
+Picker与DatetimePicker共用PickerView的逐格触感：用户拖动及松手后惯性滚动跨到新的有效格时触发，选中值仍在停稳后回填。格内滚动、停稳吸附和日期联动校正不重复反馈；程序回填及其滚动尾帧、禁用与loading静默。快速滚动受共享minInterval（默认80ms）限频，跳过的格子不排队补震。日期/时间只触发底层一层反馈，外层不重复。
+
 Demo根部一次注入适配器，各独立详情共用宿主桥；ConfigProvider独立Demo提供全局开关、组件开关、四类反馈及Switch/Slider/PickerView/DatetimePickerView实测入口。Flutter现有全局开关默认关闭；开启后才能测试真实硬件。主工程消费新增API需要正式UI发版并升级依赖；本版本为UI0.3.20；业务工程需从registry升级精确依赖后接入，不替换消费端node_modules或导入兄弟仓库源码。Web主线程从`@daisu-ui/ui/web`导入createBrowserHapticAdapter，经应用桥转发Worker请求；不支持或浏览器拒绝时安全跳过，不承诺Safari震动。
 
 组件组与子项只执行一层反馈。SelectPicker内部关闭Checkbox/Radio反馈，由外层处理；Calendar时间滚轮由CalendarView处理。ref.toggle、toggleAll、Tabs.setActive及程序高度/值回填保持静默。异步校验途中关闭组件或全局触感，延迟通过也不会补震。SlideVerify允许successHapticFeedbackType/failureHapticFeedbackType分别覆盖成功/失败类型；未指定通用类型时默认light/medium。

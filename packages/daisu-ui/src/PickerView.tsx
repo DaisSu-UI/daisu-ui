@@ -50,11 +50,12 @@ const Column = forwardRef<
     disabled: boolean;
     immediate: boolean;
     onSelect: (index: number) => void;
+    onStep?: () => void;
     onStart?: () => void;
     onEnd?: () => void;
   }
 >(function Column(
-  { items, index, row, count, disabled, immediate, onSelect, onStart, onEnd },
+  { items, index, row, count, disabled, immediate, onSelect, onStep, onStart, onEnd },
   handle,
 ) {
   const node = useRef<NodesRef>(null),
@@ -63,7 +64,9 @@ const Column = forwardRef<
   const dragging = useRef(false),
     moving = useRef(false),
     target = useRef<number | null>(null),
-    selected = useRef(index);
+    selected = useRef(index),
+    feedbackIndex = useRef(index),
+    userScroll = useRef(false);
   const scrollTo = (next: number, smooth: boolean) => {
     'background only';
     target.current = next * row;
@@ -75,12 +78,16 @@ const Column = forwardRef<
     dragging.current = false;
     moving.current = false;
     selected.current = index;
+    feedbackIndex.current = index;
+    userScroll.current = false;
     scrollTo(Math.max(0, index), false);
     return () => clearTimeout(timer.current);
   }, [items, row, disabled]);
   useEffect(() => {
     if (selected.current !== index) {
       selected.current = index;
+      feedbackIndex.current = index;
+      userScroll.current = false;
       scrollTo(Math.max(0, index), false);
     }
   }, [index]);
@@ -89,8 +96,16 @@ const Column = forwardRef<
     () => ({ getIndex: () => nearestPickerIndex(items, offset.current / row) }),
     [items, row],
   );
+  // A separate cursor keeps tactile steps independent from settled value changes.
+  const reportStep = (next: number) => {
+    'background only';
+    if (next < 0 || !items[next] || items[next]!.disabled || feedbackIndex.current === next) return;
+    feedbackIndex.current = next;
+    onStep?.();
+  };
   const end = () => {
     'background only';
+    userScroll.current = false;
     if (moving.current) {
       moving.current = false;
       onEnd?.();
@@ -102,6 +117,7 @@ const Column = forwardRef<
     if (disabled) return;
     const next = nearestPickerIndex(items, offset.current / row);
     if (next >= 0) {
+      if (userScroll.current) reportStep(next);
       scrollTo(next, smooth);
       if (selected.current !== next) {
         selected.current = next;
@@ -128,6 +144,8 @@ const Column = forwardRef<
         clearTimeout(timer.current);
         target.current = null;
         dragging.current = true;
+        userScroll.current = true;
+        feedbackIndex.current = nearestPickerIndex(items, offset.current / row);
       }}
       bindtouchend={() => {
         'background only';
@@ -138,6 +156,7 @@ const Column = forwardRef<
       bindtouchcancel={() => {
         'background only';
         dragging.current = false;
+        userScroll.current = false;
         settle(false);
       }}
       bindscroll={(event) => {
@@ -147,6 +166,10 @@ const Column = forwardRef<
         if (target.current !== null) {
           if (Math.abs(offset.current - target.current) < 0.5) target.current = null;
           return;
+        }
+        if (userScroll.current && Number.isFinite(offset.current)) {
+          // Disabled rows are silent; rapid jumps report only the current step, never a replay queue.
+          reportStep(Math.max(0, Math.min(items.length - 1, Math.round(offset.current / row))));
         }
         if (!moving.current) {
           moving.current = true;
@@ -179,6 +202,7 @@ const Column = forwardRef<
               'background only';
               if (disabled || item.disabled) return;
               clearTimeout(timer.current);
+              reportStep(i);
               selected.current = i;
               scrollTo(i, true);
               if (i !== index) onSelect(i);
@@ -255,6 +279,10 @@ export const PickerView = forwardRef<PickerViewRef, PickerViewProps>(
                   immediate={immediateChange}
                   onStart={onPickStart}
                   onEnd={onPickEnd}
+                  onStep={() => {
+                    'background only';
+                    void feedback(props.hapticFeedbackType ?? 'selection');
+                  }}
                   onSelect={(index) => {
                     'background only';
                     const next = [...selection.value];
@@ -266,7 +294,6 @@ export const PickerView = forwardRef<PickerViewRef, PickerViewProps>(
                     );
                     if (value === undefined) setInner(result.value);
                     onChange?.(result);
-                    void feedback(props.hapticFeedbackType ?? 'selection');
                   }}
                 />
               ))}
