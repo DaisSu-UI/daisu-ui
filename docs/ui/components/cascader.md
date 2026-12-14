@@ -1,6 +1,6 @@
 # Cascader 级联选择
 
-级联选择器适合省市区、分类等层级数据，支持逐级选择、按路径多选和异步加载。通过 renderSheet 可将内容接入已有的弹窗外壳，外壳需要透传显示状态、关闭回调和退出动画完成回调，并允许内容收缩。通过 listClassName 和 optionDivider 可沿用选项卡片样式和行间分割线。多选未选中时不挂载已选摘要，选中后显示可移除的圆角标签；确认底栏不收缩，列表单独滚动。下钻箭头默认使用 icon_tertiary 并靠行内右侧内容边缘对齐，箭头属于整行点击入口，不单独缩小点击区域。内容外距、底栏水平外距、页签间距及背景分别通过 --cso-ui-cascader-content-inset、--cso-ui-cascader-footer-inset、--cso-ui-cascader-tabs-gap、--cso-ui-cascader-tabs-background 设置；显式 --cso-ui-cascader-arrow-color 优先于默认箭头色。
+级联选择器适合省市区、分类等层级数据，支持逐级选择、按路径多选和异步加载。通过 renderSheet 可将内容接入已有的弹窗外壳，外壳需要透传显示状态、关闭回调和退出动画完成回调，并允许内容收缩。通过 listClassName 和 optionDivider 可沿用选项卡片样式和行间分割线。多选面板默认固定为520px，通过--cso-ui-cascader-panel-height配置，不包含外壳标题与安全区；外壳最大高度不足时允许整体收缩。未选中时不挂载已选摘要，选中后显示可移除的圆角标签，并由中间列表让出对应高度；清空后列表恢复，弹窗顶部与确认按钮不跳动。确认底栏不收缩，列表单独滚动。下钻箭头默认使用 icon_tertiary 并靠行内右侧内容边缘对齐，箭头属于整行点击入口，不单独缩小点击区域。内容外距、底栏水平外距、页签间距及背景分别通过 --cso-ui-cascader-content-inset、--cso-ui-cascader-footer-inset、--cso-ui-cascader-tabs-gap、--cso-ui-cascader-tabs-background 设置；显式 --cso-ui-cascader-arrow-color 优先于默认箭头色。
 
 ```tsx
 import { Cascader } from '@daisu-ui/ui';
@@ -305,6 +305,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-body-m-font-weight` | 共享主题 |
 | `--cso-ui-cascader-content-inset` | 当前组件 |
 | `--cso-ui-cascader-footer-inset` | 当前组件 |
+| `--cso-ui-cascader-panel-height` | 当前组件 |
 | `--cso-ui-cascader-tabs-background` | 当前组件 |
 | `--cso-ui-cascader-tabs-gap` | 当前组件 |
 | `--cso-ui-choice-font-size` | 共享主题 |

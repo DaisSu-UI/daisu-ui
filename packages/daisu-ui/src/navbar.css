@@ -10,6 +10,7 @@
 .ui-navbar-right { right: 0; }
 .ui-navbar-action text { font-size: var(--cso-ui-font-16, 16px); line-height: var(--cso-ui-length-24, 24px); color: var(--cso-ui-text); }
 .ui-navbar-disabled { opacity: .4; }
+.navbar .nav-center.nav-center-no-right { right: 16px; }
 .nav-back-circle { position: relative; }
 .ui-navbar-back-circle { position: relative; width: 32px; height: 32px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
 .nav-back-circle.nav-circle-button.ui-navbar-back-effect-glass { background-color: transparent; }

@@ -6,6 +6,9 @@
 .ui-cascader-panel .ui-tabs-panels{flex:0 1 auto;min-height:0;align-items:stretch;}
 .ui-cascader-panel .ui-tabs-pane{min-height:0;}
 .ui-cascader-scroll{height:336px;flex:0 1 auto;min-height:0;}
+.ui-cascader-panel-multiple{height:var(--cso-ui-cascader-panel-height,520px);}
+.ui-cascader-panel-multiple .ui-cascader-content,.ui-cascader-panel-multiple .ui-tabs-standard,.ui-cascader-panel-multiple .ui-tabs-content,.ui-cascader-panel-multiple .ui-tabs-panels{flex:1 1 0px;}
+.ui-cascader-panel-multiple .ui-cascader-scroll{height:auto;flex:1 1 0px;}
 .ui-cascader-option{position:relative;padding:16px 12px;display:flex;flex-direction:row;align-items:center;}
 .ui-cascader-divider{position:absolute;bottom:0;left:16px;right:16px;height:1px;transform:scaleY(.5);background-color:var(--cso-ui-line);}
 .ui-cascader-option-content{flex:1;min-width:0;}

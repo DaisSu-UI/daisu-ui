@@ -131,7 +131,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
         loadingColor,
       }) => {
         const panelTitle = title || localeText('common.select');
-        const children = <view className="ui-cascader-panel">
+        const children = <view className={`ui-cascader-panel${multiple ? ' ui-cascader-panel-multiple' : ''}`}>
           <CascaderContent className="ui-cascader-content">
             <Tabs
               value={tab}

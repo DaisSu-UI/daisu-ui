@@ -311,7 +311,7 @@ const [value, setValue] = useState<CalendarValue>([null, null]);
 
 # Cascader 级联选择
 
-多选空摘要不挂载；已选路径使用可移除的Tag round。下钻箭头使用icon_tertiary并对齐行内右侧内容边缘，点击区域仍属于整行。组件内的ui-cascader-panel负责列表收缩和固定确认底栏；renderSheet消费端仅提供可收缩的外壳与安全区，不复制内部布局。组合外距、页签背景及箭头颜色通过公开--cso-ui-cascader-content-inset、--cso-ui-cascader-footer-inset、--cso-ui-cascader-tabs-gap、--cso-ui-cascader-tabs-background、--cso-ui-cascader-arrow-color配置。
+多选空摘要不挂载；已选路径使用可移除的Tag round。下钻箭头使用icon_tertiary并对齐行内右侧内容边缘，点击区域仍属于整行。组件内的ui-cascader-panel负责列表收缩和固定确认底栏；多选面板默认520px（不含外壳标题和安全区），可用--cso-ui-cascader-panel-height配置并服从外壳高度上限。选中、移除及清空仅改变列表与摘要的空间分配，不改变弹窗高度；renderSheet消费端仅提供可收缩的外壳与安全区，不复制内部布局。组合外距、页签背景及箭头颜色通过公开--cso-ui-cascader-content-inset、--cso-ui-cascader-footer-inset、--cso-ui-cascader-tabs-gap、--cso-ui-cascader-tabs-background、--cso-ui-cascader-arrow-color配置。
 
 从 `packages/daisu-ui/src/index.ts` 导入 `Cascader`、`CascaderOption`、`CascaderValue`、`CascaderLazyLoad`、`CascaderRef`。
 
