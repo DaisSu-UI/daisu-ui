@@ -99,6 +99,7 @@ const dialog = useDialog();
 | showClose | 遮罩关闭 / 关闭按钮 | `boolean` | — |
 | zIndex | 层级 / 懒挂载 | `number` | — |
 | lazyRender | 层级 / 懒挂载 | `boolean` | — |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | requestKey | useDialog内部请求编号，替换请求时使旧确认失效 | `number` | — |
 | show | 受控显示 / 关闭请求 / {action,value,index?}结果 | `boolean` | — |
 | rootPortal | 原生Portal，需Host | `boolean` | — |

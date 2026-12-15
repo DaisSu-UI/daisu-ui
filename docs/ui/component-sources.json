@@ -3023,6 +3023,16 @@
     "demo": "apps/demo/src/features/ui-demo/examples/sticky.tsx",
     "doc": "docs/ui/components/sticky.md"
   },
+  "scroll-coordinator": {
+    "components": [
+      {
+        "name": "ScrollCoordinator",
+        "path": "packages/daisu-ui/src/ScrollCoordinator.tsx"
+      }
+    ],
+    "demo": "apps/demo/src/features/ui-demo/examples/scroll-coordinator.tsx",
+    "doc": "docs/ui/components/scroll-coordinator.md"
+  },
   "steps": {
     "components": [
       {

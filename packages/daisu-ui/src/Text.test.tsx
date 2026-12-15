@@ -8,6 +8,17 @@ import { useConfigProvider } from './configContext.js';
 
 afterEach(cleanup);
 
+test('selectable enables native text selection on an unflattened node and can be turned off', () => {
+  const screen = render(<Text text="可复制的文本" selectable />);
+  const node = screen.container.querySelector('text.ui-text')!;
+  expect(node.getAttribute('text-selection')).toBe('true');
+  expect(node.getAttribute('flatten')).toBe('false');
+
+  screen.rerender(<Text text="可复制的文本" selectable={false} />);
+  expect(node.hasAttribute('text-selection')).toBe(false);
+  expect(node.hasAttribute('flatten')).toBe(false);
+});
+
 test('typography roles use natural line metrics and explicit text props take precedence', () => {
   const screen = render(<ConfigProvider fontScale={1.5}>
     <Text text="标题" typography="Title_S" />

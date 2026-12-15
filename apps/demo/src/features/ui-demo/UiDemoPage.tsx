@@ -16,6 +16,7 @@ import { SwiperExample } from './examples/swiper.js';
 import { WatermarkExample } from './examples/watermark.js';
 import { CurtainExample } from './examples/curtain.js';
 import { StickyExample } from './examples/sticky.js';
+import { ScrollCoordinatorExample } from './examples/scroll-coordinator.js';
 import { StepsExample } from './examples/steps.js';
 import { SkeletonExample } from './examples/skeleton.js';
 import { NoticeBarExample } from './examples/notice-bar.js';
@@ -207,6 +208,7 @@ export function UiDemoPage({ page, onOpen, onBack, statusBarHeight = 0, theme = 
   if (isUiDemoCategory(page)) return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><DemoCategoryPage category={page as UiDemoCategory} onOpen={onOpen} /></view>;
   if (page === 'rich-text') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><RichTextExample /></view>;
   if (page === 'sticky') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><StickyExample /></view>;
+  if (page === 'scroll-coordinator') return <view className="page ui-demo-page"><DemoNavbar title="ScrollCoordinator" onBack={onBack} statusBarHeight={statusBarHeight} /><ScrollCoordinatorExample /></view>;
   if (page === 'tour') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><TourExample /></view>;
   if (page === 'paged-list') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><PagedListExample /></view>;
   if (page === 'loadmore') return <view className="page ui-demo-page"><DemoNavbar title={labelFor(page)} onBack={onBack} statusBarHeight={statusBarHeight} /><LoadmoreExample /></view>;

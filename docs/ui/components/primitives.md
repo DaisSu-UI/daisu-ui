@@ -189,7 +189,7 @@ useSwitchState(): Readonly<SwitchState>
 | initial | initial 配置 | `Record<string, string \| number>` | — |
 | enter | enter 配置 | `PresenceTarget` | — |
 | exit | exit 配置 | `PresenceTarget` | — |
-| duration | 动画或显示时长，单位 ms | `number \| { enter: number; leave: number }` | `300` |
+| duration | 动画或显示时长，单位 ms | `number \| { enter: number; leave: number }` | — |
 | lazyRender | 首次展示时再挂载内容 | `boolean` | `false` |
 | destroy | 离开后是否卸载内容 | `boolean` | `true` |
 | keepLayout | Keep the hidden content measurable, with interaction and accessibility disabled. | `boolean` | `false` |

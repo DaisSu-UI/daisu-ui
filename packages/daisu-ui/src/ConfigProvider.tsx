@@ -27,6 +27,7 @@ export type {
   ConfigProviderValue,
   ConfigTagDefaults,
   MotionConfig,
+  MotionDurations,
   InputKeyboardAvoidance,
 } from './configContext.js';
 

@@ -48,7 +48,7 @@ function runtime() {
     'parts.js': Object.fromEntries(['createViewPart', 'createScrollPart', 'createTextPart', 'createImagePart', 'createSvgPart'].map(key => [key, name => name])),
     'state.js': { PartStateProvider: 'PartStateProvider', controllerPartState: value => value },
     'formContext.js': { FormFieldContext: field },
-    'configContext.js': { useConfigProvider: () => config },
+    'configContext.js': { useConfigProvider: () => config, useMotionDuration: () => 200 },
     'useLocale.js': { useLocale: () => ({ locale: { name: 'zh-CN', messages: {} }, t: key => key }) },
     'themeColor.js': { useThemeColor: value => value ?? '#888' },
     'useToast.js': { useToast: () => ({ show() {} }) },

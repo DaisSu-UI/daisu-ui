@@ -20,7 +20,27 @@ export type InputKeyboardAvoidance = {
 };
 
 export type ConfigProviderTheme = 'light' | 'dark';
-export type MotionConfig = { enabled: boolean; reducedMotion: boolean };
+const motionDurationDefaults = {
+  transition: 300,
+  popup: 300,
+  overlay: 300,
+  datetimePicker: 300,
+  calendar: 200,
+  actionSheet: 200,
+  dialog: 200,
+  popover: 200,
+  tooltip: 200,
+  keyboard: 300,
+  imagePreview: 300,
+  videoPreview: 300,
+  toast: 200,
+  notify: 300,
+  collapse: 300,
+} as const;
+
+/** Scoped animation durations, in milliseconds. Zero disables a component's transition. */
+export type MotionDurations = Partial<Record<keyof typeof motionDurationDefaults, number>>;
+export type MotionConfig = { enabled: boolean; reducedMotion: boolean; durations?: MotionDurations };
 export type ConfigButtonDefaults = Pick<
   ButtonProps,
   'size' | 'tone' | 'round' | 'variant' | 'effect' | 'glass'
@@ -104,6 +124,12 @@ const defaults: ConfigProviderValue = {
 /** Reads the nearest scoped configuration; updates are driven by Provider props. */
 export function useConfigProvider(): ConfigProviderValue {
   return useContext(ConfigContext) ?? defaults;
+}
+export function resolveMotionDuration(motion: MotionConfig, component: keyof MotionDurations) {
+  return motion.durations?.[component] ?? motionDurationDefaults[component];
+}
+export function useMotionDuration(component: keyof MotionDurations) {
+  return resolveMotionDuration(useConfigProvider().motion, component);
 }
 const aliases: Record<string, string> = {
   buttonPrimaryBg: 'button-primary-bg',

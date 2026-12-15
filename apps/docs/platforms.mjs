@@ -23,6 +23,11 @@ const special = {
     "需宿主 UploadAdapter，待设备验收",
     "选图、授权、上传、失败/取消均由宿主提供",
   ],
+  "scroll-coordinator": [
+    "固定页头与工具栏，保留槽内滚动",
+    "复用原生滚动协调，待实际宿主验收",
+    "原生宿主注册 scroll-coordinator 系列元素，容器须有确定高度",
+  ],
   "paged-list": [
     "单列/多列/瀑布流；MTS触摸/鼠标驱动",
     "App默认原生刷新；MTS可选且有慢帧开销，须目标设备验收",

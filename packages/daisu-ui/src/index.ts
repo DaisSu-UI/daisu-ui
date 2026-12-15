@@ -289,6 +289,7 @@ export type {
   ConfigButtonDefaults,
   ConfigTagDefaults,
   MotionConfig,
+  MotionDurations,
 } from './ConfigProvider.js';
 
 export { Progress } from './Progress.js';
@@ -351,6 +352,8 @@ export type { StepsProps, StepProps, StepStatus } from './Steps.js';
 
 export { Sticky, StickyBox } from './Sticky.js';
 export type { StickyProps, StickyBoxProps, StickyRef } from './Sticky.js';
+export { ScrollCoordinator } from './ScrollCoordinator.js';
+export type { ScrollCoordinatorOffset, ScrollCoordinatorProps, ScrollCoordinatorRef, ScrollCoordinatorRefreshOptions } from './ScrollCoordinator.js';
 
 export { Curtain } from './Curtain.js';
 export type { CurtainProps, CurtainClosePosition } from './Curtain.js';

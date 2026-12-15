@@ -7,6 +7,35 @@ import { ConfigProvider, useLocale, useUiEnvironment, createHapticAdapter, useHa
 import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
 ```
 
+## 动画时长
+
+### 统一配置组件的出入场时长
+
+motion.durations 按组件接受毫秒数，0 可停止该组件的出入场动画。嵌套 Provider 逐项继承，单个组件的 duration 优先。Toast 和 Notify 用 animationDuration 配置动画，duration 仍表示展示时间。可配置项为 transition、popup、overlay、datetimePicker、calendar、actionSheet、dialog、popover、tooltip、keyboard、imagePreview、videoPreview、toast、notify 和 collapse。日期选择器默认 300ms。图像共享转场和拖动回弹继续使用 ImagePreview 的共享转场与手势配置。
+
+```tsx
+import { useState } from '@lynx-js/react';
+
+import { Button, DatetimePicker } from '@daisu-ui/ui';
+
+const [open, setOpen] = useState(false);
+
+<ConfigProvider
+  motion={{
+    durations: { datetimePicker: 300, popover: 200, actionSheet: 240 },
+  }}
+>
+  <Button
+    label="打开日期选择器"
+    onTap={() => {
+      'background only';
+      setOpen(true);
+    }}
+  />
+  <DatetimePicker visible={open} onVisibleChange={setOpen} />
+</ConfigProvider>
+```
+
 ## 宿主适配
 
 ### 可选触感反馈
@@ -14,8 +43,6 @@ import { ConfigRoot, ConfigFrame } from '@daisu-ui/ui/primitives';
 hapticAdapter 接收 HapticAdapter；通过 createHapticAdapter((method, args) => host.call(method, args)) 接入现有请求回复桥。桥方法为 device.haptic，参数 { type: selection | light | medium | heavy }，结果 { status: triggered | disabled | throttled | unsupported | failed }。示例 null 显式禁用，不会震动；实际测试见本页独立 Demo。hapticFeedback.enabled 默认 true，minInterval 默认80ms；未注入适配器时安全跳过，undefined 继承、null 禁用，RootPortal 保留配置。祖先 enabled=false 时子作用域和hook不能重新开启；hook可单独关闭，宿主全局开关拥有最终决定权。仅在用户事件中调用 useHapticFeedback 返回的函数，不等待反馈再更新界面，不在渲染、useEffect或MTS中直接调用；MTS须经runOnBackground转发。共用适配器的调用会节流，不补震。Switch、Slider、Picker/PickerView、DatetimePicker/DatetimePickerView开放enableHapticFeedback（默认true）和hapticFeedbackType（默认selection），只在用户使有效值变化时触发；组件关闭仍受全局与宿主控制。其他组件触感开关和默认值见各自触感反馈章节：高优先级选择与刷新组件默认开启，导航/面板/菜单等默认关闭。普通Button等未接入控件不自动震动，业务特殊节点可显式调用hook。triggered只表示平台接收请求，不证明硬件实际震动。H5主线程从 @daisu-ui/ui/web 导入 createBrowserHapticAdapter，通过应用消息桥转发后台线程请求，不能在Web Worker中直接访问window或依赖navigator.vibrate；iOS Safari等不支持环境返回unsupported。
 
 ```tsx
-import { Button } from '@daisu-ui/ui';
-
 function FeedbackButton() {
   const feedback = useHapticFeedback();
   return (
@@ -55,8 +82,6 @@ function FeedbackButton() {
 通过 `theme` 在 `light` 与 `dark` 之间切换，内部组件跟随当前主题。
 
 ```tsx
-import { useState } from '@lynx-js/react';
-
 const [dark, setDark] = useState(false);
 
 <ConfigProvider theme={dark ? 'dark' : 'light'}>
@@ -304,7 +329,11 @@ export type ConfigButtonDefaults = Pick<
 
 export type ConfigTagDefaults = Pick<TagProps, 'size' | 'variant' | 'round'>;
 
-export type MotionConfig = { enabled: boolean; reducedMotion: boolean };
+export type MotionConfig = {
+  enabled: boolean;
+  reducedMotion: boolean;
+  durations?: MotionDurations;
+};
 
 export type InputKeyboardAvoidance = {
   onFocus?: (input: NodesRef) => void;

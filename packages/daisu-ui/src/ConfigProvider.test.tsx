@@ -1,6 +1,7 @@
 import { expect, test } from '@rstest/core';
 import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-library';
 import { ConfigProvider, useConfigProvider } from './ConfigProvider.js';
+import { useMotionDuration } from './configContext.js';
 import { configThemeVars } from './configContext.js';
 import { Button } from './Button.js';
 import { Tag } from './Tag.js';
@@ -57,4 +58,18 @@ test('nested configuration carries its theme selector and tokens across a native
     await waitFor(() => expect(screen.container.querySelector('.ui-config-portal.theme-light')).toBeTruthy());
     expect(JSON.parse(screen.container.querySelector('.config-snapshot')!.textContent!).tokens['--cso-ui-font-primary']).toBe('#000000e5');
   } finally { cleanup(); }
+});
+
+test('ConfigProvider inherits motion durations individually and preserves an explicit zero', () => {
+  function Timings() {
+    return <text>{[useMotionDuration('datetimePicker'), useMotionDuration('popover'), useMotionDuration('dialog')].join('/')}</text>;
+  }
+  const screen = render(<ConfigProvider motion={{ durations: { datetimePicker: 350, popover: 160, dialog: 210 } }}>
+    <Timings />
+    <ConfigProvider motion={{ durations: { popover: 0, dialog: -1 } }}><Timings /></ConfigProvider>
+  </ConfigProvider>);
+  expect(screen.getByText('350/160/210')).toBeTruthy();
+  expect(screen.getByText('350/0/210')).toBeTruthy();
+  screen.rerender(<Timings />);
+  expect(screen.getByText('300/200/200')).toBeTruthy();
 });

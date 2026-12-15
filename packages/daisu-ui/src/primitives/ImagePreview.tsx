@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@l
 import type { ReactNode } from '@lynx-js/react';
 
 import { swiperIndex } from '../swiperModel.js';
-import { useConfigProvider } from '../configContext.js';
+import { useConfigProvider, useMotionDuration } from '../configContext.js';
 import { useImagePreviewSave } from '../useImagePreviewSave.js';
 
 import type { Ref } from '@lynx-js/react';
@@ -18,7 +18,7 @@ function useImagePreviewController(
     options,
     requestKey = 0,
     rootPortal = false,
-    duration = 300,
+    duration: durationProp,
     renderClose,
     renderIndicator,
     renderContent,
@@ -28,6 +28,8 @@ function useImagePreviewController(
   }: ImagePreviewProps,
   ref: Ref<ImagePreviewRef>,
 ) {
+  const defaultDuration = useMotionDuration('imagePreview');
+  const duration = durationProp ?? defaultDuration;
   const { t: localeText } = useLocale();
   const [innerShow, setInnerShow] = useState(false),
     [imperative, setImperative] = useState<ImagePreviewOptions>({}),

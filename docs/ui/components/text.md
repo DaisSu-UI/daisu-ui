@@ -48,6 +48,14 @@ typography 支持 Display_L/M/S、Title_L/M/S、Subtitle_L/M/S、Body_L/M/S、Ca
 <Text text="12345.67" mode="price" prefix="￥" />
 ```
 
+### 选取与复制
+
+`selectable` 默认关闭。Android 和 iOS 可长按选取并通过默认菜单复制，Web 由浏览器处理选取。Lynx 的 RTL 文本暂不支持该交互。
+
+```tsx
+<Text text="订单编号 SO20261215001" selectable />
+```
+
 ## 组件样式
 
 ### 字号与行数
@@ -79,6 +87,7 @@ typography 支持 Display_L/M/S、Title_L/M/S、Subtitle_L/M/S、Body_L/M/S、Ca
 | size | 自定义文字样式 | `string \| number` | — |
 | bold | 粗体、1–5 行截断；使用 Lynx text-maxline | `boolean` | — |
 | lines | 粗体、1–5 行截断；使用 Lynx text-maxline | `number` | — |
+| selectable | Enable text selection and copying. | `boolean` | — |
 | lineHeight | 自定义文字样式 | `string \| number` | — |
 | decoration | 文字装饰 | `'none' \| 'underline' \| 'line-through'` | — |
 | prefix | 前后内容，节点须适用于 Lynx 内联 text | `ReactNode` | — |

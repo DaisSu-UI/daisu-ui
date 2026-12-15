@@ -1,3 +1,4 @@
+import { useMotionDuration } from '../configContext.js';
 import { useLocale } from '../useLocale.js';
 import { useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
 
@@ -52,7 +53,7 @@ export function useBubbleController(
     visibleArrow = true,
     disabled = false,
     showClose = false,
-    duration = 200,
+    duration: durationProp,
     zIndex = 20,
     rootPortal = false,
     className = '',
@@ -67,6 +68,8 @@ export function useBubbleController(
   ref: Ref<BubbleRef>,
   contentKey: unknown,
 ) {
+  const defaultDuration = useMotionDuration(kind);
+  const duration = durationProp ?? defaultDuration;
   const { t: localeText } = useLocale();
 
   const [inner, setInner] = useState(defaultShow);

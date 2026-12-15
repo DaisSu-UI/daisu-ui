@@ -78,7 +78,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | zIndex | 对应 Popup 参数 | `number` | — |
 | rootPortal | 原生 Portal，需要 RootPortalHost | `boolean` | — |
 | show | 受控显示 | `boolean` | `false` |
-| duration | 对应 Popup 参数 | `number` | `200` |
+| duration | 对应 Popup 参数 | `number` | — |
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |
@@ -107,7 +107,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | zIndex | 对应 Popup 参数 | `number` | — |
 | rootPortal | 原生 Portal，需要 RootPortalHost | `boolean` | — |
 | show | 受控显示 | `boolean` | `false` |
-| duration | 对应 Popup 参数 | `number` | `200` |
+| duration | 对应 Popup 参数 | `number` | — |
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |

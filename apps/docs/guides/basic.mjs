@@ -43,6 +43,12 @@ export default {
       "phone 配合 format 展示脱敏号码，price 按金额格式展示。",
     ),
     e(
+      "内容形态",
+      "选取与复制",
+      'return <Text text="订单编号 SO20261215001" selectable />;',
+      "`selectable` 默认关闭。Android 和 iOS 可长按选取并通过默认菜单复制，Web 由浏览器处理选取。Lynx 的 RTL 文本暂不支持该交互。",
+    ),
+    e(
       "组件样式",
       "字号与行数",
       'return <Text text="长文本会根据设置的行数截断展示。" size={16} lineHeight={24} lines={2} bold />;',
@@ -191,6 +197,12 @@ export default {
   "config-provider": g(
     "全局配置用于统一组件的主题、语言、系统字号、颜色变量和默认属性，也可以在局部嵌套覆盖。imageSaveAdapter 可一次注入图片保存宿主能力，ImagePreview 自动继承；嵌套 Provider 的 undefined 继承、null 禁用。详见 ImagePreview 保存适配器示例。",
     "ConfigProvider useLocale useUiEnvironment createHapticAdapter useHapticFeedback",
+    e(
+      "动画时长",
+      "统一配置组件的出入场时长",
+      'const [open, setOpen] = useState(false); return <ConfigProvider motion={{ durations: { datetimePicker: 300, popover: 200, actionSheet: 240 } }}><Button label="打开日期选择器" onTap={() => { \'background only\'; setOpen(true); }} /><DatetimePicker visible={open} onVisibleChange={setOpen} /></ConfigProvider>;',
+      "motion.durations 按组件接受毫秒数，0 可停止该组件的出入场动画。嵌套 Provider 逐项继承，单个组件的 duration 优先。Toast 和 Notify 用 animationDuration 配置动画，duration 仍表示展示时间。可配置项为 transition、popup、overlay、datetimePicker、calendar、actionSheet、dialog、popover、tooltip、keyboard、imagePreview、videoPreview、toast、notify 和 collapse。日期选择器默认 300ms。图像共享转场和拖动回弹继续使用 ImagePreview 的共享转场与手势配置。",
+    ),
     e(
       "宿主适配",
       "可选触感反馈",

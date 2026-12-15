@@ -75,7 +75,7 @@ const preview = useVideoPreview();
 | mode | 展示或格式化模式 | `ElementMode` | — |
 | mediaMode | browser 开启已经注册的浏览器播放器；Flutter暂无后端 | `'browser' \| 'none'` | — |
 | rootPortal | 使用时根部须已放置RootPortalHost | `boolean` | `false` |
-| duration | 公共Overlay淡入淡出毫秒数 | `number` | `300` |
+| duration | 公共Overlay淡入淡出毫秒数 | `number` | — |
 | className | 根层样式 | `string` | `''` |
 | style | 根层样式 | `CSSProperties` | — |
 
@@ -98,7 +98,7 @@ const preview = useVideoPreview();
 | mode | 展示或格式化模式 | `ElementMode` | — |
 | mediaMode | browser 开启已经注册的浏览器播放器；Flutter暂无后端 | `'browser' \| 'none'` | — |
 | rootPortal | 使用时根部须已放置RootPortalHost | `boolean` | `false` |
-| duration | 公共Overlay淡入淡出毫秒数 | `number` | `300` |
+| duration | 公共Overlay淡入淡出毫秒数 | `number` | — |
 | className | 根层样式 | `string` | `''` |
 | style | 根层样式 | `CSSProperties` | — |
 

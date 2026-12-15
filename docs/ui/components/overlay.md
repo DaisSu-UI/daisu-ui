@@ -57,7 +57,7 @@ const [show, setShow] = useState(false);
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | show | 受控显示，onTap 不自行改变 show | `boolean` | `false` |
-| duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | `300` |
+| duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | — |
 | lockScroll | 原生 consume-slide-event 拦截全方向滑动，catchtouchmove 阻止事件冒泡 | `boolean` | `true` |
 | zIndex | 层级 | `number` | `10` |
 | rootPortal | 使用原生 createPortal，须在应用根提供 RootPortalHost | `boolean` | `false` |
@@ -70,7 +70,7 @@ const [show, setShow] = useState(false);
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
 | show | 受控显示，onTap 不自行改变 show | `boolean` | `false` |
-| duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | `300` |
+| duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | — |
 | lockScroll | 原生 consume-slide-event 拦截全方向滑动，catchtouchmove 阻止事件冒泡 | `boolean` | `true` |
 | zIndex | 层级 | `number` | `10` |
 | rootPortal | 使用原生 createPortal，须在应用根提供 RootPortalHost | `boolean` | `false` |

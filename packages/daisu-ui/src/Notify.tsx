@@ -1,3 +1,4 @@
+import { useMotionDuration } from './configContext.js';
 import {
   NotifyAnchor,
   NotifyBody,
@@ -39,6 +40,8 @@ export type NotifyOptions = {
   onClosed?: () => void;
 };
 export type NotifyProps = NotifyOptions & {
+  /** 出入场动画时长，单位为毫秒。 */
+  animationDuration?: number;
   visible?: boolean;
   onChange?: (visible: boolean) => void;
   requestKey?: number;
@@ -63,9 +66,12 @@ const icons = {
 };
 
 export function Notify(props: NotifyProps) {
-  return <NotifyRoot {...props} render={(state) => <NotifyVisual {...state} />} />;
+  const { animationDuration, ...rest } = props;
+  const defaultDuration = useMotionDuration('notify');
+  return <NotifyRoot {...rest} render={(state) => <NotifyVisual {...state} animationDuration={animationDuration ?? defaultDuration} />} />;
 }
 function NotifyVisual({
+  animationDuration,
   position,
   floating,
   zIndex,
@@ -92,7 +98,7 @@ function NotifyVisual({
   renderClose,
   foreground,
   rootPortal,
-}: NotifyRootState) {
+}: NotifyRootState & { animationDuration: number }) {
   const layer = (
     <NotifyAnchor
       className={`ui-notify-anchor ui-notify-anchor-${position} ${floating ? 'ui-notify-anchor-floating' : ''}`}
@@ -112,7 +118,7 @@ function NotifyVisual({
       <Transition
         show={visible}
         name={position === 'top' ? 'slide-down' : 'slide-up'}
-        duration={300}
+        duration={animationDuration}
         lazyRender
         destroy={false}
         className={`ui-notify ui-notify-${type} ${floating ? 'ui-notify-floating' : ''} ${className}`}

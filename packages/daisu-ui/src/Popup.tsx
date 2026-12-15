@@ -1,3 +1,4 @@
+import { useMotionDuration } from './configContext.js';
 import { useLocale } from './useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
@@ -90,7 +91,7 @@ export function Popup({
 function PopupSurface({
   position = 'center',
   transition,
-  duration = 300,
+  duration: durationProp,
   closable = false,
   closeButtonEffect,
   closeButtonGlass,
@@ -112,6 +113,8 @@ function PopupSurface({
 }: PopupProps) {
   const { t } = useLocale(),
     popup = usePopupState();
+  const defaultDuration = useMotionDuration('popup');
+  const duration = durationProp ?? defaultDuration;
   const targets = transitionTargets(transition ?? motions[position]),
     fade = transitionTargets('fade');
   return (

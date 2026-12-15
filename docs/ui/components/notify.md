@@ -67,6 +67,7 @@ const notify = useNotify();
 | variant | filled 使用状态浅色背景；floating 使用表面色、12px 外边距、8px 圆角与静态阴影 | `NotifyVariant` | — |
 | className | 通知内容容器的类与样式 | `string` | — |
 | style | 通知内容容器的类与样式 | `CSSProperties` | — |
+| animationDuration | 出入场动画时长，单位为毫秒。 | `number` | — |
 | visible | 受控显隐；自动到时或关闭按钮调用 onChange(false)，调用方应回写状态 | `boolean` | `false` |
 | requestKey | 内容连续展示时递增，以重新开始计时；useNotify 自动管理 | `number` | `0` |
 | options | 同名 NotifyOptions 覆盖组件直接传入的默认选项；不含 visible、children 等控制属性 | `NotifyOptions` | — |
@@ -91,6 +92,7 @@ const notify = useNotify();
 | variant | filled 使用状态浅色背景；floating 使用表面色、12px 外边距、8px 圆角与静态阴影 | `NotifyVariant` | — |
 | className | 通知内容容器的类与样式 | `string` | — |
 | style | 通知内容容器的类与样式 | `CSSProperties` | — |
+| animationDuration | 出入场动画时长，单位为毫秒。 | `number` | — |
 | visible | 受控显隐；自动到时或关闭按钮调用 onChange(false)，调用方应回写状态 | `boolean` | `false` |
 | requestKey | 内容连续展示时递增，以重新开始计时；useNotify 自动管理 | `number` | `0` |
 | options | 同名 NotifyOptions 覆盖组件直接传入的默认选项；不含 visible、children 等控制属性 | `NotifyOptions` | — |

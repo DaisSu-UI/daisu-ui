@@ -1,3 +1,4 @@
+import { useMotionDuration } from '../configContext.js';
 import { createViewPart } from './parts.js';
 import type { ReactNode } from '@lynx-js/react';
 
@@ -6,7 +7,7 @@ import { PartStateProvider, controllerPartState } from './state.js';
 import type { OverlayProps } from '../Overlay.js';
 function useOverlayController({
   show = false,
-  duration = 300,
+  duration: durationProp,
   lockScroll = true,
   zIndex = 10,
   rootPortal = false,
@@ -16,6 +17,8 @@ function useOverlayController({
   onTap,
   ...lifecycle
 }: OverlayProps) {
+  const defaultDuration = useMotionDuration('overlay');
+  const duration = durationProp ?? defaultDuration;
   return {
     lifecycle,
     show,

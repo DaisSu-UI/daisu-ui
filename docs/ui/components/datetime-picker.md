@@ -100,6 +100,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | confirmButtonText | 确认按钮文案 | `string` | — |
 | beforeConfirm | 确认前校验 | `(value: Result<V>) => boolean \| Promise<boolean>` | — |
 | displayFormatTabLabel | 级联选项页签的显示格式 | `(items: PickerOption[]) => string` | — |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
@@ -144,6 +145,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | confirmButtonText | 确认按钮文案 | `string` | — |
 | beforeConfirm | 确认前校验 | `(value: Result<V>) => boolean \| Promise<boolean>` | — |
 | displayFormatTabLabel | 级联选项页签的显示格式 | `(items: PickerOption[]) => string` | — |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |

@@ -1,6 +1,6 @@
 # 平台兼容性总表
 
-本表对应 @daisu-ui/ui@0.3.26，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
+本表对应 @daisu-ui/ui@0.3.27，由公开 API 文档清单生成。新增组件自动进入表格，特殊能力在 apps/docs/platforms.mjs 维护。可按名称、平台状态或宿主要求筛选。
 
 ## 如何理解状态
 
@@ -91,6 +91,7 @@
 | [Watermark 水印](./watermark.md) · Watermark、WatermarkRoot、WatermarkFrame、WatermarkTile、WatermarkMark、WatermarkImage、WatermarkImageImage、WatermarkText | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Curtain 幕帘](./curtain.md) · Curtain、CurtainRoot、CurtainContent、CurtainImage | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Sticky 粘性布局](./sticky.md) · Sticky、StickyBox、StickyBoxRoot、StickyRoot、StickyFrame、StickySentinel、StickyContainer、StickyContent、StickyContentMeasure、StickyBoxFrame、StickyBoxMeasure | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
+| [ScrollCoordinator 协调滚动](./scroll-coordinator.md) · ScrollCoordinator | 固定页头与工具栏，保留槽内滚动 | 复用原生滚动协调，待实际宿主验收 | 复用原生滚动协调，待实际宿主验收 | 原生宿主注册 scroll-coordinator 系列元素，容器须有确定高度 |
 | [Steps 步骤条](./steps.md) · Steps、Step、StepsRoot、StepsFrame、StepFrame、StepHeader、StepLine、StepIndicator、StepDot、StepCircle、StepNumber、StepContent、StepRoot | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Skeleton 骨架屏](./skeleton.md) · Skeleton、SkeletonRoot、SkeletonFrame、SkeletonContent、SkeletonRowPart、SkeletonCol、SkeletonShimmer | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |
 | [Img 图片](./img.md) · Img、ImgRoot、ImgFrame、ImgImage、ImgPlaceholder | 有浏览器示例 | 源码实现，待目标设备验收 | 源码实现，待目标设备验收 | Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配 |

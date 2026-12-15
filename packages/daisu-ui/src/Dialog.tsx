@@ -12,7 +12,7 @@ import {
 import { useLocale } from './useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
 import { useRef, useState } from '@lynx-js/react';
-import { useConfigProvider } from './configContext.js';
+import { useConfigProvider, useMotionDuration } from './configContext.js';
 import { controlGeometry } from './designTokens.js';
 import type { CSSProperties, NodesRef } from '@lynx-js/types';
 import { Popup } from './Popup.js';
@@ -56,6 +56,8 @@ export type DialogOptions = Pick<PopupProps, 'closeButtonEffect' | 'closeButtonG
   lazyRender?: boolean;
 };
 export type DialogProps = DialogOptions & {
+  /** 确认框出入场时长，单位为毫秒。 */
+  duration?: number;
   requestKey?: number;
   show?: boolean;
   onChange?: (show: boolean) => void;
@@ -88,6 +90,7 @@ export function Dialog(props: DialogProps) {
 }
 
 function DialogVisual({
+  duration,
   requestKey = 0,
   show = false,
   onChange,
@@ -131,6 +134,7 @@ function DialogVisual({
 }: DialogProps) {
   const { t: localeText } = useLocale();
   const { environment, tokens } = useConfigProvider();
+  const defaultDuration = useMotionDuration('dialog');
   const [contentLayout, setContentLayout] = useState({ requestKey, height: 0 });
   const contentHeight = contentLayout.requestKey === requestKey ? contentLayout.height : 0;
   const container = useRef<NodesRef>(null);
@@ -192,7 +196,7 @@ function DialogVisual({
       onClose={(reason) => finish(reason)}
       position="center"
       transition="zoom-in"
-      duration={200}
+      duration={duration ?? defaultDuration}
       onAfterEnter={() => {
         'background only';
         const node = container.current;

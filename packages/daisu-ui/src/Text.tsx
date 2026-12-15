@@ -19,6 +19,8 @@ export type TextProps = {
   size?: string | number;
   bold?: boolean;
   lines?: number;
+  /** Enable text selection and copying. @default false */
+  selectable?: boolean;
   lineHeight?: string | number;
   decoration?: 'none' | 'underline' | 'line-through';
   prefix?: ReactNode;
@@ -37,6 +39,7 @@ export function Text({
   size,
   bold,
   lines,
+  selectable,
   lineHeight,
   decoration,
   prefix,
@@ -52,6 +55,8 @@ export function Text({
       text-maxline={
         lines === undefined ? undefined : String(Math.max(1, Math.min(5, Math.floor(lines) || 1)))
       }
+      text-selection={selectable || undefined}
+      flatten={selectable ? false : undefined}
       style={{
         color,
         fontSize: size === undefined && role

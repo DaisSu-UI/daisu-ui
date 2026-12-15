@@ -1,3 +1,4 @@
+import { useMotionDuration } from './configContext.js';
 import { ToastPositionPart, ToastIcon, ToastMsg } from './primitives/Toast.js';
 import { ToastRoot } from './primitives/Toast.js';
 import type { ToastRootState } from './primitives/Toast.js';
@@ -37,6 +38,8 @@ export type ToastOptions = GlassEffectProps & {
   closed?: () => void;
 };
 export type ToastProps = ToastOptions & {
+  /** 出入场动画时长，单位为毫秒。 */
+  animationDuration?: number;
   show?: boolean;
   onChange?: (show: boolean) => void;
   /** Call options override the defaults provided directly as component props. */
@@ -56,9 +59,12 @@ const icons: Record<Exclude<ToastIconType, 'loading'>, string> = {
 };
 
 export function Toast(props: ToastProps) {
-  return <ToastRoot {...props} render={(state) => <ToastVisual {...state} />} />;
+  const { animationDuration, ...rest } = props;
+  const defaultDuration = useMotionDuration('toast');
+  return <ToastRoot {...rest} render={(state) => <ToastVisual {...state} animationDuration={animationDuration ?? defaultDuration} />} />;
 }
 function ToastVisual({
+  animationDuration,
   iconNode,
   iconClass,
   iconSize,
@@ -79,7 +85,7 @@ function ToastVisual({
   rootPortal,
   effect,
   glass,
-}: ToastRootState) {
+}: ToastRootState & { animationDuration: number }) {
   const icon =
     iconNode ??
     (iconClass ? (
@@ -94,7 +100,7 @@ function ToastVisual({
       {cover ? (
         <Overlay
           show={show}
-          duration={200}
+          duration={animationDuration}
           zIndex={zIndex}
           style={{ backgroundColor: 'transparent' }}
         />
@@ -107,7 +113,7 @@ function ToastVisual({
         <Transition
           show={show}
           name="fade"
-          duration={200}
+          duration={animationDuration}
           lazyRender
           destroy={false}
           className={`ui-toast ui-toast-${direction} ${effect === 'glass' ? 'ui-toast-glass' : ''} ${icon ? 'ui-toast-with-icon' : ''} ${className}`}

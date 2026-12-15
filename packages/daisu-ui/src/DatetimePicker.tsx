@@ -1,3 +1,4 @@
+import { useMotionDuration } from './configContext.js';
 import {
   DatetimePickerToolbar,
   DatetimePickerCancel,
@@ -57,6 +58,8 @@ export type DatetimePickerProps<V extends DatetimePickerModelValue = DatetimePic
   onClose?: () => void;
   onOpen?: () => void;
   displayFormatTabLabel?: (items: PickerOption[]) => string;
+  /** 弹层出入场时长，单位为毫秒。 */
+  duration?: number;
   closeOnClickModal?: boolean;
   rootPortal?: boolean;
   safeAreaInsetBottom?: boolean;
@@ -68,9 +71,11 @@ const DatetimePickerImpl = forwardRef<
   DatetimePickerRef,
   DatetimePickerProps<DatetimePickerModelValue>
 >(function DatetimePicker(props: DatetimePickerProps<DatetimePickerModelValue>, ref) {
+  const { duration, ...pickerProps } = props;
+  const defaultDuration = useMotionDuration('datetimePicker');
   return (
     <DatetimePickerRoot
-      {...props}
+      {...pickerProps}
       ref={ref}
       render={({
         show,
@@ -112,8 +117,8 @@ const DatetimePickerImpl = forwardRef<
           show={show}
           onClose={cancel}
           position="bottom"
+          duration={duration ?? defaultDuration}
           round
-          duration={200}
           lockScroll={false}
           closeOnClickModal={closeOnClickModal}
           rootPortal={rootPortal}

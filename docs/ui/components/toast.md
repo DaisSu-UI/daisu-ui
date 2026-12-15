@@ -85,6 +85,7 @@ const toast = useToast();
 | iconNode | 自定义图标内容 | `ReactNode` | — |
 | opened | 打开动画结束回调 | `() => void` | — |
 | closed | 关闭动画结束回调 | `() => void` | — |
+| animationDuration | 出入场动画时长，单位为毫秒。 | `number` | — |
 | show | 是否显示 | `boolean` | `false` |
 | options | 选项配置 | `ToastOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
@@ -114,6 +115,7 @@ const toast = useToast();
 | iconNode | 自定义图标内容 | `ReactNode` | — |
 | opened | 打开动画结束回调 | `() => void` | — |
 | closed | 关闭动画结束回调 | `() => void` | — |
+| animationDuration | 出入场动画时长，单位为毫秒。 | `number` | — |
 | show | 是否显示 | `boolean` | `false` |
 | options | 选项配置 | `ToastOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |

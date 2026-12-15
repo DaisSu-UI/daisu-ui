@@ -1,3 +1,4 @@
+import { useMotionDuration } from '../configContext.js';
 import { createViewPart, createTextPart } from './parts.js';
 import { localeDate, translate } from '../locale.js';
 import type { UiLocale } from '../locale.js';
@@ -85,7 +86,7 @@ function useCalendarController(
     confirmRight,
     viewClassName = '',
     closeOnClickModal = true,
-    duration = 200,
+    duration: durationProp,
     rootPortal = false,
     safeAreaInsetBottom = true,
     safeAreaBottom = 0,
@@ -99,6 +100,8 @@ function useCalendarController(
   }: CalendarProps,
   ref: Ref<CalendarRef>,
 ) {
+  const defaultDuration = useMotionDuration('calendar');
+  const duration = durationProp ?? defaultDuration;
   const { locale, t: localeText } = useLocale();
   innerDisplayFormat ??= (value, endpoint, type) => innerLabel(locale, value, endpoint, type);
   title ??= localeText('calendar.title');

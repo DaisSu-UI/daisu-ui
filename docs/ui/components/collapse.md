@@ -77,6 +77,7 @@ import { CollapseRoot, CollapseItemRoot, CollapseViewMoreRoot, CollapseItemFrame
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | items | 数据项配置 | `CollapseItemData[]` | 必填 |
 | value | 当前值；传入后由调用方更新 | `string[]` | — |
 | defaultValue | 非受控模式的初始值 | `string[]` | `[]` |
@@ -96,6 +97,7 @@ import { CollapseRoot, CollapseItemRoot, CollapseViewMoreRoot, CollapseItemFrame
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | items | 数据项配置 | `CollapseItemData[]` | 必填 |
 | value | 当前值；传入后由调用方更新 | `string[]` | — |
 | defaultValue | 非受控模式的初始值 | `string[]` | `[]` |
@@ -106,6 +108,7 @@ import { CollapseRoot, CollapseItemRoot, CollapseViewMoreRoot, CollapseItemFrame
 
 | 参数 | 说明 | 类型 / 可选值 | 默认值 |
 | --- | --- | --- | --- |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | name | 名称或标识 | `string` | 必填 |
 | title | 标题内容 | `string` | 必填 |
 | content | 内容 | `ReactNode` | 必填 |
@@ -167,6 +170,8 @@ import { CollapseRoot, CollapseItemRoot, CollapseViewMoreRoot, CollapseItemFrame
 
 ```tsx
 export type CollapseItemData = {
+  /** 展开与收起动画时长，单位为毫秒。 */
+  duration?: number;
   name: string;
   title: string;
   content: ReactNode;

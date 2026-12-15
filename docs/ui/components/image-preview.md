@@ -280,7 +280,7 @@ const adapter = useMemo<ImageSaveAdapter>(
 | options | 选项配置 | `ImagePreviewOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
-| duration | 动画或显示时长，单位 ms | `number` | `300` |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 
@@ -314,7 +314,7 @@ const adapter = useMemo<ImageSaveAdapter>(
 | options | 选项配置 | `ImagePreviewOptions` | — |
 | requestKey | 重复请求标识，变化时重置当前展示 | `number` | `0` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
-| duration | 动画或显示时长，单位 ms | `number` | `300` |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | className | 根节点自定义类名 | `string` | `''` |
 | style | 根节点样式 | `CSSProperties` | — |
 

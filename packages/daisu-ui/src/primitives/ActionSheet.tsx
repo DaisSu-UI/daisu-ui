@@ -1,3 +1,4 @@
+import { useMotionDuration } from '../configContext.js';
 import { createScrollPart } from './parts.js';
 import { PartStateProvider, controllerPartState } from './state.js';
 import { createViewPart, createTextPart, createImagePart } from './parts.js';
@@ -25,7 +26,7 @@ function useActionSheetController({
   titleClassName = '',
   className = '',
   style,
-  duration = 200,
+  duration: durationProp,
   safeAreaInsetBottom = true,
   onChange,
   show = false,
@@ -33,6 +34,8 @@ function useActionSheetController({
   hapticFeedbackType,
   ...popup
 }: ActionSheetProps) {
+  const defaultDuration = useMotionDuration('actionSheet');
+  const duration = durationProp ?? defaultDuration;
   const { t: localeText } = useLocale();
   const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
 

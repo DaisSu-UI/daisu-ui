@@ -1,0 +1,30 @@
+.demo-scroll-coordinator {
+  flex: 1;
+  min-height: 0;
+  height: 0;
+  background-color: var(--cso-ui-background-secondary);
+}
+
+.demo-scroll-coordinator-toolbar {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--cso-ui-surface);
+  box-sizing: border-box;
+}
+
+.demo-scroll-coordinator-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 144px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.demo-scroll-coordinator-list {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}

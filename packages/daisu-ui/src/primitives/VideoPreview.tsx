@@ -1,3 +1,4 @@
+import { useMotionDuration } from '../configContext.js';
 import { createViewPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
@@ -8,9 +9,11 @@ import { PartStateProvider, controllerPartState } from './state.js';
 import type { VideoPreviewProps, VideoPreviewOptions, VideoPreviewRef } from '../VideoPreview.js';
 
 function useVideoPreviewController(
-  { show, onShowChange, options, requestKey = 0, mode: requestedMode, mediaMode, rootPortal = false, duration = 300, onError, className = '', style, ...defaults }: VideoPreviewProps,
+  { show, onShowChange, options, requestKey = 0, mode: requestedMode, mediaMode, rootPortal = false, duration: durationProp, onError, className = '', style, ...defaults }: VideoPreviewProps,
   ref: Ref<VideoPreviewRef>,
 ) {
+  const defaultDuration = useMotionDuration('videoPreview');
+  const duration = durationProp ?? defaultDuration;
   const { t: localeText } = useLocale();
   const mode = useElementBackend('daisu-video', requestedMode ?? mediaMode);
   const [innerShow, setInnerShow] = useState(false);

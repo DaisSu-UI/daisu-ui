@@ -107,6 +107,10 @@ export function ConfigRoot({
       motion: {
         enabled: motion?.enabled ?? parent?.motion.enabled ?? true,
         reducedMotion: motion?.reducedMotion ?? parent?.motion.reducedMotion ?? false,
+        durations: {
+          ...parent?.motion.durations,
+          ...Object.fromEntries(Object.entries(motion?.durations ?? {}).filter(([, value]) => typeof value === 'number' && Number.isFinite(value) && value >= 0)),
+        },
       },
       tokens: { ...parent?.tokens, ...scope },
       keyboardAvoidance: keyboardAvoidance === undefined ? parent?.keyboardAvoidance : keyboardAvoidance,

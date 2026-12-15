@@ -96,6 +96,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | randomKeyOrder | 每次打开或切换此配置时重新打乱 1–9，0 固定 | `boolean` | `false` |
 | carLang | zh 省份 / en 数字字母，受控语言由调用方更新 | `CarKeyboardLang` | — |
 | autoSwitchLang | 仅未传 carLang 时，首字符切英文、删空恢复省份 | `boolean` | `false` |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | modal | 是否显示深色遮罩；false 时外部点击区透明 | `boolean` | `false` |
 | hideOnClickOutside | 是否提供点外部收起区域；false 时无 Overlay | `boolean` | `true` |
 | lockScroll | 复用 Popup 的原生手势拦截，不锁定 Flutter 外部滚动 | `boolean` | `true` |
@@ -128,6 +129,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | randomKeyOrder | 每次打开或切换此配置时重新打乱 1–9，0 固定 | `boolean` | `false` |
 | carLang | zh 省份 / en 数字字母，受控语言由调用方更新 | `CarKeyboardLang` | — |
 | autoSwitchLang | 仅未传 carLang 时，首字符切英文、删空恢复省份 | `boolean` | `false` |
+| duration | 动画或显示时长，单位 ms | `number` | — |
 | modal | 是否显示深色遮罩；false 时外部点击区透明 | `boolean` | `false` |
 | hideOnClickOutside | 是否提供点外部收起区域；false 时无 Overlay | `boolean` | `true` |
 | lockScroll | 复用 Popup 的原生手势拦截，不锁定 Flutter 外部滚动 | `boolean` | `true` |

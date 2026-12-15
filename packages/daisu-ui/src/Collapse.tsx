@@ -30,8 +30,11 @@ export type CollapseViewMoreProps = {
 import type { ReactNode } from '@lynx-js/react';
 
 import { Icon } from './Icon.js';
+import { resolveMotionDuration, useConfigProvider } from './configContext.js';
 
 export type CollapseItemData = {
+  /** 展开与收起动画时长，单位为毫秒。 */
+  duration?: number;
   name: string;
   title: string;
   content: ReactNode;
@@ -41,6 +44,8 @@ export type CollapseItemData = {
 };
 
 export type CollapseProps = {
+  /** 展开与收起动画时长，单位为毫秒。 */
+  duration?: number;
   items: CollapseItemData[];
   value?: string[];
   defaultValue?: string[];
@@ -50,6 +55,9 @@ export type CollapseProps = {
 };
 
 export function CollapseItem(props: CollapseItemProps) {
+  const { motion } = useConfigProvider();
+  const duration = props.duration ?? resolveMotionDuration(motion, 'collapse');
+  const transitionDuration = `${motion.enabled && !motion.reducedMotion && Number.isFinite(duration) ? Math.max(0, duration) : 0}ms`;
   return (
     <CollapseItemRoot
       {...props}
@@ -66,6 +74,7 @@ export function CollapseItem(props: CollapseItemProps) {
       }) => (
         <CollapseItemFrame
           className={`ui-collapse-item ${expanded ? 'ui-collapse-item-expanded' : ''} ${disabled ? 'ui-collapse-item-disabled' : ''} ${last ? 'ui-collapse-item-last' : ''}`}
+          style={{ '--ui-collapse-duration': transitionDuration }}
         >
           <CollapseHeader className="ui-collapse-header" bindtap={toggle}>
             {icon ? (
@@ -112,6 +121,7 @@ export function Collapse(props: CollapseProps) {
             <CollapseItem
               key={item.name}
               {...item}
+              duration={item.duration ?? props.duration}
               last={index === items.length - 1}
               expanded={expanded.includes(item.name)}
               onToggle={() => {

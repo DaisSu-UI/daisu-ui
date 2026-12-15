@@ -1,6 +1,6 @@
 # Daisu UI
 
-> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.26；API、示例与平台范围以同版本公开类型和文档为准。
+> 面向 ReactLynx 的组件库。当前文档对应 @daisu-ui/ui@0.3.27；API、示例与平台范围以同版本公开类型和文档为准。
 
 ## 阅读顺序
 
@@ -115,6 +115,7 @@
 - [Watermark 水印](./watermark.md): Watermark、WatermarkRoot、WatermarkFrame、WatermarkTile、WatermarkMark、WatermarkImage、WatermarkImageImage、WatermarkText
 - [Curtain 幕帘](./curtain.md): Curtain、CurtainRoot、CurtainContent、CurtainImage
 - [Sticky 粘性布局](./sticky.md): Sticky、StickyBox、StickyBoxRoot、StickyRoot、StickyFrame、StickySentinel、StickyContainer、StickyContent、StickyContentMeasure、StickyBoxFrame、StickyBoxMeasure
+- [ScrollCoordinator 协调滚动](./scroll-coordinator.md): ScrollCoordinator
 - [Steps 步骤条](./steps.md): Steps、Step、StepsRoot、StepsFrame、StepFrame、StepHeader、StepLine、StepIndicator、StepDot、StepCircle、StepNumber、StepContent、StepRoot
 - [Skeleton 骨架屏](./skeleton.md): Skeleton、SkeletonRoot、SkeletonFrame、SkeletonContent、SkeletonRowPart、SkeletonCol、SkeletonShimmer
 - [Img 图片](./img.md): Img、ImgRoot、ImgFrame、ImgImage、ImgPlaceholder

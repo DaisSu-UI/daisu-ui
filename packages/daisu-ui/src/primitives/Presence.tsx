@@ -12,7 +12,7 @@ import type { CSSProperties, MainThread } from '@lynx-js/types';
 import { designMotionCurves } from '../designTokens.js';
 import { animateStyles } from '../motion/animateStyles.js';
 import type { MotionStyleSnapshot } from '../motion/animateStyles.js';
-import { useConfigProvider } from '../configContext.js';
+import { useConfigProvider, resolveMotionDuration } from '../configContext.js';
 import { PartStateProvider } from './state.js';
 
 export type PresencePhase = 'hidden' | 'entering' | 'entered' | 'leaving';
@@ -47,7 +47,7 @@ export function Presence({
   initial,
   enter,
   exit,
-  duration = 300,
+  duration: durationProp,
   lazyRender = false,
   destroy = true,
   keepLayout = false,
@@ -89,6 +89,7 @@ export function Presence({
     onAfterLeave,
   };
   const { motion } = useConfigProvider();
+  const duration = durationProp ?? resolveMotionDuration(motion, 'transition');
   const finish = useCallback(
     (token: number, entering: boolean) => {
       'background only';

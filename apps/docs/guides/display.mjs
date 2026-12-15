@@ -189,6 +189,16 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
       'return <Curtain value={false} src="https://example.com/banner.jpg" closePosition="top-right" />;',
     ),
   ),
+  "scroll-coordinator": g(
+    "协调可折叠页头、固定工具栏与下方的纵向滚动区域。原生端复用 Lynx ScrollCoordinator。H5 固定页头和工具栏，保留槽内滚动。",
+    "ScrollCoordinator",
+    e(
+      "基础用法",
+      "页头折叠与列表滚动",
+      'return <ScrollCoordinator style={{ height: "360px" }} toolbar={<view style={{ padding: "12px" }}><Text text="活动记录" /></view>} headers={<view style={{ height: "140px", padding: "16px" }}><Text text="本月活动" typography="Title_S" /></view>} slot={<scroll-view scroll-y scroll-orientation="vertical" enable-new-nested style={{ flex: 1, zIndex: 0 }}>{Array.from({ length: 20 }, (_, index) => <Cell key={index} title={`拜访记录 ${index + 1}`} />)}</scroll-view>} />;',
+      "为容器提供确定的高度。toolbar 固定在顶部，headers 随滚动折叠，slot 接收一个纵向滚动容器。使用原生 scroll-view 时开启 enable-new-nested。原生宿主需注册 scroll-coordinator 系列元素。原生 ref 可展开或折叠页头，onOffsetChange 提供偏移。H5 保留三个区域和槽内滚动，原生折叠、刷新、偏移回调和 ref 方法仅在原生端生效。",
+    ),
+  ),
   sticky: g(
     "吸顶组件在滚动时将内容固定在容器顶部，适合分类标题、筛选栏和操作区。",
     "Sticky StickyBox",

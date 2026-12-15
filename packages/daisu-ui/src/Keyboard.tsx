@@ -1,3 +1,4 @@
+import { useMotionDuration } from './configContext.js';
 import {
   KeyboardKeyWrap,
   KeyboardKeyPart,
@@ -42,6 +43,8 @@ export type KeyboardProps = HapticFeedbackProps & {
   carLang?: CarKeyboardLang;
   onCarLangChange?: (lang: CarKeyboardLang) => void;
   autoSwitchLang?: boolean;
+  /** 弹层出入场时长，单位为毫秒。 */
+  duration?: number;
   modal?: boolean;
   hideOnClickOutside?: boolean;
   lockScroll?: boolean;
@@ -161,6 +164,7 @@ function Key({
 }
 
 export function Keyboard(props: KeyboardProps) {
+  const defaultDuration = useMotionDuration('keyboard');
   return (
     <KeyboardRoot
       {...props}
@@ -195,6 +199,7 @@ export function Keyboard(props: KeyboardProps) {
           onChange={onVisibleChange}
           onClose={onClose}
           position="bottom"
+          duration={props.duration ?? defaultDuration}
           zIndex={zIndex}
           modal={hideOnClickOutside}
           modalStyle={modal ? undefined : { backgroundColor: 'transparent' }}

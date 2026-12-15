@@ -48,7 +48,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `Row` / `Col`：24 栅格布局，Row 支持 `gutter`、`justify: start | center | end | space-between | space-around | space-evenly`、`align: top | middle | bottom`；Col 支持 `span`（默认24）和 `offset`（默认0）。支持 `className` / `children`，嵌套 Row 独立传递间距。详见 `docs/ui/components/layout.md`，独立示例 `?demo=ui&component=layout`。
 
-- `Text`：必填 `text`，支持 `typography`（Display/Title/Subtitle/Body/Caption 的 L/M/S 官网角色名；Caption_S=8 为项目手机扩展），显式 size/bold/lineHeight 优先，角色不改颜色、使用自然行高并跟随系统字号。支持 `type`、`mode: text | date | phone | name | price`、`format` 脱敏、`color`、`size`、`bold`、`lines`（1–5）、`lineHeight`、`decoration: none | underline | line-through`、ReactNode `prefix` / `suffix`、`onTap`、`className`。日期用毫秒时间戳与本地时区，价格保留两位小数与千分位；不内置拨号。完整映射见 `docs/ui/components/text.md`，示例 `?demo=ui&component=text`。
+- `Text`：必填 `text`，支持 `typography`（Display/Title/Subtitle/Body/Caption 的 L/M/S 官网角色名；Caption_S=8 为项目手机扩展），显式 size/bold/lineHeight 优先，角色不改颜色、使用自然行高并跟随系统字号。支持 `type`、`mode: text | date | phone | name | price`、`format` 脱敏、`color`、`size`、`bold`、`lines`（1–5）、`lineHeight`、`decoration: none | underline | line-through`、ReactNode `prefix` / `suffix`、`onTap`、`className`。`selectable` 默认关闭，启用后可选取和复制。日期用毫秒时间戳与本地时区，价格保留两位小数与千分位；不内置拨号。完整映射见 `docs/ui/components/text.md`，示例 `?demo=ui&component=text`。
 
 - `Button`: `tone` 为 `primary | success | info | warning | alert | danger | neutral`；`variant` 为 `solid | plain | dashed | soft | subtle | text`；`size` 为 `mini | small | medium | large`，可见高度分别为 28、32、40、44px，实际点击占位至少40×40px。支持 `label`、`block`、`loading`、`disabled`、`round`、`hairline`、`className`、`accessibilityLabel` 和 `onTap`。`icon` 支持文本或 ReactNode，省略 `label` 可展示纯图标按钮；加载时保留原文案并拦截点击。
 - 基础：`Button`、`Card`、`Cell`、`CellGroup`、`Divider`。
