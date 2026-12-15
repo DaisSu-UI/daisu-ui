@@ -7,6 +7,22 @@ import { Keyboard } from '@daisu-ui/ui';
 import { KeyboardRoot, KeyboardKeyWrap, KeyboardKeyPart, KeyboardFrame, KeyboardHeader, KeyboardTitle, KeyboardClose, KeyboardBody, KeyboardKeys, KeyboardSidebar } from '@daisu-ui/ui/primitives';
 ```
 
+## 数字输入
+
+### 限制小数位数
+
+设置 `precision` 限制小数位数，`0` 只允许整数。输入小数点后禁用该键，达到上限后禁用数字键。剩余位数放不下 `00` 时，整键禁用。删除后按剩余位数恢复可用按键。
+
+```tsx
+<Keyboard
+  visible
+  mode="custom"
+  extraKey={['.', '00']}
+  precision={2}
+  closeText="完成"
+/>
+```
+
 ## 基础用法
 
 ### 数字键盘
@@ -72,6 +88,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | title | 字符串或 ReactNode 自定义标题 | `ReactNode` | — |
 | extraKey | 默认布局一个额外键；custom 最多两个（如 ['00', '.']） | `string \| readonly string[]` | — |
 | maxlength | 字符数上限；多字符额外键按剩余容量截断 | `number` | — |
+| precision | 小数精度 | `number` | — |
 | showDeleteKey | 数字布局显示删除键、自定义删除文字；车牌布局始终有删除键 | `boolean` | `true` |
 | deleteText | 数字布局显示删除键、自定义删除文字；车牌布局始终有删除键 | `string` | `''` |
 | closeText | 默认布局头部关闭按钮，custom 右侧完成键；loading 禁止完成 | `string` | `''` |
@@ -103,6 +120,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | title | 字符串或 ReactNode 自定义标题 | `ReactNode` | — |
 | extraKey | 默认布局一个额外键；custom 最多两个（如 ['00', '.']） | `string \| readonly string[]` | — |
 | maxlength | 字符数上限；多字符额外键按剩余容量截断 | `number` | — |
+| precision | 小数精度 | `number` | — |
 | showDeleteKey | 数字布局显示删除键、自定义删除文字；车牌布局始终有删除键 | `boolean` | `true` |
 | deleteText | 数字布局显示删除键、自定义删除文字；车牌布局始终有删除键 | `string` | `''` |
 | closeText | 默认布局头部关闭按钮，custom 右侧完成键；loading 禁止完成 | `string` | `''` |

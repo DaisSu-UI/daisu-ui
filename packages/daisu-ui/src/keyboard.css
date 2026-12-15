@@ -23,4 +23,4 @@
 .ui-keyboard-key-car-wrap{flex:1 0 10%;}
 .ui-keyboard-key-car-wrap.ui-keyboard-key-wider{flex:1 0 20%;}
 .ui-keyboard-key-car text{font-size:var(--cso-ui-font-18, 18px);line-height:var(--cso-ui-length-26, 26px);}
-.ui-keyboard-disabled .ui-keyboard-key{opacity:.4;}
+.ui-keyboard-disabled .ui-keyboard-key,.ui-keyboard-key-disabled{opacity:.4;}

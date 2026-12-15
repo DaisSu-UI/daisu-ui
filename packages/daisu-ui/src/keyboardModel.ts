@@ -31,3 +31,15 @@ export function keyboardAppend(value: string, key: string, maxlength: number): s
   const remaining = Number.isFinite(maxlength) ? Math.max(0, Math.trunc(maxlength) - Array.from(value).length) : maxlength === Infinity ? Infinity : 0;
   return value + Array.from(key).slice(0, remaining).join('');
 }
+
+export function keyboardPrecisionLimitsKey(value: string, key: KeyboardKey, precision?: number): boolean {
+  if (precision === undefined || !key.text || (key.type && key.type !== 'input' && key.type !== 'extra')) return false;
+  const dot = value.indexOf('.');
+  if (dot !== -1) {
+    if (key.text.includes('.')) return true;
+    return value.length - dot - 1 + key.text.length > precision;
+  }
+  const keyDot = key.text.indexOf('.');
+  if (keyDot === -1) return false;
+  return precision === 0 || key.text.indexOf('.', keyDot + 1) !== -1 || key.text.length - keyDot - 1 > precision;
+}

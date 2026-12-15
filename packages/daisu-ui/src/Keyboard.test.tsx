@@ -35,6 +35,50 @@ test('Keyboard edits an uncontrolled value, enforces maxlength, deletes and clos
   } finally { cleanup(); }
 });
 
+test('Keyboard disables keys that exceed precision and restores them after deletion', () => {
+  const values: string[] = [];
+  const feedback: HapticFeedbackType[] = [];
+  let closes = 0;
+  const adapter: HapticAdapter = {
+    trigger(type) {
+      feedback.push(type);
+      return { status: 'triggered' };
+    },
+  };
+  try {
+    const screen = render(<ConfigProvider hapticAdapter={adapter} hapticFeedback={{ minInterval: 0 }}>
+      <Keyboard visible mode="custom" precision={2} extraKey={['.', '00']} defaultValue="12"
+        closeText="完成" enableHapticFeedback onChange={value => values.push(value)} onClose={() => closes++} />
+    </ConfigProvider>);
+    const tap = (label: string) => press(screen.container, label);
+    const disabled = (label: string) => screen.container
+      .querySelector(`.ui-keyboard-key[accessibility-label="${label}"]`)?.classList.contains('ui-keyboard-key-disabled');
+
+    tap('.');
+    expect(disabled('.')).toBe(true);
+    expect(disabled('00')).toBe(false);
+    tap('3');
+    expect(disabled('00')).toBe(true);
+    expect(disabled('4')).toBe(false);
+    tap('00');
+    tap('4');
+    expect(disabled('5')).toBe(true);
+    expect(disabled('删除')).toBe(false);
+    expect(disabled('完成')).toBe(false);
+    tap('5');
+    tap('.');
+    expect(values).toEqual(['12.', '12.3', '12.34']);
+    expect(feedback).toHaveLength(3);
+
+    tap('删除');
+    expect(disabled('5')).toBe(false);
+    tap('5');
+    tap('完成');
+    expect(values.slice(-2)).toEqual(['12.3', '12.35']);
+    expect(closes).toBe(1);
+  } finally { cleanup(); }
+});
+
 test('Keyboard requests haptics only for enabled keypad taps and respects the provider switch', () => {
   const feedback: HapticFeedbackType[] = [];
   const adapter: HapticAdapter = {

@@ -9,6 +9,7 @@ import {
   keyboardAppend,
   keyboardDigits,
   keyboardKeys,
+  keyboardPrecisionLimitsKey,
   shuffleKeyboardDigits,
 } from '../keyboardModel.js';
 import type { CarKeyboardLang, KeyboardKey } from '../keyboardModel.js';
@@ -25,6 +26,7 @@ function useKeyboardController({
   title,
   extraKey,
   maxlength = Infinity,
+  precision,
   showDeleteKey = true,
   deleteText = '',
   closeText = '',
@@ -52,6 +54,8 @@ function useKeyboardController({
   const field = useContext(FormFieldContext),
     disabled = disabledProp ?? field?.disabled ?? false;
   const feedback = useComponentHapticFeedback({ enableHapticFeedback, hapticFeedbackType });
+  const decimalPlaces = mode !== 'car' && typeof precision === 'number' && Number.isFinite(precision)
+    ? Math.max(0, Math.trunc(precision)) : undefined;
   const [inner, setInner] = useState(defaultValue),
     [language, setLanguage] = useState<CarKeyboardLang>('zh'),
     [digits, setDigits] = useState<readonly string[]>(keyboardDigits);
@@ -86,6 +90,7 @@ function useKeyboardController({
     'background only';
     if (!visible || disabled || item.type === 'blank') return;
     if (item.type === 'close' && closeButtonLoading) return;
+    if (keyboardPrecisionLimitsKey(latest.current, item, decimalPlaces)) return;
     if (enableHapticFeedback) void feedback();
     if (item.type === 'close') {
       close();
@@ -141,6 +146,7 @@ function useKeyboardController({
     closeText,
     mode,
     keys,
+    isKeyLimited: (item: KeyboardKey) => keyboardPrecisionLimitsKey(current, item, decimalPlaces),
     press,
     showDeleteKey,
     deleteText,

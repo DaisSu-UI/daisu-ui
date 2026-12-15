@@ -32,6 +32,8 @@ export type KeyboardProps = HapticFeedbackProps & {
   title?: ReactNode;
   extraKey?: string | readonly string[];
   maxlength?: number;
+  /** 数字键盘允许的小数位数。配置为 0 时禁用小数点。 */
+  precision?: number;
   showDeleteKey?: boolean;
   deleteText?: string;
   closeText?: string;
@@ -93,9 +95,9 @@ function Key({
       className={`ui-keyboard-key-wrap ${item.wider ? 'ui-keyboard-key-wider' : ''} ${car ? 'ui-keyboard-key-car-wrap' : ''} ${large ? 'ui-keyboard-key-large-wrap' : ''}`}
     >
       <KeyboardKeyPart
-        className={`ui-keyboard-key ui-keyboard-key-${item.type ?? 'input'} ${car ? 'ui-keyboard-key-car' : ''} ${large ? 'ui-keyboard-key-large' : ''} ${pressed ? 'ui-keyboard-key-pressed' : ''}`}
+        className={`ui-keyboard-key ui-keyboard-key-${item.type ?? 'input'} ${car ? 'ui-keyboard-key-car' : ''} ${large ? 'ui-keyboard-key-large' : ''} ${pressed && !disabled ? 'ui-keyboard-key-pressed' : ''} ${disabled && !loading ? 'ui-keyboard-key-disabled' : ''}`}
         accessibility-element={item.type !== 'blank'}
-        accessibility-traits="button"
+        accessibility-traits={disabled ? 'disabled' : 'button'}
         accessibility-label={
           item.type === 'delete'
             ? item.text || localeText('keyboard.delete')
@@ -182,6 +184,7 @@ export function Keyboard(props: KeyboardProps) {
         closeText,
         mode,
         keys,
+        isKeyLimited,
         press,
         showDeleteKey,
         deleteText,
@@ -226,7 +229,7 @@ export function Keyboard(props: KeyboardProps) {
                     key={`${item.type ?? 'input'}-${item.text}-${index}`}
                     item={item}
                     car={mode === 'car'}
-                    disabled={disabled || !visible}
+                    disabled={disabled || !visible || isKeyLimited(item)}
                     onPress={press}
                   />
                 ))}

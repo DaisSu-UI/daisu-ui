@@ -279,6 +279,12 @@ export default {
     "虚拟键盘为数字、身份证和车牌等输入场景提供统一按键面板，输入结果由 value 管理。",
     "Keyboard",
     e(
+      "数字输入",
+      "限制小数位数",
+      'return <Keyboard visible mode="custom" extraKey={[".", "00"]} precision={2} closeText="完成" />;',
+      "设置 `precision` 限制小数位数，`0` 只允许整数。输入小数点后禁用该键，达到上限后禁用数字键。剩余位数放不下 `00` 时，整键禁用。删除后按剩余位数恢复可用按键。",
+    ),
+    e(
       "基础用法",
       "数字键盘",
       'const [value, setValue] = useState(""); const [visible, setVisible] = useState(false); return <><Button label="打开键盘" onTap={() => { \'background only\'; setVisible(true); }} /><Keyboard value={value} onChange={setValue} visible={visible} onVisibleChange={setVisible} /></>;',
