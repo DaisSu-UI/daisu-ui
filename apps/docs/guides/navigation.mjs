@@ -67,6 +67,12 @@ export default {
     "标签页用于在同一页面内切换内容，支持滑动标签、下划线、内容切换和吸顶。",
     "Tabs",
     e(
+      "导航地图",
+      "展开全部标签",
+      'return <Tabs mapNum={10} mapTitle="全部" items={Array.from({ length: 12 }, (_, index) => ({ name: index, title: `标签${index + 1}` }))} />;',
+      "标签数量达到 `mapNum` 时可展开全部标签。标题默认使用当前语言的「全部」，可用 `mapTitle` 自定义。标题淡入淡出、箭头旋转和三列网格的展开收起使用同一 `duration`，默认 300 ms。",
+    ),
+    e(
       "组件类型",
       "标准标签页",
       'return <Tabs variant="standard" items={[{ title: "标签一", name: "one", children: <text>内容一</text> }, { title: "标签二", name: "two", children: <text>内容二</text> }]} />;',

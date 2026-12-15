@@ -160,6 +160,7 @@ export const enUS: UiLocale = {
     "tabbar.label": "Tab",
     "table.index": "No.",
     "tabs.map": "Toggle navigation map",
+    "tabs.all": "All",
     "tag.input": "Enter a tag",
     "tag.add": "Add tag",
     "tag.close": "Remove tag",

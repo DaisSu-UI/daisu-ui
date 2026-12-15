@@ -7,6 +7,23 @@ import { Tabs } from '@daisu-ui/ui';
 import { TabsRoot, TabsStandard, TabsStandardHeader, TabsNavScroll, TabsNavTrack, TabsNavItem, TabsNavLabel, TabsLine, TabsMapToggle, TabsMapTitle, TabsMapItems, TabsMapItem, TabsContent, TabsPanels, TabsPane, TabsMapMask } from '@daisu-ui/ui/primitives';
 ```
 
+## 导航地图
+
+### 展开全部标签
+
+标签数量达到 `mapNum` 时可展开全部标签。标题默认使用当前语言的「全部」，可用 `mapTitle` 自定义。标题淡入淡出、箭头旋转和三列网格的展开收起使用同一 `duration`，默认 300 ms。
+
+```tsx
+<Tabs
+  mapNum={10}
+  mapTitle="全部"
+  items={Array.from({ length: 12 }, (_, index) => ({
+    name: index,
+    title: `标签${index + 1}`,
+  }))}
+/>
+```
+
 ## 组件类型
 
 ### 标准标签页
@@ -242,6 +259,7 @@ import { ConfigProvider } from '@daisu-ui/ui';
 | `--cso-ui-primary-text` | 共享主题 |
 | `--cso-ui-surface` | 共享主题 |
 | `--cso-ui-surface-muted` | 共享主题 |
+| `--cso-ui-text` | 共享主题 |
 | `--cso-ui-text-muted` | 共享主题 |
 
 ## 源代码

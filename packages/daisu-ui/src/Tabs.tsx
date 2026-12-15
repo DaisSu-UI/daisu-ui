@@ -18,13 +18,14 @@ import {
 } from './primitives/Tabs.js';
 import { TabsRoot } from './primitives/Tabs.js';
 
-import { forwardRef } from '@lynx-js/react';
+import { forwardRef, useState } from '@lynx-js/react';
 import type { ReactNode, Ref } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
 import { Badge } from './Badge.js';
 import type { BadgeProps } from './Badge.js';
 import { Icon } from './Icon.js';
 import { Transition } from './Transition.js';
+import { useConfigProvider } from './configContext.js';
 import { nextTab } from './tabsModel.js';
 import type { TabsValue } from './tabsModel.js';
 
@@ -74,6 +75,8 @@ export type TabsProps = HapticFeedbackProps & {
 const unit = (n: string | number) => (typeof n === 'number' ? `${n}px` : n);
 
 export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProps, ref) {
+  const [mapVisible, setMapVisible] = useState(false);
+  const { motion } = useConfigProvider();
   return (
     <TabsRoot
       {...props}
@@ -118,7 +121,7 @@ export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProp
         setMap,
       }) => (
         <TabsStandard
-          className={`ui-tabs-standard ${className}`}
+          className={`ui-tabs-standard ${map || mapVisible ? 'ui-tabs-map-open' : ''} ${className}`}
           style={style}
           bindlayoutchange={(e) => {
             'background only';
@@ -140,6 +143,9 @@ export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProp
               scroll-x={scrolling}
               enable-scroll={scrolling}
               scroll-bar-enable={showScrollbar}
+              user-interaction-enabled={!map && !mapVisible}
+              native-interaction-enabled={!map && !mapVisible}
+              accessibility-elements-hidden={map || mapVisible}
               style={{ zIndex: 0, marginRight: withMap ? '44px' : undefined }}
             >
               <TabsNavTrack
@@ -191,6 +197,20 @@ export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProp
                 ) : null}
               </TabsNavTrack>
             </TabsNavScroll>
+            {withMap || mapVisible ? (
+              <TabsMapTitle
+                className="ui-tabs-map-title"
+                style={{
+                  opacity: map ? 1 : 0,
+                  transitionDuration: `${motion.enabled ? Math.min(milliseconds, motion.reducedMotion ? 150 : Infinity) : 0}ms`,
+                }}
+                user-interaction-enabled={false}
+                native-interaction-enabled={false}
+                accessibility-elements-hidden={!map}
+              >
+                {mapTitle || localeText('tabs.all')}
+              </TabsMapTitle>
+            ) : null}
             {withMap ? (
               <TabsMapToggle
                 className="ui-tabs-map-toggle"
@@ -202,21 +222,35 @@ export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProp
                 accessibility-traits="button"
                 accessibility-label={localeText('tabs.map')}
               >
-                <view style={{ transform: map ? 'rotate(180deg)' : undefined }}>
+                <view
+                  className="ui-tabs-map-arrow"
+                  style={{
+                    transform: map ? 'rotate(180deg)' : 'rotate(0deg)',
+                    transitionDuration: `${motion.enabled && !motion.reducedMotion ? milliseconds : 0}ms`,
+                  }}
+                >
                   <Icon name="down" size={16} />
                 </view>
               </TabsMapToggle>
             ) : null}
             <Transition
               show={map}
-              name="fade-down"
+              name={[]}
+              initial={{ transform: 'scaleY(0)' }}
+              enter={{ transform: 'scaleY(1)' }}
+              exit={{ transform: 'scaleY(0)' }}
+              onBeforeEnter={() => {
+                'background only';
+                setMapVisible(true);
+              }}
+              onAfterLeave={() => {
+                'background only';
+                setMapVisible(false);
+              }}
               duration={milliseconds}
               lazyRender
               className="ui-tabs-map"
             >
-              {mapTitle ? (
-                <TabsMapTitle className="ui-tabs-map-title">{mapTitle}</TabsMapTitle>
-              ) : null}
               <TabsMapItems className="ui-tabs-map-items">
                 {items.map((item, i) => (
                   <TabsMapItem
@@ -317,7 +351,7 @@ export const Tabs = forwardRef<TabsRef, TabsProps>(function Tabs(props: TabsProp
               </TabsPanels>
             </TabsContent>
           ) : null}
-          {map && hasContent ? (
+          {(map || mapVisible) && hasContent ? (
             <TabsMapMask
               className="ui-tabs-map-mask"
               bindtap={() => {

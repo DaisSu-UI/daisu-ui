@@ -55,6 +55,9 @@ function useTabsController(
   const scroll = useRef<NodesRef | null>(null);
   const touch = useRef<{ x: number; y: number; axis?: 'x' | 'y' } | null>(null);
   const withMap = items.length >= mapNum;
+  useEffect(() => {
+    if (!withMap && map) setMap(false);
+  }, [withMap, map]);
   // The map reserves header space, so labels need intrinsic widths even when
   // a custom map threshold is below the usual scrolling threshold.
   const scrolling = slidable === 'always' || items.length >= slidableNum || withMap;
@@ -169,7 +172,7 @@ function useTabsController(
     size,
     setHeights,
     loaded,
-    map,
+    map: withMap && map,
     setMap,
   } as const;
 }

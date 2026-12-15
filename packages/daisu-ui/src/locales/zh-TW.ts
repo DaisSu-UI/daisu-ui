@@ -160,6 +160,7 @@ export const zhTW: UiLocale = {
     "tabbar.label": "標籤",
     "table.index": "序號",
     "tabs.map": "切換導覽地圖",
+    "tabs.all": "全部",
     "tag.input": "請輸入標籤",
     "tag.add": "新增標籤",
     "tag.close": "移除標籤",

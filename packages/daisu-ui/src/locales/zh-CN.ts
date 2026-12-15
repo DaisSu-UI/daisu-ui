@@ -159,6 +159,7 @@ export const zhCN = {
     "tabbar.label": "标签",
     "table.index": "序号",
     "tabs.map": "切换导航地图",
+    "tabs.all": "全部",
     "tag.input": "请输入标签",
     "tag.add": "新增标签",
     "tag.close": "移除标签",

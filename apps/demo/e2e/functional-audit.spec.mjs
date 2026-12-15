@@ -89,8 +89,17 @@ for (const theme of ["light", "dark"]) {
     await numeric.locator(".ui-tabs-nav-item").nth(1).click();
     await expect(numeric.locator(".ui-tabs-nav-item").first()).toHaveClass(/ui-tabs-nav-active/);
     await numeric.locator(".ui-tabs-map-toggle").click();
+    await expect(numeric.locator(".ui-tabs-map-title")).toHaveText("全部");
+    await expect(numeric.locator(".ui-tabs-map-item")).toHaveCount(5);
     await numeric.locator(".ui-tabs-map-item").nth(3).click();
     await expect(numeric.locator(".ui-tabs-nav-item").nth(3)).toHaveClass(/ui-tabs-nav-active/);
+    const map = block(page, "数量大于10时出现导航地图").locator(".ui-tabs-standard");
+    await map.locator(".ui-tabs-map-toggle").click();
+    await expect(map.locator(".ui-tabs-map-title")).toHaveText("全部标签");
+    await map.locator(".ui-tabs-map-item").last().click();
+    await expect(map.locator(".ui-tabs-nav-active")).toHaveText("标签12");
+    await expect(map.locator(".ui-tabs-map")).toBeHidden();
+    await expect(map).not.toHaveClass(/ui-tabs-map-open/);
     await open(page, "segmented", theme);
     const segmented = block(page, "轮廓主题").locator(".ui-segmented-item");
     await segmented.nth(1).click();
