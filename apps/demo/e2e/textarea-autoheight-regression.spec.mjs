@@ -86,6 +86,7 @@ for (const theme of ['light', 'dark']) {
     const native = input;
     await input.scrollIntoViewIfNeeded();
     await expect.poll(async () => near(await height(native), 20)).toBe(true);
+    const empty = await geometry(field);
     const content = '窄表单中的多行文字必须完整展示，不应挤压成一行。'.repeat(5);
     await input.fill(content);
     await expect(field.locator('.ui-textfield-count')).toHaveText(`${content.length}/300`);
@@ -95,8 +96,13 @@ for (const theme of ['light', 'dark']) {
     expect(filled.editor.width).toBeGreaterThan(50);
     expect(filled.editor.x).toBeGreaterThanOrEqual(rowBox.x);
     expect(filled.editor.x + filled.editor.width).toBeLessThanOrEqual(rowBox.x + rowBox.width + 1);
-    // This is the real public clear control and controlled form state.
-    await field.locator('.ui-textfield-clear').click();
+    const clearButton = field.locator('.ui-textfield-clear');
+    const clearBox = await rect(clearButton);
+    expect(near(filled.editor.width, empty.editor.width)).toBe(true);
+    expect(clearBox.y).toBeGreaterThanOrEqual(filled.editor.y + filled.editor.height - 1);
+    expect(clearBox.width).toBeGreaterThanOrEqual(40);
+    expect(clearBox.height).toBeGreaterThanOrEqual(40);
+    await clearButton.click();
     await expect(input).toHaveValue('');
     await expect(field.locator('.ui-textfield-count')).toHaveText('0/300');
     await expect.poll(async () => near(await height(native), 20)).toBe(true);

@@ -10,6 +10,11 @@
 .ui-textfield-suffix,.ui-textfield-clear,.ui-textfield-eye{margin-left:8px;display:flex;flex-direction:row;align-items:center;flex-shrink:0;}
 .ui-textfield-count{font-weight:var(--cso-ui-body-m-font-weight,400);margin-left:16px;font-size:var(--cso-ui-font-14, 14px);line-height:var(--cso-ui-length-20, 20px);color:var(--cso-ui-text-auxiliary,var(--cso-ui-text-muted));flex-shrink:0;}
 .ui-textarea .ui-textfield-body{align-items:flex-start;}
+.ui-textfield-footer{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;}
+.ui-textfield-footer-clearable{min-height:40px;}
+/* Align the counter's visible digits with the centered clear glyph. */
+.ui-textfield-footer-clearable .ui-textfield-count{position:relative;top:1px;}
+.ui-textfield-footer .ui-textfield-clear{justify-content:center;}
 .ui-textarea .ui-textfield-count{margin-left:0;text-align:right;}
 /* Measure natural wrapped text, independent of the editor's previous height. */
 .ui-textfield-mirror{position:absolute;left:0;top:0;width:100%;display:linear;linear-direction:column;flex-shrink:0;visibility:hidden;}

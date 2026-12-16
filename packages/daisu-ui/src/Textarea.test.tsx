@@ -11,10 +11,16 @@ test('Textarea preserves multiline value, counts input, clears it, and excludes 
   const mock = nativeMethods(), events: string[] = [];
   try {
     const screen = render(<Textarea defaultValue={'第一行\n第二行'} maxlength={20} showWordLimit clearable onChange={value => events.push(value)} />);
-    expect(screen.container.querySelector('.ui-textfield-count')?.textContent).toBe('7/20'); emit('input', { value: '新内容\n继续输入' });
+    const footer = screen.container.querySelector('.ui-textfield-footer');
+    expect(footer?.querySelector('.ui-textfield-count')?.textContent).toBe('7/20');
+    expect(footer?.querySelector('.ui-textfield-clear')).toBeTruthy();
+    expect(screen.container.querySelector('.ui-textfield-body .ui-textfield-clear')).toBeNull();
+    emit('input', { value: '新内容\n继续输入' });
     await waitFor(() => expect(screen.container.querySelector('.ui-textfield-count')?.textContent).toBe('8/20'));
     fireEvent.tap(screen.container.querySelector('.ui-textfield-clear')!, { eventType: 'catchEvent' });
-    await waitFor(() => expect(screen.container.querySelector('.ui-textfield-count')?.textContent).toBe('0/20')); expect(events).toEqual(['新内容\n继续输入', '']);
+    await waitFor(() => expect(footer?.querySelector('.ui-textfield-count')?.textContent).toBe('0/20'));
+    expect(footer?.querySelector('.ui-textfield-clear')).toBeNull();
+    expect(events).toEqual(['新内容\n继续输入', '']);
     screen.rerender(<Textarea value="只读" readonly clearable />); emit('input', { value: '修改' }); expect(events).toHaveLength(2); expect(screen.container.querySelector('.ui-textfield-clear')).toBeNull();
   } finally { cleanup(); mock.mockRestore(); }
 });

@@ -328,6 +328,7 @@ export const TextFieldTextarea = createTextareaPart('TextFieldTextarea');
 export const TextFieldInput = createInputPart('TextFieldInput');
 export const TextFieldMirror = createViewPart('TextFieldMirror');
 export const TextFieldMirrorLine = createTextPart('TextFieldMirrorLine');
+export const TextFieldFooter = createViewPart('TextFieldFooter');
 export const TextFieldClear = createViewPart('TextFieldClear');
 export const TextFieldEye = createViewPart('TextFieldEye');
 export const TextFieldSuffix = createViewPart('TextFieldSuffix');
