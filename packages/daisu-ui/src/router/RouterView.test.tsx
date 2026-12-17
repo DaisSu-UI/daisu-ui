@@ -61,3 +61,45 @@ for (const [platform, x] of [['Android', 50], ['iOS', 10]] as const) {
     } finally { cleanup(); }
   });
 }
+
+test('swipe-back settles once after cancellation or guarded navigation', async () => {
+  const root = createRootRoute();
+  const item = createRoute({ getParentRoute: () => root, path: '/items/$id' });
+  const router = createRouter({
+    routeTree: root.addChildren([item]), initial: '/items/1',
+    toPath: location => location,
+    fromMatch: match => match.routeId === '__root__' ? null : { path: match.pathname },
+    stringify: route => route.path,
+  });
+  await router.load();
+  await router.push('/items/2');
+  let requested = 0;
+  let releaseBack!: (allowed: boolean) => void;
+  const permission = new Promise<boolean>(resolve => { releaseBack = resolve; });
+  router.beforeEach(() => { requested++; return permission; });
+  const page = () => <RouterView router={router} platform="iOS" viewportWidth={360} />;
+  try {
+    const screen = render(page());
+    const scenes = () => screen.container.querySelectorAll('.route-scene');
+    const outgoing = scenes()[1]!;
+    expect(outgoing.classList.contains('route-forward')).toBe(true);
+    fireEvent.touchstart(outgoing, { touches: [{ clientX: 8, clientY: 150 }] });
+    fireEvent.touchmove(outgoing, { touches: [{ clientX: 75, clientY: 150 }] });
+    fireEvent.touchcancel(outgoing);
+    await waitFor(() => expect(outgoing.getAttribute('style')).toContain('transition-duration: 0ms'));
+    expect(outgoing.classList.contains('route-forward')).toBe(false);
+    expect(requested).toBe(0);
+
+    fireEvent.touchstart(outgoing, { touches: [{ clientX: 8, clientY: 150 }] });
+    fireEvent.touchmove(outgoing, { touches: [{ clientX: 200, clientY: 150 }] });
+    fireEvent.touchend(outgoing);
+    await waitFor(() => expect(requested).toBe(1));
+    expect(outgoing.getAttribute('style')).toContain('translateX(360px)');
+    await act(async () => { releaseBack(true); });
+    await waitFor(() => expect(scenes()).toHaveLength(1));
+    screen.rerender(page());
+    expect(scenes()[0]?.classList.contains('route-back')).toBe(false);
+    expect(scenes()[0]?.getAttribute('style')).toContain('translateX(0px)');
+    expect(requested).toBe(1);
+  } finally { cleanup(); }
+});
