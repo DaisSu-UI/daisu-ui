@@ -4,6 +4,7 @@ import type { OverlayRootState } from './primitives/Overlay.js';
 
 import type { ReactNode } from '@lynx-js/react';
 import type { CSSProperties } from '@lynx-js/types';
+import { BackdropBlur } from './BackdropBlur.js';
 import { RootPortal } from './RootPortal.js';
 import { Transition } from './Transition.js';
 import type { TransitionProps } from './Transition.js';
@@ -16,6 +17,8 @@ export type OverlayProps = LayerLifecycle & {
   show?: boolean;
   duration?: TransitionProps['duration'];
   lockScroll?: boolean;
+  /** 背景模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   zIndex?: number;
   rootPortal?: boolean;
   children?: ReactNode;
@@ -36,6 +39,7 @@ function OverlayVisual({
   style,
   onTap,
   lockScroll,
+  backdropBlur,
   children,
   rootPortal,
 }: OverlayRootState) {
@@ -55,8 +59,9 @@ function OverlayVisual({
         if (show) onTap?.();
       }}
     >
+      <BackdropBlur radius={backdropBlur} />
       <OverlayContent
-        className="ui-overlay-content"
+        className={backdropBlur && backdropBlur > 0 ? 'ui-overlay-content ui-overlay-foreground' : 'ui-overlay-content'}
         event-through={false}
         consume-slide-event={lockScroll && show ? [[-180, 180]] : undefined}
         catchtouchmove={lockScroll && show ? () => {} : undefined}

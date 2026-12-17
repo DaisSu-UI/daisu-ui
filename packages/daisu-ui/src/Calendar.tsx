@@ -66,6 +66,8 @@ export type CalendarProps = Omit<CalendarViewProps, 'onChange'> & {
   confirmRight?: ReactNode;
   viewClassName?: string;
   closeOnClickModal?: boolean;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   duration?: number;
   rootPortal?: boolean;
   safeAreaInsetBottom?: boolean;
@@ -74,6 +76,7 @@ export type CalendarProps = Omit<CalendarViewProps, 'onChange'> & {
 };
 
 export const Calendar = forwardRef<CalendarRef, CalendarProps>(function Calendar(props, ref) {
+  const { backdropBlur } = props;
   return (
     <CalendarRoot
       {...props}
@@ -129,6 +132,7 @@ export const Calendar = forwardRef<CalendarRef, CalendarProps>(function Calendar
           style={style}
           duration={duration}
           closeOnClickModal={closeOnClickModal}
+          backdropBlur={backdropBlur}
           rootPortal={rootPortal}
           safeAreaInsetBottom={safeAreaInsetBottom}
           safeAreaBottom={safeAreaBottom}

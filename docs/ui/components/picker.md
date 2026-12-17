@@ -97,6 +97,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | cancelButtonText | 取消按钮文案 | `string` | — |
 | beforeConfirm | 确认前校验 | `(value: PickerValue[]) => boolean \| Promise<boolean>` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
 | viewClassName | 选择面板类名 | `string` | — |
 | zIndex | 浮层层级 | `number` | `100` |
@@ -128,6 +129,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | cancelButtonText | 取消按钮文案 | `string` | — |
 | beforeConfirm | 确认前校验 | `(value: PickerValue[]) => boolean \| Promise<boolean>` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
 | viewClassName | 选择面板类名 | `string` | — |
 | zIndex | 浮层层级 | `number` | `100` |

@@ -1,3 +1,4 @@
+import { BackdropBlur } from './BackdropBlur.js';
 import { useMotionDuration } from './configContext.js';
 import { useLocale } from './useLocale.js';
 import type { ReactNode } from '@lynx-js/react';
@@ -40,6 +41,8 @@ export type PopupProps = LayerLifecycle & GlassEffectProps & {
   closeOnClickModal?: boolean;
   modal?: boolean;
   modalStyle?: CSSProperties;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   /** Minimum overlay level; later open popups in the same host are raised above it. */
   zIndex?: number;
   lazyRender?: boolean;
@@ -99,6 +102,7 @@ function PopupSurface({
   title,
   modal = true,
   modalStyle,
+  backdropBlur,
   lazyRender = true,
   lockScroll = true,
   round = false,
@@ -128,7 +132,9 @@ function PopupSurface({
           destroy={false}
           className="ui-overlay"
           style={modalStyle}
-        />
+        >
+          <BackdropBlur radius={backdropBlur} />
+        </PopupBackdrop>
       ) : null}
       <PopupAnchor
         className={`ui-popup-anchor ui-popup-anchor-${position}`}

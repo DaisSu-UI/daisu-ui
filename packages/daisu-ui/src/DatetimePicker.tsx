@@ -61,6 +61,8 @@ export type DatetimePickerProps<V extends DatetimePickerModelValue = DatetimePic
   /** 弹层出入场时长，单位为毫秒。 */
   duration?: number;
   closeOnClickModal?: boolean;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   rootPortal?: boolean;
   safeAreaInsetBottom?: boolean;
   safeAreaBottom?: number;
@@ -71,7 +73,7 @@ const DatetimePickerImpl = forwardRef<
   DatetimePickerRef,
   DatetimePickerProps<DatetimePickerModelValue>
 >(function DatetimePicker(props: DatetimePickerProps<DatetimePickerModelValue>, ref) {
-  const { duration, ...pickerProps } = props;
+  const { duration, backdropBlur, ...pickerProps } = props;
   const defaultDuration = useMotionDuration('datetimePicker');
   return (
     <DatetimePickerRoot
@@ -121,6 +123,7 @@ const DatetimePickerImpl = forwardRef<
           round
           lockScroll={false}
           closeOnClickModal={closeOnClickModal}
+          backdropBlur={backdropBlur}
           rootPortal={rootPortal}
           safeAreaInsetBottom={safeAreaInsetBottom}
           safeAreaBottom={safeAreaBottom}

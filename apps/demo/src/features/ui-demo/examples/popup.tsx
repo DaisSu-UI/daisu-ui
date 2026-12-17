@@ -1,6 +1,6 @@
 import { useDemoLocale } from '../demoLocale.js';
 import { useState } from '@lynx-js/react';
-import { Button, Cell, CellGroup, Popup } from '@daisu-ui/ui';
+import { Button, Cell, CellGroup, Popup, Slider, Text } from '@daisu-ui/ui';
 import type { PopupPosition } from '@daisu-ui/ui';
 import { DemoGroup, ExampleBlock } from './shared.js';
 
@@ -13,6 +13,7 @@ type Example =
   | 'close'
   | 'plain-close'
   | 'long-title'
+  | 'blur'
   | 'no-click'
   | 'no-modal'
   | 'safe'
@@ -23,6 +24,7 @@ export function PopupExample() {
   const [active, setActive] = useState<Example>('center');
   const [shown, setShown] = useState(false);
   const [child, setChild] = useState(false);
+  const [blurRadius, setBlurRadius] = useState(4);
   const open = (value: Example) => () => {
     'background only';
     setActive(value);
@@ -41,7 +43,10 @@ export function PopupExample() {
     <view className="demo-popup-page">
       <DemoGroup title="组件类型">
         <ExampleBlock title="基础用法" noPadding>
-          <CellGroup>{cell('弹出层', 'center')}</CellGroup>
+          <CellGroup border>
+            {cell('背景模糊', 'blur')}
+            {cell('弹出层', 'center')}
+          </CellGroup>
         </ExampleBlock>
         <ExampleBlock title="弹出位置" noPadding>
           <CellGroup border>
@@ -100,19 +105,22 @@ export function PopupExample() {
                 : { height: '200px' }
           }
           title={demoText(
-            active === 'close' || active === 'plain-close'
-              ? '等级权益'
-              : active === 'long-title'
-                ? '活动权益与使用说明，查看本月可领取的会员礼遇'
-                : undefined,
+            active === 'blur'
+              ? '背景模糊'
+              : active === 'close' || active === 'plain-close'
+                ? '等级权益'
+                : active === 'long-title'
+                  ? '活动权益与使用说明，查看本月可领取的会员礼遇'
+                  : undefined,
           )}
           round={edge === 'bottom'}
-          closable={['close', 'plain-close', 'long-title', 'no-click', 'no-modal'].includes(
+          closable={['close', 'plain-close', 'long-title', 'blur', 'no-click', 'no-modal'].includes(
             active ?? '',
           )}
           closeButtonEffect={active === 'plain-close' ? 'default' : 'glass'}
           closeOnClickModal={active !== 'no-click'}
           modal={active !== 'no-modal'}
+          backdropBlur={active === 'blur' ? blurRadius : 0}
           safeAreaInsetBottom={active === 'safe'}
           onChange={() => {
             setShown(false);
@@ -135,6 +143,16 @@ export function PopupExample() {
                 <text>{demoText('弹弹弹')}</text>
               </view>
             )
+          ) : active === 'blur' ? (
+            <view className="demo-popup-content">
+              <Text text={demoText('模糊半径') + ' ' + blurRadius + ' px'} />
+              <Slider min={0} max={16} step={1} value={blurRadius} showExtremes
+                accessibilityLabel={demoText('模糊半径')}
+                onChange={value => {
+                  'background only';
+                  if (typeof value === 'number') setBlurRadius(value);
+                }} />
+            </view>
           ) : active === 'close' || active === 'plain-close' || active === 'long-title' ? (
             <view className="demo-popup-content">
               <text>{demoText('标题位于左侧，右侧圆形按钮可关闭弹窗。')}</text>

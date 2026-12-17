@@ -80,6 +80,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | show | 受控显示 | `boolean` | `false` |
 | duration | 对应 Popup 参数 | `number` | — |
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |
 | closeIconColor | closeIconColor 配置 | `string` | — |
@@ -109,6 +110,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | show | 受控显示 | `boolean` | `false` |
 | duration | 对应 Popup 参数 | `number` | — |
 | closeOnClickModal | 选择 / 点击遮罩后请求关闭 | `boolean` | — |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | safeAreaInsetBottom | 宿主安全区数值，px | `boolean` | `true` |
 | safeAreaBottom | 宿主安全区数值，px | `number` | — |
 | closeIconColor | closeIconColor 配置 | `string` | — |

@@ -44,6 +44,7 @@ export type CascaderSheet = {
   onClose: () => void;
   onAfterLeave?: () => void;
   closeOnClickModal: boolean;
+  backdropBlur?: number;
   children: ReactNode;
 };
 export type CascaderProps = HapticFeedbackProps & CascaderFields & {
@@ -77,6 +78,8 @@ export type CascaderProps = HapticFeedbackProps & CascaderFields & {
   optionDivider?: boolean;
   renderSheet?: (sheet: CascaderSheet) => ReactNode;
   closeOnClickModal?: boolean;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   rootPortal?: boolean;
   safeAreaInsetBottom?: boolean;
   safeAreaBottom?: number;
@@ -240,7 +243,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
         </view>;
         if (props.renderSheet) {
           return props.renderSheet({
-            show, title: panelTitle, onClose: cancel, onAfterLeave: props.onAfterLeave, closeOnClickModal, children,
+            show, title: panelTitle, onClose: cancel, onAfterLeave: props.onAfterLeave, closeOnClickModal, backdropBlur: props.backdropBlur, children,
           });
         }
         return (
@@ -253,6 +256,7 @@ export const Cascader = forwardRef<CascaderRef, CascaderProps>(function Cascader
             className={`ui-cascader ${className}`}
             style={style}
             closeOnClickModal={closeOnClickModal}
+            backdropBlur={props.backdropBlur}
             rootPortal={rootPortal}
             safeAreaInsetBottom={safeAreaInsetBottom}
             safeAreaBottom={safeAreaBottom}

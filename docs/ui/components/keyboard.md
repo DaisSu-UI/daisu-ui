@@ -98,6 +98,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | autoSwitchLang | 仅未传 carLang 时，首字符切英文、删空恢复省份 | `boolean` | `false` |
 | duration | 动画或显示时长，单位 ms | `number` | — |
 | modal | 是否显示深色遮罩；false 时外部点击区透明 | `boolean` | `false` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | hideOnClickOutside | 是否提供点外部收起区域；false 时无 Overlay | `boolean` | `true` |
 | lockScroll | 复用 Popup 的原生手势拦截，不锁定 Flutter 外部滚动 | `boolean` | `true` |
 | safeAreaInsetBottom | 显式传入宿主安全区 px；不猜测设备底部高度 | `boolean` | `true` |
@@ -131,6 +132,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | autoSwitchLang | 仅未传 carLang 时，首字符切英文、删空恢复省份 | `boolean` | `false` |
 | duration | 动画或显示时长，单位 ms | `number` | — |
 | modal | 是否显示深色遮罩；false 时外部点击区透明 | `boolean` | `false` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | hideOnClickOutside | 是否提供点外部收起区域；false 时无 Overlay | `boolean` | `true` |
 | lockScroll | 复用 Popup 的原生手势拦截，不锁定 Flutter 外部滚动 | `boolean` | `true` |
 | safeAreaInsetBottom | 显式传入宿主安全区 px；不猜测设备底部高度 | `boolean` | `true` |

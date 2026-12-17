@@ -9,6 +9,7 @@ function useOverlayController({
   show = false,
   duration: durationProp,
   lockScroll = true,
+  backdropBlur = 0,
   zIndex = 10,
   rootPortal = false,
   children,
@@ -28,6 +29,7 @@ function useOverlayController({
     style,
     onTap,
     lockScroll,
+    backdropBlur,
     children,
     rootPortal,
   } as const;

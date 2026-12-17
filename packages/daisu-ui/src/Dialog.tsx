@@ -28,7 +28,7 @@ export type DialogAction = Omit<ButtonProps, 'onTap' | 'label'> & {
   text: string;
   action?: 'confirm' | 'cancel' | 'action';
 };
-export type DialogOptions = Pick<PopupProps, 'closeButtonEffect' | 'closeButtonGlass' | 'closeIconColor' | 'effect' | 'glass'> & {
+export type DialogOptions = Pick<PopupProps, 'closeButtonEffect' | 'closeButtonGlass' | 'closeIconColor' | 'effect' | 'glass' | 'backdropBlur'> & {
   title?: ReactNode;
   msg?: string;
   type?: 'alert' | 'confirm' | 'prompt';
@@ -117,6 +117,7 @@ function DialogVisual({
   iconColor,
   headerImage,
   closeOnClickModal = false,
+  backdropBlur,
   showClose = false,
   closeButtonEffect,
   closeButtonGlass,
@@ -209,6 +210,7 @@ function DialogVisual({
         } }).exec();
       }}
       modal
+      backdropBlur={backdropBlur}
       zIndex={zIndex}
       lazyRender={lazyRender}
       rootPortal={rootPortal}

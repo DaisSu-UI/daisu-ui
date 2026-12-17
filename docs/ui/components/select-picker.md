@@ -96,6 +96,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | loadingColor | 加载指示器颜色 | `string` | `'var(--cso-ui-primary)'` |
 | beforeConfirm | 确认前校验 | `(value: ChoiceValue \| ChoiceValue[]) => boolean \| Promise<boolean>` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | scrollIntoView | 滚动定位配置 | `boolean` | `true` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | zIndex | 浮层层级 | `number` | `100` |
@@ -131,6 +132,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | loadingColor | 加载指示器颜色 | `string` | `'var(--cso-ui-primary)'` |
 | beforeConfirm | 确认前校验 | `(value: ChoiceValue \| ChoiceValue[]) => boolean \| Promise<boolean>` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | scrollIntoView | 滚动定位配置 | `boolean` | `true` |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | zIndex | 浮层层级 | `number` | `100` |

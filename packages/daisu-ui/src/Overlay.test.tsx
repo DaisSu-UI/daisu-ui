@@ -1,6 +1,7 @@
 import { expect, test } from '@rstest/core';
 import { cleanup, fireEvent, render, waitFor } from '@lynx-js/react/testing-library';
 import { Overlay } from './Overlay.js';
+import { Popup } from './Popup.js';
 
 test('Overlay is controlled, honors content tap boundaries and completes both lifecycle sequences', async () => {
   const events: string[] = [];
@@ -28,5 +29,26 @@ test('Overlay is controlled, honors content tap boundaries and completes both li
     screen.rerender(<Overlay {...props} show><text>重新打开</text></Overlay>);
     await waitFor(() => expect(screen.container.querySelector('.ui-overlay')!.getAttribute('native-interaction-enabled')).toBe('true'));
     expect(screen.container.querySelector('.ui-overlay-content')!.getAttribute('consume-slide-event')).toBe('[[-180,180]]');
+  } finally { cleanup(); }
+});
+
+
+test('Optional blur stays on the backdrop and lets Popup handle dismissal', async () => {
+  const reasons: string[] = [];
+  const options = { duration: 0, backdropBlur: 4, onClose: (reason: string) => reasons.push(reason) };
+  try {
+    const screen = render(<Popup {...options} show modal={false}><text>弹窗内容</text></Popup>);
+    expect(screen.container.querySelector('.ui-overlay-blur')).toBeNull();
+    screen.rerender(<Popup {...options} show><text>弹窗内容</text></Popup>);
+    await waitFor(() => expect(screen.container.querySelector('.ui-overlay-blur')).toBeTruthy());
+    const material = screen.container.querySelector('.ui-overlay-blur')!;
+    expect(material.getAttribute('blur-radius')).toBe('4px');
+    expect(material.getAttribute('user-interaction-enabled')).toBe('false');
+    expect(material.getAttribute('native-interaction-enabled')).toBe('false');
+    expect(screen.container.querySelector('.ui-popup .ui-overlay-blur')).toBeNull();
+    fireEvent.tap(screen.container.querySelector('.ui-overlay')!);
+    expect(reasons).toEqual(['modal']);
+    screen.rerender(<Popup {...options} show={false} />);
+    await waitFor(() => expect((screen.container.querySelector('.ui-overlay') as HTMLElement).style.display).toBe('none'));
   } finally { cleanup(); }
 });

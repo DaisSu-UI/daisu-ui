@@ -1,6 +1,6 @@
 # Overlay 遮罩层
 
-遮罩层用于突出前景内容并阻隔背景交互，支持显示控制、过渡和自定义层级。
+遮罩层用于突出前景内容并阻隔背景交互，支持显示控制、过渡和自定义层级。设置 `backdropBlur={4}` 模糊背景，默认 0。H5 使用 `registerDaisuWebComponents()` 注册浏览器能力。宿主缺少背景模糊能力时使用普通遮罩。
 
 ```tsx
 import { Overlay } from '@daisu-ui/ui';
@@ -59,6 +59,7 @@ const [show, setShow] = useState(false);
 | show | 受控显示，onTap 不自行改变 show | `boolean` | `false` |
 | duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | — |
 | lockScroll | 原生 consume-slide-event 拦截全方向滑动，catchtouchmove 阻止事件冒泡 | `boolean` | `true` |
+| backdropBlur | 背景模糊半径（px），默认 0。 | `number` | `0` |
 | zIndex | 层级 | `number` | `10` |
 | rootPortal | 使用原生 createPortal，须在应用根提供 RootPortalHost | `boolean` | `false` |
 | children | 自定义类、CSSProperties、嵌入内容 | `ReactNode` | — |
@@ -72,6 +73,7 @@ const [show, setShow] = useState(false);
 | show | 受控显示，onTap 不自行改变 show | `boolean` | `false` |
 | duration | 毫秒、{enter,leave} 或 boolean（false 为0） | `TransitionProps['duration']` | — |
 | lockScroll | 原生 consume-slide-event 拦截全方向滑动，catchtouchmove 阻止事件冒泡 | `boolean` | `true` |
+| backdropBlur | 背景模糊半径（px），默认 0。 | `number` | `0` |
 | zIndex | 层级 | `number` | `10` |
 | rootPortal | 使用原生 createPortal，须在应用根提供 RootPortalHost | `boolean` | `false` |
 | children | 自定义类、CSSProperties、嵌入内容 | `ReactNode` | — |

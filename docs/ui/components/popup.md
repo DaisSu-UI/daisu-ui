@@ -1,6 +1,6 @@
 # Popup 弹出层
 
-弹出层用于展示临时操作或内容，支持多个弹出方向、遮罩、圆角、左侧标题和右上角圆形关闭按钮。`effect="glass"` 和 `glass` 可设置面板背板，关闭按钮可独立配置。
+弹出层用于展示临时操作或内容，支持多个弹出方向、遮罩、圆角、左侧标题和右上角圆形关闭按钮。`effect="glass"` 和 `glass` 可设置面板背板，关闭按钮可独立配置。设置 `backdropBlur={4}` 模糊蒙层后方的内容，单位为 px，默认 0。该参数在 `modal={false}` 时无效。
 
 ```tsx
 import { Popup } from '@daisu-ui/ui';
@@ -80,6 +80,7 @@ const [show, setShow] = useState(false);
 | closeOnClickModal | 遮罩点击关闭 / 展示遮罩 | `boolean` | `true` |
 | modal | 遮罩点击关闭 / 展示遮罩 | `boolean` | — |
 | modalStyle | 遮罩 CSSProperties | `CSSProperties` | — |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | zIndex | 遮罩层级，面板使用 zIndex+1 | `number` | `10` |
 | lazyRender | 第一次显示时挂载；后续保留并隐藏，保存表单状态 | `boolean` | — |
 | lockScroll | 对触摸链拦截滑动，边界同 Overlay | `boolean` | — |

@@ -54,6 +54,8 @@ export type SelectPickerProps = HapticFeedbackProps & {
   onClose?: () => void;
   onOpen?: () => void;
   closeOnClickModal?: boolean;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   scrollIntoView?: boolean;
   rootPortal?: boolean;
   zIndex?: number;
@@ -70,7 +72,7 @@ export const SelectPicker = forwardRef<SelectPickerRef, SelectPickerProps>(
       <SelectPickerRoot
         {...props}
         ref={ref}
-        render={(state) => <SelectPickerVisual {...state} />}
+        render={(state) => <SelectPickerVisual {...state} backdropBlur={props.backdropBlur} />}
       />
     );
   },
@@ -110,7 +112,8 @@ function SelectPickerVisual({
   showConfirm,
   confirmButtonText,
   confirm,
-}: SelectPickerRootState) {
+  backdropBlur,
+}: SelectPickerRootState & Pick<SelectPickerProps, 'backdropBlur'>) {
   const label = (item: SelectPickerOption) => {
     const index = item.label.toLowerCase().indexOf(query.toLowerCase());
     return query && index >= 0 ? (
@@ -133,6 +136,7 @@ function SelectPickerVisual({
       title={title}
       titleClassName="ui-select-picker-header"
       closeOnClickModal={closeOnClickModal}
+      backdropBlur={backdropBlur}
       rootPortal={rootPortal}
       zIndex={zIndex}
       safeAreaInsetBottom={safeAreaInsetBottom}

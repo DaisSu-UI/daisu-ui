@@ -33,6 +33,8 @@ export type PickerProps = PickerViewProps & {
   onClose?: () => void;
   onOpen?: () => void;
   closeOnClickModal?: boolean;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   safeAreaInsetBottom?: boolean;
   viewClassName?: string;
   zIndex?: number;
@@ -41,6 +43,7 @@ export type PickerProps = PickerViewProps & {
 };
 export type PickerRef = { open: () => void; close: () => void };
 export const Picker = forwardRef<PickerRef, PickerProps>(function Picker(props, ref) {
+  const { backdropBlur } = props;
   return (
     <PickerRoot
       {...props}
@@ -69,6 +72,7 @@ export const Picker = forwardRef<PickerRef, PickerProps>(function Picker(props, 
           show={show}
           onClose={cancel}
           closeOnClickModal={closeOnClickModal}
+          backdropBlur={backdropBlur}
           position="bottom"
           zIndex={zIndex}
           rootPortal={rootPortal}

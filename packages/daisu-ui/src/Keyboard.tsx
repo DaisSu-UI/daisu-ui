@@ -46,6 +46,8 @@ export type KeyboardProps = HapticFeedbackProps & {
   /** 弹层出入场时长，单位为毫秒。 */
   duration?: number;
   modal?: boolean;
+  /** 蒙层后方的模糊半径（px），默认 0。 */
+  backdropBlur?: number;
   hideOnClickOutside?: boolean;
   lockScroll?: boolean;
   safeAreaInsetBottom?: boolean;
@@ -202,6 +204,7 @@ export function Keyboard(props: KeyboardProps) {
           duration={props.duration ?? defaultDuration}
           zIndex={zIndex}
           modal={hideOnClickOutside}
+          backdropBlur={props.backdropBlur}
           modalStyle={modal ? undefined : { backgroundColor: 'transparent' }}
           lockScroll={lockScroll}
           rootPortal={rootPortal}

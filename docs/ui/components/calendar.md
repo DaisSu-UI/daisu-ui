@@ -100,6 +100,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | confirmRight | confirmRight 配置 | `ReactNode` | — |
 | viewClassName | 选择面板类名 | `string` | `''` |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | duration | 动画或显示时长，单位 ms | `number` | — |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
@@ -146,6 +147,7 @@ enableHapticFeedback默认false，hapticFeedbackType默认selection（SlideVerif
 | confirmRight | confirmRight 配置 | `ReactNode` | — |
 | viewClassName | 选择面板类名 | `string` | `''` |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | duration | 动画或显示时长，单位 ms | `number` | — |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |

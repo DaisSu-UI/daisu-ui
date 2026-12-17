@@ -51,6 +51,7 @@ export type ActionSheetProps = HapticFeedbackProps & Pick<
   | 'show'
   | 'onChange'
   | 'closeOnClickModal'
+  | 'backdropBlur'
   | 'onClickModal'
   | 'duration'
   | 'zIndex'
@@ -112,6 +113,7 @@ export function ActionSheet(props: ActionSheetProps) {
         <Popup
           {...popup}
           effect={props.effect}
+          backdropBlur={props.backdropBlur}
           glass={props.glass}
           show={show}
           duration={duration}

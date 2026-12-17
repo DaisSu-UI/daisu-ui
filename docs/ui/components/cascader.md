@@ -137,6 +137,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | listClassName | listClassName 配置 | `string` | — |
 | optionDivider | optionDivider 配置 | `boolean` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
 | safeAreaBottom | 底部安全区高度 | `number` | `0` |
@@ -175,6 +176,7 @@ enableHapticFeedback默认true，hapticFeedbackType默认selection（SlideVerify
 | listClassName | listClassName 配置 | `string` | — |
 | optionDivider | optionDivider 配置 | `boolean` | — |
 | closeOnClickModal | 点击遮罩是否关闭 | `boolean` | `true` |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | rootPortal | 挂载到 RootPortalHost；使用前需配置宿主 | `boolean` | `false` |
 | safeAreaInsetBottom | 是否预留底部安全区 | `boolean` | `true` |
 | safeAreaBottom | 底部安全区高度 | `number` | `0` |
@@ -273,6 +275,7 @@ export type CascaderSheet = {
   onClose: () => void;
   onAfterLeave?: () => void;
   closeOnClickModal: boolean;
+  backdropBlur?: number;
   children: ReactNode;
 };
 

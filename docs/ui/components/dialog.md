@@ -71,6 +71,7 @@ const dialog = useDialog();
 | --- | --- | --- | --- |
 | effect | 材质效果，glass 启用玻璃态 | `ButtonEffect` | — |
 | glass | 覆盖玻璃材质的模糊半径、色调和边框 | `ButtonGlassOptions` | — |
+| backdropBlur | 蒙层后方的模糊半径（px），默认 0。 | `number` | — |
 | closeIconColor | closeIconColor 配置 | `string` | — |
 | closeButtonEffect | 关闭按钮材质，默认 glass；default 关闭效果 | `ButtonEffect` | — |
 | closeButtonGlass | closeButtonGlass 配置 | `ButtonGlassOptions` | — |
