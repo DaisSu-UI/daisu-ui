@@ -46,8 +46,7 @@ function useUploadController({
   const { t: localeText } = useLocale();
   const field = useContext(FormFieldContext),
     disabled = disabledProp ?? field?.disabled ?? false;
-  const [uploading, setUploading] = useState(false),
-    [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState<number | null>(null);
   const generation = useRef(0),
     choosing = useRef(false),
     removing = useRef(false),
@@ -83,7 +82,7 @@ function useUploadController({
     choosing.current = false;
     removing.current = false;
     previewing.current = false;
-    setUploading(false);
+    setProgress(null);
     return () => {
       generation.current++;
     };
@@ -105,8 +104,6 @@ function useUploadController({
       if (ticket !== generation.current) return;
       if (!adapter) throw new Error('未接入图片上传能力');
       acceptingProgress = true;
-      setUploading(true);
-      setProgress(0);
       const file = await adapter.chooseAndUpload((value) => {
         'background only';
         if (ticket !== generation.current || !acceptingProgress || !Number.isFinite(value)) return;
@@ -137,7 +134,7 @@ function useUploadController({
       acceptingProgress = false;
       if (ticket === generation.current) {
         choosing.current = false;
-        setUploading(false);
+        setProgress(null);
       }
     }
   };
@@ -214,8 +211,8 @@ function useUploadController({
     children,
     evokeClassName,
     choose,
-    uploading,
-    progress,
+    uploading: progress !== null,
+    progress: progress ?? 0,
     uploadText,
     uploadIcon,
     limit,

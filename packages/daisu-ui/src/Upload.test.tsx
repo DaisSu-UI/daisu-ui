@@ -35,9 +35,14 @@ test('Upload limits, progress and completion ignore duplicate taps and late prog
   const adapter = { chooseAndUpload: (update: (value: number) => void) => { report = update; return new Promise<UploadFile | null>(resolve => { finish = resolve; }); } };
   const screen = render(<Upload adapter={adapter} limit={1} onProgress={value => progress.push(value)} onChange={event => changes.push(event.fileList)} />);
   const add = screen.container.querySelector('.ui-upload-add')!;
-  fireEvent.tap(add); fireEvent.tap(add); report(150); report(NaN); expect(progress).toEqual([100]);
+  fireEvent.tap(add); fireEvent.tap(add);
+  expect(screen.container.querySelector('.ui-upload-add .ui-loading-spinner')).toBeNull();
+  report(0);
+  await Promise.resolve();
+  expect(screen.container.querySelector('.ui-upload-add .ui-loading-spinner')).toBeTruthy();
+  report(150); report(NaN); expect(progress).toEqual([0, 100]);
   finish({ url: 'new.jpg' }); await Promise.resolve(); await Promise.resolve(); expect(changes).toHaveLength(1); expect(changes[0]?.[0]?.status).toBe('success');
-  report(50); expect(progress).toEqual([100]);
+  report(50); expect(progress).toEqual([0, 100]);
   screen.rerender(<Upload adapter={adapter} fileList={changes[0]} limit={1} />); expect(screen.container.querySelector('.ui-upload-add')).toBeNull();
 });
 
