@@ -43,7 +43,7 @@ export type MapPickerProps = {
   requestLocation: (
     receive: (result: MapPickerLocationReply) => void,
   ) => (() => void) | void;
-  /** 获取定位回包的总时限，包含重试；坐标回包后地址由 queryTimeout 单独限时。默认 20000。 */
+  /** 获取定位回包的总时限，包含重试，默认 20000 毫秒。设为 0 时由定位宿主处理超时。 */
   locationTimeout?: number;
   /** 可接受的定位精度上限，单位米，默认 100。 */
   maxLocationAccuracy?: number;

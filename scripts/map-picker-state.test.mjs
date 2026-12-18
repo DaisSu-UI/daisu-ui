@@ -361,6 +361,27 @@ test("手选 POI 后迟到的定位地址不能覆盖选中值、相机或附近
   } finally { h.cleanup(); }
 });
 
+test("由宿主判断超时时，长时间等待后仍接收定位结果或真实超时", () => {
+  const h = createPickerHarness({ locationTimeout: 0 });
+  try {
+    boot(h);
+    h.advance(600_000);
+    assert.equal(h.current.locating, true);
+    assert.equal(h.current.locationError, "");
+    result(h);
+    assert.equal(h.current.locationInfo.latitude, 36.69);
+
+    h.current.relocate();
+    h.render();
+    h.advance(600_000);
+    assert.equal(h.current.locationError, "");
+    h.locations.at(-1).callback({ error: "Bad state: location_timeout" });
+    h.render();
+    assert.equal(h.current.locating, false);
+    assert.match(h.current.locationError, /定位超时/);
+  } finally { h.cleanup(); }
+});
+
 test("拒绝无效定位元数据，缺失元数据保持兼容；参数非法时使用安全默认值", () => {
   const policy = pickerLocationPolicy({}),
     now = 1700000000000,

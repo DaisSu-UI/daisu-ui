@@ -74,7 +74,7 @@ export function pickerLocationPolicy(
   const positive = (value: number | undefined, fallback: number) =>
     Number.isFinite(value) && value! > 0 ? value! : fallback;
   return {
-    timeout: positive(props.locationTimeout, 20000),
+    timeout: props.locationTimeout === 0 ? 0 : positive(props.locationTimeout, 20000),
     maxAccuracy: positive(props.maxLocationAccuracy, 100),
     maxAge: positive(props.maxLocationAge, 60000),
     retries: Math.max(
@@ -157,10 +157,9 @@ export function startPickerLocation(
     dispose();
     receive(result);
   };
-  const deadline = setTimeout(
-    () => finish({ error: "location_timeout" }),
-    policy.timeout,
-  );
+  const deadline = policy.timeout > 0
+    ? setTimeout(() => finish({ error: "location_timeout" }), policy.timeout)
+    : undefined;
   const run = () => {
     "background only";
     if (disposed) return;
