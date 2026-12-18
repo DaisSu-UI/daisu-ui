@@ -60,7 +60,7 @@ MapPicker 是包含搜索、附近地点列表、重定位按钮和 FloatingPane
 
 ### 已有地址回显与定位质量
 
-编辑已有地址时传入 value 或 defaultValue（MapPlace，含 id/name/address/latitude/longitude）。value 为受控值，父组件需通过 onChange 接收候选值，传 null 可清空；defaultValue 只在首次读取。已有选值不自动发起设备定位，不会被附近地点回包覆盖；重新定位需用户主动触发。定位回调 data 可包含 accuracy（米）、timestamp（Unix 毫秒）及 address（真实坐标逆地理编码地址）。组件默认接受 100 米以内、60 秒内的结果，对过期/低精度结果最多重试一次，整个流程含重试及地址解析最多 20 秒；可通过相应参数调整。元数据缺失会提示质量未知，不冒充高精度；地址失败保留有效坐标并提示。超时、卸载、路由隐藏或外部回填后会调用取消函数并忽略迟到回包，失败保留已有选址并允许手选。onConfirm 的 location 是设备真实定位信息，与用户最终选中的 place 独立。
+编辑已有地址时传入 value 或 defaultValue（MapPlace，含 id/name/address/latitude/longitude）。value 为受控值，父组件需通过 onChange 接收候选值，传 null 可清空；defaultValue 只在首次读取。已有选值不自动发起设备定位，不会被附近地点回包覆盖；重新定位需用户主动触发。定位回调 data 可包含 accuracy（米）、timestamp（Unix 毫秒）及 address（真实坐标逆地理编码地址）。组件默认接受 100 米以内、60 秒内的结果，对过期/低精度结果最多重试一次，默认等待坐标回包及重试共 20 秒，坐标回包后的地址查询由 queryTimeout 单独限时。App 宿主如需等待系统授权，可传 locationTimeout={0}，由宿主在开始定位后限时并回传结果。元数据缺失会提示质量未知，不冒充高精度；地址失败保留有效坐标并提示。超时、卸载、路由隐藏或外部回填后会调用取消函数并忽略迟到回包，失败保留已有选址并允许手选。onConfirm 的 location 是设备真实定位信息，与用户最终选中的 place 独立。
 
 ```tsx
 import { useState } from '@lynx-js/react';
@@ -169,7 +169,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | value | 当前值；传入后由调用方更新 | `MapPlace \| null` | — |
 | defaultValue | 非受控模式的初始值 | `MapPlace \| null` | — |
 | requestLocation | 获取真实 GCJ-02 定位；返回取消函数，在页面隐藏或卸载时调用。 | `( receive: (result: MapPickerLocationReply) => void, ) => (() => void) \| void` | 必填 |
-| locationTimeout | 获取定位回包的总时限，包含重试；坐标回包后地址由 queryTimeout 单独限时。默认 20000。 | `number` | — |
+| locationTimeout | 获取定位回包的总时限，包含重试，默认 20000 毫秒。设为 0 时由定位宿主处理超时。 | `number` | — |
 | maxLocationAccuracy | 可接受的定位精度上限，单位米，默认 100。 | `number` | — |
 | maxLocationAge | 可接受的定位结果最大年龄，单位毫秒，默认 60000。 | `number` | — |
 | locationRetryCount | 定位结果过期或精度不达标时的重试次数，0–3，默认 1。 | `number` | — |
@@ -641,7 +641,7 @@ const [place, setPlace] = useState<MapPlace | null>(null);
 | value | 当前值；传入后由调用方更新 | `MapPlace \| null` | — |
 | defaultValue | 非受控模式的初始值 | `MapPlace \| null` | — |
 | requestLocation | 获取真实 GCJ-02 定位；返回取消函数，在页面隐藏或卸载时调用。 | `( receive: (result: MapPickerLocationReply) => void, ) => (() => void) \| void` | 必填 |
-| locationTimeout | 获取定位回包的总时限，包含重试；坐标回包后地址由 queryTimeout 单独限时。默认 20000。 | `number` | — |
+| locationTimeout | 获取定位回包的总时限，包含重试，默认 20000 毫秒。设为 0 时由定位宿主处理超时。 | `number` | — |
 | maxLocationAccuracy | 可接受的定位精度上限，单位米，默认 100。 | `number` | — |
 | maxLocationAge | 可接受的定位结果最大年龄，单位毫秒，默认 60000。 | `number` | — |
 | locationRetryCount | 定位结果过期或精度不达标时的重试次数，0–3，默认 1。 | `number` | — |
