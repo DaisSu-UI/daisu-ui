@@ -1,11 +1,12 @@
-import { useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
+import { runOnBackground, runOnMainThread, useEffect, useImperativeHandle, useMainThreadRef, useRef, useState } from '@lynx-js/react';
 import type { MutableRefObject, ReactNode } from '@lynx-js/react';
-import type { TouchEvent } from '@lynx-js/types';
+import type { MainThread, TouchEvent } from '@lynx-js/types';
 import type { AnyRoute } from '@tanstack/react-router';
 import type { Router } from './core.js';
 import { RouterProvider, RouteContext, MatchContext, RouteScreen, useRouterSnapshot } from './hooks.js';
 import './router.css';
 import { useConfigProvider } from '../configContext.js';
+import { sampleSwipe, shouldFinishBack, swipeVelocity, type SwipeDrag } from './swipe.js' with { runtime: 'shared' };
 
 export type RouterViewController = { back(): void; isBusy(): boolean };
 export type RouterViewProps<R, TTree extends AnyRoute = AnyRoute> = {
@@ -20,9 +21,7 @@ export type RouterViewProps<R, TTree extends AnyRoute = AnyRoute> = {
   systemGestureInsetLeft?: number;
 };
 
-export function shouldFinishBack(distance: number, width: number, velocity: number) {
-  return distance >= width * 0.35 || (distance >= 24 && velocity >= 0.55);
-}
+export { shouldFinishBack };
 
 /** Retains covered pages and unmounts only entries actually removed from the stack. */
 export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, renderRoute, controllerRef, onExit, canSwipeBack = () => true,
@@ -32,48 +31,86 @@ export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, rende
   const entries = snapshot.entries;
   const currentRoute = entries[entries.length - 1]!.route;
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const drag = useRef<{ x: number; y: number; lastX: number; lastTime: number; velocity: number; locked: boolean } | null>(null);
+  const drag = useRef<SwipeDrag | null>(null);
+  const nativeDrag = useMainThreadRef<SwipeDrag | null>(null);
+  const nativeLocked = useRef(false);
+  const nativeSettling = useMainThreadRef(false);
+  const nativeTop = useMainThreadRef<MainThread.Element | null>(null);
+  const nativePrevious = useMainThreadRef<MainThread.Element | null>(null);
+  const nativeFrame = useMainThreadRef<{ top: MainThread.Element; previous: MainThread.Element | null } | null>(null);
   const settling = useRef(false);
   const suppressedSceneKey = useRef<string>();
   const topSceneKey = entries[entries.length - 1]!.key;
   const [swipe, setSwipe] = useState<{ x: number; settling: boolean; sceneKey?: string }>({ x: 0, settling: false });
   const activeSwipe = swipe.sceneKey === topSceneKey;
   useEffect(() => {
-    if (suppressedSceneKey.current !== topSceneKey) suppressedSceneKey.current = undefined;
+    if (suppressedSceneKey.current === topSceneKey) return;
+    suppressedSceneKey.current = undefined;
+    if (nativeLocked.current) {
+      nativeLocked.current = false;
+      void runOnMainThread(resetNativeSwipe)(false);
+    }
   }, [topSceneKey]);
   const localController = useRef<RouterViewController | null>(null);
   useImperativeHandle(controllerRef || localController, () => ({
     back() {
       'background only';
-      if (settling.current || drag.current?.locked) return;
+      if (settling.current || nativeLocked.current || drag.current?.locked) return;
       if (router.routes.length <= 1) onExit?.();
       else void router.back();
     },
-    isBusy() { 'background only'; return settling.current || Boolean(drag.current?.locked); },
+    isBusy() { 'background only'; return settling.current || nativeLocked.current || Boolean(drag.current?.locked); },
   }), [router, onExit]);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
   const width = viewportWidth || environment.viewportWidth || 375;
+  const nativeSwipe = platform?.toLowerCase() === 'ios';
+  function resetNativeSwipe(committed: boolean) {
+    'main thread';
+    const frame = nativeFrame.current;
+    nativeDrag.current = null;
+    nativeSettling.current = false;
+    nativeFrame.current = null;
+    if (!frame) return;
+    frame.top.setStyleProperties({
+      'animation-name': '',
+      transform: 'translateX(0px)',
+      'transition-duration': '0ms',
+    });
+    frame.previous?.setStyleProperties({
+      visibility: committed ? 'visible' : 'hidden',
+      transform: 'translateX(0px)',
+      'transition-duration': '0ms',
+    });
+  }
   // A fold/rotation changes the gesture distance basis; abandon an in-flight
   // swipe rather than completing navigation using an obsolete width.
   useEffect(() => {
     drag.current = null;
+    nativeLocked.current = false;
+    if (nativeSwipe) void runOnMainThread(resetNativeSwipe)(false);
     settling.current = false;
     if (timer.current) clearTimeout(timer.current);
     setSwipe({ x: 0, settling: false });
-  }, [width]);
+  }, [width, nativeSwipe]);
   const insetGesture = platform !== 'iOS' && platform !== 'ios';
   const gestureLeft = insetGesture ? Math.max(40, systemGestureInsetLeft + 16) : 0;
   const gestureWidth = insetGesture ? 32 : 24;
-  const finishSwipe = (complete: boolean) => {
+  const finishSwipe = (complete: boolean, fromNative = false) => {
     'background only';
-    if (!drag.current?.locked) { drag.current = null; return; }
+    if (fromNative ? !nativeLocked.current : !drag.current?.locked) {
+      if (fromNative) void runOnMainThread(resetNativeSwipe)(false);
+      else drag.current = null;
+      return;
+    }
     drag.current = null;
+    nativeLocked.current = false;
     settling.current = true;
     const sceneKey = topSceneKey;
-    const resetSwipe = () => {
+    const resetSwipe = (committed = false) => {
       'background only';
       settling.current = false;
       timer.current = null;
+      if (fromNative) void runOnMainThread(resetNativeSwipe)(committed);
       setSwipe({ x: 0, settling: false });
     };
     setSwipe({ x: complete ? width : 0, settling: true, sceneKey });
@@ -85,8 +122,9 @@ export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, rende
       suppressedSceneKey.current = entries[entries.length - 2]?.key;
       const committed = await router.back();
       if (!settling.current) return;
-      if (committed) { resetSwipe(); return; }
+      if (committed) { resetSwipe(true); return; }
       suppressedSceneKey.current = topSceneKey;
+      if (fromNative) void runOnMainThread(paintNativeSwipe)(0, true);
       setSwipe({ x: 0, settling: true, sceneKey });
       timer.current = setTimeout(resetSwipe, 240);
     }, 240);
@@ -105,26 +143,82 @@ export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, rende
     if (!state) return;
     if (event.touches.length !== 1) { finishSwipe(false); return; }
     const point = event.touches[0]!;
-    const dx = point.clientX - state.x;
-    const dy = point.clientY - state.y;
-    if (!state.locked) {
-      if (Math.abs(dy) > 8 && Math.abs(dy) >= Math.abs(dx) || dx < -8) { drag.current = null; return; }
-      if (dx < 8 || dx <= Math.abs(dy)) return;
-      state.locked = true;
-      suppressedSceneKey.current = topSceneKey;
-    }
-    const now = Date.now();
-    state.velocity = (point.clientX - state.lastX) / Math.max(1, now - state.lastTime);
-    state.lastX = point.clientX; state.lastTime = now;
-    setSwipe({ x: Math.min(width, Math.max(0, dx)), settling: false, sceneKey: topSceneKey });
+    const sample = sampleSwipe(state, point.clientX, point.clientY, Date.now());
+    if (sample === 'cancel') { drag.current = null; return; }
+    if (sample === undefined) return;
+    suppressedSceneKey.current = topSceneKey;
+    setSwipe({ x: Math.min(width, sample), settling: false, sceneKey: topSceneKey });
   };
   const endSwipe = () => {
     'background only';
     const state = drag.current;
     if (!state) return;
-    const velocity = Date.now() - state.lastTime < 100 ? state.velocity : 0;
-    finishSwipe(shouldFinishBack(Math.max(0, state.lastX - state.x), width, velocity));
+    finishSwipe(shouldFinishBack(Math.max(0, state.lastX - state.x), width, swipeVelocity(state, Date.now())));
   };
+
+  function beginNativeSwipe(sceneKey: string) {
+    'background only';
+    if (router.snapshot.entries.at(-1)?.key !== sceneKey) return;
+    nativeLocked.current = true;
+    suppressedSceneKey.current = sceneKey;
+  }
+
+  function paintNativeSwipe(x: number, animate: boolean) {
+    'main thread';
+    const frame = nativeFrame.current;
+    if (!frame) return;
+    const duration = animate ? '240ms' : '0ms';
+    frame.top.setStyleProperties({
+      'animation-name': 'none',
+      'transition-duration': duration,
+      transform: `translateX(${x}px)`,
+    });
+    frame.previous?.setStyleProperties({
+      visibility: 'visible',
+      'transition-duration': duration,
+      transform: `translateX(${(x - width) * 0.25}px)`,
+    });
+  }
+
+  function nativeStart(event: MainThread.TouchEvent) {
+    'main thread';
+    const point = event.touches[0];
+    if (nativeSettling.current || !point || event.touches.length !== 1 ||
+        point.clientX < gestureLeft || point.clientX > gestureLeft + gestureWidth) return;
+    nativeDrag.current = { x: point.clientX, y: point.clientY, lastX: point.clientX, lastTime: Date.now(), velocity: 0, locked: false };
+  }
+
+  function nativeFinish(cancelled: boolean) {
+    'main thread';
+    const state = nativeDrag.current;
+    nativeDrag.current = null;
+    if (!state?.locked) return;
+    const distance = Math.max(0, state.lastX - state.x);
+    const velocity = swipeVelocity(state, Date.now());
+    const complete = !cancelled && shouldFinishBack(distance, width, velocity);
+    nativeSettling.current = true;
+    paintNativeSwipe(complete ? width : 0, true);
+    runOnBackground(finishSwipe)(complete, true);
+  }
+
+  function nativeMove(event: MainThread.TouchEvent) {
+    'main thread';
+    const state = nativeDrag.current;
+    if (!state) return;
+    const point = event.touches[0];
+    if (!point || event.touches.length !== 1) { nativeFinish(true); return; }
+    const wasLocked = state.locked;
+    const sample = sampleSwipe(state, point.clientX, point.clientY, Date.now());
+    if (sample === 'cancel') { nativeDrag.current = null; return; }
+    if (sample === undefined) return;
+    if (!wasLocked) {
+      const top = nativeTop.current;
+      if (!top) { nativeDrag.current = null; return; }
+      nativeFrame.current = { top, previous: nativePrevious.current };
+      runOnBackground(beginNativeSwipe)(topSceneKey);
+    }
+    paintNativeSwipe(Math.min(width, sample), false);
+  }
 
   return <RouterProvider router={router}>
     {entries.map((entry, index) => {
@@ -133,7 +227,13 @@ export function RouterView<R, TTree extends AnyRoute = AnyRoute>({ router, rende
       const x = activeSwipe ? top ? swipe.x : previous ? -width * 0.25 + swipe.x * 0.25 : 0 : 0;
       return <RouteContext.Provider key={entry.key} value={entry.route}>
         <view className={`route-scene ${sceneClassName(entry.route)} ${top && !activeSwipe && suppressedSceneKey.current !== entry.key ? `route-${snapshot.direction}` : ''}`}
-          {...(top && entries.length > 1 && canSwipeBack(currentRoute) ? {
+          main-thread:ref={nativeSwipe ? top ? nativeTop : previous ? nativePrevious : undefined : undefined}
+          {...(top && entries.length > 1 && canSwipeBack(currentRoute) ? nativeSwipe ? {
+            'main-thread:bindtouchstart': nativeStart,
+            'main-thread:bindtouchmove': nativeMove,
+            'main-thread:bindtouchend': () => { 'main thread'; nativeFinish(false); },
+            'main-thread:bindtouchcancel': () => { 'main thread'; nativeFinish(true); },
+          } : {
             bindtouchstart: startSwipe,
             bindtouchmove: moveSwipe,
             bindtouchend: endSwipe,

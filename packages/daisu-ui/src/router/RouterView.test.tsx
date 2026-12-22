@@ -44,8 +44,12 @@ for (const [platform, x] of [['Android', 50], ['iOS', 10]] as const) {
     await router.push('/items/2');
     try {
       let touches = 0;
+      let rendered = 0;
       const screen = render(<RouterView router={router} platform={platform} viewportWidth={360}
-        renderRoute={() => <view className="drawing-surface" catchtouchstart={() => { touches++; }} catchtouchmove={() => {}} catchtouchend={() => {}} />} />);
+        renderRoute={() => {
+          rendered++;
+          return <view className="drawing-surface" catchtouchstart={() => { touches++; }} catchtouchmove={() => {}} catchtouchend={() => {}} />;
+        }} />);
       const surface = screen.container.querySelectorAll('.drawing-surface')[1]!;
       const point = (clientX: number, eventType?: string) => ({ eventType, touches: [{ clientX, clientY: 400 }], changedTouches: [{ clientX, clientY: 400 }] });
       fireEvent.touchstart(surface, point(x, 'catchEvent'));
@@ -54,8 +58,17 @@ for (const [platform, x] of [['Android', 50], ['iOS', 10]] as const) {
       expect(touches).toBe(1);
       expect(router.routes).toHaveLength(2);
       const scene = screen.container.querySelectorAll('.route-scene')[1]!;
+      const beforeDrag = rendered;
       fireEvent.touchstart(scene, point(x));
+      fireEvent.touchmove(scene, point(x + 70));
+      if (platform === 'iOS') {
+        expect(scene.getAttribute('style')).toContain('translateX(70px)');
+      }
       fireEvent.touchmove(scene, point(x + 200));
+      if (platform === 'iOS') {
+        expect(scene.getAttribute('style')).toContain('translateX(200px)');
+        expect(rendered).toBe(beforeDrag);
+      }
       fireEvent.touchend(scene, point(x + 200));
       await waitFor(() => expect(router.routes).toHaveLength(1));
     } finally { cleanup(); }

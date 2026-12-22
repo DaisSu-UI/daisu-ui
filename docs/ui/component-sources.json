@@ -431,7 +431,7 @@
       },
       {
         "name": "shouldFinishBack",
-        "path": "packages/daisu-ui/src/router/RouterView.tsx"
+        "path": "packages/daisu-ui/src/router/swipe.ts"
       }
     ],
     "demo": "apps/demo/src/features/ui-demo/examples/router.tsx",
