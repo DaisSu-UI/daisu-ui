@@ -34,7 +34,7 @@ Daisu UI 面向 ReactLynx 提供可直接使用的主题组件，同时公开可
 
 ## P0：先让当前改造可靠落地
 
-1. 固定验收环境：Lynx 编译目标、宿主实际引擎、ReactLynx、原生插件、设备、构建模式及 Bundle 摘要都进入设备报告。当前继续以 Lynx 4.0 为兼容基线，单独评估任何升级。
+1. 固定验收环境：Lynx 编译目标、宿主实际引擎、ReactLynx、原生插件、设备、构建模式及 Bundle 摘要都进入设备报告。当前以 Lynx 4.3 为编译基线，按平台核对宿主运行时。
 2. 按风险验证 Input / Textarea / Dialog、嵌套 Popup / Portal、Calendar、Slider、Sticky、Fab、Swiper、FeedList 与 Signature。功能复现使用 debug；流畅性结论使用 profile / release。
 3. 验证中文合成输入、键盘避让、弹层焦点与返回、滚动手势冲突、关闭与重开、异步过期结果、组件卸载。TalkBack / VoiceOver 和系统大字体至少进入关键路径验收。
 4. 将 H5 检查扩展到简中、英语、繁中与代表性大字体；确认截图后建立受版本控制的视觉基准。先覆盖关键组件状态，再扩展到全组件，分开记录浏览器与设备结果。

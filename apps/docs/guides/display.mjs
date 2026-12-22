@@ -16,10 +16,10 @@ return <MapPicker value={place} onChange={({ place }) => { 'background only'; se
       '默认 mode=auto，组件通过 SystemInfo.platform 和 initData.nativeElements 自行选择后端，业务不需要逐页判断平台。原生先注册 daisu-map 并声明能力；H5 入口调用 registerDaisuWebComponents。可用 native/browser/none 显式覆盖。高德 Key、隐私同意和 SDK 生命周期由宿主提供；H5 需要 Web端（JS API）的 Key 和 securityJsCode 或 serviceHost，不能复用原生 Key；底图与地点搜索统一使用高德，3D 建筑取决于数据覆盖。可通过 userLocation 传入 GCJ-02 真实定位坐标显示独立蓝点；蓝点不随选址相机移动，不启动定位服务；上方箭头固定朝屏幕上方，仅作视觉样式，不代表设备朝向。选址标点采用圆环与细杆。Demo 的地图选址使用 FloatingPanel，位置详情使用轻量 MapLocation，通过宿主或浏览器定位获取当前位置；列表以米显示查询中心到 POI 的距离，定位回包可先只含坐标和质量信息，组件立即移动地图并显示蓝点，再用 reverseQuery 补齐地址，与附近查询并行；附近列表先返回即可显示，地址补齐不再移动相机或重查列表；拖动、手选和重新定位后旧地址回包作废。宿主 location.current 可传 coordinateOnly:true 启用坐标优先，旧宿主可继续返回完整地址。定位成功后将真实坐标对应地点置顶并默认选中，不再自动选最近 POI，不代表所在楼栋识别。宿主可通过 geocoding 提供 buildingName、pois 和 areas；两端使用同一名称匹配规则：建筑区域明确包含定位点优先，其次具体建筑名，再以建筑区域边界与定位误差范围的关系、候选真实距离匹配楼栋；边界落在误差范围内且唯一明确时可细化名称，边界候选接近或精度未知时不推断。已有楼栋匹配遇到小幅定位抖动时，只有同一楼栋、边界超差不超过 5 米、位移不超过精度约束且没有冲突证据时才保留名称；更明确的新建筑证据优先，不改变真实坐标或定位精度。A/B 座距离接近时保留园区级名称，不按服务列表首项或单纯最近 POI 认定楼栋；子 POI 参与匹配，匹配过程不修改真实定位坐标。标题使用逆地理地点名称 name（不是“在某处附近”等定位描述），缺少时用完整地址，均缺失时显示坐标。定位项与附近 POI 优先按 poiId 去重；缺少 ID 时，仅名称、详细地址一致且相距不超过 10 米才合并，同名不同楼栋保留。已有地址回显对所有 source 都执行同地点去重；业务 ID、逆地理 ID 和搜索 ID 不同时，名称和完整地址一致且 10 米内仍合并，只保留回显行及原选中坐标；搜索结果不受该规则过滤。搜索时只显示搜索结果，手选 POI 不重排列表；拖动结束后立即显示居中 loading，覆盖查询防抖等待，不先展示未解析的经纬度地址行；取消旧定位地点置顶；逆地理与附近查询并行，逆地理以中心坐标解析名称、完整地址、省市区，附近查询只提供可选列表。中心点命名优先建筑包含证据和明确建筑名，POI 名称候选限于 25 米以内，不借用远处地点名称；名称无法确认时保留道路或区域地址。确认坐标仍为拖动中心，匹配 POI 的原始坐标单独放在 poiCoordinate；点击列表地点才采用该 POI 坐标。不重新启动设备定位。重新定位会选回真实坐标并刷新附近列表。定位超时、查询错误、空态与质量提示统一居中。'),
   ),
   video: g(
-    '页面内嵌视频，原生使用系统播放器，H5 使用 HTML5 video。提供播放控件、暂停、静音、循环和进度定位。',
+    '页面内嵌视频，原生使用 Lynx 4.3 的 XElement video，H5 使用 HTML5 video。提供播放控件、暂停、静音、循环和进度定位。',
     'Video',
     e('组件类型', '原生视频播放', 'return <Video src="https://media.w3.org/2010/05/sintel/trailer.mp4" controls />;',
-      '默认 mode=auto，内部识别平台并核对原生 daisu-video 能力；H5 入口调用 registerDaisuWebComponents。原生宿主须注册 daisu-video。默认不自动播放。paused 为受控指令，seekTime 配合递增 seekToken 发出定位请求；onEvent 回传状态。隐藏、返回后台和卸载时暂停或释放。mode=none 明确提示后端不可用。Video 用于页面内播放，VideoPreview 在弹层内复用 Video；共享平台选择、配置、事件和播放器生命周期。'),
+      '默认 mode=auto。Android、iOS 和鸿蒙宿主注册 XElement video 后，通过 initData.nativeElements.video 声明能力。旧宿主可沿用 daisu-video；H5 入口调用 registerDaisuWebComponents。默认不自动播放。paused 控制播放状态，seekTime 配合递增 seekToken 发出定位请求；onEvent 回传状态。播放器收到宿主的暂停通知后暂停，卸载时释放。mode=none 显示不可播放提示。VideoPreview 和页面内视频共用 Video。'),
   ),
   "rich-text": g(
     "富文本用于展示 HTML 内容，支持段落、图片、表格和媒体内容，并提供点击、加载与预览事件。",

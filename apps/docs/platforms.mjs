@@ -2,7 +2,7 @@ const special = {
   "image-editor": ["Lynx交互和Canvas导出", "Lynx交互与宿主适配器，待设备验收", "auto选择平台；浏览器registerDaisuWebComponents；App提供imageEditorAdapter"],
   "img-cropper": ["选图、裁剪与Canvas导出", "Lynx裁剪与宿主适配器，待设备验收", "默认auto；App与ImageEditor共用imageEditorAdapter"],
   map: ['高德 JSAPI 2.0 浏览器后端；选址与位置详情示例', '已实现原生扩展，待实际宿主验收', 'Web 注册 @daisu-ui/ui/web，需 高德 Web Key/安全配置/域名白名单/网络；原生注册 daisu-map，复用高德 SDK、Key 与隐私状态；统一 GCJ-02 坐标'],
-  video: ['HTML5 内嵌播放器', '已实现原生播放器扩展，待实际宿主验收', 'Web 注册 @daisu-ui/ui/web；原生注册 daisu-video；解码、网络、格式和生命周期需各端验证'],
+  video: ['HTML5 内嵌播放器', 'Lynx 4.3 XElement video，待真机验收', 'Web 注册 @daisu-ui/ui/web；原生宿主声明 video 能力'],
   "rich-text": [
     "图文可预览；音视频需 browser 后端",
     "图文待验收；音视频后端未接入",
@@ -10,8 +10,8 @@ const special = {
   ],
   "video-preview": [
     "复用 Video；自动选择 HTML5 后端",
-    "复用原生 Video 扩展，待实际宿主验收",
-    "默认 auto；原生声明 daisu-video 能力；Web 注册 @daisu-ui/ui/web",
+    "复用 Lynx 4.3 XElement video，待真机验收",
+    "默认 auto；原生宿主声明 video 能力；Web 注册 @daisu-ui/ui/web",
   ],
   "qr-code": [
     "SVG；PNG 需 browser 后端",
@@ -81,7 +81,7 @@ export function compatibilityRows(sources, catalog) {
     const [web, native, requirement] = special[id] || [
       entry.demo ? "有浏览器示例" : "组合示例与类型检查",
       "源码实现，待目标设备验收",
-      "Lynx 4.0 编译目标；实际宿主元素及渲染后端需匹配",
+      "Lynx 4.3 编译目标；实际宿主元素及渲染后端需匹配",
     ];
     return {
       id,
@@ -104,7 +104,7 @@ export function renderCompatibility(version, rows) {
 
 - “有浏览器示例”表示提供了实现和入口，不表示所有交互都已逐项自动化验收；浏览器回归的具体场景见 CI 报告。
 - Android / iOS 默认标记“待目标设备验收”。类型检查、网页预览和插件依赖声明均不能代替真机验证，不将源码实现直接标为原生已支持。
-- 当前组件 Bundle 编译目标为 Lynx 4.0，开发类型固定为 @lynx-js/types@4.0.0，组件 peerDependency 接受 ^4.0.0。lynx_view 的 Dart 插件版本不能单独证明实际内置引擎及 XElement 注册已匹配。
+- 当前组件 Bundle 编译目标为 Lynx 4.3，开发类型固定为 @lynx-js/types@4.3.0，组件 peerDependency 接受 ^4.3.0。lynx_view 的 Dart 插件版本不能单独证明实际内置引擎及 XElement 注册已匹配。
 - 真机结果按设备和场景单独记录；未列入报告的组件、平台与场景仍待验收。
 
 ## 组件与公开 API

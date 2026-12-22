@@ -1563,7 +1563,7 @@ Ref：`open(src?):boolean`、`close()`、`chooseImage():boolean`、`confirm():bo
 
 平台兼容性总表由 apps/docs/platforms.mjs 与真实公开 API 清单生成，原生状态默认待设备验收。浏览器可预览、TypeScript 通过、Flutter Dart 分析通过都不代表原生引擎/元素/手势已验收。独立工程见 examples/quickstart 与 examples/flutter-host，文档站提供 ZIP 下载、浏览器完整接入和 Flutter Manifest 接入指南。
 
-本次核对 lynx_view 1.13.4，其已解析的 lynx_view_android 1.12.4 与 lynx_view_ios 1.11.0 声明 Lynx 4.0.0；本库 Bundle 编译目标与开发类型均降为 4.0，开发固定 @lynx-js/types@4.0.0，组件 peerDependency 接受 ^4.0.0。旧 4.2 Bundle 必须重新构建、替换并更新 Manifest 哈希。原生元素、输入和手势仍需设备验收；类型通过与编译成功不代表真机兼容性已通过。
+本库 Bundle 编译目标为 Lynx 4.3，开发固定 @lynx-js/types@4.3.0，组件 peerDependency 接受 ^4.3.0。Flutter 接入使用已适配 Lynx 4.3 的 lynx_view，核对原生依赖和元素注册。升级后重新构建、替换远端 Bundle 并更新 Manifest 哈希。原生元素、输入和手势仍需设备验收。
 
 
 # 国际化

@@ -55,7 +55,7 @@ export default defineConfig({
   tools: { rspack: { resolve: { extensionAlias: { '.js': ['.ts', '.tsx', '.js'], '.jsx': ['.tsx', '.jsx'] } } } },
   plugins: [
     pluginReactLynx({
-      engineVersion: '4.0',
+      engineVersion: '4.3',
       enableNewGesture: true,
       enableCSSInheritance: true,
       customCSSInheritanceList: [

@@ -622,6 +622,11 @@ useSwitchState(): Readonly<SwitchState>
 | accessibility-elements-hidden | Whether the element is hidden from the accessibility tree. | `boolean` | — |
 | accessibility-exclusive-focus | Whether the element is the only focusable element in the accessibility tree. | `boolean` | — |
 | ios-platform-accessibility-id | Used to specify the accessibility identifier of a UIView in iOS, which is only required when accessing the platform accessibility framework. | `string` | — |
+| pan-intercept-direction | Direction used to start pan gesture interception. 0 means horizontal, and 1 means vertical. | `0 \| 1` | — |
+| pan-intercept-scope | Scope used to decide which external gesture views can be intercepted. 0 means self, 1 means ancestors, 2 means descendants, 3 means self and ancestors, 4 means self and descendants, and 5 means all. | `0 \| 1 \| 2 \| 3 \| 4 \| 5` | — |
+| ios-pan-intercept-gesture-class | UIGestureRecognizer's class name, used with `ios-pan-intercept-view-class` and `ios-pan-intercept-view-tag` to identify an external gesture that should be intercepted by pan-intercept. | `string` | — |
+| ios-pan-intercept-view-class | UIView's class name, used with `ios-pan-intercept-gesture-class` and `ios-pan-intercept-view-tag` to identify the view bound to an external gesture that should be intercepted by pan-intercept. | `string` | — |
+| ios-pan-intercept-view-tag | UIView's tag, used with `ios-pan-intercept-gesture-class` and `ios-pan-intercept-view-class` to identify the view bound to an external gesture that should be intercepted by pan-intercept. | `number` | — |
 | focusable | Control whether the component can receive focus | `boolean` | — |
 | focus-index | Use two-dimensional coordinates such as "0, 0" to represent the focus priority of the x and y axes respectively. Nodes with the same priority will switch focus based on their position. | `string` | — |
 | next-focus-up | Manually specify the node ID that will receive focus when the user presses the "up" arrow key | `string` | — |

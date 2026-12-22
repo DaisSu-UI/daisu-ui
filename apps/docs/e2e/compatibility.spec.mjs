@@ -9,7 +9,7 @@ test('compatibility matrix keeps platform columns readable before and after filt
   await expect(button.locator('td').nth(1)).toHaveText('有浏览器示例');
   await expect(button.locator('td').nth(2)).toContainText('待目标设备验收');
   await expect(button.locator('td').nth(3)).toContainText('待目标设备验收');
-  await expect(button.locator('td').nth(4)).toContainText('Lynx 4.0');
+  await expect(button.locator('td').nth(4)).toContainText('Lynx 4.3');
   const layout = await button.evaluate(row => {
     const table = row.closest('table'), wrapper = table.parentElement;
     return {

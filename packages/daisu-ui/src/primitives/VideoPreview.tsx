@@ -3,7 +3,7 @@ import { createViewPart } from './parts.js';
 import { useLocale } from '../useLocale.js';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from '@lynx-js/react';
 import { playableVideoUrl } from '../nativeElementModel.js';
-import { useElementBackend } from '../useElementBackend.js';
+import { useVideoBackend } from './Video.js';
 import type { ReactNode, Ref } from '@lynx-js/react';
 import { PartStateProvider, controllerPartState } from './state.js';
 import type { VideoPreviewProps, VideoPreviewOptions, VideoPreviewRef } from '../VideoPreview.js';
@@ -15,7 +15,7 @@ function useVideoPreviewController(
   const defaultDuration = useMotionDuration('videoPreview');
   const duration = durationProp ?? defaultDuration;
   const { t: localeText } = useLocale();
-  const mode = useElementBackend('daisu-video', requestedMode ?? mediaMode);
+  const { mode } = useVideoBackend(requestedMode ?? mediaMode);
   const [innerShow, setInnerShow] = useState(false);
   const [imperative, setImperative] = useState<Partial<VideoPreviewOptions>>({});
   const [revision, setRevision] = useState(0);

@@ -1,6 +1,6 @@
 # Video 原生视频
 
-页面内嵌视频，原生使用系统播放器，H5 使用 HTML5 video。提供播放控件、暂停、静音、循环和进度定位。
+页面内嵌视频，原生使用 Lynx 4.3 的 XElement video，H5 使用 HTML5 video。提供播放控件、暂停、静音、循环和进度定位。
 
 ```tsx
 import { Video } from '@daisu-ui/ui';
@@ -11,7 +11,7 @@ import { VideoRoot, VideoSurface, VideoFrame, VideoFallback } from '@daisu-ui/ui
 
 ### 原生视频播放
 
-默认 mode=auto，内部识别平台并核对原生 daisu-video 能力；H5 入口调用 registerDaisuWebComponents。原生宿主须注册 daisu-video。默认不自动播放。paused 为受控指令，seekTime 配合递增 seekToken 发出定位请求；onEvent 回传状态。隐藏、返回后台和卸载时暂停或释放。mode=none 明确提示后端不可用。Video 用于页面内播放，VideoPreview 在弹层内复用 Video；共享平台选择、配置、事件和播放器生命周期。
+默认 mode=auto。Android、iOS 和鸿蒙宿主注册 XElement video 后，通过 initData.nativeElements.video 声明能力。旧宿主可沿用 daisu-video；H5 入口调用 registerDaisuWebComponents。默认不自动播放。paused 控制播放状态，seekTime 配合递增 seekToken 发出定位请求；onEvent 回传状态。播放器收到宿主的暂停通知后暂停，卸载时释放。mode=none 显示不可播放提示。VideoPreview 和页面内视频共用 Video。
 
 ```tsx
 <Video src="https://media.w3.org/2010/05/sintel/trailer.mp4" controls />
@@ -80,6 +80,11 @@ import { VideoRoot, VideoSurface, VideoFrame, VideoFallback } from '@daisu-ui/ui
 | accessibility-elements-hidden | Whether the element is hidden from the accessibility tree. | `boolean` | — |
 | accessibility-exclusive-focus | Whether the element is the only focusable element in the accessibility tree. | `boolean` | — |
 | ios-platform-accessibility-id | Used to specify the accessibility identifier of a UIView in iOS, which is only required when accessing the platform accessibility framework. | `string` | — |
+| pan-intercept-direction | Direction used to start pan gesture interception. 0 means horizontal, and 1 means vertical. | `0 \| 1` | — |
+| pan-intercept-scope | Scope used to decide which external gesture views can be intercepted. 0 means self, 1 means ancestors, 2 means descendants, 3 means self and ancestors, 4 means self and descendants, and 5 means all. | `0 \| 1 \| 2 \| 3 \| 4 \| 5` | — |
+| ios-pan-intercept-gesture-class | UIGestureRecognizer's class name, used with `ios-pan-intercept-view-class` and `ios-pan-intercept-view-tag` to identify an external gesture that should be intercepted by pan-intercept. | `string` | — |
+| ios-pan-intercept-view-class | UIView's class name, used with `ios-pan-intercept-gesture-class` and `ios-pan-intercept-view-tag` to identify the view bound to an external gesture that should be intercepted by pan-intercept. | `string` | — |
+| ios-pan-intercept-view-tag | UIView's tag, used with `ios-pan-intercept-gesture-class` and `ios-pan-intercept-view-class` to identify the view bound to an external gesture that should be intercepted by pan-intercept. | `number` | — |
 | focusable | Control whether the component can receive focus | `boolean` | — |
 | focus-index | Use two-dimensional coordinates such as "0, 0" to represent the focus priority of the x and y axes respectively. Nodes with the same priority will switch focus based on their position. | `string` | — |
 | next-focus-up | Manually specify the node ID that will receive focus when the user presses the "up" arrow key | `string` | — |
@@ -487,7 +492,7 @@ import { VideoRoot, VideoSurface, VideoFrame, VideoFallback } from '@daisu-ui/ui
 
 | 名称 | 说明 | 类型 |
 | --- | --- | --- |
-| VideoRoot.render | 自定义区域内容 | (state: { mode: ElementBackend; config: string; valid: boolean; handleEvent: (event: { detail: VideoSignal }) => void }) => import('@lynx-js/react').ReactNode |
+| VideoRoot.render | 自定义区域内容 | (state: { mode: ElementBackend; config: string; src: string; valid: boolean; official: boolean; handleEvent: (event: { detail: VideoSignal }) => void }) => import('@lynx-js/react').ReactNode |
 | VideoSurface.children | 自定义内容 | ReactNode |
 
 ## 数据类型

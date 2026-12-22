@@ -38,7 +38,7 @@ itemSnap.factor取0..1、offset为px，由原生引擎实现吸附；onSnapToIte
 
 listType/spanCount控制单列、宫格、瀑布流；mainAxisGap/crossAxisGap控制间距。preloadBufferCount控制屏外预加载，waterfall由引擎决定。stickyOffset配合PagedListItem sticky或原生sticky-top。lowerThreshold为距离，lowerThresholdItemCount为条目数，条目阈值优先；未传任意底部阈值时默认1条。横向列表保留滚动、分页与MTS边缘弹性，不提供横向下拉刷新。
 
-refreshMode="mts"使用自有MTS驱动；App必须在pluginReactLynx({ engineVersion: '4.0', enableNewGesture: true })中开启新手势并重新构建Bundle，否则列表能滚动但下拉刷新不会触发。App接入官方NativeGesture API，Web接入主线程触摸与鼠标事件。当前web-core的NativeGesture注册为空实现，但MTS本身受支持，因此Web不回退整套刷新驱动；没有复制或调用FeedList的MTS刷新Hook。位移、阻尼与回弹全部在main thread运行；后台只接收状态跨越和按需节流的事件。手势仅在边缘同轴拖动时接管，横向子手势、普通点击、列表中段滚动保留给原生。取消、禁用、卸载均释放interceptGesture并停止帧循环，不改变enable-scroll来抢占手势。Web只在列表范围关闭浏览器默认overscroll，保留列表正常滚动和原始触摸事件。main-thread:gesture在App与内部手势同时识别；应避免给外部手势配置全屏强制拦截。
+refreshMode="mts"使用自有MTS驱动；App必须在pluginReactLynx({ engineVersion: '4.3', enableNewGesture: true })中开启新手势并重新构建Bundle，否则列表能滚动但下拉刷新不会触发。App接入官方NativeGesture API，Web接入主线程触摸与鼠标事件。当前web-core的NativeGesture注册为空实现，但MTS本身受支持，因此Web不回退整套刷新驱动；没有复制或调用FeedList的MTS刷新Hook。位移、阻尼与回弹全部在main thread运行；后台只接收状态跨越和按需节流的事件。手势仅在边缘同轴拖动时接管，横向子手势、普通点击、列表中段滚动保留给原生。取消、禁用、卸载均释放interceptGesture并停止帧循环，不改变enable-scroll来抢占手势。Web只在列表范围关闭浏览器默认overscroll，保留列表正常滚动和原始触摸事件。main-thread:gesture在App与内部手势同时识别；应避免给外部手势配置全屏强制拦截。
 
 原生模式的bounceOptions不接管系统回弹。FeedList兼容模式仅沿用其已有刷新/弹性能力；自定义阻尼与回弹参数使用自有后端并显式设置refreshMode="mts"。Android实测MTS有额外慢帧开销，所以App默认保留原生刷新；不能将MTS描述为默认性能升级。App的原生识别、iOS手势仲裁、长列表性能须真机验证，离线逻辑测试不替代这些验收。
 

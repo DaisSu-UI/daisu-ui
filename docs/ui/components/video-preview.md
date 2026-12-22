@@ -52,7 +52,7 @@ const preview = useVideoPreview();
 
 ## 平台与资源说明
 
-内部复用 Video，默认 mode=auto。SystemInfo.platform 为 web/web-ssr 时使用 HTML5 video；原生须先注册 daisu-video 并在 initData.nativeElements 声明实际能力，缺失能力时拒绝打开。H5 宿主仍需在挂载 lynx-view 前注册 daisu-ui/web。mediaMode 是兼容旧调用的别名，建议使用 mode；显式 mode 优先。默认不自动播放，浏览器支持 poster/title/Escape，退出原生全屏时优先由浏览器处理。关闭、换源或卸载释放媒体资源；各 hook 实例独立。真实 Android/iOS 播放与生命周期仍待设备验收。
+内部复用 Video，默认 mode=auto。Android、iOS 和鸿蒙宿主注册 Lynx 4.3 的 XElement video 后，通过 initData.nativeElements.video 声明能力。旧宿主可沿用 daisu-video。H5 使用 HTML5 video，宿主在挂载前注册 daisu-ui/web。mediaMode 兼容旧调用，显式 mode 优先。默认不自动播放，关闭、换源或卸载时释放播放器。
 
 ## Attributes 属性
 

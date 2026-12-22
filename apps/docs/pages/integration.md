@@ -45,7 +45,7 @@ import { ConfigProvider, RootPortalHost } from '@daisu-ui/ui';
 
 ```ts
 pluginReactLynx({
-  engineVersion: '4.0',
+  engineVersion: '4.3',
   enableNewGesture: true,
   // 保留已有的文字继承等配置
 })

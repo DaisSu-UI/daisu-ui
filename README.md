@@ -11,7 +11,7 @@
   <a href="https://www.npmjs.com/package/@daisu-ui/ui"><img src="https://img.shields.io/npm/v/@daisu-ui/ui?style=flat-square&amp;logo=npm&amp;color=FF6A00" alt="npm version" /></a>
   <a href="https://www.npmjs.com/package/@daisu-ui/ui"><img src="https://img.shields.io/npm/dm/@daisu-ui/ui?style=flat-square&amp;logo=npm&amp;color=FF6A00" alt="npm downloads" /></a>
   <a href="https://opensource.org/license/mit"><img src="https://img.shields.io/badge/license-MIT-FF6A00?style=flat-square" alt="MIT license" /></a>
-  <a href="https://lynxjs.org/"><img src="https://img.shields.io/badge/Lynx-%E2%89%A5%204.0-FF6A00?style=flat-square" alt="Lynx 4.0 or later" /></a>
+  <a href="https://lynxjs.org/"><img src="https://img.shields.io/badge/Lynx-%E2%89%A5%204.3-FF6A00?style=flat-square" alt="Lynx 4.3 or later" /></a>
 </p>
 
 文档与交互示例：[Daisu UI 首页](https://daissu-ui.github.io/)。
@@ -84,12 +84,12 @@ root.render(<App />);
 
 | 依赖 | 版本 |
 | --- | --- |
-| Lynx 原生引擎 | 4.0 编译目标；原生能力待设备验收 |
+| Lynx 原生引擎 | 4.3 编译目标；原生能力待设备验收 |
 | `@lynx-js/react` | `^0.126.2` |
-| `@lynx-js/types` | `^4.0.0`；开发固定为 `4.0.0` |
+| `@lynx-js/types` | `^4.3.0`；开发固定为 `4.3.0` |
 | `@types/react` | `^18.3.0` |
 
-使用 Rspeedy 的 `pluginReactLynx` 构建，设置 `engineVersion: '4.0'`、`enableNewGesture: true`、`enableCSSInheritance: true`，并通过 `@lynx-js/config-rsbuild-plugin` 的 `pluginLynxConfig({ enableCSSInlineVariables: true })` 启用行内主题变量。建议限制继承属性为文字相关属性，完整配置与全库检查见 [平台兼容性与接入说明](https://daissu-ui.github.io/#/compatibility)。组件包保留 JSX，由消费项目的 ReactLynx 编译器完成转换。
+使用 Rspeedy 的 `pluginReactLynx` 构建，设置 `engineVersion: '4.3'`、`enableNewGesture: true`、`enableCSSInheritance: true`，并通过 `@lynx-js/config-rsbuild-plugin` 的 `pluginLynxConfig({ enableCSSInlineVariables: true })` 启用行内主题变量。建议限制继承属性为文字相关属性，完整配置与全库检查见 [平台兼容性与接入说明](https://daissu-ui.github.io/#/compatibility)。组件包保留 JSX，由消费项目的 ReactLynx 编译器完成转换。
 
 本仓库使用以下编译器 override，消费项目可保持相同工具链并重新安装依赖：
 
@@ -101,7 +101,7 @@ root.render(<App />);
 }
 ```
 
-编译目标不会升级宿主引擎。此前的 4.2 Bundle 须重新构建、替换远端文件并更新 Manifest 哈希，不能继续向 4.0 宿主下发旧产物。
+原生宿主使用 Lynx 4.3.0 或兼容版本。远端 Bundle 重新构建后，替换分发文件并更新 Manifest 哈希。
 
 ## 🧩 组件一览
 
@@ -171,7 +171,7 @@ import { RouterView, createRouter } from '@daisu-ui/ui/router';
 
 ## 📱 平台与宿主
 
-Daisu UI 的原生引擎编译目标为 Lynx 4.0，浏览器使用 Lynx Web。布局、手势、性能和原生能力需要在目标设备验收，当前尚未完成 Android / iOS 全部组件的统一性能基线与完整真机回归。
+Daisu UI 的原生引擎编译目标为 Lynx 4.3，浏览器使用 Lynx Web。布局、手势、性能和原生能力需要在目标设备验收，当前尚未完成 Android / iOS 全部组件的统一性能基线与完整真机回归。
 
 上传通过 `UploadAdapter` 接入选图、上传和预览；路由通过 `RouterHistoryAdapter` 接入页面历史。网络请求、鉴权与业务会话由使用方应用负责。
 

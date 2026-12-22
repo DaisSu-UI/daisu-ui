@@ -4,17 +4,9 @@
 
 ## 先核对引擎版本
 
-当前 UI 的 Bundle 编译目标和开发类型均为 Lynx 4.0。2026-11-26 核对 pub.dev 发布归档：lynx_view 1.13.4 的依赖范围包含 lynx_view_android 1.12.4 与 lynx_view_ios 1.11.0；这两份平台包中的 Gradle / podspec 声明 Lynx 4.0.0。此前的 4.2 Bundle 必须按 4.0 重新构建，替换远端文件并更新 Manifest 哈希。
+当前 UI Bundle 的编译目标为 Lynx 4.3，开发类型固定为 `@lynx-js/types@4.3.0`。使用已适配 Lynx 4.3 的自维护 `lynx_view`，并核对实际构建解析到的 Gradle、Pods 或 OHPM 引擎依赖，以及 Bundle 所需的 XElement 和宿主模块是否已注册。
 
-| 核对项 | 本次结果 | 接入前要求 |
-| --- | --- | --- |
-| ReactLynx 编译目标 | 4.0；开发类型固定 @lynx-js/types@4.0.0 | 与宿主原生引擎匹配 |
-| lynx_view Dart API | 已核对 1.13.4 的公开控制器接口 | 锁定实际安装版本 |
-| Android 平台归档 | 1.12.4，声明 Lynx 4.0.0 | 核对实际 Gradle 依赖及 XElement 注册 |
-| iOS 平台归档 | 1.11.0，声明 Lynx 4.0.0 | 核对实际 Pods 及元素注册 |
-| 原生设备验收 | 本轮未执行 | 分 Android / iOS 记录设备与结果 |
-
-平台依赖有范围约束，实际解析结果以 pubspec.lock、Podfile.lock 和 Gradle 依赖树为准；表中记录的是明确核对过的归档，不推断未来版本。只改 Dart 版本、类型包、engineVersion 或一个 Gradle 强制版本都不代表整套宿主已兼容。使用已适配的插件分支时，应锁定真实提交，并保留许可证；不要在本库中伪造已通过的兼容声明。
+公开版 `lynx_view 1.13.4` 的 Dart API 可用于模板开发，其 Android 和 iOS 平台包锁定 Lynx 4.0.0。原生部署时，沿用宿主自维护插件的路径依赖，或锁定已适配的 Git 提交。重新构建、替换远端 Bundle 并更新 Manifest 哈希。
 
 ## 获取宿主模板
 
@@ -24,13 +16,21 @@
 flutter create --platforms android,ios daisu_host
 cd daisu_host
 # 将下载包中的 lib/ 与 pubspec.yaml 复制到工程。
-# 核对并锁定 lynx_view 的 4.0 引擎依赖及所需元素注册。
+# 使用宿主自维护的 lynx_view 依赖，核对 Lynx 4.3 引擎及所需元素注册。
 flutter pub get
 flutter analyze
 flutter run --dart-define=LYNX_MANIFEST_URL=https://your-domain.example/ui/manifest.json
 ```
 
-模板保留 lynx_view 1.13.4 的真实 Dart API 作为核对基线，搭配 4.0 目标 Bundle。模板不包含账号、Token、原生 SDK 或 Bundle。Android 配置网络权限；开发 HTTP 例外只用于调试，线上使用 HTTPS。iOS 真机也应使用可访问的 HTTPS 地址。
+模板以 lynx_view 1.13.4 的 Dart API 为基线，当前 Bundle 目标为 Lynx 4.3。模板不包含账号、Token、原生 SDK 或 Bundle。Android 配置网络权限；开发 HTTP 例外只用于调试，线上使用 HTTPS。iOS 真机也应使用可访问的 HTTPS 地址。
+
+宿主把自维护插件放在 `plugins/lynx_view` 时，可在应用的 `pubspec_overrides.yaml` 指定该路径。
+
+```yaml
+dependency_overrides:
+  lynx_view:
+    path: plugins/lynx_view
+```
 
 ## 折叠屏与系统字号
 
@@ -44,7 +44,7 @@ Flutter 的 `TextScaler` 在 Android 14+ 可能是非线性缩放，模板传递
 
 原生宿主也可通过 GlobalProps 提供相同字段，支持 reactive 和 event 两种渲染模式；组件库显式订阅变化。当前 Flutter 插件已通过原生布局同步 viewport，适用于本库的 `%`、`vw`、`vh` 和 Flex 布局；它没有更新 screen metrics 的 Dart API，业务自定义 `rpx` 时仍需按 [官方折叠屏指南](https://lynxjs.org/zh/guide/inclusion/foldable-devices.html) 补原生 screen metrics 更新，不能仅发送事件替代引擎尺寸更新。
 
-Demo 和 quickstart 的 Lynx 4.0 配置启用 `enableCSSRule: true`，允许按视口宽度使用媒体查询。原生折叠屏、Android/iOS 系统大字号和键盘共存场景需要各自真机验证，浏览器窗口模拟不代替这些结果。
+Demo 和 quickstart 的 Lynx 4.3 配置启用 `enableCSSRule: true`，允许按视口宽度使用媒体查询。原生折叠屏、Android/iOS 系统大字号和键盘共存场景需要各自真机验证，浏览器窗口模拟不代替这些结果。
 
 ## 构建并发布 Bundle
 

@@ -1,5 +1,6 @@
-import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import { tmpdir } from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -12,7 +13,22 @@ const redPanda=`<rect width="640" height="480" fill="#e8e3cb"/><path d="M0 390Q2
 const capybara=`<rect width="640" height="480" fill="#e9ddd0"/><path d="M0 350Q180 310 360 350T640 350V480H0Z" fill="#a5cbd0"/><ellipse cx="320" cy="323" rx="154" ry="113" fill="#af8868"/><ellipse cx="340" cy="225" rx="146" ry="90" fill="#b89373"/><circle cx="255" cy="155" r="24" fill="#a27a5e"/><circle cx="395" cy="155" r="24" fill="#a27a5e"/><ellipse cx="430" cy="255" rx="61" ry="46" fill="#c6a180"/><circle cx="332" cy="220" r="8" fill="#493f37"/><path d="m466 248 10 6m-54 24q17 7 34-1" stroke="#72543e" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="320" cy="118" r="35" fill="#efa45d"/><path d="M317 81q19-23 36-8-15 18-36 8" fill="#829e67"/><path d="m64 395 92 0m320 35h95m-344-24h53" stroke="#e6f0e9" stroke-width="4" stroke-linecap="round"/>`;
 const moon=`<rect width="640" height="480" fill="#253446"/><circle cx="320" cy="228" r="143" fill="#f1d4a3"/><path d="M345 87q-134 110 2 280c-169-10-175-250-2-280" fill="#ffe7ba"/><circle cx="365" cy="186" r="24" fill="#ddbd8d"/><circle cx="297" cy="279" r="37" fill="#e5c596"/><circle cx="395" cy="276" r="17" fill="#ddbd8d"/><g fill="#e5d1ae"><circle cx="93" cy="106" r="3"/><circle cx="518" cy="85" r="3"/><circle cx="565" cy="220" r="4"/><circle cx="90" cy="330" r="4"/><circle cx="502" cy="396" r="3"/></g>`;
 const scenes=[['demo-cat.png',cat,316,236],['demo-cat-large.png',cat,960,1280],['demo-panda.jpg',panda,960,492],['demo-red-panda.jpg',redPanda,960,492],['demo-capybara.jpg',capybara,960,492],['demo-landscape.jpg',hills,960,492],['demo-moon.jpg',moon,960,720],['demo-lake.jpg',hills,1200,750]];
-for(const[name,body,w,h]of scenes){const input=join(source,name.replace(/\.(png|jpg)$/,'.svg'));writeFileSync(input,svg(body,w,h));const png='/tmp/daisu-'+name+'.png';execFileSync('rsvg-convert',['-o',png,input]);if(name.endsWith('.png'))writeFileSync(join(out,name),readFileSync(png));else execFileSync('convert',[png,'-quality','90',join(out,name)]);}
+const temporaryDirectory = mkdtempSync(join(tmpdir(), 'daisu-demo-assets-'));
+try {
+  for (const [name, body, width, height] of scenes) {
+    const input = join(source, name.replace(/\.(png|jpg)$/, '.svg'));
+    writeFileSync(input, svg(body, width, height));
+    const png = join(temporaryDirectory, `${name}.png`);
+    execFileSync('rsvg-convert', ['-o', png, input]);
+    if (name.endsWith('.png')) {
+      writeFileSync(join(out, name), readFileSync(png));
+    } else {
+      execFileSync('convert', [png, '-quality', '90', join(out, name)]);
+    }
+  }
+} finally {
+  rmSync(temporaryDirectory, { recursive: true, force: true });
+}
 execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-loop','1','-i',join(out,'demo-lake.jpg'),'-vf',"scale=640:360,zoompan=z='min(1.2,1+0.0006*on)':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=640x360:fps=24,format=yuv420p",'-t','12','-c:v','libx264','-preset','fast','-crf','25','-movflags','+faststart',join(out,'demo-journey.mp4')]);
 execFileSync('ffmpeg',['-hide_banner','-loglevel','error','-y','-f','lavfi','-i','aevalsrc=0.07*(sin(2*PI*261.63*t)+sin(2*PI*329.63*t)+sin(2*PI*392*t))*exp(-0.25*mod(t\\,2)):s=44100:d=12','-af','afade=t=in:d=0.4,afade=t=out:st=10:d=2','-c:a','libmp3lame','-q:a','5',join(out,'demo-melody.mp3')]);
 writeFileSync(join(source,'README.md'),'# Demo illustration and media sources\n\nThese geometric SVG scenes were authored for Daisu UI. The committed raster assets are rendered from them. The local 12-second video pans across the lake illustration; the local melody synthesizes a C-major chord. They require no remote media server.\n\nGenerate with `node scripts/generate-demo-assets.mjs` using rsvg-convert, ImageMagick convert and ffmpeg. These optional maintenance tools are not needed for normal npm builds because the output assets are committed.\n');

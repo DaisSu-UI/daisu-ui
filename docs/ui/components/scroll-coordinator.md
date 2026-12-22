@@ -152,7 +152,6 @@ export interface ScrollCoordinatorOffset {
    * @iOS
    * @Harmony
    * @PC
-   * @Web
    */
   offset: number;
   /**
@@ -161,7 +160,6 @@ export interface ScrollCoordinatorOffset {
    * @iOS
    * @Harmony
    * @PC
-   * @Web
    */
   height: number;
 }
