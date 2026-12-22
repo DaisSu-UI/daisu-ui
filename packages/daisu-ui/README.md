@@ -46,7 +46,7 @@ yarn add @daisu-ui/ui@latest
 需要锁定版本时：
 
 ```bash
-npm install --save-exact @daisu-ui/ui@0.3.20
+npm install --save-exact @daisu-ui/ui@0.3.35
 ```
 
 本包包含 UI 库的 ESM、保留 JSX 的组件、类型声明、CSS 和许可证。Demo、文档应用和 CLI 不随组件包发布。

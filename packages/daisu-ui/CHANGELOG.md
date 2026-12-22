@@ -1,5 +1,10 @@
 # 更新日志
 
+## 0.3.35
+
+- Demo 和 Quickstart 的 Bundle 编译目标升级至 Lynx 4.3，开发类型及消费依赖最低版本对齐至 `@lynx-js/types@4.3.0`。
+- Android、iOS 和鸿蒙宿主可通过 `nativeElements.video` 启用 Lynx 官方视频元素，兼容已有 `daisu-video` 接入。
+
 ## 0.3.34
 
 - 地图选点支持 `locationTimeout={0}`，由定位宿主返回超时结果。等待系统授权不消耗组件的定位等待时间。
