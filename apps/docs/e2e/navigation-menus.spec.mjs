@@ -31,3 +31,21 @@ test('guides, engineering and tools have separate compact menus on desktop and m
   await page.locator('#guide-trigger').click();
   await page.screenshot({ path: testInfo.outputPath('split-guide-menu.png') });
 });
+
+test('changelog shows recent releases and keeps archived versions reachable', async ({ page }) => {
+  await page.goto('./#/changelog');
+  const history = page.locator('.changelog-history');
+  await expect(history).toBeVisible();
+  await expect(page.locator('#article > h2')).toHaveCount(5);
+  await expect(page.locator('#version-pages a[data-section]')).toHaveCount(5);
+  const archived = history.locator('h2').first();
+  const id = await archived.getAttribute('id');
+  expect(id).toBeTruthy();
+  await expect(archived).toBeHidden();
+  await history.locator('summary').click();
+  await expect(archived).toBeVisible();
+  await page.reload();
+  await expect(archived).toBeHidden();
+  await page.goto('./#/changelog?section=' + encodeURIComponent(id));
+  await expect(archived).toBeVisible();
+});
