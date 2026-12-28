@@ -44,7 +44,7 @@ CLI 源码：git@github.com:DaisSu-UI/cli.git
 
 - `Resize`：通过 Lynx `bindlayoutchange` 监听内容尺寸，`onResize(rect)` 在初次布局及宽高变化时触发，rect 包含 width / height / top / right / bottom / left（px）。支持 `children`、`className`、`containerClassName`；无 DOM 轮询。参数及自然尺寸布局约束见 `docs/ui/components/resize.md`。
 
-- `Icon`：`name` 支持 305 个内置图标名或图片路径；图形基于 Tabler Icons 3.53.0，`size` 为 px 数值（默认16），`color` 为颜色字面量，省略随浅深主题切换；支持 `onTap`、`className`、`accessibilityLabel`。导出 `IconName` 和 `iconNames` 供类型检查 / 搜索。通过原生 SVG 渲染；图形生成及 MIT 版权声明见 scripts/generate-icons.mjs 和 THIRD_PARTY_NOTICES.md。无字体伪元素；不移植 classPrefix 或自动复制。详见 `docs/ui/components/icon.md`。
+- `Icon`：`name` 支持 351 个内置图标名或图片路径；图形来自 Tabler Icons 3.53.0 和 TDesign Icons 0.4.8 的智能分类，智能图标支持 `ai-article` 和 `ai-article-filled` 等官方名称，`size` 为 px 数值（默认16），`color` 为颜色字面量，省略随浅深主题切换；支持 `onTap`、`className`、`accessibilityLabel`。导出 `IconName` 和 `iconNames` 供类型检查 / 搜索。通过原生 SVG 渲染；图形生成及 MIT 版权声明见 scripts/generate-icons.mjs 和 THIRD_PARTY_NOTICES.md。无字体伪元素；不移植 classPrefix 或自动复制。详见 `docs/ui/components/icon.md`。
 
 - `Row` / `Col`：24 栅格布局，Row 支持 `gutter`、`justify: start | center | end | space-between | space-around | space-evenly`、`align: top | middle | bottom`；Col 支持 `span`（默认24）和 `offset`（默认0）。支持 `className` / `children`，嵌套 Row 独立传递间距。详见 `docs/ui/components/layout.md`，独立示例 `?demo=ui&component=layout`。
 

@@ -57,6 +57,7 @@ main{grid-area:article;padding:40px 40px 28px;min-width:0}
 article{font-size:16px;line-height:1.75;overflow-wrap:break-word}
 article h1{font-size:32px;font-weight:650;letter-spacing:-.6px;line-height:40px;margin:0 0 16px}
 article>h1+p{margin:16px 0 24px}
+.changelog-history{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}.changelog-history summary{cursor:pointer;font-weight:600;padding:8px 0}
 article h2{font-size:24px;font-weight:600;line-height:32px;letter-spacing:-.3px;margin:48px 0 20px;border-top:1px solid var(--line);padding-top:24px}
 article h3{font-size:20px;font-weight:600;line-height:28px;margin:32px 0 16px}
 article h2,article h3{scroll-margin-top:calc(var(--header-height) + 24px)}

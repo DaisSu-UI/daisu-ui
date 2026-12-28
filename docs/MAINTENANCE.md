@@ -29,6 +29,7 @@
 | `docs/ui/components/*.md`（Button 定板除外）、`component-sources.json`、`llms.txt`、`apps/docs/pages/compatibility.md` | 公开类型、Demo、`apps/docs/guides/`、导航和平台清单；`node apps/docs/generate.mjs` |
 | `apps/docs/ai/{overview,cli,mcp,skills}.md`、`cli-manifest.json` | CLI 的 `src/site-docs.ts` 与命令/客户端注册；在 CLI 构建后运行 `node dist/index.js docs export --ui-dir <UI仓库>` |
 | `packages/daisu-ui/src/icons/paths.ts`、`LICENSE.tabler` | `icons/catalog.json` 与锁定版本的 Tabler Icons；`npm run icons:generate` |
+| `packages/daisu-ui/src/icons/tdesign-ai.ts`、`LICENSE.tdesign` | 已解压的 `tdesign-icons-svg@0.4.8` npm 包；`node scripts/generate-tdesign-ai-icons.mjs <package目录>` |
 | `apps/demo/assets-source/`、`apps/demo/src/assets/` 中的演示图片与音视频 | `scripts/generate-demo-assets.mjs` 中的场景与生成规则；按生成的 `assets-source/README.md` 使用 `node scripts/generate-demo-assets.mjs` |
 
 `npm run build` 会生成 UI 文档；同级 CLI 开发依赖就绪时，也会同步 CLI 接入页及组件知识快照。`DAISU_UI_AUTO_SYNC=0` 关闭跨仓库协作。CI 与 `--check` 只读校验，生成内容需要在本地更新并提交。

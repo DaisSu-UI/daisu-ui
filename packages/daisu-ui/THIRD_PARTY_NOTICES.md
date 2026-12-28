@@ -6,6 +6,12 @@ The bundled SVG glyphs are generated from Tabler Icons 3.53.0, licensed under MI
 
 Upstream: https://github.com/tabler/tabler-icons
 
+## TDesign Icons
+
+智能分类的描边和填充图标来自 `tdesign-icons-svg` 0.4.8（MIT）。Copyright (c) 2021-present TDesign。完整许可证随包分发于 `dist/icons/LICENSE.tdesign`。图形沿用上游 SVG 路径并对齐库内 SVG 视口。
+
+Upstream: https://github.com/Tencent/tdesign-icons
+
 ## Lynx UI
 
 本库通过 npm 依赖使用官方 `@lynx-js/lynx-ui` 的 List、FeedList 和 Swiper 等组件。项目：https://github.com/lynx-family/lynx-ui ，许可证为 Apache-2.0，其声明由对应依赖包提供。

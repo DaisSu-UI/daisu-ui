@@ -2,7 +2,7 @@ import { createDemoPreview } from './demo-preview.js';
 import { resolveDocumentationHref } from './documentation-links.js';
 import { createDocumentSearch } from './search.js';
 import { createSourceViewer, sourceRoute } from './source-viewer.js';
-import { aiPages, relatedAiPages, relatedGuidePages, articlePages, documentationGroups, guideGroups, pageSection, headingId, createNavigationMenus } from './navigation.js';
+import { aiPages, relatedAiPages, relatedGuidePages, articlePages, documentationGroups, guideGroups, pageSection, headingId, createNavigationMenus, foldChangelogHistory, recentChangelogCount } from './navigation.js';
 
 const article = document.querySelector('#article');
 const catalog = document.querySelector('#catalog');
@@ -66,7 +66,11 @@ document.querySelector('.main-nav').addEventListener('click', event => { if (eve
 function scrollToSection(section) {
   if (!section) { window.scrollTo(0, 0); return; }
   const heading = document.getElementById(section);
-  if (heading && article.contains(heading)) heading.scrollIntoView({ block: 'start' });
+  if (heading && article.contains(heading)) {
+    const history = heading.closest('.changelog-history');
+    if (history) history.open = true;
+    heading.scrollIntoView({ block: 'start' });
+  }
 }
 function sectionLink(id) {
   return `#/${current}?section=${encodeURIComponent(id)}`;
@@ -84,14 +88,14 @@ function renderOutline() {
     anchor.className = 'heading-anchor'; anchor.href = sectionLink(id);
     anchor.setAttribute('aria-label', `定位到${label}`); anchor.textContent = '#';
     heading.append(anchor);
-    if (heading.tagName !== 'H2') continue;
+    if (heading.tagName !== 'H2' || heading.closest('.changelog-history')) continue;
     const item = document.createElement('li');
     const link = document.createElement('a');
     link.href = sectionLink(id); link.textContent = label; link.dataset.section = id;
     item.append(link); outline.append(item);
   }
   document.querySelector('.page-outline').hidden = !outline.children.length;
-  headings = [...article.querySelectorAll('h2')];
+  headings = [...article.querySelectorAll('h2')].filter(heading => !heading.closest('.changelog-history'));
   queueOutline();
 }
 function renderCatalog() {
@@ -229,7 +233,7 @@ function renderVersionNavigation() {
   const menu = document.querySelector('#version-pages');
   menu.replaceChildren();
   const title = document.createElement('div'); title.className = 'menu-label'; title.textContent = '版本更新记录'; menu.append(title);
-  for (const release of content.versions || []) menu.append(versionLink(release));
+  for (const release of (content.versions || []).slice(0, recentChangelogCount)) menu.append(versionLink(release));
   const all = pageLink({ id: 'changelog', label: '完整更新日志' }); all.classList.add('menu-footer'); menu.append(all);
   document.querySelector('#version-label').textContent = `v${content.version}`;
   const trigger = document.querySelector('#version'); trigger.disabled = false; trigger.setAttribute('aria-label', `当前文档版本 v${content.version}，打开版本导航`);
@@ -317,6 +321,7 @@ function render() {
     link.classList.toggle('active', !!active);
   }
   article.innerHTML = content.pages[current];
+  if (current === 'changelog') foldChangelogHistory(article);
   document.title = `${article.querySelector('h1')?.textContent || '文档'} · Daisu UI`;
   // Keep component Markdown links within this site.
   for (const link of article.querySelectorAll('a[href]')) {

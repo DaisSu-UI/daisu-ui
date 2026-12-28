@@ -61,6 +61,23 @@ export function headingId(page, label) {
   const slug = label.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '') || 'section';
   return `${page}-${slug}`;
 }
+export const recentChangelogCount = 5;
+
+/** 将较早的版本合在一个折叠区，保留每条记录和标题。 */
+export function foldChangelogHistory(article) {
+  const releases = [...article.querySelectorAll(':scope > h2')];
+  const firstArchived = releases[recentChangelogCount];
+  if (!firstArchived) return;
+  const document = article.ownerDocument;
+  const history = document.createElement('details');
+  history.className = 'changelog-history';
+  const summary = document.createElement('summary');
+  summary.textContent = '更早的更新记录';
+  history.append(summary);
+  firstArchived.before(history);
+  while (history.nextSibling) history.append(history.nextSibling);
+}
+
 /** Only versions backed by actual changelog headings become navigation targets. */
 export function changelogVersions(markdown, currentVersion) {
   const versions = [], seen = new Set();

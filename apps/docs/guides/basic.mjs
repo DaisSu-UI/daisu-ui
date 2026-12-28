@@ -1,13 +1,19 @@
 import { g, e } from "./shared.mjs";
 export default {
   icon: g(
-    "图标用于表示操作、状态和导航。支持305个内置 SVG 图标名称、图片地址、自定义颜色与尺寸，内置图形基于 Tabler Icons 3.53.0（MIT）。",
+    "图标用于表示操作、状态和导航。支持 351 个内置 SVG 图标名称、图片地址、自定义颜色与尺寸。内置图形来自 Tabler Icons 3.53.0 和 TDesign Icons 0.4.8 的智能分类，均采用 MIT 许可。",
     "Icon",
     e(
       "组件类型",
       "内置图标",
       'return <><Icon name="home" /><Icon name="search-line" /><Icon name="settings" /></>;',
       "通过 name 选择内置图标。",
+    ),
+    e(
+      "组件类型",
+      "智能图标",
+      'return <><Icon name="ai-article" /><Icon name="ai-article-filled" /><Icon name="tdesign-robot" /></>;',
+      "智能分类包括官方的 25 个描边款和 21 个填充款。填充款使用官方 -filled 名称，TDesign 的 robot 描边款通过 tdesign-robot 引用。",
     ),
     e(
       "组件样式",
