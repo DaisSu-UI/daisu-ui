@@ -1,0 +1,4 @@
+skip:package:
+  script: echo "组件发布产物"
+  only:
+    - /^__no_package_pipeline__$/

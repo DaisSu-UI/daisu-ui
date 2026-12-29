@@ -1,0 +1,4 @@
+.ui-config-portal{position:relative;width:0;height:0;overflow:visible;}
+.ui-config-provider,.ui-config-portal{color:var(--cso-ui-text-regular);}
+.ui-config-provider,.ui-config-portal{font-size:var(--cso-ui-font-14,14px);}
+.ui-config-provider,.ui-config-portal{font-family:var(--cso-ui-font-family,sans-serif);}

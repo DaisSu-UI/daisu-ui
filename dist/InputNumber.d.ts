@@ -1,0 +1,33 @@
+import type { HapticFeedbackProps } from './haptics.js';
+import type { CSSProperties } from '@lynx-js/types';
+import type { TextFieldEvent } from "./TextField.jsx";
+import type { InputNumberValue, NumberRules } from './inputNumberModel.js';
+export type { InputNumberValue } from './inputNumberModel.js';
+export type InputNumberTheme = 'default' | 'primary' | 'outline-split' | 'outline';
+export type InputNumberProps = HapticFeedbackProps & NumberRules & {
+    value?: InputNumberValue;
+    defaultValue?: InputNumberValue;
+    onChange?: (event: {
+        value: InputNumberValue;
+    }) => void;
+    disabled?: boolean;
+    disableInput?: boolean;
+    disableMinus?: boolean;
+    disablePlus?: boolean;
+    withoutInput?: boolean;
+    inputWidth?: number | string;
+    placeholder?: string;
+    avoidKeyboard?: boolean;
+    beforeChange?: (value: InputNumberValue) => boolean | Promise<boolean>;
+    longPress?: boolean;
+    immediateChange?: boolean;
+    updateOnInit?: boolean;
+    inputType?: 'number' | 'digit';
+    theme?: InputNumberTheme;
+    round?: boolean;
+    className?: string;
+    style?: CSSProperties;
+    onFocus?: (event: TextFieldEvent) => void;
+    onBlur?: (event: TextFieldEvent) => void;
+};
+export declare function InputNumber(props: InputNumberProps): import("@lynx-js/react").JSX.Element;

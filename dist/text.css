@@ -1,0 +1,9 @@
+.ui-text { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); text-overflow: ellipsis; }
+.ui-text-default { color: var(--cso-ui-font-primary); }
+.ui-text-primary { --_daisu-var-9b16822dbb68: var(--cso-ui-primary-text,var(--cso-ui-primary)); color:var(--_daisu-var-9b16822dbb68); }
+.ui-text-error { --_daisu-var-987103710c04: var(--cso-ui-danger-text,var(--cso-ui-danger)); color:var(--_daisu-var-987103710c04); }
+.ui-text-success { --_daisu-var-c65b665739ab: var(--cso-ui-success-text,var(--cso-ui-success)); color:var(--_daisu-var-c65b665739ab); }
+.ui-text-warning { --_daisu-var-50c2c6977b91: var(--cso-ui-warning-text,var(--cso-ui-warning)); color: var(--_daisu-var-50c2c6977b91); }
+.ui-text-alert { --_daisu-var-1753d78e1330: var(--cso-ui-alert-text,var(--cso-ui-alert)); color:var(--_daisu-var-1753d78e1330); }
+.ui-text-bold { font-weight: 700; }
+.ui-text-typography { font-weight: var(--ui-text-role-font-weight); }

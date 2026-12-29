@@ -1,0 +1,18 @@
+.ui-scroll-coordinator-web {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.ui-scroll-coordinator-web-section {
+  flex-shrink: 0;
+}
+
+.ui-scroll-coordinator-web-slot {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}

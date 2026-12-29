@@ -1,0 +1,2 @@
+/* Transition visuals are explicit Motion targets; lifecycle belongs to Presence. */
+.ui-transition { opacity: 1; }

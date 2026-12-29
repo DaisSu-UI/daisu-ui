@@ -1,0 +1,54 @@
+import type { ReactNode } from '@lynx-js/react';
+import type { CSSProperties, TouchEvent } from '@lynx-js/types';
+import type { BadgeProps } from "./Badge.jsx";
+export type GridNavigation = (url: string, options: {
+    replace: boolean;
+}) => void;
+export type GridProps = {
+    column?: number;
+    border?: boolean;
+    gutter?: number;
+    square?: boolean;
+    clickable?: boolean;
+    bgColor?: string;
+    hoverClass?: string;
+    center?: boolean;
+    direction?: 'vertical' | 'horizontal';
+    reverse?: boolean;
+    iconSize?: number;
+    onNavigate?: GridNavigation;
+    children?: ReactNode;
+    className?: string;
+    style?: CSSProperties;
+};
+export type GridContextValue = GridProps & {
+    columns: number;
+    count: number;
+    index: number;
+    cellSize: number;
+    spacing: number;
+};
+export type GridItemProps = {
+    text?: ReactNode;
+    icon?: string;
+    iconColor?: string;
+    iconSize?: number;
+    renderIcon?: ReactNode;
+    children?: ReactNode;
+    isDot?: boolean;
+    value?: string | number;
+    max?: number;
+    type?: BadgeProps['type'];
+    badgeProps?: BadgeProps;
+    ellipsis?: boolean;
+    url?: string;
+    linkType?: 'push' | 'replace';
+    onNavigate?: GridNavigation;
+    onItemClick?: (event: TouchEvent) => void;
+    className?: string;
+    textClassName?: string;
+    iconClassName?: string;
+    style?: CSSProperties;
+};
+export declare function Grid(props: GridProps): import("@lynx-js/react").JSX.Element;
+export declare function GridItem(props: GridItemProps): import("@lynx-js/react").JSX.Element;

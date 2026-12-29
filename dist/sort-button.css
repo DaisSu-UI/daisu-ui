@@ -1,0 +1,12 @@
+.ui-sort-button { position: relative; align-self: flex-start; height: 48px; display: flex; flex-direction: row; align-items: center; justify-content: center; }
+.ui-sort-button-title { font-size: var(--cso-ui-font-14, 14px); line-height: var(--cso-ui-length-20, 20px); --_daisu-var-c95f77450517: var(--cso-ui-text-secondary, var(--cso-ui-text-muted)); color: var(--_daisu-var-c95f77450517); }
+.ui-sort-button-arrows { position: relative; margin-left: 6px; width: 16px; height: 16px; }
+.ui-sort-button-arrow { position: absolute; left: 2px; top: -1px; width: 12px; height: 12px; }
+.ui-sort-button-arrow + .ui-sort-button-arrow { top: 5px; }
+.ui-sort-button-caret { position: absolute; left: 2.5px; width: 0; height: 0; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; }
+.ui-sort-button-caret-up { top: 3px; --_daisu-var-95ab114b3086: 5px solid var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); border-bottom: var(--_daisu-var-95ab114b3086); }
+.ui-sort-button-caret-down { top: 4px; --_daisu-var-95ab114b3086: 5px solid var(--cso-ui-text-auxiliary, var(--cso-ui-text-muted)); border-top: var(--_daisu-var-95ab114b3086); }
+.ui-sort-button-arrow-active .ui-sort-button-caret-up { border-bottom-color: var(--cso-ui-primary); }
+.ui-sort-button-arrow-active .ui-sort-button-caret-down { border-top-color: var(--cso-ui-primary); }
+.ui-sort-button-active .ui-sort-button-title { --_daisu-var-9b16822dbb68: var(--cso-ui-primary-text,var(--cso-ui-primary)); color:var(--_daisu-var-9b16822dbb68); }
+.ui-sort-button-indicator { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background-color: var(--cso-ui-primary); }

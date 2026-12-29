@@ -1,0 +1,28 @@
+import type { ReactNode } from '@lynx-js/react';
+import type { BaseEvent, CSSProperties, ImageErrorEvent, ImageLoadEvent } from '@lynx-js/types';
+import type { ImgMode } from './imgModel.js';
+export type ImgPreview = (url: string) => void | Promise<void>;
+export type ImgProps = {
+    src?: string;
+    previewSrc?: string;
+    width?: number | string;
+    height?: number | string;
+    mode?: ImgMode;
+    round?: boolean;
+    radius?: number | string;
+    showLoading?: boolean;
+    showError?: boolean;
+    loading?: ReactNode;
+    error?: ReactNode;
+    enablePreview?: boolean;
+    onPreview?: ImgPreview;
+    onPreviewError?: (error: Error) => void;
+    onClick?: () => void;
+    onLoad?: (event: BaseEvent<'load', ImageLoadEvent>) => void;
+    onError?: (event: BaseEvent<'error', ImageErrorEvent>) => void;
+    alt?: string;
+    customImage?: string;
+    className?: string;
+    style?: CSSProperties;
+};
+export declare function Img(props: ImgProps): import("@lynx-js/react").JSX.Element;

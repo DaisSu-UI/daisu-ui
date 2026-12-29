@@ -1,0 +1,34 @@
+import type { ReactNode } from '@lynx-js/react';
+export type CellProps = {
+    title?: ReactNode;
+    description?: string;
+    value?: string;
+    placeholder?: string;
+    icon?: ReactNode;
+    clickable?: boolean;
+    arrow?: boolean;
+    arrowDirection?: 'right' | 'left' | 'up' | 'down';
+    valueAlign?: 'left' | 'center' | 'right';
+    size?: 'medium' | 'large';
+    center?: boolean;
+    required?: boolean;
+    markerSide?: 'before' | 'after';
+    vertical?: boolean;
+    titleWidth?: string;
+    ellipsis?: boolean;
+    border?: boolean;
+    last?: boolean;
+    className?: string;
+    children?: ReactNode;
+    onTap?: () => void;
+};
+export declare function Cell(props: CellProps): import("@lynx-js/react").JSX.Element;
+export type CellGroupProps = {
+    title?: string;
+    value?: string;
+    border?: boolean;
+    insert?: boolean;
+    className?: string;
+    children?: ReactNode;
+};
+export declare function CellGroup(props: CellGroupProps): import("@lynx-js/react").JSX.Element;
