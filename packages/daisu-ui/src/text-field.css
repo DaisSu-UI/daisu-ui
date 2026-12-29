@@ -25,13 +25,16 @@
   white-space: normal;
   text-overflow: clip;
 }
-.ui-textfield .ui-textfield-native-with-placeholder {
+.ui-textfield-input-layer { display: flex; flex-direction: column; width: 100%; }
+.ui-textfield-input-layer-over-placeholder {
   position: absolute;
   top: 0;
   left: 0;
+  bottom: 0;
   height: 100%;
   --ui-textfield-placeholder: transparent;
 }
+.ui-textfield .ui-textfield-input-layer-over-placeholder .ui-textfield-native { height: 100%; }
 
 .ui-textfield-clear, .ui-textfield-eye { min-width:40px; min-height:40px; }
 .ui-textfield-clear { justify-content:flex-end; }

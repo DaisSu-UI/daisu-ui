@@ -205,12 +205,14 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                       {...lineBinding}
                     />
                   ) : (
-                    <TextFieldInput
-                      {...common}
-                      className={`ui-textfield-native${wrappedPlaceholder ? ' ui-textfield-native-with-placeholder' : ''} ${common.className}`}
-                      type={showPassword ? (visiblePassword ? 'text' : 'password') : type}
-                      style={{ textAlign: alignment }}
-                    />
+                    <view className={`ui-textfield-input-layer${wrappedPlaceholder ? ' ui-textfield-input-layer-over-placeholder' : ''}`}>
+                      <TextFieldInput
+                        {...common}
+                        className={`ui-textfield-native ${common.className}`}
+                        type={showPassword ? (visiblePassword ? 'text' : 'password') : type}
+                        style={{ textAlign: alignment }}
+                      />
+                    </view>
                   )}
                   {multiline && autoHeight ? (
                     <TextFieldMirror
