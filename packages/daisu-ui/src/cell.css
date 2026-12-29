@@ -16,7 +16,7 @@
 .ui-cell-right-arrow-only { flex: none; }
 .ui-cell-value-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-end; }
 .ui-cell-value { width: 100%; font-size: var(--ui-cell-font-size); line-height: var(--ui-cell-line-height); color: var(--cso-ui-font-secondary); text-align: right; }
-.ui-cell-placeholder { color: var(--cso-ui-text-placeholder, var(--cso-ui-text-muted)); }
+.ui-cell-placeholder { color: var(--cso-ui-text-placeholder, var(--cso-ui-text-muted)); white-space: normal; word-break: break-all; text-overflow: clip; }
 .ui-cell-value-align-left .ui-cell-value { text-align: left; }
 .ui-cell-value-align-left .ui-cell-value-wrap { align-items: flex-start; }
 .ui-cell-value-align-center .ui-cell-value { text-align: center; }

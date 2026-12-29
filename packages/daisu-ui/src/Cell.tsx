@@ -125,8 +125,8 @@ export function Cell(props: CellProps) {
                   {children ?? (
                     <CellValue
                       className={`ui-cell-value ${!value && placeholder ? 'ui-cell-placeholder' : ''}`}
-                      text-maxline={ellipsis ? '1' : undefined}
-                      text-overflow={ellipsis ? 'ellipsis' : undefined}
+                      text-maxline={ellipsis && (value || !placeholder) ? '1' : undefined}
+                      text-overflow={ellipsis && (value || !placeholder) ? 'ellipsis' : undefined}
                     >
                       {value || placeholder || ''}
                     </CellValue>

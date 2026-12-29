@@ -136,6 +136,8 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
           count,
           maxlength,
         }) => {
+          const alignment = textAlign ?? (alignRight ? 'right' : 'left');
+          const wrappedPlaceholder = !multiline && !text && common.placeholder;
           const clearAction = showClear ? (
             <TextFieldClear
               className="ui-textfield-clear"
@@ -180,6 +182,16 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                   </TextFieldPrefix>
                 ) : null}
                 <TextFieldEditor className="ui-textfield-editor">
+                  {wrappedPlaceholder ? (
+                    <view
+                      className="ui-textfield-placeholder-layout"
+                      user-interaction-enabled={false}
+                      native-interaction-enabled={false}
+                      accessibility-elements-hidden
+                    >
+                      <text className="ui-textfield-placeholder" style={{ textAlign: alignment }}>{wrappedPlaceholder}</text>
+                    </view>
+                  ) : null}
                   {multiline ? (
                     <TextFieldTextarea
                       {...common}
@@ -188,16 +200,16 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                       maxlines={maxlines}
                       style={{
                         height: `${textareaHeight}px`,
-                        textAlign: textAlign ?? (alignRight ? 'right' : 'left'),
+                        textAlign: alignment,
                       }}
                       {...lineBinding}
                     />
                   ) : (
                     <TextFieldInput
                       {...common}
-                      className={`ui-textfield-native ${common.className}`}
+                      className={`ui-textfield-native${wrappedPlaceholder ? ' ui-textfield-native-with-placeholder' : ''} ${common.className}`}
                       type={showPassword ? (visiblePassword ? 'text' : 'password') : type}
-                      style={{ textAlign: textAlign ?? (alignRight ? 'right' : 'left') }}
+                      style={{ textAlign: alignment }}
                     />
                   )}
                   {multiline && autoHeight ? (
@@ -214,7 +226,7 @@ export const TextField = forwardRef<TextFieldRef, InternalTextFieldProps>(
                           );
                       }}
                     >
-                      {text.split('\n').map((line, i) => (
+                      {(text || common.placeholder || '').split('\n').map((line, i) => (
                         <TextFieldMirrorLine key={i} className="ui-textfield-mirror-line">
                           {line || '\u200b'}
                         </TextFieldMirrorLine>

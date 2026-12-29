@@ -36,6 +36,22 @@ function nativeEditor() {
   return { mock, emit, input, reads, writes, mount, typeAhead, value: () => value };
 }
 
+test('Input preserves the full placeholder and reuses its editor when the value changes', () => {
+  const placeholder = '请输入合作客户，多个用逗号分隔';
+  const native = nativeEditor();
+  try {
+    const screen = render(<Input placeholder={placeholder} value="" alignRight />);
+    const editor = screen.container.querySelector('.ui-textfield-native');
+    expect(editor?.getAttribute('placeholder')).toBe(placeholder);
+    expect(screen.container.querySelector('.ui-textfield-placeholder')?.textContent).toBe(placeholder);
+    screen.rerender(<Input placeholder={placeholder} value="示例客户" alignRight />);
+    expect(screen.container.querySelector('.ui-textfield-native')).toBe(editor);
+    expect(screen.container.querySelector('.ui-textfield-placeholder')).toBeNull();
+    screen.rerender(<Input placeholder={placeholder} value="" alignRight />);
+    expect(screen.container.querySelector('.ui-textfield-placeholder')?.textContent).toBe(placeholder);
+  } finally { cleanup(); native.mock.mockRestore(); }
+});
+
 for (const [name, Editor] of [['Input', Input], ['Textarea', Textarea], ['InputNumber', InputNumber]] as const) {
   test(`${name} delegates focus and keyboard geometry to its scroll scope while preserving native editing`, () => {
     const native = nativeEditor(), onFocus = rstest.fn(), onBlur = rstest.fn(), onInput = rstest.fn(), onKeyboardHeightChange = rstest.fn();

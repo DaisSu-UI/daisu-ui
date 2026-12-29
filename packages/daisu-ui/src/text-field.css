@@ -18,7 +18,20 @@
 .ui-textarea .ui-textfield-count{margin-left:0;text-align:right;}
 /* Measure natural wrapped text, independent of the editor's previous height. */
 .ui-textfield-mirror{position:absolute;left:0;top:0;width:100%;display:linear;linear-direction:column;flex-shrink:0;visibility:hidden;}
-.ui-textfield-mirror-line{font-weight:var(--cso-ui-body-m-font-weight,400);width:100%;min-height:var(--cso-ui-textfield-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));flex-shrink:0;font-size:var(--cso-ui-textfield-font-size,var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px)))));line-height:var(--cso-ui-textfield-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));word-break:break-all;}
+.ui-textfield-mirror-line,.ui-textfield-placeholder{font-weight:var(--cso-ui-body-m-font-weight,400);width:100%;min-height:var(--cso-ui-textfield-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));flex-shrink:0;font-size:var(--cso-ui-textfield-font-size,var(--cso-ui-form-font-size,var(--ui-cell-font-size,var(--cso-ui-body-m-font-size,var(--cso-ui-font-14,14px)))));line-height:var(--cso-ui-textfield-line-height,var(--cso-ui-form-line-height,var(--ui-cell-line-height,var(--cso-ui-length-20,20px))));word-break:break-all;}
+.ui-textfield-placeholder-layout { pointer-events: none; }
+.ui-textfield-placeholder {
+  color: var(--ui-textfield-placeholder, var(--cso-ui-text-placeholder));
+  white-space: normal;
+  text-overflow: clip;
+}
+.ui-textfield .ui-textfield-native-with-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  --ui-textfield-placeholder: transparent;
+}
 
 .ui-textfield-clear, .ui-textfield-eye { min-width:40px; min-height:40px; }
 .ui-textfield-clear { justify-content:flex-end; }

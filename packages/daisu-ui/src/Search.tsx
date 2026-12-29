@@ -142,7 +142,7 @@ export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, 
                   maxlength={Number.isFinite(limit) ? limit : -1}
                   disabled={disabled}
                   confirmType="search"
-                  className="ui-search-editor"
+                  className={`ui-search-editor${cover ? ' ui-search-editor-covered' : ''}`}
                   inputClassName={inputClassName}
                   onFocus={(event) => {
                     'background only';
@@ -174,8 +174,6 @@ export const Search = forwardRef<SearchRef, SearchProps>(function Search(props, 
                     <Glyph />
                     <SearchPlaceholder
                       className="ui-search-placeholder"
-                      text-maxline="1"
-                      text-overflow="ellipsis"
                       style={placeholderColor ? { color: placeholderColor } : undefined}
                     >
                       {placeholder}
